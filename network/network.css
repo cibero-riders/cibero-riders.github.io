@@ -17,7 +17,7 @@ h1,h2,h3 { font-family:Georgia,serif; line-height:1.03; margin:0 }
 h1 { font-size:clamp(3.4rem,6.7vw,6rem); letter-spacing:-.055em }
 h1 em { color:var(--gold) } .pitch>p:not(.label) { max-width:46ch; color:var(--muted); margin:21px 0 }
 .gold { display:inline-block; text-decoration:none; border-radius:24px; padding:10px 22px; font-weight:750 }
-.scene { aspect-ratio:280/145; background:#1e0b22 url(retea.png) center 13.8% / 100% auto no-repeat; border:1px solid var(--line); border-radius:45% 45% 16px 16px / 12% 12% 16px 16px; box-shadow:0 12px 46px #0004 }
+.scene { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:16px; box-shadow:0 12px 46px #0004 }
 .platforms { display:flex; justify-content:center; align-items:center; gap:clamp(24px,6vw,86px); padding:14px; border-block:1px solid var(--line); background:#160d19; font-size:clamp(1rem,2.2vw,1.5rem); letter-spacing:-.04em }
 .platforms strong:nth-child(1) { color:#46e59a } .platforms strong:nth-child(2) { color:#ffcb30 } .platforms strong:nth-child(3) { color:#53ddf6; font-style:italic }
 #parteneriat { padding:40px 0 16px; scroll-margin-top:12px }
