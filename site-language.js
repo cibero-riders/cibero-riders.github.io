@@ -51,6 +51,7 @@
     "Primești raport săptămânal și plata direct pe IBAN; plată corectă până la ultimul cent, pentru munca ta 👌": "You receive a weekly report and payment directly to your IBAN; fair payment down to the last cent for your work 👌",
     "Primești raport săptămânal și plata până la ultimul cent, direct pe IBAN.": "You receive a weekly report and payment down to the last cent, directly to your IBAN.",
     "Poți vedea campaniile noastre active": "See our active campaigns",
+    "Poți vedea câteva din beneficiile pe care le oferim,": "Explore some of the benefits we offer",
     ". Pe lângă ele, poți vedea câteva din beneficiile pe care le oferim,": ". You can also explore some of the benefits we offer",
     "AICI": "HERE",
     "Avem grupul flotei pe WhatsApp, unde oamenii se ajută între ei. De asemenea, avem și helperi care pot răspunde la întrebări și îndruma corect. Prin sistemul nostru de ticketing, puteți comunica ușor și rapid orice situație.": "Our fleet has a WhatsApp group where people help each other. We also have helpers who can answer questions and guide you. Our ticketing system makes it easy to report any situation quickly.",
