@@ -21,6 +21,9 @@
   const pageTranslations = {
     'Alege tipul de colaborare': 'Choose how you want to collaborate',
     'Alege direcția potrivită pentru tine': 'Choose the right direction for you',
+    'Pe traseu. La birou. Sau ambele.': 'On the road. At the desk. Or both.',
+    'Livrează independent sau dezvoltă-ți propria flotă de curieri.': 'Deliver independently or grow your own courier fleet.',
+    'Tu alegi direcția. Noi îți oferim infrastructura.': 'You choose the direction. We provide the infrastructure.',
     'CURIER': 'COURIER',
     'Livrează la Bolt Food/Glovo/Wolt': 'Deliver with Bolt Food/Glovo/Wolt',
     'SUB-FLOTĂ': 'SUB-FLEET',

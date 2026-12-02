@@ -1,7 +1,9 @@
 .homepage-choice-page { min-height: 100vh; }
 .homepage-choice-main { min-height: 60vh; }
 .choice-gate { width: min(900px, calc(100% - 40px)); margin: 0 auto; padding: clamp(20px, 3.5vw, 40px) 0 20px; text-align: center; }
-.choice-gate .choice-heading { margin: 0 0 clamp(18px, 2.5vw, 26px); color: var(--test-text); font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -.04em; }
+.choice-gate .choice-heading { margin: 0 0 14px; color: var(--test-text); font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -.04em; }
+.choice-gate .choice-description { margin: 0 auto 8px; max-width: 62ch; color: var(--test-text); font-size: clamp(17px, 2.2vw, 22px); line-height: 1.4; }
+.choice-gate .choice-tagline { margin: 0 auto clamp(22px, 3vw, 32px); color: var(--test-muted); font-size: clamp(15px, 1.8vw, 18px); line-height: 1.45; }
 .choice-kicker { display: flex; align-items: center; justify-content: center; gap: 13px; margin: 0 0 15px; color: var(--test-gold); font-size: 11px; font-weight: 800; letter-spacing: .18em; }
 .choice-kicker span { width: 44px; height: 1px; background: currentColor; }
 .choice-gate h1 { margin: 0; color: var(--test-text); font-size: clamp(40px, 5.2vw, 65px); line-height: 1.03; letter-spacing: -.052em; }
