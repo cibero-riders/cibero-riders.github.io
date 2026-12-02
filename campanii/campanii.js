@@ -30,7 +30,7 @@ tabs.forEach((tab, index) => {
 });
 
 const requestedTab = location.hash.replace('#', '');
-activateTab(['veteran', 'tombola', 'recomandare'].includes(requestedTab) ? requestedTab : 'veteran', false);
+activateTab(['veteran', 'tombola'].includes(requestedTab) ? requestedTab : 'veteran', false);
 
 const focusRaffle = () => {
   if (location.hash !== '#tombola') return;
