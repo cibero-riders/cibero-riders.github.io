@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import type { ReachCampaign, ReachCommunity, ReachSection } from "@/lib/reach/types";
+import { CommunityRadar } from "./community-radar";
 
 const titles: Record<ReachSection, [string, string]> = {
   dashboard: ["Dashboard", "O privire reală asupra activității Reach."],
@@ -59,7 +60,7 @@ export function ReachPage({ section }: { section: ReachSection }) {
     {notice && <p className="reach-notice" role="status">{notice}</p>}
     {error && <p className="reach-alert" role="alert">{error}</p>}
     {section === "dashboard" && <Dashboard communities={communities} campaigns={campaigns} loading={loading} />}
-    {section === "radar" && <><div className="reach-actions"><button onClick={() => setCreating(true)}>Adaugă comunitate</button></div>{creating && <form action={addCommunity} className="reach-form"><label>Nume<input name="name" maxLength={160} required /></label><label>URL<input name="url" type="url" maxLength={2048} required /></label><label>Platformă<select name="platform"><option>Facebook</option><option>Telegram</option><option>Discord</option><option>Reddit</option><option value="other">Altă platformă</option></select></label><label>Scor relevanță<input name="score" type="number" min="0" max="100" defaultValue="0" /></label><div><button type="submit">Salvează</button><button type="button" className="reach-secondary" onClick={() => setCreating(false)}>Anulează</button></div></form>}<CommunityTable communities={communities} loading={loading} /></>}
+    {section === "radar" && <CommunityRadar />}
     {section === "campaigns" && <CampaignTable campaigns={campaigns} loading={loading} />}
     {section === "distribution" && <EmptyState>Nu există distribuiri în coadă. Reach nu publică automat; pentru comunitățile aprobate, următoarea etapă va oferi doar pași asistați și API-uri oficiale.</EmptyState>}
     {section === "content" && <EmptyState>Biblioteca este goală. După aplicarea migrării, materialele media pot fi încărcate exclusiv în bucket-ul privat <code>reach-media</code>.</EmptyState>}
