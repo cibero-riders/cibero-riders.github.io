@@ -1,0 +1,35 @@
+.page {
+  background: #ffffff;
+}
+
+.card {
+  border-color: #e6d8ee;
+  box-shadow: 0 20px 60px rgba(48, 19, 78, 0.12);
+}
+
+.card h1 {
+  color: #4d2476;
+}
+
+.card h1 em {
+  color: #c99832;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.card > p:not(.reach-eyebrow) {
+  color: #51465b;
+}
+
+.card label {
+  color: #4b3e57;
+}
+
+.card input {
+  border-color: #cbb8d9;
+}
+
+.card input:focus {
+  border-color: #7a429e;
+  box-shadow: 0 0 0 3px rgba(122, 66, 158, 0.16);
+  outline: 0;
+}

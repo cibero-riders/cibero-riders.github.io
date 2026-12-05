@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import "../reach.css";
+import styles from "./login.module.css";
 
 export default function ReachLoginPage() {
   const [message, setMessage] = useState("");
@@ -14,7 +15,7 @@ export default function ReachLoginPage() {
     if (error) return setMessage("Autentificarea nu a reușit. Verifică datele de acces.");
     window.location.assign("/reach");
   }
-  return <main className="reach-login"><form action={login} className="reach-login-card">
+  return <main className={`reach-login ${styles.page}`}><form action={login} className={`reach-login-card ${styles.card}`}>
     <p className="reach-eyebrow">CIBERO · INTERN</p><h1>CibeRO <em>Reach</em></h1>
     <p>Acces exclusiv administratorilor autorizați.</p>
     <label>Email<input name="email" type="email" autoComplete="username" required /></label>
