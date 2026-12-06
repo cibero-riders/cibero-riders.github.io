@@ -11,6 +11,7 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 
 ### Changed
 
+- Reach are acum selector persistent pentru Day mode, Midday mode și Night mode, aliniat cu preferința temei site-ului public.
 - Corectat contrastul vizual pentru CibeRO Reach: fundalurile de lucru și controalele sunt albe cu text negru; acțiunile primare sunt mov cu text alb.
 - Input-ul pentru importul de fișiere este stilizat explicit pentru lizibilitate și nu mai folosește suprafața întunecată implicită observată în browser.
 - Community Radar folosește fundal negru și text alb pentru panoul de descoperire, căutare și filtrul de status.

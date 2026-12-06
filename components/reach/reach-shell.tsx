@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { reachNavigation } from "@/lib/reach/navigation";
+import { ReachThemeSwitch } from "@/components/reach/reach-theme-switch";
 
 export function ReachShell({ children, displayName }: { children: ReactNode; displayName: string }) {
   const pathname = usePathname();
@@ -15,7 +16,7 @@ export function ReachShell({ children, displayName }: { children: ReactNode; dis
         const active = item.href === "/reach" ? pathname === item.href : pathname.startsWith(item.href);
         return <Link key={item.section} href={item.href} className={active ? "active" : ""}><i>{item.icon}</i>{item.label}</Link>;
       })}</nav>
-      <div className="reach-sidebar-footer"><span>Administrator</span><strong>{displayName}</strong></div>
+      <div className="reach-sidebar-footer"><ReachThemeSwitch /><span>Administrator</span><strong>{displayName}</strong></div>
     </aside>
     <main className="reach-main">{children}</main>
   </div>;

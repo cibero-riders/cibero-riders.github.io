@@ -12,6 +12,7 @@ Ultima actualizare: 2026-12-06.
 
 - Documentația de coordonare AI este configurată.
 - Interfața Reach folosește acum suprafețe albe, text cu contrast ridicat și acțiuni mov cu text alb.
+- Reach are moduri persistente Day, Midday și Night; modul Night folosește suprafețe întunecate și contrast ridicat.
 - Migrările Reach 026, 027 și 028 sunt aplicate în mediul Preview autorizat.
 - Schema Reach are 10 tabele, RLS activ și bucket media privat.
 - Autentificarea ca administrator Reach în Preview a fost confirmată de utilizator; validarea UI poate continua.
