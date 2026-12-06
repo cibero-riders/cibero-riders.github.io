@@ -22,6 +22,8 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - Corectată parsarea Responses API pentru REST brut: output-ul este extras din blocurile `output[].content[]`, nu dintr-un helper SDK.
 - Pregătită local migrarea 029 pentru control atomic al bugetului AI; nu a fost aplicată remote.
 - Corectată migrarea 029: plafon cumulativ, rezervări nereversibile până la reconciliere explicită, validare strictă și acces financiar restricționat.
+- Phase 3.1 Final Gate: funcțiile de rezervare și reconciliere sunt exclusiv `service_role`; integritatea stărilor rezervărilor verifică valorile `NULL`, iar apelul Responses API este pregătit dar dezactivat implicit.
+- Adăugat runner Node pentru verificări automate ale porții AI, accesului backend-only, plafonului cumulativ, limitei zilnice și integrității reconcilierii.
 - Adăugat istoric de drafturi AI cu redeschidere și salvare server-side.
 - Rezultatul verificărilor Phase 3.1: typecheck reușit; build blocat local de permisiunea Windows (`EPERM`) în etapa Next.js de generare a paginii `/_not-found`.
 - Adăugat planul public de migrare către un hosting unificat pentru Reach, inclusiv validare, izolare de medii, SEO, SSL, costuri și rollback; nu s-a modificat traficul public.
