@@ -11,6 +11,7 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 
 ### Changed
 
+- În Reach, modul de noapte folosește un fundal negru continuu, cu o delimitare discretă a navigației; meniul este aliniat cu marca, iar sloganul a fost eliminat din bara laterală.
 - Validare Reach cu Supabase temporar în GitHub Actions: Auth, PostgREST, endpoint HTTP, mod implicit și adaptor financiar cu furnizor simulat; rularea pentru `aa5986c` a trecut.
 - Conectat opțional orchestratorul simulat la RPC-urile financiare prin client server-side cu verificarea proiectului Preview; testele funcționale ale adaptorului și typecheck au trecut. Migrarea 029 nu a fost aplicată.
 - Reach are acum selector persistent pentru Day mode, Midday mode și Night mode, aliniat cu preferința temei site-ului public.

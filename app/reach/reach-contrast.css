@@ -209,3 +209,15 @@ html[data-theme="night"] .reach-discovery summary { background:#242528; border-c
 html[data-theme="night"] .reach-theme-switch { background:#0d0e0c; border-color:#80613e; }
 html[data-theme="night"] .reach-theme-switch button { color:#8d8a83; }
 html[data-theme="night"] .reach-theme-switch button.active { background:linear-gradient(145deg,#514028,#23241f); color:#eeeae2; }
+
+/* A consistent left edge for the brand, navigation icons and account area. */
+@media (min-width: 801px) {
+  .reach-sidebar nav { width: 100%; justify-items: stretch; text-align: left; }
+  .reach-sidebar nav a { display: flex; align-items: center; padding-left: 0; text-align: left; }
+  .reach-sidebar nav i { flex: 0 0 25px; }
+}
+html[data-theme="night"] .reach-shell { background: #080808; }
+html[data-theme="night"] .reach-sidebar { background: #080808; border-right: 1px solid #303030; }
+@media (max-width: 800px) {
+  html[data-theme="night"] .reach-sidebar { border-right: 0; border-bottom: 1px solid #303030; }
+}
