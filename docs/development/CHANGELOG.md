@@ -11,6 +11,7 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 
 ### Changed
 
+- Validare Reach cu Supabase temporar în GitHub Actions: Auth, PostgREST, endpoint HTTP, mod implicit și adaptor financiar cu furnizor simulat; rularea pentru `aa5986c` a trecut.
 - Conectat opțional orchestratorul simulat la RPC-urile financiare prin client server-side cu verificarea proiectului Preview; testele funcționale ale adaptorului și typecheck au trecut. Migrarea 029 nu a fost aplicată.
 - Reach are acum selector persistent pentru Day mode, Midday mode și Night mode, aliniat cu preferința temei site-ului public.
 - Corectat contrastul vizual pentru CibeRO Reach: fundalurile de lucru și controalele sunt albe cu text negru; acțiunile primare sunt mov cu text alb.
