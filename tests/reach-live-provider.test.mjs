@@ -6,7 +6,7 @@ import { liveFinancialDependencies } from "../lib/reach/ai-live-financial.ts";
 const model = "gpt-5.4-mini-2026-03-17";
 const input = { task: "content", language: "ro", brief: "Un mesaj informativ suficient de lung", brandKnowledge: [{ key: "core", value: { brand: "CibeRO" } }] };
 const output = { summary: "Rezumat", audience: ["curieri"], recommendations: [], warnings: [], content: "Mesaj" };
-const reply = (overrides = {}) => ({ status: "completed", model, output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(output) }] }], usage: { input_tokens: 100, output_tokens: 50, input_tokens_details: { cached_tokens: 0 } }, ...overrides });
+const reply = (overrides = {}) => ({ status: "completed", model, service_tier: "default", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(output) }] }], usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150, input_tokens_details: { cached_tokens: 0 } }, ...overrides });
 function fixture(response = reply(), options = {}) {
   const calls = [];
   const backend = {
@@ -46,7 +46,9 @@ for (const [label, response, options] of [
   ["refusal", reply({ output: [{ type: "message", content: [{ type: "refusal", refusal: "no" }] }] }), {}],
   ["missing usage", reply({ usage: null }), {}],
   ["missing cached usage", reply({ usage: { input_tokens: 100, output_tokens: 50 } }), {}],
-  ["unexpected usage", reply({ usage: { input_tokens: 101, output_tokens: 50, input_tokens_details: { cached_tokens: 0 } } }), {}],
+  ["unexpected usage", reply({ usage: { input_tokens: 101, output_tokens: 50, total_tokens: 151, input_tokens_details: { cached_tokens: 0 } } }), {}],
+  ["unexpected tier", reply({ service_tier: "priority" }), {}],
+  ["unexpected cache writes", reply({ usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150, input_tokens_details: { cached_tokens: 0, cache_write_tokens: 1 } } }), {}],
 ]) test(`${label} retains unknown cost`, async () => {
   const { calls, deps } = fixture(response, options);
   await assert.rejects(orchestrateAi({}, deps));
@@ -56,8 +58,11 @@ for (const [label, response, options] of [
 test("unverified model fails before any provider call", () => {
   assert.throws(() => liveFinancialDependencies({}, { key: "test", model: "other", maxOutputTokens: 200, regionalProcessing: false, fetch: () => { throw Error("unexpected"); } }));
 });
+test("regional mode is blocked before any provider call on the global endpoint", () => {
+  assert.throws(() => liveFinancialDependencies({}, { key: "test", model, maxOutputTokens: 200, regionalProcessing: true, fetch: () => { throw Error("unexpected"); } }), /regională/);
+});
 test("cached tokens are reconciled at the published cached rate", async () => {
-  const { calls, deps } = fixture(reply({ usage: { input_tokens: 100, output_tokens: 50, input_tokens_details: { cached_tokens: 80 } } }));
+  const { calls, deps } = fixture(reply({ usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150, input_tokens_details: { cached_tokens: 80 } } }));
   await orchestrateAi({}, deps);
   assert.deepEqual(calls[4], ["reconcile", "reservation", { known: true, micros: 246, tokens: 150 }]);
 });

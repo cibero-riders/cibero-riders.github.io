@@ -36,6 +36,9 @@ function cost(input: number, output: number, regional: boolean, cached = 0): num
 
 export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config: { key: string; model: string; maxOutputTokens: number; regionalProcessing: boolean; fetch: typeof fetch }) {
   if (config.model !== MODEL || !config.key || !Number.isSafeInteger(config.maxOutputTokens) || config.maxOutputTokens < 1 || config.maxOutputTokens > 16000) throw new Error("Configurația sau prețul modelului live nu este verificat.");
+  // This integration only uses the global hostname. A pricing flag cannot guarantee
+  // regional processing or residency; fail closed until a regional route is verified.
+  if (config.regionalProcessing) throw new Error("Procesarea regională nu este disponibilă prin acest endpoint.");
   let request: Record<string, unknown> | undefined;
   let maxInput = 0;
   let maxCost = 0;
@@ -68,16 +71,17 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
     generate: async () => {
       if (!request || !maxCost) throw new Error("Rezervarea nu a fost pregătită.");
       const payload = await post("", { ...request, max_output_tokens: config.maxOutputTokens, service_tier: "default", store: false });
-      if (payload.status !== "completed" || payload.model !== config.model || !Array.isArray(payload.output)) throw new Error("Răspuns OpenAI incomplet sau model diferit.");
+      if (payload.status !== "completed" || payload.model !== config.model || payload.service_tier !== "default" || !Array.isArray(payload.output)) throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
       const messages: unknown[] = payload.output.flatMap((item: { type?: string; content?: unknown[] }) => item.type === "message" && Array.isArray(item.content) ? item.content : []);
       if (messages.some((item) => !!item && typeof item === "object" && (item as { type?: string }).type === "refusal")) throw new Error("Cererea a fost refuzată.");
       const texts = messages.filter((item) => !!item && typeof item === "object" && (item as { type?: string }).type === "output_text" && typeof (item as { text?: unknown }).text === "string");
       if (texts.length !== 1) throw new Error("Răspuns OpenAI invalid.");
       const parsed: unknown = JSON.parse((texts[0] as { text: string }).text);
       if (!validResult(parsed)) throw new Error("Răspuns OpenAI invalid.");
-      const usage = payload.usage as { input_tokens?: unknown; output_tokens?: unknown; input_tokens_details?: { cached_tokens?: unknown } } | undefined;
+      const usage = payload.usage as { input_tokens?: unknown; output_tokens?: unknown; total_tokens?: unknown; input_tokens_details?: { cached_tokens?: unknown; cache_write_tokens?: unknown } } | undefined;
       const cached = usage?.input_tokens_details?.cached_tokens;
-      if (!tokens(usage?.input_tokens) || !tokens(usage?.output_tokens) || !tokens(cached) || cached > usage.input_tokens || usage.input_tokens < 1 || usage.output_tokens < 1 || usage.input_tokens > maxInput || usage.output_tokens > config.maxOutputTokens) throw new Error("Costul nu poate fi verificat.");
+      const written = usage?.input_tokens_details?.cache_write_tokens ?? 0;
+      if (!tokens(usage?.input_tokens) || !tokens(usage?.output_tokens) || !tokens(usage?.total_tokens) || usage.total_tokens !== usage.input_tokens + usage.output_tokens || !tokens(cached) || cached > usage.input_tokens || !tokens(written) || written !== 0 || usage.input_tokens < 1 || usage.output_tokens < 1 || usage.input_tokens > maxInput || usage.output_tokens > config.maxOutputTokens) throw new Error("Costul nu poate fi verificat.");
       const costMicros = cost(usage.input_tokens, usage.output_tokens, config.regionalProcessing, cached);
       if (costMicros > maxCost) throw new Error("Costul depășește rezervarea.");
       return { result: parsed, inputTokens: usage.input_tokens, outputTokens: usage.output_tokens, costMicros };

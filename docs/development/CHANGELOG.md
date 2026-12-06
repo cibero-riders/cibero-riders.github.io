@@ -2,6 +2,12 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-07 — audit final al porții live
+
+- Documentația OpenAI confirmă numărarea gratuită a tokenilor; endpointul actual este global, iar opțiunea regională este blocată până la verificarea rutei regionale pentru proiect.
+- Panoul distinge modurile simulat, live și blocat; costurile potențiale sunt indicate explicit pentru live.
+- Auditul SQL izolat a arătat că o nouă rezervare rămâne permisă după unknown_cost. Integrarea în branch-ul Reach rămâne blocată până la corectarea protecției financiare partajate. Nicio migrare remote sau apel plătit nu a fost efectuată.
+
 ## 2026-12-07 — integrare OpenAI pregătită, dezactivată
 
 - Conectat modul live la orchestrator și registrul financiar, cu Structured Outputs și context aprobat; modul simulat rămâne separat.
