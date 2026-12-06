@@ -107,6 +107,29 @@
 .reach-status { background: #4d2476; color: #ffffff; }
 .reach-alert { border-color: #a32020; color: #7a1010; }
 
+.reach-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.reach-status-badge-icon { display: inline-grid; min-width: 12px; place-items: center; font-size: 13px; line-height: 1; }
+.reach-status-badge--success { background: #176b3a; }
+.reach-status-badge--danger { background: #9f1d1d; }
+.reach-status-badge--warning { background: #7a5714; }
+.reach-status-badge--paused { background: #9a4d0d; }
+.reach-status-badge--active { background: #4d2476; }
+.reach-status-badge--scheduled { background: #124c86; }
+.reach-status-badge--neutral { background: #4b5563; }
+
 .reach-discovery summary,
 .reach-toolbar input,
 .reach-toolbar select {

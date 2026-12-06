@@ -15,6 +15,7 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - Input-ul pentru importul de fișiere este stilizat explicit pentru lizibilitate și nu mai folosește suprafața întunecată implicită observată în browser.
 - Community Radar folosește fundal negru și text alb pentru panoul de descoperire, căutare și filtrul de status.
 - Etichetele de status Reach sunt afișate în română, fără modificarea valorilor persistate în bază.
+- Standardizate statusurile Reach prin dicționar central și componenta reutilizabilă `StatusBadge`, cu culori semantice, iconițe și etichete românești cu diacritice.
 - Adăugat planul public de migrare către un hosting unificat pentru Reach, inclusiv validare, izolare de medii, SEO, SSL, costuri și rollback; nu s-a modificat traficul public.
 
 ### Database

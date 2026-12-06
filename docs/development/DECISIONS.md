@@ -31,3 +31,9 @@ Deciziile sunt concise, publicabile și nu conțin secrete sau detalii comercial
 - **Data:** 2026-12-06
 - **Decizie propusă:** Pentru URL-ul oficial `/reach/`, se recomandă migrarea completă a domeniului către un singur proiect Vercel după aprobare.
 - **Consecință:** GitHub Pages rămâne fallback în tranziție; un reverse proxy pe path nu este soluția preferată, deoarece adaugă risc pentru cookie-uri, cache, SSL și operațiuni.
+
+## ADR-006 — Statusurile sunt localizate exclusiv în interfață
+
+- **Data:** 2026-12-06
+- **Decizie:** Valorile tehnice ale statusurilor rămân englezești în SQL și API; `lib/reach/labels.ts` le traduce centralizat, iar `StatusBadge` aplică semantică vizuală reutilizabilă.
+- **Consecință:** Community Radar, Campaign Manager și modulele viitoare Lead Engine, Autopilot și Nexus pot folosi aceleași etichete, culori și iconițe fără migrări de schemă.
