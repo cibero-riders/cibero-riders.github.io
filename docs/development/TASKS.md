@@ -18,6 +18,7 @@ Păstrează maximum un task activ de implementare pe branch.
 | Ajustare controale Radar | `feature/cibero-reach` | Discover, căutare și filtru de status în negru/alb |
 | Localizare statusuri Reach | `feature/cibero-reach` | Etichete românești în filtre, formulare și tabele |
 | Standardizare StatusBadge Reach | `feature/cibero-reach` | Dicționar central, badge semantic și bază reutilizabilă pentru module viitoare |
+| Corectare formulare Community Radar | `feature/cibero-reach` | Câmpuri editabile alb/mov, fără fundal negru |
 | Aplicare migrări Reach 026–028 în Preview | `feature/cibero-reach` | Schema, RLS, audit și bucket privat disponibile în Preview |
 
 ## Reguli de actualizare
