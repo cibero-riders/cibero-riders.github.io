@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import { createClient } from "@supabase/supabase-js";
+import { createServerClient } from "@supabase/ssr";
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const anon = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const service = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const password = "CI-only-password-123!";
+async function user(email, admin) {
+  const { data, error } = await service.auth.admin.createUser({ email, password, email_confirm: true });
+  assert.ifError(error);
+  if (admin) { const result = await service.from("admin_users").insert({ user_id: data.user.id, display_name: "Test", role: "admin", is_active: true }); assert.ifError(result.error); }
+  const jar = new Map();
+  const client = createServerClient(url, anon, { cookies: { getAll: () => [...jar].map(([name,value]) => ({ name,value })), setAll: (entries) => entries.forEach(({ name,value }) => jar.set(name,value)) } });
+  const login = await client.auth.signInWithPassword({ email, password }); assert.ifError(login.error);
+  return { client, cookie: [...jar].map(([name,value]) => `${name}=${value}`).join("; ") };
+}
+const administrator = await user("reach-admin@example.invalid", true);
+const regular = await user("reach-user@example.invalid", false);
+const base = "http://127.0.0.1:3000/api/reach/ai/";
+async function request(method, cookie, body) { return fetch(base, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }
+const brief = { task: "content", language: "ro", brief: "Un mesaj informativ pentru curieri și parteneri locali." };
+assert.equal((await request("POST", "", brief)).status, 401);
+assert.equal((await request("POST", regular.cookie, brief)).status, 403);
+const unauthorized = await regular.client.rpc("reserve_reach_ai_budget", { p_generation_id: "00000000-0000-0000-0000-000000000001", p_estimated_micros: 1, p_estimated_tokens: 1 });
+assert.ok(unauthorized.error, "authenticated JWT must not execute financial RPC");
+const created = await request("POST", administrator.cookie, brief);
+assert.equal(created.status, 200, await created.clone().text());
+const { generation } = await created.json(); assert.ok(generation.id);
+assert.equal((await request("PUT", administrator.cookie, { id: generation.id, content: "Draft editat în test." })).status, 200);
+const history = await request("GET", administrator.cookie); assert.equal(history.status, 200);
+assert.ok((await history.json()).generations.some((draft) => draft.id === generation.id && draft.output.content === "Draft editat în test."));
+if (process.env.TEST_MODE === "financial") {
+  const reservations = await service.from("reach_ai_budget_reservations").select("status,actual_micros").eq("generation_id", generation.id);
+  assert.ifError(reservations.error); assert.deepEqual(reservations.data, [{ status: "reconciled", actual_micros: 0 }]);
+  const limit = await service.from("reach_ai_settings").update({ total_budget_micros: 0 }).eq("id", true); assert.ifError(limit.error);
+  assert.equal((await request("POST", administrator.cookie, brief)).status, 503);
+}
+console.log(`Reach Supabase HTTP integration passed (${process.env.TEST_MODE}).`);

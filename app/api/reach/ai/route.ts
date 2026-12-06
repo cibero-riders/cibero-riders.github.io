@@ -16,7 +16,9 @@ export async function POST(request: Request) {
     if (knowledgeError) throw new ReachAiError("Contextul de brand nu este disponibil.", "provider");
     if (process.env.REACH_AI_FINANCIAL_BACKEND === "enabled") {
       const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "https://invalid.invalid");
-      if (url.protocol !== "https:" || url.hostname !== "nejxclgpcyouckfkwhrb.supabase.co" || url.port || url.username || url.password) throw new ReachAiError("Proiectul Supabase nu este Preview autorizat.", "disabled");
+      const preview = url.origin === "https://nejxclgpcyouckfkwhrb.supabase.co";
+      const isolatedCi = process.env.CI === "true" && process.env.NODE_ENV !== "production" && url.origin === "http://127.0.0.1:54321";
+      if ((!preview && !isolatedCi) || url.username || url.password || url.pathname !== "/" || url.search || url.hash) throw new ReachAiError("Proiectul Supabase nu este Preview autorizat.", "disabled");
       const backend = createAdminClient();
       type Input = ReturnType<typeof validateAiInput>;
       const financial = financialDependencies<Input, AiResult, unknown>({
