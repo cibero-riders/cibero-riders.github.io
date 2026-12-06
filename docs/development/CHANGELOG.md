@@ -2,6 +2,11 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-06 — diagnostic adaptor financiar Preview
+
+- Identificat un blocaj de permisiuni pentru service_role pe reach_ai_generations în Preview, absent în reconstrucția locală a schemei de test CI. INSERT a fost verificat prin EXPLAIN în tranzacție read-only; nu au fost modificate date sau permisiuni remote.
+- Nu au fost găsite drafturi incomplete corespunzătoare sau rezervări. Este propusă o migrare separată pentru drepturile necesare rolului backend; logul original și cheia efectivă Preview rămân neverificate.
+
 ## 2026-12-06 — pregătire adaptor financiar simulat
 
 - Testarea manuală AI Workspace după 029 a fost confirmată de utilizator pentru generare, editare, salvare și redeschidere.
