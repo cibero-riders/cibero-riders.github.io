@@ -221,3 +221,35 @@ html[data-theme="night"] .reach-sidebar { background: #080808; border-right: 1px
 @media (max-width: 800px) {
   html[data-theme="night"] .reach-sidebar { border-right: 0; border-bottom: 1px solid #303030; }
 }
+
+/* Day: a light navigation rail to match the white workspace. */
+html[data-theme="light"] .reach-sidebar { background: #fff; border-right: 1px solid #e6deed; color: #211633; }
+html[data-theme="light"] .reach-brand,
+html[data-theme="light"] .reach-sidebar nav a,
+html[data-theme="light"] .reach-sidebar-footer,
+html[data-theme="light"] .reach-sidebar-footer strong { color: #211633; }
+html[data-theme="light"] .reach-brand b { color: #a96e09; }
+html[data-theme="light"] .reach-sidebar nav i { color: #805711; }
+html[data-theme="light"] .reach-sidebar nav a:hover,
+html[data-theme="light"] .reach-sidebar nav a.active { background: #f0e8f7; color: #351650; }
+html[data-theme="light"] .reach-sidebar-footer { border-color: #e6deed; }
+
+/* Midday: CibeRO violet surfaces with warm, readable text. */
+html[data-theme="midday"] .reach-shell { --reach-ink: #fffaf5; --reach-muted: #e7dbee; --reach-gold: #f2cf7d; background: #28123a; color: var(--reach-ink); }
+html[data-theme="midday"] .reach-sidebar { background: #1d0d2a; border-right: 1px solid #694578; }
+html[data-theme="midday"] .reach-main { color: var(--reach-ink); }
+html[data-theme="midday"] .reach-kpis article,
+html[data-theme="midday"] .reach-empty,
+html[data-theme="midday"] .reach-table-wrap,
+html[data-theme="midday"] .reach-form,
+html[data-theme="midday"] .reach-notice,
+html[data-theme="midday"] .reach-alert { background: #3a2050; border-color: #765988; color: var(--reach-ink); }
+html[data-theme="midday"] .reach-empty a,
+html[data-theme="midday"] .reach-table-wrap a { color: #f2cf7d; }
+html[data-theme="midday"] .reach-table-wrap th,
+html[data-theme="midday"] .reach-table-wrap td { border-bottom-color: #765988; }
+html[data-theme="midday"] .reach-discovery summary { background: #4d2476; border-color: #a98aba; }
+@media (max-width: 800px) {
+  html[data-theme="light"] .reach-sidebar { border-right: 0; border-bottom: 1px solid #e6deed; }
+  html[data-theme="midday"] .reach-sidebar { border-right: 0; border-bottom: 1px solid #694578; }
+}
