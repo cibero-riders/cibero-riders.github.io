@@ -6,9 +6,11 @@ Păstrează maximum un task activ de implementare pe branch.
 
 | Branch | Task | Owner | Stare | Blocaj |
 | --- | --- | --- | --- | --- |
-| `feature/cibero-reach` | Functional Core & AI Intelligence | Utilizator + Codex | În lucru | AI live și migrarea 029 necesită aprobare separată |
+| `feature/cibero-reach` | Functional Core & AI Intelligence | Utilizator + Codex | În lucru | AI live și activarea adaptorului financiar necesită aprobare separată |
 
 ## Finalizate recent
+
+- Backup Preview consistent, restaurare izolată și migrarea 029 aplicată și verificată exclusiv în Preview; AI live și adaptorul financiar rămân dezactivate.
 
 | Task | Branch | Rezultat |
 | --- | --- | --- |

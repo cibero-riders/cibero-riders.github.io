@@ -10,6 +10,11 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- Migrarea 029 a fost aplicată exclusiv în Preview, înregistrată în istoric și verificată după un backup consistent restaurat local și un dry-run anulat. Cele 12 tabele Reach au RLS activ; RPC-urile financiare sunt limitate la service_role. AI este dezactivat în setările bazei, plafonul este 5 USD, iar rezervările și consumul inițial sunt zero.
+- Utilizatorul a confirmat că OpenAI live și adaptorul financiar sunt dezactivate în configurația Preview și că a fost efectuat un redeploy. Nu au fost efectuate apeluri plătite.
+
+### Istoric de validare anterioară
+
 - Documentația de coordonare AI este configurată.
 - Interfața Reach folosește acum suprafețe albe, text cu contrast ridicat și acțiuni mov cu text alb.
 - Reach are moduri persistente Day, Midday și Night; modul Night folosește suprafețe întunecate și contrast ridicat.
@@ -18,13 +23,13 @@ Ultima actualizare: 2026-12-06.
 - Autentificarea ca administrator Reach în Preview a fost confirmată de utilizator; validarea UI poate continua.
 - AI Workspace generează și salvează drafturi numai prin serviciul simulat; apelurile plătite sunt blocate.
 - Corecție Phase 3.1: integrarea live nu este încă pregătită de activare. Endpointul folosește exclusiv simularea; rezervarea, apelul, reconcilierea și persistența nu sunt conectate într-un flux verificat. Testele existente verifică textul sursei, nu tranzacțiile SQL sau concurența.
-- Migrarea locală 029 revocă accesul clientului la funcția de creare cu metadate; necesită în continuare validare SQL izolată înainte de orice aplicare.
-- Adaptorul financiar opțional folosește clientul server pentru drafturi și RPC-urile de buget, exclusiv cu URL-ul proiectului Preview autorizat. Implicit Preview continuă fluxul simulat anterior; activarea adaptorului necesită migrarea 029 validată și configurare separată. Furnizorul rămâne simulat.
+- Migrarea 029 revocă accesul clientului la funcția de creare cu metadate; validarea SQL izolată și aplicarea în Preview au fost ulterior finalizate.
+- Adaptorul financiar opțional folosește clientul server pentru drafturi și RPC-urile de buget, exclusiv cu URL-ul proiectului Preview autorizat. Implicit Preview continuă fluxul simulat anterior; activarea adaptorului necesită configurare și aprobare separată. Furnizorul rămâne simulat.
 - Teste locale: trei cazuri funcționale pentru adaptor și trei pentru orchestrator au trecut; `typecheck` a trecut. Testele folosesc backend simulat și nu demonstrează RLS sau tranzacții PostgreSQL.
 - GitHub Actions, commit `69981c5`: typecheck, build și teste Node trecute; PostgreSQL 16 temporar a aplicat 028/029 și a trecut testele SQL, RLS pentru un rol fictiv, reconciliere și două rezervări concurente. Aceasta este o simulare PostgreSQL a dependențelor Supabase, nu o validare completă Supabase sau end-to-end HTTP.
-- GitHub Actions, commit `aa5986c`: ambele moduri Reach au trecut testele HTTP cu Auth și PostgREST într-o instanță Supabase temporară; au fost verificate autorizarea, drafturile și blocarea la buget insuficient. Furnizorul AI este simulat, iar migrarea 029 nu a fost aplicată remote.
+- GitHub Actions, commit `aa5986c`: ambele moduri Reach au trecut testele HTTP cu Auth și PostgREST într-o instanță Supabase temporară; au fost verificate autorizarea, drafturile și blocarea la buget insuficient. Furnizorul AI este simulat, iar la momentul acelei rulări migrarea 029 nu era aplicată remote.
 - Build-ul a compilat și a trecut TypeScript, dar generarea paginilor a eșuat local cu `EPERM` în `.next` la `/termeni`.
-- Migrarea locală 029 pregătește controlul atomic de buget cu plafon cumulativ de maximum 5 USD, dar nu este aplicată remote.
+- Migrarea locală 029 pregătește controlul atomic de buget cu plafon cumulativ de maximum 5 USD, și a fost ulterior aplicată în Preview.
 - AI Workspace păstrează istoricul de drafturi prin Route Handler server-side; editarea nu poate modifica metadatele tehnice sau financiare.
 - Phase 3.1: `npm run typecheck` a trecut. Build-ul a compilat și a trecut verificarea TypeScript, apoi a fost oprit local de Windows cu `EPERM` la crearea unui segment `/_not-found` în `.next`; nu a existat apel extern sau modificare remote.
 - Planul de unificare GitHub Pages/Vercel este pregătit în `REACH_HOSTING_MIGRATION.md`; DNS și Production nu au fost schimbate.

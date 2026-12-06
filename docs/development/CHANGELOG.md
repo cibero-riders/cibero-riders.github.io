@@ -2,7 +2,14 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
-## 2026-12-06
+## 2026-12-06 — Preview migration 029
+
+- Creat backup privat consistent cu snapshot PostgreSQL; datele Auth și istoricul migrărilor au fost verificate pe restaurarea locală izolată. Rolurile, proprietarii și permisiunile au fost exportate și verificate local.
+- Dry-run local anulat, urmat de aplicarea autorizată a migrării 029 exclusiv în Preview, împreună cu înregistrarea în istoric.
+- Verificări post-migrare: 12 tabele Reach cu RLS activ; RPC-urile financiare sunt accesibile doar rolului backend; plafon 5 USD, rezervări și consum inițial zero, setarea AI dezactivată.
+- Configurația Preview cu OpenAI live și adaptorul financiar dezactivate a fost confirmată de utilizator. Nu s-au efectuat apeluri plătite.
+
+## 2026-12-06 — istoric anterior
 
 ### Added
 
