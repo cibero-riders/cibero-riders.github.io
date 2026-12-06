@@ -95,7 +95,7 @@ Vercel Preview este configurat pentru acest branch și deploymenturile Preview s
 
 ## Phase 3 — Intelligence & Content Engine
 
-Migrarea pregătită `028_reach_intelligence_controls.sql` adaugă Brand Knowledge aprobat și jurnalul minimal de generații AI. Nu este aplicată. Serviciul central `lib/reach/ai.ts` folosește Responses API și Structured Outputs strict (`additionalProperties: false`); conținutul extern este tratat exclusiv ca date neîncrezătoare. AI rămâne oprit până când `REACH_AI_ENABLED=true` este configurat explicit în Preview, iar fiecare rezultat rămâne draft pentru aprobare umană.
+Migrarea `028_reach_intelligence_controls.sql` adaugă Brand Knowledge aprobat și jurnalul minimal de generații AI. Este disponibilă în Preview. Serviciul central `lib/reach/ai.ts` validează strict inputul și extrage REST Responses API din blocurile `output[].content[]`; conținutul extern este tratat exclusiv ca date neîncrezătoare. AI Workspace funcționează implicit numai cu serviciul simulat, iar fiecare rezultat rămâne draft editabil pentru aprobare umană. Migrarea locală `029_reach_ai_budget_controls.sql` pregătește rezervarea atomică a bugetului și nu se aplică fără aprobare explicită.
 
 În urma revizuirii termenilor Brave, rezultatele Search API nu pot fi stocate fără drepturi explicite de stocare. Prin urmare, Discovery real este blocat indiferent de prezența cheii, nu persistă rezultate brute și nu furnizează date către AI. Activați-l numai după confirmarea contractuală a storage rights; atunci revizuiți retention-ul și obțineți aprobarea separată. [Brave Terms](https://api-dashboard.search.brave.com/app/documentation/general/terms-of-service)
 

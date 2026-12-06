@@ -14,7 +14,9 @@ Ultima actualizare: 2026-12-06.
 - Interfața Reach folosește acum suprafețe albe, text cu contrast ridicat și acțiuni mov cu text alb.
 - Migrările Reach 026, 027 și 028 sunt aplicate în mediul Preview autorizat.
 - Schema Reach are 10 tabele, RLS activ și bucket media privat.
-- Nu există momentan un administrator Reach activ; testarea funcțională a rolurilor rămâne blocată până la crearea acestuia.
+- Autentificarea ca administrator Reach în Preview a fost confirmată de utilizator; validarea UI poate continua.
+- AI Workspace generează și salvează drafturi numai prin serviciul simulat; apelurile plătite sunt blocate.
+- Migrarea locală 029 pregătește controlul atomic de buget, cu plafon experimental de maximum 5 USD, dar nu este aplicată remote.
 - Planul de unificare GitHub Pages/Vercel este pregătit în `REACH_HOSTING_MIGRATION.md`; DNS și Production nu au fost schimbate.
 
 ## Restricții active

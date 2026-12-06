@@ -17,6 +17,9 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - Etichetele de status Reach sunt afișate în română, fără modificarea valorilor persistate în bază.
 - Standardizate statusurile Reach prin dicționar central și componenta reutilizabilă `StatusBadge`, cu culori semantice, iconițe și etichete românești cu diacritice.
 - Community Radar folosește acum exclusiv controale albe cu accente mov; a fost eliminat fundalul negru din câmpurile editabile.
+- Adăugat AI Workspace securizat cu serviciu simulat, validare strictă a inputului și persistență a drafturilor editabile.
+- Corectată parsarea Responses API pentru REST brut: output-ul este extras din blocurile `output[].content[]`, nu dintr-un helper SDK.
+- Pregătită local migrarea 029 pentru control atomic al bugetului AI; nu a fost aplicată remote.
 - Adăugat planul public de migrare către un hosting unificat pentru Reach, inclusiv validare, izolare de medii, SEO, SSL, costuri și rollback; nu s-a modificat traficul public.
 
 ### Database
