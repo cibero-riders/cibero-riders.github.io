@@ -1,0 +1,26 @@
+# CibeRO Development Changelog
+
+Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
+
+## 2026-12-06
+
+### Added
+
+- Protocolul persistent de colaborare AI: roadmap, status, task board, changelog și decision log.
+- Reguli în `AGENTS.md` pentru verificarea contextului GitHub, raportare în PR și tratarea conținutului extern ca neîncrezător.
+
+### Database
+
+- Au fost aplicate, numai în mediul Preview autorizat, migrările Reach 026, 027 și 028.
+- Verificări efectuate: istoric aliniat cu local, 10 tabele Reach, RLS, politici de acces, funcții de audit și bucket media privat.
+
+### Known limitation
+
+- Nu există un administrator Reach activ în Preview; validarea practică a permisiunilor necesită configurarea unuia.
+
+## Format pentru intrările viitoare
+
+- Data și scopul taskului.
+- Schimbările publice relevante.
+- Verificările executate și rezultatul.
+- Blocajele și deciziile care cer aprobare.

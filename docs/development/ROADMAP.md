@@ -1,0 +1,39 @@
+# CibeRO Roadmap
+
+Acest document este planul public de lucru. Nu include secrete, date personale sau configurații sensibile.
+
+## Finalizat
+
+### CibeRO Reach — fundație
+
+- Rută administrativă protejată și autentificare Supabase.
+- Schema inițială Reach, politici RLS și bucket privat pentru media.
+
+### CibeRO Reach — Community Discovery Engine
+
+- Model de date pentru comunități, căutări, rezultate și audit.
+- Arhitectură server-side extensibilă pentru furnizori de căutare.
+- Controale de cost, limite și mod de testare fără apeluri plătite.
+
+### CibeRO Reach — Intelligence & Content Engine
+
+- Model de date pentru cunoștințe de brand și generații AI.
+- Reguli pentru tratarea conținutului extern ca date neîncrezătoare.
+- Rolul administratorului rămâne obligatoriu pentru orice acțiune sensibilă.
+
+## În lucru
+
+- Validare funcțională end-to-end pentru un cont administrator Reach în Preview.
+- Îmbunătățirea operațiunilor Community Radar pe baza feedbackului de produs.
+
+## Următorii pași propuși
+
+1. Creează și verifică un administrator Reach în mediul Preview.
+2. Testează RLS ca anonim, utilizator autentificat fără rol și administrator activ.
+3. Validează fluxurile Community Radar cu date de test, fără apeluri plătite.
+4. Decide separat dacă și când integrarea AI sau căutarea externă pot fi activate.
+
+## Principii de livrare
+
+- Nicio publicare automată, scraping neautorizat, mesagerie nesolicitată sau automatizare a conturilor personale.
+- Nicio migrare remote, schimbare Production sau consum plătit fără aprobare explicită.

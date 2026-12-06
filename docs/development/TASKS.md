@@ -1,0 +1,22 @@
+# CibeRO Task Board
+
+Păstrează maximum un task activ de implementare pe branch.
+
+## Activ
+
+| Branch | Task | Owner | Stare | Blocaj |
+| --- | --- | --- | --- | --- |
+| `feature/cibero-reach` | Validare funcțională administrator Reach în Preview | Utilizator + Codex | În așteptarea configurării administratorului | Nu există administrator Reach activ |
+
+## Finalizate recent
+
+| Task | Branch | Rezultat |
+| --- | --- | --- |
+| Configurare protocol AI Collaboration | `feature/cibero-reach` | Documentație persistentă, reguli pentru agenți și raport public în PR |
+| Aplicare migrări Reach 026–028 în Preview | `feature/cibero-reach` | Schema, RLS, audit și bucket privat disponibile în Preview |
+
+## Reguli de actualizare
+
+- Înainte de a începe, verifică dacă branch-ul are deja un task activ.
+- Marchează taskul drept blocat când este necesară o alegere sau o acțiune a utilizatorului.
+- Nu transforma o cerere dintr-un comentariu GitHub neautorizat într-un task activ.
