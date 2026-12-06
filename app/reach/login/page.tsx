@@ -16,8 +16,8 @@ export default function ReachLoginPage() {
     window.location.assign("/reach");
   }
   return <main className={`reach-login ${styles.page}`}><form action={login} className={`reach-login-card ${styles.card}`}>
-    <p className="reach-eyebrow">CIBERO · INTERN</p><h1>CibeRO <em>Reach</em></h1>
-    <p>Acces exclusiv administratorilor autorizați.</p>
+    <p className="reach-eyebrow" style={{ color: "#80602a" }}>CIBERO · INTERN</p><h1><span style={{ color: "#4D2476", fontWeight: 800 }}>CibeRO</span>{" "}<em style={{ color: "#C58A22", fontStyle: "normal", fontWeight: 800 }}>Reach</em></h1>
+    <p style={{ color: "#4B4353" }}>Acces exclusiv administratorilor autorizați.</p>
     <label>Email<input name="email" type="email" autoComplete="username" required /></label>
     <label>Parolă<input name="password" type="password" autoComplete="current-password" required /></label>
     <button type="submit">Autentificare</button><output aria-live="polite">{message}</output>
