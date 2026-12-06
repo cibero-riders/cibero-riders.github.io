@@ -107,6 +107,31 @@
 .reach-status { background: #4d2476; color: #ffffff; }
 .reach-alert { border-color: #a32020; color: #7a1010; }
 
+.reach-discovery summary,
+.reach-toolbar input,
+.reach-toolbar select {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #4d2476;
+}
+
+.reach-discovery summary {
+  padding: 8px 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reach-discovery summary small,
+.reach-toolbar input::placeholder { color: #ffffff; opacity: 1; }
+.reach-toolbar option { background: #000000; color: #ffffff; }
+
+.reach-toolbar input:focus,
+.reach-toolbar select:focus,
+.reach-discovery summary:focus-visible {
+  outline: 3px solid #d8c1ed;
+  outline-offset: 1px;
+}
+
 .reach-sidebar,
 .reach-sidebar nav a,
 .reach-tagline,
