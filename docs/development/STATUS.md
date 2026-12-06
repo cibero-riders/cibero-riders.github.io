@@ -11,6 +11,7 @@ Ultima actualizare: 2026-12-06.
 ## Stare curentă
 
 - Documentația de coordonare AI este configurată.
+- Interfața Reach folosește acum suprafețe albe, text cu contrast ridicat și acțiuni mov cu text alb.
 - Migrările Reach 026, 027 și 028 sunt aplicate în mediul Preview autorizat.
 - Schema Reach are 10 tabele, RLS activ și bucket media privat.
 - Nu există momentan un administrator Reach activ; testarea funcțională a rolurilor rămâne blocată până la crearea acestuia.

@@ -9,6 +9,11 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - Protocolul persistent de colaborare AI: roadmap, status, task board, changelog și decision log.
 - Reguli în `AGENTS.md` pentru verificarea contextului GitHub, raportare în PR și tratarea conținutului extern ca neîncrezător.
 
+### Changed
+
+- Corectat contrastul vizual pentru CibeRO Reach: fundalurile de lucru și controalele sunt albe cu text negru; acțiunile primare sunt mov cu text alb.
+- Input-ul pentru importul de fișiere este stilizat explicit pentru lizibilitate și nu mai folosește suprafața întunecată implicită observată în browser.
+
 ### Database
 
 - Au fost aplicate, numai în mediul Preview autorizat, migrările Reach 026, 027 și 028.

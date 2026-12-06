@@ -1,0 +1,114 @@
+/* High-contrast Reach theme: white surfaces, black text, purple actions. */
+.reach-shell,
+.reach-login {
+  --reach-ink: #111111;
+  --reach-paper: #ffffff;
+  --reach-muted: #111111;
+  --reach-violet: #4d2476;
+  --reach-gold: #c58a22;
+  background: #ffffff;
+  color: #111111;
+}
+
+.reach-page-header h1,
+.reach-page-header > div > p:last-child,
+.reach-eyebrow,
+.reach-kpis span,
+.reach-kpis strong,
+.reach-empty,
+.reach-form label,
+.reach-login label,
+.reach-table-wrap th,
+.reach-table-wrap td,
+.reach-table-wrap small,
+.reach-login-card > p:not(.reach-eyebrow) {
+  color: #111111 !important;
+}
+
+.reach-kpis article,
+.reach-empty,
+.reach-table-wrap,
+.reach-form,
+.reach-notice,
+.reach-alert,
+.reach-login-card {
+  background: #ffffff;
+  color: #111111;
+  border-color: #4d2476;
+}
+
+.reach-main button,
+.reach-login button {
+  background: #4d2476;
+  border-color: #4d2476;
+  color: #ffffff;
+}
+
+.reach-main button:hover,
+.reach-login button:hover {
+  background: #391957;
+  border-color: #391957;
+}
+
+.reach-secondary {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-color: #4d2476 !important;
+}
+
+.reach-secondary:hover { background: #f4ecfa !important; }
+
+.reach-form input,
+.reach-form select,
+.reach-form textarea,
+.reach-login input {
+  background: #ffffff;
+  color: #111111;
+  border-color: #4d2476;
+}
+
+.reach-form input::placeholder,
+.reach-form textarea::placeholder,
+.reach-login input::placeholder {
+  color: #111111;
+  opacity: 1;
+}
+
+.reach-form input:focus,
+.reach-form select:focus,
+.reach-form textarea:focus,
+.reach-login input:focus {
+  outline: 3px solid #d8c1ed;
+  outline-offset: 1px;
+}
+
+.reach-form input[type="file"] {
+  background: #ffffff;
+  color: #111111;
+  padding: 4px;
+}
+
+.reach-form input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  border: 0;
+  border-radius: 5px;
+  background: #4d2476;
+  color: #ffffff;
+  padding: 7px 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reach-table-wrap th,
+.reach-table-wrap td { border-bottom-color: #d8c1ed; }
+.reach-empty a,
+.reach-table-wrap a { color: #4d2476; }
+.reach-status { background: #4d2476; color: #ffffff; }
+.reach-alert { border-color: #a32020; color: #7a1010; }
+
+.reach-sidebar,
+.reach-sidebar nav a,
+.reach-tagline,
+.reach-sidebar-footer,
+.reach-sidebar-footer strong { color: #ffffff; }

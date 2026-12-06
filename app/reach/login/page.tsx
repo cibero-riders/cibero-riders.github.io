@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import "../reach.css";
+import "../reach-contrast.css";
 import styles from "./login.module.css";
 
 export default function ReachLoginPage() {
