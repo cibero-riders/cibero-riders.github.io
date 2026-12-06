@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getReachAdmin } from "@/lib/reach/access";
 import { ReachAiError, simulateReachAi, validateAiInput } from "@/lib/reach/ai";
+import { orchestrateAi } from "@/lib/reach/ai-orchestrator";
 
 export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
@@ -8,17 +9,25 @@ export async function POST(request: Request) {
   if (!access) return NextResponse.json({ error: "Autentificare necesară." }, { status: 401 });
   if (access.kind === "forbidden") return NextResponse.json({ error: "Acces rezervat administratorilor Reach." }, { status: 403 });
   try {
-    const input = validateAiInput(await request.json());
+    const requestBody = await request.json();
     const { data: knowledge, error: knowledgeError } = await access.supabase.from("reach_brand_knowledge").select("key,value").eq("is_approved", true);
     if (knowledgeError) throw new ReachAiError("Contextul de brand nu este disponibil.", "provider");
-    const result = simulateReachAi(input);
-    const output = { ...result, language: input.language, provider: "simulated", approvedBrandKnowledge: knowledge ?? [] };
-    const usage = { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 };
-    let { data, error } = await access.supabase.rpc("create_reach_ai_draft", { p_task_type: input.task, p_input_summary: input.brief, p_output: output, p_model: "simulated", p_usage: usage });
-    // Migration 029 is deliberately not remote yet. The narrowly scoped fallback
-    // preserves the simulated preview until the privileged SQL function exists.
-    if (error?.code === "PGRST202") ({ data, error } = await access.supabase.from("reach_ai_generations").insert({ task_type: input.task, status: "draft", input_summary: input.brief, output, model: "simulated", usage }).select("id,output,status").single());
-    if (error) throw new ReachAiError("Draftul AI nu a putut fi salvat.", "provider");
+    const data = await orchestrateAi(requestBody, {
+      authorize: async () => {}, // The verified administrator is captured above.
+      validate: async (body) => validateAiInput(body),
+      estimate: async () => 0,
+      reserve: async () => ({ simulated: true }),
+      generate: async (input) => simulateReachAi(input),
+      reconcile: async () => {}, // Simulated provider has no billable usage.
+      save: async (input, result) => {
+        const output = { ...result, language: input.language, provider: "simulated", approvedBrandKnowledge: knowledge ?? [] };
+        const usage = { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 };
+        let { data: draft, error } = await access.supabase.rpc("create_reach_ai_draft", { p_task_type: input.task, p_input_summary: input.brief, p_output: output, p_model: "simulated", p_usage: usage });
+        if (error?.code === "PGRST202") ({ data: draft, error } = await access.supabase.from("reach_ai_generations").insert({ task_type: input.task, status: "draft", input_summary: input.brief, output, model: "simulated", usage }).select("id,output,status").single());
+        if (error) throw new ReachAiError("Draftul AI nu a putut fi salvat.", "provider");
+        return draft;
+      },
+    });
     return NextResponse.json({ generation: data, simulated: true });
   } catch (error) { const message = error instanceof ReachAiError ? error.message : "Cererea AI nu a putut fi procesată."; return NextResponse.json({ error: message }, { status: error instanceof ReachAiError && error.code === "invalid_input" ? 400 : 503 }); }
 }
