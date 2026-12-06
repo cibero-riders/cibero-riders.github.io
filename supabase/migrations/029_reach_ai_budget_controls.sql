@@ -47,6 +47,19 @@ grant execute on function public.create_reach_ai_draft(text,text,jsonb,text,json
 -- In particular, browser clients must never supply model or usage metadata.
 revoke execute on function public.create_reach_ai_draft(text,text,jsonb,text,jsonb) from authenticated;
 
+create function public.create_reach_simulated_draft(p_task_type text, p_input_summary text, p_content jsonb)
+returns public.reach_ai_generations language plpgsql security definer set search_path=public as $$
+declare draft public.reach_ai_generations;
+begin
+  if public.is_cibero_admin() is distinct from true then raise exception 'Acces interzis.' using errcode='42501'; end if;
+  if p_task_type is null or p_task_type not in ('campaign','content') or length(trim(coalesce(p_input_summary,''))) not between 20 and 3000 or jsonb_typeof(p_content) is distinct from 'object' then raise exception 'Parametri invalizi.' using errcode='22023'; end if;
+  insert into public.reach_ai_generations(task_type,status,input_summary,output,model,usage,created_by)
+  values(p_task_type,'draft',p_input_summary,p_content - 'provider' || '{"provider":"simulated"}'::jsonb,'simulated','{"requests":0,"input_tokens":0,"output_tokens":0,"estimated_usd":0}'::jsonb,auth.uid()) returning * into draft;
+  return draft;
+end $$;
+revoke all on function public.create_reach_simulated_draft(text,text,jsonb) from public, anon;
+grant execute on function public.create_reach_simulated_draft(text,text,jsonb) to authenticated;
+
 -- Financial operations are backend-only. Browser JWTs, including admins, have
 -- no execute grant and cannot choose the claimed provider cost.
 revoke all on function public.reserve_reach_ai_budget(uuid,bigint,integer), public.reconcile_reach_ai_budget(uuid,bigint,integer,boolean) from public, anon, authenticated;

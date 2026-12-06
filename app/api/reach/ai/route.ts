@@ -53,7 +53,7 @@ export async function POST(request: Request) {
       save: async (input, result) => {
         const output = { ...result, language: input.language, provider: "simulated", approvedBrandKnowledge: knowledge ?? [] };
         const usage = { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 };
-        let { data: draft, error } = await access.supabase.rpc("create_reach_ai_draft", { p_task_type: input.task, p_input_summary: input.brief, p_output: output, p_model: "simulated", p_usage: usage });
+        let { data: draft, error } = await access.supabase.rpc("create_reach_simulated_draft", { p_task_type: input.task, p_input_summary: input.brief, p_content: output });
         if (error?.code === "PGRST202") ({ data: draft, error } = await access.supabase.from("reach_ai_generations").insert({ task_type: input.task, status: "draft", input_summary: input.brief, output, model: "simulated", usage }).select("id,output,status").single());
         if (error) throw new ReachAiError("Draftul AI nu a putut fi salvat.", "provider");
         return draft;
