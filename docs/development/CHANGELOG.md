@@ -2,6 +2,11 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-06 — pregătire adaptor financiar simulat
+
+- Testarea manuală AI Workspace după 029 a fost confirmată de utilizator pentru generare, editare, salvare și redeschidere.
+- Activată setarea de rezervare din baza Preview, cu limitele existente păstrate; registrul era gol și consumul zero. Configurația adaptorului din aplicație necesită încă activare, iar OpenAI live rămâne dezactivat.
+
 ## 2026-12-06 — Preview migration 029
 
 - Creat backup privat consistent cu snapshot PostgreSQL; datele Auth și istoricul migrărilor au fost verificate pe restaurarea locală izolată. Rolurile, proprietarii și permisiunile au fost exportate și verificate local.

@@ -10,8 +10,10 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
-- Migrarea 029 a fost aplicată exclusiv în Preview, înregistrată în istoric și verificată după un backup consistent restaurat local și un dry-run anulat. Cele 12 tabele Reach au RLS activ; RPC-urile financiare sunt limitate la service_role. AI este dezactivat în setările bazei, plafonul este 5 USD, iar rezervările și consumul inițial sunt zero.
-- Utilizatorul a confirmat că OpenAI live și adaptorul financiar sunt dezactivate în configurația Preview și că a fost efectuat un redeploy. Nu au fost efectuate apeluri plătite.
+- Testarea manuală AI Workspace după 029 a fost confirmată de utilizator: generare, editare, salvare și redeschidere după reîncărcare completă.
+- Setarea de rezervare din baza Preview este activă pentru testul simulat; limitele existente rămân 20 cereri/zi, 50.000 tokenuri/zi și 5 USD cumulativ. Registrul inițial are zero rezervări și consum zero. Activarea adaptorului în configurația aplicației Preview este încă necesară; OpenAI live rămâne dezactivat.
+- Migrarea 029 a fost aplicată exclusiv în Preview, înregistrată în istoric și verificată după un backup consistent restaurat local și un dry-run anulat. Cele 12 tabele Reach au RLS activ; RPC-urile financiare sunt limitate la service_role. La verificarea inițială AI era dezactivat în setările bazei, plafonul era 5 USD, iar rezervările și consumul erau zero.
+- Utilizatorul a confirmat anterior că OpenAI live și adaptorul financiar erau dezactivate în configurația Preview și că a fost efectuat un redeploy. Nu au fost efectuate apeluri plătite.
 
 ### Istoric de validare anterioară
 
