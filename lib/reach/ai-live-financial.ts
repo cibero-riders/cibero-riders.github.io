@@ -14,6 +14,7 @@ type Backend<Saved> = {
 // Only a pinned snapshot is accepted. Cached input is billed conservatively as uncached.
 const MODEL = "gpt-5.4-mini-2026-03-17";
 const INPUT_MICROS = 750_000;
+const CACHED_INPUT_MICROS = 75_000;
 const OUTPUT_MICROS = 4_500_000;
 const schema = { type: "object", additionalProperties: false, properties: {
   summary: { type: "string" }, audience: { type: "array", items: { type: "string" } },
@@ -29,8 +30,8 @@ function validResult(value: unknown): value is AiResult {
     && [v.audience, v.recommendations, v.warnings].every((x) => Array.isArray(x) && x.length <= 12 && x.every((s) => typeof s === "string" && s.length <= 500));
 }
 function tokens(value: unknown): value is number { return Number.isSafeInteger(value) && (value as number) >= 0; }
-function cost(input: number, output: number, regional: boolean): number {
-  return Math.ceil((input * INPUT_MICROS + output * OUTPUT_MICROS) * (regional ? 11 : 10) / 10_000_000);
+function cost(input: number, output: number, regional: boolean, cached = 0): number {
+  return Math.ceil(((input - cached) * INPUT_MICROS + cached * CACHED_INPUT_MICROS + output * OUTPUT_MICROS) * (regional ? 11 : 10) / 10_000_000);
 }
 
 export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config: { key: string; model: string; maxOutputTokens: number; regionalProcessing: boolean; fetch: typeof fetch }) {
@@ -74,9 +75,10 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
       if (texts.length !== 1) throw new Error("Răspuns OpenAI invalid.");
       const parsed: unknown = JSON.parse((texts[0] as { text: string }).text);
       if (!validResult(parsed)) throw new Error("Răspuns OpenAI invalid.");
-      const usage = payload.usage as { input_tokens?: unknown; output_tokens?: unknown } | undefined;
-      if (!tokens(usage?.input_tokens) || !tokens(usage?.output_tokens) || usage.input_tokens < 1 || usage.output_tokens < 1 || usage.input_tokens > maxInput || usage.output_tokens > config.maxOutputTokens) throw new Error("Costul nu poate fi verificat.");
-      const costMicros = cost(usage.input_tokens, usage.output_tokens, config.regionalProcessing);
+      const usage = payload.usage as { input_tokens?: unknown; output_tokens?: unknown; input_tokens_details?: { cached_tokens?: unknown } } | undefined;
+      const cached = usage?.input_tokens_details?.cached_tokens;
+      if (!tokens(usage?.input_tokens) || !tokens(usage?.output_tokens) || !tokens(cached) || cached > usage.input_tokens || usage.input_tokens < 1 || usage.output_tokens < 1 || usage.input_tokens > maxInput || usage.output_tokens > config.maxOutputTokens) throw new Error("Costul nu poate fi verificat.");
+      const costMicros = cost(usage.input_tokens, usage.output_tokens, config.regionalProcessing, cached);
       if (costMicros > maxCost) throw new Error("Costul depășește rezervarea.");
       return { result: parsed, inputTokens: usage.input_tokens, outputTokens: usage.output_tokens, costMicros };
     },
