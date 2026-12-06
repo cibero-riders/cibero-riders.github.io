@@ -6,6 +6,7 @@ Păstrează maximum un task activ de implementare pe branch.
 
 | Branch | Task | Owner | Stare | Blocaj |
 | --- | --- | --- | --- | --- |
+| `codex/reach-live-provider` | Integrare OpenAI live cu furnizor simulat în teste | Utilizator + Codex | În lucru | Activarea live necesită aprobare separată |
 | `feature/cibero-reach` | Functional Core & AI Intelligence | Utilizator + Codex | În lucru | AI live și activarea adaptorului financiar necesită aprobare separată |
 
 ## Finalizate recent

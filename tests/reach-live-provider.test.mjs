@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { orchestrateAi } from "../lib/reach/ai-orchestrator.ts";
+import { liveFinancialDependencies } from "../lib/reach/ai-live-financial.ts";
+
+const model = "gpt-5.4-mini-2026-03-17";
+const input = { task: "content", language: "ro", brief: "Un mesaj informativ suficient de lung", brandKnowledge: [{ key: "core", value: { brand: "CibeRO" } }] };
+const output = { summary: "Rezumat", audience: ["curieri"], recommendations: [], warnings: [], content: "Mesaj" };
+const reply = (overrides = {}) => ({ status: "completed", model, output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(output) }] }], usage: { input_tokens: 100, output_tokens: 50 }, ...overrides });
+function fixture(response = reply(), options = {}) {
+  const calls = [];
+  const backend = {
+    createDraft: async () => { calls.push(["draft"]); return "draft"; },
+    reserve: async (...args) => { calls.push(["reserve", ...args]); if (options.reserveFails) throw Error("budget"); return "reservation"; },
+    reconcile: async (...args) => calls.push(["reconcile", ...args]),
+    save: async (_id, _input, result) => { calls.push(["save", result]); return "saved"; },
+  };
+  const mockFetch = async (url, init) => {
+    const body = JSON.parse(init.body); calls.push(["fetch", url, body]);
+    if (url.endsWith("/input_tokens")) return Response.json({ object: "response.input_tokens", input_tokens: 100 });
+    if (options.timeout) throw new DOMException("timeout", "AbortError");
+    return Response.json(response);
+  };
+  const deps = liveFinancialDependencies(backend, { key: "test-only", model, maxOutputTokens: 200, regionalProcessing: false, fetch: mockFetch });
+  return { calls, deps: { authorize: async () => {}, validate: async () => input, ...deps } };
+}
+test("live flow counts exact request, reserves maximum, reconciles actual usage and saves", async () => {
+  const { calls, deps } = fixture();
+  assert.equal(await orchestrateAi({}, deps), "saved");
+  assert.deepEqual(calls.map(x => x[0]), ["fetch", "draft", "reserve", "fetch", "reconcile", "save"]);
+  assert.deepEqual(calls[2], ["reserve", "draft", 1073, 300]);
+  assert.deepEqual(calls[4], ["reconcile", "reservation", { known: true, micros: 300, tokens: 150 }]);
+  const count = calls[0][2], generation = calls[3][2];
+  assert.deepEqual(count.input, generation.input); assert.deepEqual(count.text, generation.text);
+  assert.equal(generation.text.format.strict, true); assert.equal(generation.max_output_tokens, 200);
+  assert.deepEqual(JSON.parse(generation.input[1].content[0].text), input);
+});
+test("budget refusal prevents generation", async () => {
+  const { calls, deps } = fixture(reply(), { reserveFails: true });
+  await assert.rejects(orchestrateAi({}, deps), /budget/);
+  assert.equal(calls.filter(x => x[0] === "fetch").length, 1);
+});
+for (const [label, response, options] of [
+  ["timeout", reply(), { timeout: true }],
+  ["incomplete", reply({ status: "incomplete" }), {}],
+  ["refusal", reply({ output: [{ type: "message", content: [{ type: "refusal", refusal: "no" }] }] }), {}],
+  ["missing usage", reply({ usage: null }), {}],
+  ["unexpected usage", reply({ usage: { input_tokens: 101, output_tokens: 50 } }), {}],
+]) test(`${label} retains unknown cost`, async () => {
+  const { calls, deps } = fixture(response, options);
+  await assert.rejects(orchestrateAi({}, deps));
+  assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: false, micros: null, tokens: null }]);
+  assert.equal(calls.some(x => x[0] === "save"), false);
+});
+test("unverified model fails before any provider call", () => {
+  assert.throws(() => liveFinancialDependencies({}, { key: "test", model: "other", maxOutputTokens: 200, regionalProcessing: false, fetch: () => { throw Error("unexpected"); } }));
+});

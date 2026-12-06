@@ -3,6 +3,7 @@ import { getReachAdmin } from "@/lib/reach/access";
 import { ReachAiError, simulateReachAi, validateAiInput, type AiResult } from "@/lib/reach/ai";
 import { orchestrateAi } from "@/lib/reach/ai-orchestrator";
 import { financialDependencies } from "@/lib/reach/ai-financial";
+import { liveFinancialDependencies } from "@/lib/reach/ai-live-financial";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
@@ -21,9 +22,10 @@ export async function POST(request: Request) {
       if ((!preview && !isolatedCi) || url.username || url.password || url.pathname !== "/" || url.search || url.hash) throw new ReachAiError("Proiectul Supabase nu este Preview autorizat.", "disabled");
       const backend = createAdminClient();
       type Input = ReturnType<typeof validateAiInput>;
-      const financial = financialDependencies<Input, AiResult, unknown>({
+      const live = process.env.REACH_AI_LIVE_ENABLED === "true";
+      const draftBackend = {
         createDraft: async (input) => {
-          const { data, error } = await backend.from("reach_ai_generations").insert({ task_type: input.task, status: "draft", input_summary: input.brief, model: "simulated", output: { provider: "simulated", language: input.language }, usage: {}, created_by: access.user.id }).select("id").single();
+          const { data, error } = await backend.from("reach_ai_generations").insert({ task_type: input.task, status: "draft", input_summary: input.brief, model: live ? process.env.OPENAI_MODEL : "simulated", output: { provider: live ? "openai" : "simulated", language: input.language }, usage: {}, created_by: access.user.id }).select("id").single();
           if (error || !data?.id) throw new ReachAiError("Nu se poate crea draftul securizat.", "provider");
           return data.id as string;
         },
@@ -36,6 +38,22 @@ export async function POST(request: Request) {
           const { error } = await backend.rpc("reconcile_reach_ai_budget", { p_reservation_id: id, p_actual_micros: cost.micros, p_actual_tokens: cost.tokens, p_cost_known: cost.known });
           if (error) throw new ReachAiError("Reconcilierea bugetului a eșuat.", "provider");
         },
+      } satisfies Pick<Parameters<typeof financialDependencies<Input, AiResult, unknown>>[0], "createDraft" | "reserve" | "reconcile">;
+      if (live) {
+        if (process.env.OPENAI_REGIONAL_PROCESSING !== "true" && process.env.OPENAI_REGIONAL_PROCESSING !== "false") throw new ReachAiError("Configurația costului regional lipsește.", "disabled");
+        const liveDeps = liveFinancialDependencies({
+          ...draftBackend,
+          save: async (id, input, response) => {
+            const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...response.result, language: input.language, provider: "openai", approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 1, input_tokens: response.inputTokens, output_tokens: response.outputTokens, cost_micros: response.costMicros } }).eq("id", id).select("id,output,status").single();
+            if (error || !data) throw new ReachAiError("Draftul nu a putut fi salvat.", "provider");
+            return data;
+          },
+        }, { key: process.env.OPENAI_API_KEY ?? "", model: process.env.OPENAI_MODEL ?? "", maxOutputTokens: Number(process.env.OPENAI_MAX_OUTPUT_TOKENS), regionalProcessing: process.env.OPENAI_REGIONAL_PROCESSING === "true", fetch });
+        const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => ({ ...validateAiInput(body), brandKnowledge: knowledge ?? [] }), ...liveDeps });
+        return NextResponse.json({ generation, simulated: false });
+      }
+      const financial = financialDependencies<Input, AiResult, unknown>({
+        ...draftBackend,
         save: async (id, input, result) => {
           const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...result, language: input.language, provider: "simulated", approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 } }).eq("id", id).select("id,output,status").single();
           if (error || !data) throw new ReachAiError("Draftul nu a putut fi salvat.", "provider");
@@ -45,6 +63,7 @@ export async function POST(request: Request) {
       const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => validateAiInput(body), ...financial, generate: async (input) => simulateReachAi(input) });
       return NextResponse.json({ generation, simulated: true });
     }
+    if (process.env.REACH_AI_LIVE_ENABLED === "true") throw new ReachAiError("Adaptorul financiar este obligatoriu pentru AI live.", "disabled");
     const data = await orchestrateAi(requestBody, {
       authorize: async () => {}, // The verified administrator is captured above.
       validate: async (body) => validateAiInput(body),

@@ -2,6 +2,12 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-07 — integrare OpenAI pregătită, dezactivată
+
+- Conectat modul live la orchestrator și registrul financiar, cu Structured Outputs și context aprobat; modul simulat rămâne separat.
+- Numărare input înainte de rezervare, plafon de output, tarife verificate pentru modelul fixat și reconciliere pe baza utilizării raportate. Rezervările cu cost necunoscut nu sunt eliberate.
+- Teste cu transport OpenAI simulat; fără apeluri plătite, modificări de configurare Preview sau migrări remote. Activarea live rămâne o decizie separată.
+
 ## 2026-12-06 — permisiuni adaptor financiar Preview
 
 - Migrarea 030 acordă exclusiv service_role SELECT, INSERT și UPDATE pe reach_ai_generations; aplicată autorizat în Preview după validare izolată și dry-run anulat.
