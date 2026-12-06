@@ -25,3 +25,9 @@ Deciziile sunt concise, publicabile și nu conțin secrete sau detalii comercial
 - **Data:** 2026-12-06
 - **Decizie:** Un branch poate avea un singur task activ de implementare.
 - **Consecință:** Taskurile noi se creează pe alt branch sau după închiderea/blocarea celui activ, pentru a reduce conflictele.
+
+## ADR-005 — Unificarea domeniului Reach necesită hosting cu SSR
+
+- **Data:** 2026-12-06
+- **Decizie propusă:** Pentru URL-ul oficial `/reach/`, se recomandă migrarea completă a domeniului către un singur proiect Vercel după aprobare.
+- **Consecință:** GitHub Pages rămâne fallback în tranziție; un reverse proxy pe path nu este soluția preferată, deoarece adaugă risc pentru cookie-uri, cache, SSL și operațiuni.

@@ -13,6 +13,7 @@ Păstrează maximum un task activ de implementare pe branch.
 | Task | Branch | Rezultat |
 | --- | --- | --- |
 | Configurare protocol AI Collaboration | `feature/cibero-reach` | Documentație persistentă, reguli pentru agenți și raport public în PR |
+| Analiză migrare hosting Reach | `feature/cibero-reach` | Plan de cutover și rollback fără schimbări DNS/Production |
 | Corectare contrast Community Radar | `feature/cibero-reach` | Text negru, controale albe și acțiuni mov/albe, validate prin typecheck și build |
 | Aplicare migrări Reach 026–028 în Preview | `feature/cibero-reach` | Schema, RLS, audit și bucket privat disponibile în Preview |
 

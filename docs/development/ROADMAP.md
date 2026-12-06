@@ -25,6 +25,7 @@ Acest document este planul public de lucru. Nu include secrete, date personale s
 
 - Validare funcțională end-to-end pentru un cont administrator Reach în Preview.
 - Îmbunătățirea operațiunilor Community Radar pe baza feedbackului de produs.
+- Planificarea unificării hostingului pentru `cibero.delivery/reach/`, fără schimbare de trafic până la aprobare.
 
 ## Următorii pași propuși
 
