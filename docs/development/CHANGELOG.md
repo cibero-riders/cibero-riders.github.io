@@ -2,6 +2,12 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-06 — permisiuni adaptor financiar Preview
+
+- Migrarea 030 acordă exclusiv service_role SELECT, INSERT și UPDATE pe reach_ai_generations; aplicată autorizat în Preview după validare izolată și dry-run anulat.
+- Confirmate RLS activ, drepturi anon și authenticated neschimbate, limite financiare păstrate și registru gol. Testul CI reproduce lipsa inițială a drepturilor și validează accesul backend fără a păstra draftul de test.
+- Nu a fost inițiată o generare; utilizatorul va testa manual următoarea generare simulată. Nu s-au efectuat apeluri plătite.
+
 ## 2026-12-06 — diagnostic adaptor financiar Preview
 
 - Identificat un blocaj de permisiuni pentru service_role pe reach_ai_generations în Preview, absent în reconstrucția locală a schemei de test CI. INSERT a fost verificat prin EXPLAIN în tranzacție read-only; nu au fost modificate date sau permisiuni remote.

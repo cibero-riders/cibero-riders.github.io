@@ -10,8 +10,8 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
-- Incident Preview la prima generare cu adaptorul financiar: utilizatorul a raportat eroarea de creare a draftului. În baza Preview, service_role nu are SELECT, INSERT sau UPDATE pe reach_ai_generations; un EXPLAIN INSERT în tranzacție read-only a reprodus refuzul de permisiune. O reconstrucție locală a schemei CI avea toate cele trei permisiuni. Nu au fost găsite drafturi incomplete corespunzătoare sau rezervări.
-- Soluția propusă necesită o migrare versionată care acordă exclusiv service_role SELECT, INSERT și UPDATE pe reach_ai_generations; nu a fost aplicată. Logul original Vercel și autentificarea cheii Preview nu au putut fi verificate în această sesiune.
+- Incidentul Preview la prima generare cu adaptorul financiar a fost investigat: utilizatorul a raportat eroarea de creare a draftului. În baza Preview, service_role nu are SELECT, INSERT sau UPDATE pe reach_ai_generations; un EXPLAIN INSERT în tranzacție read-only a reprodus refuzul de permisiune. O reconstrucție locală a schemei CI avea toate cele trei permisiuni. Nu au fost găsite drafturi incomplete corespunzătoare sau rezervări.
+- Migrarea 030 a fost aplicată autorizat exclusiv în Preview și acordă service_role SELECT, INSERT și UPDATE pe reach_ai_generations. Verificarea post-migrare confirmă RLS activ, permisiuni anon și authenticated neschimbate și registru financiar gol. Testul CI reproduce permisiunile inițiale restrictive și verifică operațiile rolului backend. Logul original și autentificarea cheii Preview nu au fost verificate; utilizatorul va testa următoarea generare.
 
 
 - Testarea manuală AI Workspace după 029 a fost confirmată de utilizator: generare, editare, salvare și redeschidere după reîncărcare completă.
