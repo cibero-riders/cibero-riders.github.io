@@ -14,6 +14,7 @@ const titles: Record<ReachSection, [string, string]> = {
   distribution: ["Distribution Queue", "Distribuție asistată, numai după aprobarea internă."],
   leads: ["Lead Tracking", "Atribuire UTM pregătită pentru integrarea cu CIBERO Manager."],
   analytics: ["Analytics", "Măsurare bazată pe evenimente, fără statistici inventate."],
+  intelligence: ["AI Workspace", "Asistență editorială controlată, cu aprobare umană obligatorie."],
   settings: ["Setări", "Preferințe operaționale și pregătirea integrărilor oficiale."],
 };
 
@@ -66,6 +67,7 @@ export function ReachPage({ section }: { section: ReachSection }) {
     {section === "content" && <EmptyState>Biblioteca este goală. După aplicarea migrării, materialele media pot fi încărcate exclusiv în bucket-ul privat <code>reach-media</code>.</EmptyState>}
     {section === "leads" && <EmptyState>Nu există evenimente atribuite. Integrarea recomandată cu CIBERO Manager este un endpoint server-to-server semnat, care trimite numai ID-ul campaniei, canalul, comunitatea și UTM-urile.</EmptyState>}
     {section === "analytics" && <EmptyState>Nu există suficiente evenimente pentru analiză. Afișarea începe numai după ce tracking-ul securizat este conectat.</EmptyState>}
+    {section === "intelligence" && <><section className="reach-kpis"><article><span>AI</span><strong>Dezactivat</strong><small>Se activează explicit din runtime, nu din browser.</small></article><article><span>Buget</span><strong>Controlat</strong><small>Nicio cerere nu pornește automat.</small></article><article><span>Publicare</span><strong>Manuală</strong><small>AI nu aprobă și nu publică mesaje.</small></article></section><section className="reach-grid"><EmptyState><strong>Generate Campaign</strong><br />Creează un brief, variante pentru platforme și un calendar editorial; toate rămân draft până la aprobarea umană.</EmptyState><EmptyState><strong>Brand Knowledge</strong><br />Contextul aprobat este păstrat separat și nu include beneficii, comisioane sau cifre neaprobate.</EmptyState></section></>}
     {section === "settings" && <EmptyState>Integrările Telegram, Meta, TikTok, YouTube, OpenAI și căutare rămân dezactivate până la configurarea separată a credențialelor server-side și a aprobărilor de platformă.</EmptyState>}
   </>;
 }

@@ -4,9 +4,16 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 export async function requireReachAdmin() {
+  const access = await getReachAdmin();
+  if (!access) redirect("/reach/login");
+  if (access.kind === "forbidden") redirect("/reach/login?error=unauthorized");
+  return access;
+}
+
+export async function getReachAdmin() {
   const supabase = await createClient();
   const { data: { user }, error: userError } = await supabase.auth.getUser();
-  if (userError || !user) redirect("/reach/login");
+  if (userError || !user) return null;
 
   const { data: membership, error: membershipError } = await supabase
     .from("admin_users")
@@ -15,8 +22,8 @@ export async function requireReachAdmin() {
     .maybeSingle();
 
   if (membershipError || membership?.role !== "admin" || !membership.is_active) {
-    redirect("/reach/login?error=unauthorized");
+    return { kind: "forbidden" as const };
   }
 
-  return { supabase, user, displayName: membership.display_name || user.email || "Administrator" };
+  return { kind: "admin" as const, supabase, user, displayName: membership.display_name || user.email || "Administrator" };
 }

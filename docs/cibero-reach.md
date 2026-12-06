@@ -91,7 +91,13 @@ from public.reach_audit_logs order by occurred_at desc limit 20;
 
 ## Vercel Preview / SSR
 
-Repository-ul nu conține `vercel.json`, token sau proiect Vercel, iar workflow-ul actual execută numai `npm ci`, typecheck și build. Prin urmare, Vercel Preview nu este configurat și nu a fost creat un deployment. Codul este compatibil cu un Preview Next.js SSR: importați repository-ul într-un proiect Vercel separat, adăugați numai variabilele Preview, setați URL-ul de redirect Supabase la preview și validați matricea de acces. Nu conectați `cibero.delivery` și nu promovați în Production în această etapă.
+Vercel Preview este configurat pentru acest branch și deploymenturile Preview sunt raportate ca reușite. Nu schimbați conexiunea de DB fără a verifica în Vercel că `NEXT_PUBLIC_SUPABASE_URL` este referința proiectului `cibero-preview`, nu `cibero-application`. Nu conectați `cibero.delivery` și nu promovați în Production în această etapă.
+
+## Phase 3 — Intelligence & Content Engine
+
+Migrarea pregătită `028_reach_intelligence_controls.sql` adaugă Brand Knowledge aprobat și jurnalul minimal de generații AI. Nu este aplicată. Serviciul central `lib/reach/ai.ts` folosește Responses API și Structured Outputs strict (`additionalProperties: false`); conținutul extern este tratat exclusiv ca date neîncrezătoare. AI rămâne oprit până când `REACH_AI_ENABLED=true` este configurat explicit în Preview, iar fiecare rezultat rămâne draft pentru aprobare umană.
+
+În urma revizuirii termenilor Brave, rezultatele Search API nu pot fi stocate fără drepturi explicite de stocare. Prin urmare, Discovery real este blocat indiferent de prezența cheii, nu persistă rezultate brute și nu furnizează date către AI. Activați-l numai după confirmarea contractuală a storage rights; atunci revizuiți retention-ul și obțineți aprobarea separată. [Brave Terms](https://api-dashboard.search.brave.com/app/documentation/general/terms-of-service)
 
 ## Roadmap
 

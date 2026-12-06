@@ -6,6 +6,7 @@ export type ReachSection =
   | "distribution"
   | "leads"
   | "analytics"
+  | "intelligence"
   | "settings";
 
 export type ReachCommunity = {

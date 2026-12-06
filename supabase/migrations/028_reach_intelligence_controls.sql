@@ -1,0 +1,9 @@
+-- Phase 3, prepared only. Do not apply without explicit approval.
+create table if not exists public.reach_brand_knowledge (id uuid primary key default gen_random_uuid(), key text not null unique, value jsonb not null, is_approved boolean not null default false, updated_by uuid references auth.users(id) on delete set null, updated_at timestamptz not null default now());
+create table if not exists public.reach_ai_generations (id uuid primary key default gen_random_uuid(), task_type text not null check (task_type in ('community_analysis','campaign','content','translation','brand_validation')), status text not null check (status in ('draft','completed','failed','blocked')), input_summary text not null, output jsonb, model text, usage jsonb not null default '{}'::jsonb, created_by uuid references auth.users(id) on delete set null, created_at timestamptz not null default now());
+alter table public.reach_brand_knowledge enable row level security; alter table public.reach_ai_generations enable row level security;
+revoke all on public.reach_brand_knowledge, public.reach_ai_generations from anon, authenticated;
+grant select,insert,update,delete on public.reach_brand_knowledge, public.reach_ai_generations to authenticated;
+create policy "CibeRO admins manage Reach brand knowledge" on public.reach_brand_knowledge for all to authenticated using (public.is_cibero_admin()) with check (public.is_cibero_admin());
+create policy "CibeRO admins manage Reach AI generations" on public.reach_ai_generations for all to authenticated using (public.is_cibero_admin()) with check (public.is_cibero_admin());
+insert into public.reach_brand_knowledge (key,value,is_approved) values ('core', '{"company":"CibeRO","message":"Tu dezvolți afacerea. Noi îți oferim infrastructura.","platforms":["Bolt Food","Glovo","Wolt"],"rule":"No guaranteed earnings or unapproved commercial claims."}'::jsonb, true) on conflict (key) do nothing;
