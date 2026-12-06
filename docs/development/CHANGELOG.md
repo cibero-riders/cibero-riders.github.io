@@ -20,6 +20,9 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - Adăugat AI Workspace securizat cu serviciu simulat, validare strictă a inputului și persistență a drafturilor editabile.
 - Corectată parsarea Responses API pentru REST brut: output-ul este extras din blocurile `output[].content[]`, nu dintr-un helper SDK.
 - Pregătită local migrarea 029 pentru control atomic al bugetului AI; nu a fost aplicată remote.
+- Corectată migrarea 029: plafon cumulativ, rezervări nereversibile până la reconciliere explicită, validare strictă și acces financiar restricționat.
+- Adăugat istoric de drafturi AI cu redeschidere și salvare server-side.
+- Rezultatul verificărilor Phase 3.1: typecheck reușit; build blocat local de permisiunea Windows (`EPERM`) în etapa Next.js de generare a paginii `/_not-found`.
 - Adăugat planul public de migrare către un hosting unificat pentru Reach, inclusiv validare, izolare de medii, SEO, SSL, costuri și rollback; nu s-a modificat traficul public.
 
 ### Database
@@ -29,7 +32,7 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 
 ### Known limitation
 
-- Nu există un administrator Reach activ în Preview; validarea practică a permisiunilor necesită configurarea unuia.
+- Administratorul Reach este confirmat de utilizator în Preview; verificarea automată completă a RLS/rpc și a scenariilor concurente necesită aplicarea aprobată a migrării locale 029 într-un mediu de test.
 
 ## Format pentru intrările viitoare
 

@@ -16,7 +16,9 @@ Ultima actualizare: 2026-12-06.
 - Schema Reach are 10 tabele, RLS activ și bucket media privat.
 - Autentificarea ca administrator Reach în Preview a fost confirmată de utilizator; validarea UI poate continua.
 - AI Workspace generează și salvează drafturi numai prin serviciul simulat; apelurile plătite sunt blocate.
-- Migrarea locală 029 pregătește controlul atomic de buget, cu plafon experimental de maximum 5 USD, dar nu este aplicată remote.
+- Migrarea locală 029 pregătește controlul atomic de buget cu plafon cumulativ de maximum 5 USD, dar nu este aplicată remote.
+- AI Workspace păstrează istoricul de drafturi prin Route Handler server-side; editarea nu poate modifica metadatele tehnice sau financiare.
+- Phase 3.1: `npm run typecheck` a trecut. Build-ul a compilat și a trecut verificarea TypeScript, apoi a fost oprit local de Windows cu `EPERM` la crearea unui segment `/_not-found` în `.next`; nu a existat apel extern sau modificare remote.
 - Planul de unificare GitHub Pages/Vercel este pregătit în `REACH_HOSTING_MIGRATION.md`; DNS și Production nu au fost schimbate.
 
 ## Restricții active
