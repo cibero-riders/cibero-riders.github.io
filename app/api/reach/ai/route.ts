@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { getReachAdmin } from "@/lib/reach/access";
-import { ReachAiError, simulateReachAi, validateAiInput } from "@/lib/reach/ai";
+import { ReachAiError, simulateReachAi, validateAiInput, type AiResult } from "@/lib/reach/ai";
 import { orchestrateAi } from "@/lib/reach/ai-orchestrator";
+import { financialDependencies } from "@/lib/reach/ai-financial";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
@@ -12,6 +14,35 @@ export async function POST(request: Request) {
     const requestBody = await request.json();
     const { data: knowledge, error: knowledgeError } = await access.supabase.from("reach_brand_knowledge").select("key,value").eq("is_approved", true);
     if (knowledgeError) throw new ReachAiError("Contextul de brand nu este disponibil.", "provider");
+    if (process.env.REACH_AI_FINANCIAL_BACKEND === "enabled") {
+      const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "https://invalid.invalid");
+      if (url.protocol !== "https:" || url.hostname !== "nejxclgpcyouckfkwhrb.supabase.co" || url.port || url.username || url.password) throw new ReachAiError("Proiectul Supabase nu este Preview autorizat.", "disabled");
+      const backend = createAdminClient();
+      type Input = ReturnType<typeof validateAiInput>;
+      const financial = financialDependencies<Input, AiResult, unknown>({
+        createDraft: async (input) => {
+          const { data, error } = await backend.from("reach_ai_generations").insert({ task_type: input.task, status: "draft", input_summary: input.brief, model: "simulated", output: { provider: "simulated", language: input.language }, usage: {}, created_by: access.user.id }).select("id").single();
+          if (error || !data?.id) throw new ReachAiError("Nu se poate crea draftul securizat.", "provider");
+          return data.id as string;
+        },
+        reserve: async (draftId, micros, tokens) => {
+          const { data, error } = await backend.rpc("reserve_reach_ai_budget", { p_generation_id: draftId, p_estimated_micros: micros, p_estimated_tokens: tokens });
+          if (error || typeof data !== "string") throw new ReachAiError("Bugetul nu poate fi rezervat; generarea a fost blocată.", "provider");
+          return data;
+        },
+        reconcile: async (id, cost) => {
+          const { error } = await backend.rpc("reconcile_reach_ai_budget", { p_reservation_id: id, p_actual_micros: cost.micros, p_actual_tokens: cost.tokens, p_cost_known: cost.known });
+          if (error) throw new ReachAiError("Reconcilierea bugetului a eșuat.", "provider");
+        },
+        save: async (id, input, result) => {
+          const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...result, language: input.language, provider: "simulated", approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 } }).eq("id", id).select("id,output,status").single();
+          if (error || !data) throw new ReachAiError("Draftul nu a putut fi salvat.", "provider");
+          return data;
+        },
+      });
+      const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => validateAiInput(body), ...financial, generate: async (input) => simulateReachAi(input) });
+      return NextResponse.json({ generation, simulated: true });
+    }
     const data = await orchestrateAi(requestBody, {
       authorize: async () => {}, // The verified administrator is captured above.
       validate: async (body) => validateAiInput(body),

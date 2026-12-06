@@ -43,6 +43,10 @@ end $$;
 revoke all on function public.create_reach_ai_draft(text,text,jsonb,text,jsonb), public.save_reach_ai_draft_content(uuid,text) from public, anon;
 grant execute on function public.create_reach_ai_draft(text,text,jsonb,text,jsonb), public.save_reach_ai_draft_content(uuid,text) to authenticated;
 
+-- Fail closed until draft creation is wired to the authenticated backend.
+-- In particular, browser clients must never supply model or usage metadata.
+revoke execute on function public.create_reach_ai_draft(text,text,jsonb,text,jsonb) from authenticated;
+
 -- Financial operations are backend-only. Browser JWTs, including admins, have
 -- no execute grant and cannot choose the claimed provider cost.
 revoke all on function public.reserve_reach_ai_budget(uuid,bigint,integer), public.reconcile_reach_ai_budget(uuid,bigint,integer,boolean) from public, anon, authenticated;

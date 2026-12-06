@@ -17,7 +17,11 @@ Ultima actualizare: 2026-12-06.
 - Schema Reach are 10 tabele, RLS activ și bucket media privat.
 - Autentificarea ca administrator Reach în Preview a fost confirmată de utilizator; validarea UI poate continua.
 - AI Workspace generează și salvează drafturi numai prin serviciul simulat; apelurile plătite sunt blocate.
-- Pregătirea pentru primul apel OpenAI este completată local: fluxul Responses API este opt-in (`REACH_AI_LIVE_ENABLED=true`), cere prețuri/tokeni configurați explicit și păstrează funcțiile financiare exclusiv pentru backend.
+- Corecție Phase 3.1: integrarea live nu este încă pregătită de activare. Endpointul folosește exclusiv simularea; rezervarea, apelul, reconcilierea și persistența nu sunt conectate într-un flux verificat. Testele existente verifică textul sursei, nu tranzacțiile SQL sau concurența.
+- Migrarea locală 029 revocă accesul clientului la funcția de creare cu metadate; necesită în continuare validare SQL izolată înainte de orice aplicare.
+- Adaptorul financiar opțional folosește clientul server pentru drafturi și RPC-urile de buget, exclusiv cu URL-ul proiectului Preview autorizat. Implicit Preview continuă fluxul simulat anterior; activarea adaptorului necesită migrarea 029 validată și configurare separată. Furnizorul rămâne simulat.
+- Teste locale: trei cazuri funcționale pentru adaptor și trei pentru orchestrator au trecut; `typecheck` a trecut. Testele folosesc backend simulat și nu demonstrează RLS sau tranzacții PostgreSQL.
+- Build-ul a compilat și a trecut TypeScript, dar generarea paginilor a eșuat local cu `EPERM` în `.next` la `/termeni`.
 - Migrarea locală 029 pregătește controlul atomic de buget cu plafon cumulativ de maximum 5 USD, dar nu este aplicată remote.
 - AI Workspace păstrează istoricul de drafturi prin Route Handler server-side; editarea nu poate modifica metadatele tehnice sau financiare.
 - Phase 3.1: `npm run typecheck` a trecut. Build-ul a compilat și a trecut verificarea TypeScript, apoi a fost oprit local de Windows cu `EPERM` la crearea unui segment `/_not-found` în `.next`; nu a existat apel extern sau modificare remote.
