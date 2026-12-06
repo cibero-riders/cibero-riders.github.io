@@ -25,3 +25,22 @@ end $$;
 do $$ begin
   if (select actual_micros from public.reach_ai_budget_reservations where generation_id='00000000-0000-0000-0000-000000000001') <> 50 then raise exception 'bad reconciliation'; end if;
 end $$;
+
+set role authenticated;
+select set_config('request.jwt.claim.admin', 'false', false);
+do $$ begin
+  if (select count(*) from public.reach_ai_generations) <> 0 then raise exception 'RLS exposed drafts'; end if;
+  begin perform public.reserve_reach_ai_budget('00000000-0000-0000-0000-000000000003',1,1); raise exception 'RPC unexpectedly allowed'; exception when insufficient_privilege then null; end;
+end $$;
+select set_config('request.jwt.claim.admin', 'true', false);
+select (public.create_reach_simulated_draft('content','A sufficiently long test brief','{"content":"original","provider":"forged"}'::jsonb)).id as draft_id \gset
+select public.save_reach_ai_draft_content(:'draft_id','edited');
+select output->>'content' as saved_content, output->>'provider' as saved_provider from public.reach_ai_generations where id=:'draft_id' \gset
+\if :{?saved_content}
+\else
+\quit 1
+\endif
+reset role;
+do $$ begin
+  if not exists (select 1 from public.reach_ai_generations where output->>'content'='edited' and output->>'provider'='simulated' and model='simulated' and usage->>'requests'='0') then raise exception 'draft persistence or metadata invalid'; end if;
+end $$;
