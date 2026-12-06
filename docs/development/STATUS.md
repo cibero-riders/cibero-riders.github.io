@@ -21,6 +21,7 @@ Ultima actualizare: 2026-12-06.
 - Migrarea locală 029 revocă accesul clientului la funcția de creare cu metadate; necesită în continuare validare SQL izolată înainte de orice aplicare.
 - Adaptorul financiar opțional folosește clientul server pentru drafturi și RPC-urile de buget, exclusiv cu URL-ul proiectului Preview autorizat. Implicit Preview continuă fluxul simulat anterior; activarea adaptorului necesită migrarea 029 validată și configurare separată. Furnizorul rămâne simulat.
 - Teste locale: trei cazuri funcționale pentru adaptor și trei pentru orchestrator au trecut; `typecheck` a trecut. Testele folosesc backend simulat și nu demonstrează RLS sau tranzacții PostgreSQL.
+- GitHub Actions, commit `69981c5`: typecheck, build și teste Node trecute; PostgreSQL 16 temporar a aplicat 028/029 și a trecut testele SQL, RLS pentru un rol fictiv, reconciliere și două rezervări concurente. Aceasta este o simulare PostgreSQL a dependențelor Supabase, nu o validare completă Supabase sau end-to-end HTTP.
 - Build-ul a compilat și a trecut TypeScript, dar generarea paginilor a eșuat local cu `EPERM` în `.next` la `/termeni`.
 - Migrarea locală 029 pregătește controlul atomic de buget cu plafon cumulativ de maximum 5 USD, dar nu este aplicată remote.
 - AI Workspace păstrează istoricul de drafturi prin Route Handler server-side; editarea nu poate modifica metadatele tehnice sau financiare.
