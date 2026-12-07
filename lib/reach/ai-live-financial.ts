@@ -1,7 +1,7 @@
 import type { AiLanguage, AiResult, AiTask } from "./ai";
 
 type Input = { task: AiTask; language: AiLanguage; brief: string; brandKnowledge: unknown[] };
-type Result = { result: AiResult; inputTokens: number; outputTokens: number; costMicros: number };
+type Result = { result: AiResult; inputTokens: number; outputTokens: number; costMicros: number; overrun: boolean; reportOverrun: boolean };
 type Cost = { known: boolean; micros: number | null; tokens: number | null };
 type Backend<Saved> = {
   createDraft(input: Input): Promise<string>;
@@ -81,12 +81,16 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
       const usage = payload.usage as { input_tokens?: unknown; output_tokens?: unknown; total_tokens?: unknown; input_tokens_details?: { cached_tokens?: unknown; cache_write_tokens?: unknown } } | undefined;
       const cached = usage?.input_tokens_details?.cached_tokens;
       const written = usage?.input_tokens_details?.cache_write_tokens ?? 0;
-      if (!tokens(usage?.input_tokens) || !tokens(usage?.output_tokens) || !tokens(usage?.total_tokens) || usage.total_tokens !== usage.input_tokens + usage.output_tokens || !tokens(cached) || cached > usage.input_tokens || !tokens(written) || written !== 0 || usage.input_tokens < 1 || usage.output_tokens < 1 || usage.input_tokens > maxInput || usage.output_tokens > config.maxOutputTokens) throw new Error("Costul nu poate fi verificat.");
+      if (!tokens(usage?.input_tokens) || !tokens(usage?.output_tokens) || !tokens(usage?.total_tokens) || usage.total_tokens !== usage.input_tokens + usage.output_tokens || !tokens(cached) || cached > usage.input_tokens || !tokens(written) || written !== 0 || usage.input_tokens < 1 || usage.output_tokens < 1 || usage.input_tokens > 400_000 || usage.output_tokens > 128_000) throw new Error("Costul nu poate fi verificat.");
       const costMicros = cost(usage.input_tokens, usage.output_tokens, config.regionalProcessing, cached);
-      if (costMicros > maxCost) throw new Error("Costul depășește rezervarea.");
-      return { result: parsed, inputTokens: usage.input_tokens, outputTokens: usage.output_tokens, costMicros };
+      const overrun = usage.input_tokens > maxInput || usage.output_tokens > config.maxOutputTokens || costMicros > maxCost;
+      const reportOverrun = costMicros > maxCost || usage.input_tokens + usage.output_tokens > maxInput + config.maxOutputTokens;
+      return { result: parsed, inputTokens: usage.input_tokens, outputTokens: usage.output_tokens, costMicros, overrun, reportOverrun };
     },
-    reconcile: async (reservation: { reservationId: string }, response: Result | null) => backend.reconcile(reservation.reservationId, response === null ? { known: false, micros: null, tokens: null } : { known: true, micros: response.costMicros, tokens: response.inputTokens + response.outputTokens }),
-    save: async (input: Input, response: Result, reservation: { draftId: string }) => backend.save(reservation.draftId, input, response),
+    reconcile: async (reservation: { reservationId: string }, response: Result | null) => backend.reconcile(reservation.reservationId, response === null || (response.overrun && !response.reportOverrun) ? { known: false, micros: null, tokens: null } : { known: true, micros: response.costMicros, tokens: response.inputTokens + response.outputTokens }),
+    save: async (input: Input, response: Result, reservation: { draftId: string }) => {
+      if (response.overrun) throw new Error("Consumul a depășit estimarea și necesită verificare.");
+      return backend.save(reservation.draftId, input, response);
+    },
   };
 }

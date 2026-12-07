@@ -11,7 +11,7 @@ Ultima actualizare: 2026-12-06.
 ## Stare curentă
 
 - TEST FINANCIAR 002 a fost validat în Preview cu furnizor simulat: rezervare reconciliată, estimare 1 microdolar și cost efectiv zero.
-- Integrarea live OpenAI este pe branch separat, fără activare și blocată la verificarea plafonului. Auditul SQL local a demonstrat că o rezervare unknown_cost nu oprește o rezervare nouă; contorizarea reală poate depăși estimarea. Vezi OPENAI_LIVE_GATE.md. În modul live, numărul de tokeni este calculat pentru aceeași cerere structurată înainte de rezervare; modelul acceptat și prețurile verificate sunt limitate explicit, iar costurile necunoscute rămân rezervate. Testele folosesc răspunsuri simulate, fără apeluri plătite.
+- Circuit breaker-ul financiar este pregătit în migrarea locală 031, neaplicată remote. În testele izolate, rezervările în curs și cele cu cost necunoscut blochează cererile următoare; recuperarea backend păstrează contabilizarea conservatoare și o referință de dovadă. Autenticitatea dovezii trebuie verificată independent de operatorul backend; vezi OPENAI_LIVE_GATE.md. În modul live, numărul de tokeni este calculat pentru aceeași cerere structurată înainte de rezervare; modelul acceptat și prețurile verificate sunt limitate explicit, iar costurile necunoscute rămân rezervate. Testele folosesc răspunsuri simulate, fără apeluri plătite.
 - REACH_AI_LIVE_ENABLED rămâne false; REACH_AI_FINANCIAL_BACKEND rămâne enabled conform configurației Preview confirmate. Activarea live și orice migrare remote necesită aprobare separată.
 
 

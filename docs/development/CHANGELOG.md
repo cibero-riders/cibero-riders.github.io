@@ -2,6 +2,13 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-07 — circuit breaker financiar local
+
+- Pregătită migrarea 031, fără aplicare remote: o singură rezervare financiară în curs, blocare persistentă pentru cost necunoscut și aceeași blocare tranzacțională la rezervare, reconciliere și recuperare.
+- Recuperarea este exclusiv service_role, cere o referință de dovadă și nu reduce contabilizarea sub estimare sau depășirea observată. Autenticitatea dovezii necesită verificare externă de către backend/operator.
+- Panoul afișează motivul blocării; modul live refuză cererea dacă migrarea lipsește. Adăugate teste izolate pentru concurență, timeout, depășire, întrerupere și recuperare.
+- Live rămâne dezactivat; nicio migrare remote, integrare în alt branch sau cerere OpenAI plătită nu a fost efectuată.
+
 ## 2026-12-07 — audit final al porții live
 
 - Documentația OpenAI confirmă numărarea gratuită a tokenilor; endpointul actual este global, iar opțiunea regională este blocată până la verificarea rutei regionale pentru proiect.

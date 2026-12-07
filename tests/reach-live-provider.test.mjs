@@ -12,7 +12,7 @@ function fixture(response = reply(), options = {}) {
   const backend = {
     createDraft: async () => { calls.push(["draft"]); return "draft"; },
     reserve: async (...args) => { calls.push(["reserve", ...args]); if (options.reserveFails) throw Error("budget"); return "reservation"; },
-    reconcile: async (...args) => calls.push(["reconcile", ...args]),
+    reconcile: async (...args) => { calls.push(["reconcile", ...args]); if (options.reconcileFails) throw Error("reconciliation unavailable"); },
     save: async (_id, _input, result) => { calls.push(["save", result]); return "saved"; },
   };
   const mockFetch = async (url, init) => {
@@ -40,6 +40,11 @@ test("budget refusal prevents generation", async () => {
   await assert.rejects(orchestrateAi({}, deps), /budget/);
   assert.equal(calls.filter(x => x[0] === "fetch").length, 1);
 });
+test("failed reconciliation prevents saving or treating the reservation as released", async () => {
+  const { calls, deps } = fixture(reply(), { reconcileFails: true });
+  await assert.rejects(orchestrateAi({}, deps), /reconciliation unavailable/);
+  assert.equal(calls.some(x => x[0] === "save"), false);
+});
 for (const [label, response, options] of [
   ["timeout", reply(), { timeout: true }],
   ["incomplete", reply({ status: "incomplete" }), {}],
@@ -65,4 +70,10 @@ test("cached tokens are reconciled at the published cached rate", async () => {
   const { calls, deps } = fixture(reply({ usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150, input_tokens_details: { cached_tokens: 80 } } }));
   await orchestrateAi({}, deps);
   assert.deepEqual(calls[4], ["reconcile", "reservation", { known: true, micros: 246, tokens: 150 }]);
+});
+test("verified overrun is reported to the persistent breaker and is not saved", async () => {
+  const { calls, deps } = fixture(reply({ usage: { input_tokens: 100, output_tokens: 250, total_tokens: 350, input_tokens_details: { cached_tokens: 0 } } }));
+  await assert.rejects(orchestrateAi({}, deps), /depășit/);
+  assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: true, micros: 1200, tokens: 350 }]);
+  assert.equal(calls.some(x => x[0] === "save"), false);
 });
