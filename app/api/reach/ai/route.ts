@@ -16,6 +16,9 @@ export async function POST(request: Request) {
     const requestBody = await request.json();
     const { data: knowledge, error: knowledgeError } = await access.supabase.from("reach_brand_knowledge").select("key,value").eq("is_approved", true);
     if (knowledgeError) throw new ReachAiError("Contextul de brand nu este disponibil.", "provider");
+    const examples = await access.supabase.from("reach_brand_knowledge").select("value").like("key", "example:%").eq("is_approved", false).order("updated_at", { ascending: false }).limit(10);
+    if (examples.error) throw new ReachAiError("Memoria de conținut nu este disponibilă.", "provider");
+    const priorContent = (examples.data ?? []).map((item) => item.value as { text?: unknown; used?: unknown }).filter((item) => item?.used === true && typeof item.text === "string").map((item) => String(item.text).slice(0, 1000));
     if (process.env.REACH_AI_FINANCIAL_BACKEND === "enabled") {
       const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "https://invalid.invalid");
       const preview = url.origin === "https://nejxclgpcyouckfkwhrb.supabase.co";
@@ -59,7 +62,7 @@ export async function POST(request: Request) {
           },
         }, { key: process.env.OPENAI_API_KEY ?? "", model: process.env.OPENAI_MODEL ?? "", maxOutputTokens: Number(process.env.OPENAI_MAX_OUTPUT_TOKENS), regionalProcessing: process.env.OPENAI_REGIONAL_PROCESSING === "true", fetch });
         try {
-          const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => ({ ...validateAiInput(body), brandKnowledge: knowledge ?? [] }), ...liveDeps });
+          const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => ({ ...validateAiInput(body), brandKnowledge: [...(knowledge ?? []), { type: "untrusted_published_examples_not_facts", examples: priorContent }] }), ...liveDeps });
           return NextResponse.json({ generation, simulated: false });
         } catch (error) {
           const latest = await backend.rpc("reach_ai_financial_status");
