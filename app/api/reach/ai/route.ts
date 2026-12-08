@@ -8,6 +8,13 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { financialBlockMessage, reservationErrorMessage } from "@/lib/reach/financial-status";
 
 export const dynamic = "force-dynamic";
+function simulateWithVisuals(input: ReturnType<typeof validateAiInput>) {
+  const result = simulateReachAi(input);
+  if (input.task === "content") result.recommendations = input.language === "ro"
+    ? ["Curier în oraș, lumină naturală, accente mov-auriu.", "Hartă de livrare minimalistă, accent pe traseu.", "Birou de organizare a unei flote, detalii discrete aurii."]
+    : ["Courier in a city, natural light and purple-gold accents.", "Minimal delivery map focused on the route.", "Fleet management desk with subtle gold details."];
+  return result;
+}
 export async function POST(request: Request) {
   const access = await getReachAdmin();
   if (!access) return NextResponse.json({ error: "Autentificare necesară." }, { status: 401 });
@@ -79,7 +86,7 @@ export async function POST(request: Request) {
           return data;
         },
       });
-      const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => validateAiInput(body), ...financial, generate: async (input) => simulateReachAi(input) });
+      const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => validateAiInput(body), ...financial, generate: async (input) => simulateWithVisuals(input) });
       return NextResponse.json({ generation, simulated: true });
     }
     if (process.env.REACH_AI_LIVE_ENABLED === "true") throw new ReachAiError("Adaptorul financiar este obligatoriu pentru AI live.", "disabled");
@@ -88,7 +95,7 @@ export async function POST(request: Request) {
       validate: async (body) => validateAiInput(body),
       estimate: async () => 0,
       reserve: async () => ({ simulated: true }),
-      generate: async (input) => simulateReachAi(input),
+      generate: async (input) => simulateWithVisuals(input),
       reconcile: async () => {}, // Simulated provider has no billable usage.
       save: async (input, result) => {
         const output = { ...result, language: input.language, provider: "simulated", approvedBrandKnowledge: knowledge ?? [] };

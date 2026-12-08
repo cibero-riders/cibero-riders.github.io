@@ -5,7 +5,7 @@ import { liveFinancialDependencies } from "../lib/reach/ai-live-financial.ts";
 
 const model = "gpt-5.4-mini-2026-03-17";
 const input = { task: "content", language: "ro", brief: "Un mesaj informativ suficient de lung", brandKnowledge: [{ key: "core", value: { brand: "CibeRO" } }] };
-const output = { summary: "Rezumat", audience: ["curieri"], recommendations: [], warnings: [], content: "Mesaj" };
+const output = { summary: "Rezumat", audience: ["curieri"], recommendations: ["Curier în oraș", "Hartă de livrare", "Birou de organizare"], warnings: [], content: "Mesaj" };
 const reply = (overrides = {}) => ({ id: "resp_test12345678", status: "completed", model, service_tier: "default", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(output) }] }], usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150, input_tokens_details: { cached_tokens: 0 } }, ...overrides });
 function fixture(response = reply(), options = {}) {
   const calls = [];

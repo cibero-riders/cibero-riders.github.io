@@ -49,8 +49,10 @@ const postResponse = await request("POST", administrator.cookie, { ...brief, bri
 assert.equal(postResponse.status, 200, await postResponse.clone().text());
 const post = (await postResponse.json()).generation;
 assert.notEqual(post.id, campaign.id);
-assert.equal((await request("PUT", administrator.cookie, { id: post.id, content: "Postare individuală editată." })).status, 200);
-assert.ok((await (await request("GET", administrator.cookie)).json()).generations.some((item) => item.id === post.id && item.output.content === "Postare individuală editată."));
+assert.ok(post.output.recommendations.length >= 2 && post.output.recommendations.length <= 5);
+const editedPost = `Postare individuală editată.\n\nDirecție vizuală aleasă: ${post.output.recommendations[0]}`;
+assert.equal((await request("PUT", administrator.cookie, { id: post.id, content: editedPost })).status, 200);
+assert.ok((await (await request("GET", administrator.cookie)).json()).generations.some((item) => item.id === post.id && item.output.content === editedPost));
 if (process.env.TEST_MODE === "financial") {
   const reservations = await service.from("reach_ai_budget_reservations").select("status,actual_micros").eq("generation_id", generation.id);
   assert.ifError(reservations.error); assert.deepEqual(reservations.data, [{ status: "reconciled", actual_micros: 0 }]);
