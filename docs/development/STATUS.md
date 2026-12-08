@@ -10,7 +10,9 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
-- 2026-12-08: Request traceability is prepared on an isolated branch; migration 032 remains local. The reservation UUID becomes the provider client request ID, while received IDs are held in a backend-only trace. OpenAI model access was confirmed by the user with a metadata GET; no live generation was made. Trace IDs alone do not authenticate usage or permit automatic recovery.
+- 2026-12-08: Migration 032 was applied and recorded atomically only in cibero-preview after suspension, private consistent backup, isolated restore and rolled-back local and Preview dry runs. RLS and backend-only RPC access were verified and the financial ledger was unchanged. Generations were suspended during deployment; OpenAI live remains disabled. Migration 025 has a pre-existing history/content mismatch and is deferred as a separate task, untouched by this deployment.
+
+- 2026-12-08: Request traceability is prepared on an isolated branch; migration 032 is applied in Preview. The reservation UUID becomes the provider client request ID, while received IDs are held in a backend-only trace. OpenAI model access was confirmed by the user with a metadata GET; no live generation was made. Trace IDs alone do not authenticate usage or permit automatic recovery.
 
 - 2026-12-08: Migration 031 was applied atomically only to cibero-preview after a private backup, verified isolated restore and rolled-back Preview dry run. RLS and backend-only execution were verified; budget limits and the reconciled simulated reservation remain unchanged. The previously confirmed Preview application flags were not independently checked during this session. No OpenAI calls were made.
 
