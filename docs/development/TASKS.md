@@ -16,6 +16,8 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Finalizate recent
 
+- First controlled live OpenAI generation validated in Preview; new financial reservations suspended pending a separate decision. Cached token count and provider invoice were not independently available.
+
 - Backup Preview consistent, restaurare izolată și migrarea 029 aplicată și verificată exclusiv în Preview; AI live și adaptorul financiar rămân dezactivate.
 
 | Task | Branch | Rezultat |
