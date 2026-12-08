@@ -2,6 +2,12 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-08 - Reach UX simplification, phase 1
+
+- Grouped the existing Reach routes into five navigation sections while preserving URLs.
+- Refined AI Workspace brief entry, mode and blocked-state presentation, and separated saved drafts into readable cards with the existing open and save actions. Audience and editorial angle are included in the existing brief without changing the API.
+- Preserved financial and security controls. Typecheck and build passed in an isolated clean copy; automated visual review was unavailable. No AI generations or configuration changes were performed.
+
 ## 2026-12-08 - Request traceability Preview deployment
 
 - Suspended Preview financial reservations, created a private consistent backup with roles and ACL exports, restored it locally and compared aggregate counts.

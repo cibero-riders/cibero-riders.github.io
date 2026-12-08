@@ -1,0 +1,61 @@
+.reach-sidebar nav { gap: 18px; }
+.reach-nav-group { min-width: 0; }
+.reach-nav-heading { display: flex; align-items: center; padding: 8px 0; font-size: 13px; font-weight: 800; }
+.reach-nav-heading i { display: inline-block; flex: 0 0 25px; width: 25px; font-style: normal; }
+.reach-nav-links { display: grid; gap: 2px; padding-left: 25px; }
+.reach-sidebar nav .reach-nav-links a { padding: 8px 10px; font-size: 13px; }
+.reach-sidebar nav a.reach-nav-heading { font-size: 13px; font-weight: 800; }
+.reach-workspace { max-width: 1050px; }
+.reach-workspace h2, .reach-workspace h3, .reach-workspace p { margin: 0; }
+.reach-workspace-intro, .reach-workspace-section-heading, .reach-draft-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.reach-workspace-intro { margin-bottom: 18px; }
+.reach-workspace h2 { font-size: 21px; letter-spacing: -.025em; }
+.reach-workspace-intro p, .reach-workspace-section-heading p { margin-top: 5px; color: var(--reach-muted); font-size: 14px; line-height: 1.5; }
+.reach-mode { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid #d5c7e0; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.reach-mode::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #785499; }
+.reach-mode--live::before { background: #2a8b56; }
+.reach-mode--blocked::before { background: #b27819; }
+.reach-workspace-block { margin-bottom: 16px; padding: 15px 18px; border: 1px solid #d7be82; border-radius: 12px; font-size: 14px; line-height: 1.5; }
+.reach-workspace-block details { margin-top: 8px; }
+.reach-workspace-block summary { cursor: pointer; font-weight: 700; }
+.reach-workspace-block details p { margin-top: 7px; }
+.reach-form.reach-workspace-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 25px; }
+.reach-workspace-form label { gap: 8px; font-size: 13px; }
+.reach-workspace-form label span { font-size: 11px; font-weight: 400; }
+.reach-workspace-form input, .reach-workspace-form select, .reach-workspace-form textarea, .reach-draft-editor textarea { width: 100%; box-sizing: border-box; border: 1px solid #cbb9da; border-radius: 9px; padding: 11px 12px; font: inherit; line-height: 1.5; }
+.reach-workspace-form textarea, .reach-draft-editor textarea { resize: vertical; }
+.reach-workspace-form small { font-size: 12px; font-weight: 400; line-height: 1.4; }
+.reach-workspace-wide { grid-column: 1 / -1; }
+.reach-workspace-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.reach-workspace-actions span { color: var(--reach-muted); font-size: 12px; }
+.reach-workspace button:disabled { opacity: .55; cursor: not-allowed; }
+.reach-workspace-error { color: #a32020; font-size: 13px; }
+.reach-workspace-feedback { min-height: 1.5em; margin: 0 0 18px !important; font-size: 14px; }
+.reach-draft-editor, .reach-draft-card, .reach-draft-empty { padding: 22px; background: #fff; color: #211633; border: 1px solid #e6deed; border-radius: 14px; }
+.reach-draft-editor { display: grid; gap: 14px; margin-bottom: 32px; scroll-margin-top: 20px; }
+.reach-draft-editor label { font-size: 13px; font-weight: 700; }
+.reach-draft-editor textarea { background: #fff; color: #211633; }
+.reach-draft-history { margin-top: 28px; }
+.reach-workspace-section-heading { margin-bottom: 18px; }
+.reach-workspace-section-heading > span { font-size: 12px; white-space: nowrap; }
+.reach-draft-list { display: grid; gap: 12px; }
+.reach-draft-card { display: grid; gap: 15px; }
+.reach-draft-card h3 { margin-top: 5px; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.reach-draft-meta { color: #675a70; font-size: 12px; }
+.reach-draft-preview { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: #5a4f60; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+.reach-draft-card button { justify-self: start; }
+.reach-draft-empty { font-size: 14px; }
+html[data-theme="midday"] .reach-draft-editor, html[data-theme="midday"] .reach-draft-card, html[data-theme="midday"] .reach-draft-empty { background: #3a2050; border-color: #765988; color: #fffaf5; }
+html[data-theme="night"] .reach-draft-editor, html[data-theme="night"] .reach-draft-card, html[data-theme="night"] .reach-draft-empty { background: #1d1e20; border-color: #424448; color: #eceae7; }
+html[data-theme="midday"] .reach-draft-meta, html[data-theme="midday"] .reach-draft-preview, html[data-theme="night"] .reach-draft-meta, html[data-theme="night"] .reach-draft-preview { color: #e7dbee; }
+html[data-theme="night"] .reach-draft-editor textarea { background: #111214; border-color: #5c5e63; color: #f1f0ed; }
+@media (max-width: 800px) {
+  .reach-sidebar nav { align-items: flex-start; gap: 20px; padding-bottom: 8px; }
+  .reach-nav-group { flex: 0 0 auto; }
+  .reach-nav-links { padding-left: 0; }
+  .reach-sidebar nav .reach-nav-links a { padding: 6px 8px; }
+  .reach-workspace-intro, .reach-workspace-section-heading, .reach-draft-card-header { flex-direction: column; gap: 10px; }
+  .reach-form.reach-workspace-form { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+  .reach-workspace-wide { grid-column: auto; }
+  .reach-mode { white-space: normal; }
+}

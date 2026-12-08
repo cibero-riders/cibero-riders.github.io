@@ -10,6 +10,9 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- Reach UX Phase 1: navigation now groups existing routes into Dashboard, Communities, Content, Leads and Settings. AI Workspace collects an optional audience and editorial angle as part of the existing brief, and saved drafts appear as separate cards with an editor. The existing security, financial logic and URLs are unchanged. Visual browser validation was unavailable locally; isolated typecheck and build passed.
+- The first controlled live generation was technically validated previously; new financial reservations remain suspended in the Preview database. The live runtime flag had been enabled by the user; this UI task does not change it. See PR #10 for the full validation report.
+
 - 2026-12-08: Migration 032 was applied and recorded atomically only in cibero-preview after suspension, private consistent backup, isolated restore and rolled-back local and Preview dry runs. RLS and backend-only RPC access were verified and the financial ledger was unchanged. Generations were suspended during deployment; OpenAI live remains disabled. Migration 025 has a pre-existing history/content mismatch and is deferred as a separate task, untouched by this deployment.
 
 - 2026-12-08: Request traceability is prepared on an isolated branch; migration 032 is applied in Preview. The reservation UUID becomes the provider client request ID, while received IDs are held in a backend-only trace. OpenAI model access was confirmed by the user with a metadata GET; no live generation was made. Trace IDs alone do not authenticate usage or permit automatic recovery.

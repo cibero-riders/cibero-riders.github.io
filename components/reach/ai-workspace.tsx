@@ -1,23 +1,108 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { StatusBadge } from "@/components/reach/status-badge";
 
-type Draft = { id: string; output: { content?: string; summary?: string; provider?: string } };
+type Draft = {
+  id: string;
+  task_type?: string;
+  status?: string;
+  input_summary?: string;
+  created_at?: string;
+  output: { content?: string; summary?: string; provider?: string };
+};
+type HistoryResponse = { generations?: Draft[]; financialBlock?: string | null; error?: string };
+
+function titleFor(draft: Draft) {
+  const title = draft.output.summary?.trim() || draft.input_summary?.trim() || draft.output.content?.trim().split("\n")[0] || "Draft fără titlu";
+  return title.length > 100 ? `${title.slice(0, 100)}…` : title;
+}
 
 export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }) {
   const [task, setTask] = useState<"campaign" | "content">("campaign");
   const [language, setLanguage] = useState<"ro" | "en">("ro");
+  const [audience, setAudience] = useState("");
+  const [angle, setAngle] = useState("");
   const [brief, setBrief] = useState("");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [content, setContent] = useState("");
-  const [message, setMessage] = useState(mode === "live" ? "Mod live OpenAI: generările pot avea costuri." : mode === "blocked" ? "Generarea este blocată până la activarea adaptorului financiar." : "AI funcționează în mod simulat; nu sunt efectuate apeluri plătite.");
+  const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [historyFailed, setHistoryFailed] = useState(false);
+  const [financialBlock, setFinancialBlock] = useState<string | null>(null);
   const [history, setHistory] = useState<Draft[]>([]);
-  useEffect(() => { void fetch("/api/reach/ai").then((response) => response.json()).then((body: { generations?: Draft[]; financialBlock?: string | null }) => { setHistory(body.generations || []); if (body.financialBlock) setMessage(body.financialBlock); }); }, []);
-  async function generate() {
+  const combinedBrief = [audience.trim() && `Public: ${audience.trim()}`, angle.trim() && `Unghi editorial: ${angle.trim()}`, brief.trim()].filter(Boolean).join("\n\n");
+  const unavailable = mode === "blocked" || Boolean(financialBlock);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const response = await fetch("/api/reach/ai");
+        const body = await response.json() as HistoryResponse;
+        if (!response.ok) throw new Error(body.error || "Istoricul nu este disponibil.");
+        if (active) { setHistory(body.generations || []); setFinancialBlock(body.financialBlock || null); }
+      } catch { if (active) { setHistoryFailed(true); setMessage("Istoricul nu a putut fi încărcat. Reîncarcă pagina pentru a încerca din nou."); } }
+      finally { if (active) setLoading(false); }
+    }
+    void load();
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (draft) document.getElementById("reach-draft-editor")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [draft?.id]);
+
+  async function generate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy || loading || unavailable || brief.trim().length < 20 || combinedBrief.length > 3000) return;
+    if (draft && content !== (draft.output.content || "") && !window.confirm("Ai modificări nesalvate. Generezi alt draft?")) return;
     setBusy(true); setMessage("");
-    try { const response = await fetch("/api/reach/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, language, brief }) }); const body = await response.json() as { error?: string; generation?: Draft; simulated?: boolean }; if (!response.ok || !body.generation || typeof body.simulated !== "boolean") throw new Error(body.error || "Generarea nu a reușit."); setDraft(body.generation); setHistory((items) => [body.generation!, ...items]); setContent(body.generation.output.content || ""); setMessage(body.simulated ? "Draft simulat salvat. Îl poți edita înainte de reutilizare." : "Draft OpenAI live salvat. Îl poți edita înainte de reutilizare."); } catch (error) { setMessage(error instanceof Error ? error.message : "Generarea nu a reușit."); } finally { setBusy(false); }
+    try {
+      const response = await fetch("/api/reach/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, language, brief: combinedBrief }) });
+      const body = await response.json() as { error?: string; generation?: Draft; simulated?: boolean };
+      if (!response.ok || !body.generation || typeof body.simulated !== "boolean") throw new Error(body.error || "Generarea nu a reușit.");
+      const created = { task_type: task, status: "draft", input_summary: combinedBrief, created_at: new Date().toISOString(), ...body.generation };
+      setDraft(created); setHistory((items) => [created, ...items.filter((item) => item.id !== created.id)]); setContent(created.output.content || "");
+      setMessage(body.simulated ? "Draftul simulat a fost salvat și poate fi editat." : "Draftul a fost salvat și poate fi editat.");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Generarea nu a reușit."); }
+    finally { setBusy(false); }
   }
-  async function save() { if (!draft) return; setBusy(true); const response = await fetch("/api/reach/ai", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: draft.id, content }) }); setMessage(response.ok ? "Draftul editat a fost salvat." : "Nu s-au putut salva modificările."); setBusy(false); }
-  return <><section className="reach-form"><label>Tip<select value={task} onChange={(event) => setTask(event.target.value as "campaign" | "content")}><option value="campaign">Campanie</option><option value="content">Conținut</option></select></label><label>Limbă<select value={language} onChange={(event) => setLanguage(event.target.value as "ro" | "en")}><option value="ro">Română</option><option value="en">English</option></select></label><label style={{ gridColumn: "span 2" }}>Brief<textarea value={brief} onChange={(event) => setBrief(event.target.value)} minLength={20} maxLength={3000} placeholder="Obiectiv, public, mesaj și constrângeri aprobate…" /></label><div><button type="button" disabled={busy || mode === "blocked" || brief.trim().length < 20} onClick={() => void generate()}>{busy ? "Se generează…" : mode === "live" ? "Generează draft OpenAI live" : "Generează draft simulat"}</button>{draft && <button className="reach-secondary" type="button" disabled={busy} onClick={() => void save()}>Salvează editarea</button>}</div>{draft && <label style={{ gridColumn: "1 / -1" }}>Draft editabil<textarea value={content} onChange={(event) => setContent(event.target.value)} /></label>}<p className="reach-notice" style={{ gridColumn: "1 / -1" }} role="status">{message}</p></section><section className="reach-empty"><strong>Istoric drafturi</strong>{history.map((item) => <button className="reach-secondary" key={item.id} onClick={() => { setDraft(item); setContent(item.output.content || ""); }}>{item.output.provider === "openai" ? "Redeschide draft OpenAI live" : item.output.provider === "simulated" ? "Redeschide draft simulat" : "Redeschide draft"}</button>)}</section></>;
+
+  function openDraft(item: Draft) {
+    if (draft && content !== (draft.output.content || "") && !window.confirm("Ai modificări nesalvate. Deschizi alt draft?")) return;
+    setDraft(item); setContent(item.output.content || ""); setMessage("");
+  }
+
+  async function save() {
+    if (!draft || busy) return;
+    setBusy(true);
+    try {
+      const response = await fetch("/api/reach/ai", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: draft.id, content }) });
+      if (!response.ok) throw new Error("Nu s-au putut salva modificările.");
+      const updated = { ...draft, output: { ...draft.output, content } };
+      setDraft(updated); setHistory((items) => items.map((item) => item.id === updated.id ? updated : item)); setMessage("Modificările au fost salvate.");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Nu s-au putut salva modificările."); }
+    finally { setBusy(false); }
+  }
+
+  return <div className="reach-workspace">
+    <div className="reach-workspace-intro"><div><h2>Un draft nou</h2><p>Spune-ne ce vrei să comunici. Poți ajusta textul după generare.</p></div><span className={`reach-mode reach-mode--${unavailable ? "blocked" : mode}`}>{mode === "blocked" ? "Mod live · blocat" : unavailable ? `${mode === "live" ? "Mod live" : "Mod simulat"} · indisponibil` : mode === "live" ? "Mod live · poate implica costuri" : "Mod simulat"}</span></div>
+    {unavailable && <div className="reach-workspace-block"><p>Generarea nu este disponibilă momentan. Drafturile existente pot fi consultate și editate.</p>{financialBlock && <details><summary>Detalii pentru administrator</summary><p>{financialBlock}</p></details>}</div>}
+    <form className="reach-form reach-workspace-form" onSubmit={generate}>
+      <label>Tip de conținut<select value={task} onChange={(event) => setTask(event.target.value as "campaign" | "content")}><option value="campaign">Campanie</option><option value="content">Conținut</option></select></label>
+      <label>Limba<select value={language} onChange={(event) => setLanguage(event.target.value as "ro" | "en")}><option value="ro">Română</option><option value="en">English</option></select></label>
+      <label>Public <span>opțional</span><input value={audience} onChange={(event) => setAudience(event.target.value)} maxLength={300} placeholder="Cui i se adresează?" /></label>
+      <label>Unghi editorial <span>opțional</span><input value={angle} onChange={(event) => setAngle(event.target.value)} maxLength={300} placeholder="Perspectiva sau mesajul principal" /></label>
+      <label className="reach-workspace-wide">Brief<textarea value={brief} onChange={(event) => setBrief(event.target.value)} minLength={20} maxLength={3000} rows={5} placeholder="Descrie obiectivul, contextul și detaliile pe care vrei să le incluzi." /><small>Minimum 20 de caractere. Publicul, unghiul și brief-ul pot avea împreună cel mult 3.000 de caractere.</small></label>
+      {combinedBrief.length > 3000 && <p className="reach-workspace-error reach-workspace-wide">Scurtează textul: ai depășit limita de 3.000 de caractere.</p>}
+      <div className="reach-workspace-wide reach-workspace-actions"><button type="submit" disabled={busy || loading || unavailable || brief.trim().length < 20 || combinedBrief.length > 3000}>{busy ? "Se lucrează…" : "Generează draft"}</button><span>Drafturile necesită verificare umană.</span></div>
+    </form>
+    <p className="reach-workspace-feedback" role="status" aria-live="polite">{message}</p>
+    {draft && <section className="reach-draft-editor" id="reach-draft-editor" aria-labelledby="reach-editor-title"><div className="reach-workspace-section-heading"><div><h2 id="reach-editor-title">Editează draftul</h2><p>{titleFor(draft)}</p></div><StatusBadge status={draft.status || "draft"} context="content" /></div><label htmlFor="reach-draft-content">Conținut</label><textarea id="reach-draft-content" value={content} onChange={(event) => setContent(event.target.value)} maxLength={6000} rows={12} /><div className="reach-workspace-actions"><button type="button" onClick={() => void save()} disabled={busy}>Salvează modificările</button></div></section>}
+    <section className="reach-draft-history" aria-labelledby="reach-history-title"><div className="reach-workspace-section-heading"><div><h2 id="reach-history-title">Drafturile tale</h2><p>Deschide un draft pentru a continua editarea.</p></div><span>{history.length} {history.length === 1 ? "draft" : "drafturi"}</span></div>
+      {loading ? <p>Se încarcă drafturile…</p> : historyFailed && history.length === 0 ? <div className="reach-draft-empty">Istoricul nu este disponibil momentan.</div> : history.length === 0 ? <div className="reach-draft-empty">Nu ai încă drafturi. Primul va apărea aici după generare.</div> : <div className="reach-draft-list">{history.map((item) => <article className="reach-draft-card" key={item.id}><div className="reach-draft-card-header"><div><p className="reach-draft-meta">{item.task_type === "campaign" ? "Campanie" : item.task_type === "content" ? "Conținut" : "Draft"} · {item.created_at && !Number.isNaN(Date.parse(item.created_at)) ? new Date(item.created_at).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) : "Dată indisponibilă"}</p><h3>{titleFor(item)}</h3></div><StatusBadge status={item.status || "draft"} context="content" /></div><p className="reach-draft-preview">{item.output.content?.trim() || "Acest draft nu conține încă text."}</p><button type="button" className="reach-secondary" onClick={() => openDraft(item)} disabled={busy}>Deschide draftul</button></article>)}</div>}
+    </section>
+  </div>;
 }
