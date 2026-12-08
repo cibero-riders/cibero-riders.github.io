@@ -16,6 +16,8 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Finalizate recent
 
+- Prima generare live controlată OpenAI a fost validată în Preview; rezervările noi au fost suspendate. Tokenii din cache și factura furnizorului nu au fost verificați independent.
+
 - Backup Preview consistent, restaurare izolată și migrarea 029 aplicată și verificată exclusiv în Preview; AI live și adaptorul financiar rămân dezactivate.
 
 | Task | Branch | Rezultat |

@@ -2,6 +2,12 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-08 — Prima generare live controlată
+
+- Utilizatorul a confirmat salvarea unui draft OpenAI; verificările read-only din Preview au confirmat draftul, rezervarea reconciliată, trasabilitatea cererii și contextul aprobat.
+- Tokenii din cache nu au fost înregistrați, iar factura furnizorului nu a fost verificată independent.
+- Rezervările financiare noi au fost suspendate după test. Starea aplicației și a cheilor trebuie reconfirmată înaintea oricărei activări ulterioare.
+
 ## 2026-12-08 - Reach UX simplification, phase 1
 
 - Grouped the existing Reach routes into five navigation sections while preserving URLs.
