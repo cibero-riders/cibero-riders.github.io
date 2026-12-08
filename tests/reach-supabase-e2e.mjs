@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 
@@ -33,7 +34,26 @@ assert.ok((await history.json()).generations.some((draft) => draft.id === genera
 if (process.env.TEST_MODE === "financial") {
   const reservations = await service.from("reach_ai_budget_reservations").select("status,actual_micros").eq("generation_id", generation.id);
   assert.ifError(reservations.error); assert.deepEqual(reservations.data, [{ status: "reconciled", actual_micros: 0 }]);
-  const limit = await service.from("reach_ai_settings").update({ total_budget_micros: 0 }).eq("id", true); assert.ifError(limit.error);
+  // Only the disposable CI database is addressed by this test fixture.
+  assert.equal(url, "http://127.0.0.1:54321");
+  const sql = (statement) => execFileSync("psql", ["-h", "127.0.0.1", "-p", "54322", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-c", statement], { env: { ...process.env, PGPASSWORD: "postgres" }, stdio: "ignore" });
+  sql(`do $$ declare rid uuid; begin
+    perform set_config('request.jwt.claim.role','service_role',true);
+    insert into public.reach_ai_generations(id,task_type,status,input_summary) values ('00000000-0000-0000-0000-000000000199','content','draft','CI interrupted generation');
+    rid := public.reserve_reach_ai_budget('00000000-0000-0000-0000-000000000199',1,1);
+    perform public.reconcile_reach_ai_budget(rid,null,null,false);
+  end $$;`);
+  const blockedHistory = await request("GET", administrator.cookie);
+  assert.match((await blockedHistory.json()).financialBlock, /cost necunoscut/i);
+  const blocked = await request("POST", administrator.cookie, brief);
+  assert.equal(blocked.status, 503);
+  assert.match((await blocked.json()).error, /cost necunoscut/i);
+  const pending = await service.from("reach_ai_budget_reservations").select("id").eq("generation_id", "00000000-0000-0000-0000-000000000199").single();
+  assert.ifError(pending.error);
+  const recovered = await service.rpc("recover_reach_ai_budget", { p_reservation_id: pending.data.id, p_verified_micros: 0, p_verified_tokens: 0, p_evidence_ref: "resp_ci_fixture_123" });
+  assert.ifError(recovered.error);
+  const limit = await service.from("reach_ai_settings").update({ total_budget_micros: 0 }).eq("id", true); assert.ok(limit.error, "service role must not change financial limits");
+  sql("update public.reach_ai_settings set total_budget_micros=0");
   assert.equal((await request("POST", administrator.cookie, brief)).status, 503);
 }
 console.log(`Reach Supabase HTTP integration passed (${process.env.TEST_MODE}).`);

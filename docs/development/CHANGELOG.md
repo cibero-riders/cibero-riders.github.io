@@ -2,6 +2,31 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-08 - Financial circuit breaker in Preview
+
+- Created a private consistent Preview backup and separate roles and ACL exports; the isolated restore and aggregate comparisons succeeded.
+- Applied migration 031 and its history atomically only in Preview after local validation and a rolled-back Preview dry run. RLS, backend function access, limits and ledger were verified.
+- Live OpenAI remained disabled; no paid calls, Production, DNS or main changes were made.
+
+## 2026-12-07 — circuit breaker financiar local
+
+- Pregătită migrarea 031, fără aplicare remote: o singură rezervare financiară în curs, blocare persistentă pentru cost necunoscut și aceeași blocare tranzacțională la rezervare, reconciliere și recuperare.
+- Recuperarea este exclusiv service_role, cere o referință de dovadă și nu reduce contabilizarea sub estimare sau depășirea observată. Autenticitatea dovezii necesită verificare externă de către backend/operator.
+- Panoul afișează motivul blocării; modul live refuză cererea dacă migrarea lipsește. Adăugate teste izolate pentru concurență, timeout, depășire, întrerupere și recuperare.
+- Live rămâne dezactivat; nicio migrare remote, integrare în alt branch sau cerere OpenAI plătită nu a fost efectuată.
+
+## 2026-12-07 — audit final al porții live
+
+- Documentația OpenAI confirmă numărarea gratuită a tokenilor; endpointul actual este global, iar opțiunea regională este blocată până la verificarea rutei regionale pentru proiect.
+- Panoul distinge modurile simulat, live și blocat; costurile potențiale sunt indicate explicit pentru live.
+- Auditul SQL izolat a arătat că o nouă rezervare rămâne permisă după unknown_cost. Integrarea în branch-ul Reach rămâne blocată până la corectarea protecției financiare partajate. Nicio migrare remote sau apel plătit nu a fost efectuată.
+
+## 2026-12-07 — integrare OpenAI pregătită, dezactivată
+
+- Conectat modul live la orchestrator și registrul financiar, cu Structured Outputs și context aprobat; modul simulat rămâne separat.
+- Numărare input înainte de rezervare, plafon de output, tarife verificate pentru modelul fixat și reconciliere pe baza utilizării raportate. Rezervările cu cost necunoscut nu sunt eliberate.
+- Teste cu transport OpenAI simulat; fără apeluri plătite, modificări de configurare Preview sau migrări remote. Activarea live rămâne o decizie separată.
+
 ## 2026-12-06 — permisiuni adaptor financiar Preview
 
 - Migrarea 030 acordă exclusiv service_role SELECT, INSERT și UPDATE pe reach_ai_generations; aplicată autorizat în Preview după validare izolată și dry-run anulat.

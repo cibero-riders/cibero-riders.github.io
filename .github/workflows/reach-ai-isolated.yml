@@ -45,6 +45,9 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/029_reach_ai_budget_controls.sql
       - run: psql -v ON_ERROR_STOP=1 -f tests/reach-ai-database.sql
       - run: bash tests/reach-ai-concurrency.sh
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/031_reach_financial_circuit_breaker.sql
+      - run: psql -v ON_ERROR_STOP=1 -f tests/reach-ai-circuit-breaker.sql
+      - run: bash tests/reach-ai-circuit-concurrency.sh
   supabase-e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -59,7 +62,7 @@ jobs:
           cache: npm
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.5.0
       - run: npm ci
       - name: Start isolated local Supabase
         run: |
@@ -76,6 +79,7 @@ jobs:
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/028_reach_intelligence_controls.sql
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/029_reach_ai_budget_controls.sql
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f tests/reach-service-role-grants.sql
+          psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/031_reach_financial_circuit_breaker.sql
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "update public.reach_ai_settings set enabled=true"
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "notify pgrst, 'reload schema'"
       - name: Exercise endpoint with local Auth and PostgREST
