@@ -2,6 +2,12 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-08 - First controlled OpenAI live generation
+
+- The user reported one successful paid generation and draft save. Read-only Preview validation confirmed a persisted OpenAI draft, reconciled reservation, provider request and response trace identifiers, and an approved knowledge snapshot matching the current approved inventory.
+- The application recorded 401 input tokens, 364 output tokens and 1,939 micro-USD against a 5,281 micro-USD reservation. Cached token count was not persisted; the provider invoice was not independently verified.
+- Suspended new Preview financial reservations under the shared lock. Status was ready before suspension and disabled afterwards. No additional generation, migration or change to Production, DNS or main was performed.
+
 ## 2026-12-08 - Request traceability Preview deployment
 
 - Suspended Preview financial reservations, created a private consistent backup with roles and ACL exports, restored it locally and compared aggregate counts.
