@@ -2,6 +2,10 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-09 — Reach mod ghidat
+
+- Comutatorul „Mod ghidat” afișează opțional textele de orientare, cu preferința păstrată local în browser. Avertizările, erorile și informațiile necesare utilizării rămân vizibile.
+
 ## 2026-12-08 — Prima generare live controlată
 
 - Utilizatorul a confirmat salvarea unui draft OpenAI; verificările read-only din Preview au confirmat draftul, rezervarea reconciliată, trasabilitatea cererii și contextul aprobat.

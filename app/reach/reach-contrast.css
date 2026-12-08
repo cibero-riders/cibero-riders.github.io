@@ -253,3 +253,10 @@ html[data-theme="midday"] .reach-discovery summary { background: #4d2476; border
   html[data-theme="light"] .reach-sidebar { border-right: 0; border-bottom: 1px solid #e6deed; }
   html[data-theme="midday"] .reach-sidebar { border-right: 0; border-bottom: 1px solid #694578; }
 }
+
+.reach-shell[data-guided="off"] .reach-guidance { display: none; }
+.reach-guided-toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border: 1px solid #a48ab3; border-radius: 9px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.reach-guided-toggle span { font-size: 12px; font-weight: 700; }
+.reach-guided-toggle:focus-visible { outline: 3px solid #d6a64a; outline-offset: 2px; }
+html[data-theme="light"] .reach-guided-toggle { color: #211633; }
+html[data-theme="night"] .reach-guided-toggle, html[data-theme="midday"] .reach-guided-toggle { color: #fff; }

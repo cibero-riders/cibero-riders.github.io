@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { reachNavigation } from "@/lib/reach/navigation";
 import { ReachThemeSwitch } from "@/components/reach/reach-theme-switch";
 
 export function ReachShell({ children, displayName }: { children: ReactNode; displayName: string }) {
   const pathname = usePathname().replace(/\/+$/, "") || "/";
-  return <div className="reach-shell">
+  const [guided, setGuided] = useState(false);
+  useEffect(() => { try { setGuided(localStorage.getItem("cibero-reach-guided") === "true"); } catch { /* Preference remains off when storage is unavailable. */ } }, []);
+  function toggleGuided() { const next = !guided; setGuided(next); try { localStorage.setItem("cibero-reach-guided", String(next)); } catch { /* Continue for this session. */ } }
+  return <div className="reach-shell" data-guided={guided ? "on" : "off"}>
     <aside className="reach-sidebar" aria-label="Navigație CibeRO Reach">
       <Link href="/reach" className="reach-brand"><span>CibeRO</span><b>Reach</b></Link>
       <nav aria-label="Secțiuni Reach">{reachNavigation.map((group) => {
@@ -20,6 +23,7 @@ export function ReachShell({ children, displayName }: { children: ReactNode; dis
           </>}
         </div>;
       })}</nav>
+      <button type="button" className="reach-guided-toggle" role="switch" aria-checked={guided} onClick={toggleGuided}>Mod ghidat <span aria-hidden="true">{guided ? "Pornit" : "Oprit"}</span></button>
       <div className="reach-sidebar-footer"><ReachThemeSwitch /><span>Administrator</span><strong>{displayName}</strong></div>
     </aside>
     <main className="reach-main">{children}</main>
