@@ -48,6 +48,10 @@ export async function POST(request: Request) {
         if (process.env.OPENAI_REGIONAL_PROCESSING !== "true" && process.env.OPENAI_REGIONAL_PROCESSING !== "false") throw new ReachAiError("Configurația costului regional lipsește.", "disabled");
         const liveDeps = liveFinancialDependencies({
           ...draftBackend,
+          trace: async (id, requestId, responseId) => {
+            const { error } = await backend.rpc("record_reach_ai_request_trace", { p_reservation_id: id, p_request_id: requestId, p_response_id: responseId });
+            if (error) throw new ReachAiError("Trasabilitatea cererii nu este disponibilă.", "provider");
+          },
           save: async (id, input, response) => {
             const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...response.result, language: input.language, provider: "openai", approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 1, input_tokens: response.inputTokens, output_tokens: response.outputTokens, cost_micros: response.costMicros } }).eq("id", id).select("id,output,status").single();
             if (error || !data) throw new ReachAiError("Draftul nu a putut fi salvat.", "provider");

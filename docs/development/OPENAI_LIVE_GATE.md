@@ -2,6 +2,14 @@
 
 OpenAI live rămâne dezactivat. Această pagină descrie o configurație propusă pentru o eventuală primă generare controlată, nu autorizează activarea ei.
 
+## Request traceability and operator recovery
+
+Migration 032 is local only and must be reviewed, separately approved, applied and verified in Preview before enabling the updated live path. The billable request uses the durable reservation UUID as `X-Client-Request-Id`; a private backend-only trace stores valid provider request and response IDs if received. Trace initialization is required before dispatch; failure after dispatch leaves the reservation blocked. No prompts, keys or generated content are stored in the trace.
+
+For `reserved` or `unknown_cost`, stop additional attempts and keep the breaker blocked. An authorized operator can inspect the reservation and trace through a restricted administrative database session. Correlate the reservation UUID, timestamps, model, provider request ID or response ID with authoritative OpenAI records or support, including the client request ID for a timeout. Independently verify the attributable usage and cost before using the existing service-only recovery RPC with a permitted evidence reference. Record the evidence privately, without putting identifiers or account information in public reports. The RPC retains at least the original hold or previously observed overrun and cannot authenticate the evidence itself.
+
+An identifier alone does not prove receipt, usage, zero cost or a successful response. The application uses `store:false`; a timed-out request may have no provider response ID and a response may not be retrievable. OpenAI support may be needed and a reliable attributable amount may not be available. In that case do not fabricate evidence or recover the reservation: keep it blocked and escalate. See [OpenAI request IDs](https://developers.openai.com/api/reference/overview#debugging-requests).
+
 ## Configurație propusă, numai după închiderea blocajelor
 
 | Variabilă | Valoare sau condiție |

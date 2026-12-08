@@ -6,6 +6,7 @@ Păstrează maximum un task activ de implementare pe branch.
 
 | Branch | Task | Owner | Stare | Blocaj |
 | --- | --- | --- | --- | --- |
+| `codex/reach-request-traceability` | Request traceability | Utilizator + Codex | In review | Migration 032 requires separate Preview approval; unknown-cost evidence requires independent verification |
 | `codex/reach-live-provider` | Integrare OpenAI live cu furnizor simulat în teste | Utilizator + Codex | În lucru | Migration 031 applied in Preview; evidence verification and live activation require separate decisions |
 | `feature/cibero-reach` | Functional Core & AI Intelligence | Utilizator + Codex | În lucru | AI live și activarea adaptorului financiar necesită aprobare separată |
 

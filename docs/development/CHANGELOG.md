@@ -2,6 +2,11 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-08 - OpenAI request traceability preparation
+
+- Added a local-only versioned migration and backend-only trace for reservation-linked provider identifiers; no prompts or secrets are recorded. The reservation ID is sent as the client request ID only after trace initialization succeeds.
+- Added isolated tests for timeout, failed trace storage, authorization and immutable IDs. Unknown outcomes remain blocked and evidence still requires independent operator verification. No remote migration or paid call was performed.
+
 ## 2026-12-08 - Financial circuit breaker in Preview
 
 - Created a private consistent Preview backup and separate roles and ACL exports; the isolated restore and aggregate comparisons succeeded.

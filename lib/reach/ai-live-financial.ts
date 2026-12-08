@@ -7,6 +7,7 @@ type Backend<Saved> = {
   createDraft(input: Input): Promise<string>;
   reserve(id: string, micros: number, tokens: number): Promise<string>;
   reconcile(id: string, cost: Cost): Promise<void>;
+  trace(id: string, requestId: string | null, responseId: string | null): Promise<void>;
   save(id: string, input: Input, result: Result): Promise<Saved>;
 };
 
@@ -42,12 +43,15 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
   let request: Record<string, unknown> | undefined;
   let maxInput = 0;
   let maxCost = 0;
-  const post = async (path: string, body: unknown) => {
+  const post = async (path: string, body: unknown, reservationId?: string) => {
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 20_000);
     try {
-      const response = await config.fetch(`https://api.openai.com/v1/responses${path}`, { method: "POST", signal: controller.signal, headers: { Authorization: `Bearer ${config.key}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const response = await config.fetch(`https://api.openai.com/v1/responses${path}`, { method: "POST", signal: controller.signal, headers: { Authorization: `Bearer ${config.key}`, "Content-Type": "application/json", ...(reservationId ? { "X-Client-Request-Id": reservationId } : {}) }, body: JSON.stringify(body) });
+      if (reservationId) await backend.trace(reservationId, response.headers.get("x-request-id"), null);
       if (!response.ok) throw new Error("Cererea către furnizor a eșuat.");
-      return await response.json() as Record<string, unknown>;
+      const payload = await response.json() as Record<string, unknown>;
+      if (reservationId && typeof payload.id === "string") await backend.trace(reservationId, null, payload.id);
+      return payload;
     } finally { clearTimeout(timer); }
   };
   return {
@@ -68,9 +72,12 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
       const draftId = await backend.createDraft(input);
       return { draftId, reservationId: await backend.reserve(draftId, estimate.micros, estimate.tokens) };
     },
-    generate: async () => {
+    generate: async (_input: Input, reservation: { reservationId: string }) => {
       if (!request || !maxCost) throw new Error("Rezervarea nu a fost pregătită.");
-      const payload = await post("", { ...request, max_output_tokens: config.maxOutputTokens, service_tier: "default", store: false });
+      // The durable reservation ID is the client request ID, even on timeout.
+      // Require the trace migration before dispatching a billable request.
+      await backend.trace(reservation.reservationId, null, null);
+      const payload = await post("", { ...request, max_output_tokens: config.maxOutputTokens, service_tier: "default", store: false }, reservation.reservationId);
       if (payload.status !== "completed" || payload.model !== config.model || payload.service_tier !== "default" || !Array.isArray(payload.output)) throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
       const messages: unknown[] = payload.output.flatMap((item: { type?: string; content?: unknown[] }) => item.type === "message" && Array.isArray(item.content) ? item.content : []);
       if (messages.some((item) => !!item && typeof item === "object" && (item as { type?: string }).type === "refusal")) throw new Error("Cererea a fost refuzată.");

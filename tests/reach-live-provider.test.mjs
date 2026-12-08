@@ -6,20 +6,21 @@ import { liveFinancialDependencies } from "../lib/reach/ai-live-financial.ts";
 const model = "gpt-5.4-mini-2026-03-17";
 const input = { task: "content", language: "ro", brief: "Un mesaj informativ suficient de lung", brandKnowledge: [{ key: "core", value: { brand: "CibeRO" } }] };
 const output = { summary: "Rezumat", audience: ["curieri"], recommendations: [], warnings: [], content: "Mesaj" };
-const reply = (overrides = {}) => ({ status: "completed", model, service_tier: "default", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(output) }] }], usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150, input_tokens_details: { cached_tokens: 0 } }, ...overrides });
+const reply = (overrides = {}) => ({ id: "resp_test12345678", status: "completed", model, service_tier: "default", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(output) }] }], usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150, input_tokens_details: { cached_tokens: 0 } }, ...overrides });
 function fixture(response = reply(), options = {}) {
   const calls = [];
   const backend = {
     createDraft: async () => { calls.push(["draft"]); return "draft"; },
     reserve: async (...args) => { calls.push(["reserve", ...args]); if (options.reserveFails) throw Error("budget"); return "reservation"; },
+    trace: async (...args) => { calls.push(["trace", ...args]); if (options.traceFails || (options.traceHeaderFails && args[1])) throw Error("trace unavailable"); },
     reconcile: async (...args) => { calls.push(["reconcile", ...args]); if (options.reconcileFails) throw Error("reconciliation unavailable"); },
     save: async (_id, _input, result) => { calls.push(["save", result]); return "saved"; },
   };
   const mockFetch = async (url, init) => {
-    const body = JSON.parse(init.body); calls.push(["fetch", url, body]);
+    const body = JSON.parse(init.body); calls.push(["fetch", url, body, init.headers]);
     if (url.endsWith("/input_tokens")) return Response.json({ object: "response.input_tokens", input_tokens: 100 });
     if (options.timeout) throw new DOMException("timeout", "AbortError");
-    return Response.json(response);
+    return Response.json(response, { headers: { "x-request-id": "req_test12345678" } });
   };
   const deps = liveFinancialDependencies(backend, { key: "test-only", model, maxOutputTokens: 200, regionalProcessing: false, fetch: mockFetch });
   return { calls, deps: { authorize: async () => {}, validate: async () => input, ...deps } };
@@ -27,11 +28,15 @@ function fixture(response = reply(), options = {}) {
 test("live flow counts exact request, reserves maximum, reconciles actual usage and saves", async () => {
   const { calls, deps } = fixture();
   assert.equal(await orchestrateAi({}, deps), "saved");
-  assert.deepEqual(calls.map(x => x[0]), ["fetch", "draft", "reserve", "fetch", "reconcile", "save"]);
+  assert.deepEqual(calls.map(x => x[0]), ["fetch", "draft", "reserve", "trace", "fetch", "trace", "trace", "reconcile", "save"]);
   assert.deepEqual(calls[2], ["reserve", "draft", 1073, 300]);
-  assert.deepEqual(calls[4], ["reconcile", "reservation", { known: true, micros: 300, tokens: 150 }]);
-  const count = calls[0][2], generation = calls[3][2];
+  assert.deepEqual(calls[7], ["reconcile", "reservation", { known: true, micros: 300, tokens: 150 }]);
+  const count = calls[0][2], generation = calls[4][2];
   assert.deepEqual(count.input, generation.input); assert.deepEqual(count.text, generation.text);
+  assert.equal(calls[4][3]["X-Client-Request-Id"], "reservation");
+  assert.deepEqual(calls[3], ["trace", "reservation", null, null]);
+  assert.deepEqual(calls[5], ["trace", "reservation", "req_test12345678", null]);
+  assert.deepEqual(calls[6], ["trace", "reservation", null, "resp_test12345678"]);
   assert.equal(generation.text.format.strict, true); assert.equal(generation.max_output_tokens, 200);
   assert.deepEqual(JSON.parse(generation.input[1].content[0].text), input);
 });
@@ -69,11 +74,31 @@ test("regional mode is blocked before any provider call on the global endpoint",
 test("cached tokens are reconciled at the published cached rate", async () => {
   const { calls, deps } = fixture(reply({ usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150, input_tokens_details: { cached_tokens: 80 } } }));
   await orchestrateAi({}, deps);
-  assert.deepEqual(calls[4], ["reconcile", "reservation", { known: true, micros: 246, tokens: 150 }]);
+  assert.deepEqual(calls[7], ["reconcile", "reservation", { known: true, micros: 246, tokens: 150 }]);
 });
 test("verified overrun is reported to the persistent breaker and is not saved", async () => {
   const { calls, deps } = fixture(reply({ usage: { input_tokens: 100, output_tokens: 250, total_tokens: 350, input_tokens_details: { cached_tokens: 0 } } }));
   await assert.rejects(orchestrateAi({}, deps), /depășit/);
   assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: true, micros: 1200, tokens: 350 }]);
   assert.equal(calls.some(x => x[0] === "save"), false);
+});
+
+test("trace storage failure prevents the billable request and preserves the reservation", async () => {
+  const { calls, deps } = fixture(reply(), { traceFails: true });
+  await assert.rejects(orchestrateAi({}, deps), /trace unavailable/);
+  assert.equal(calls.filter(x => x[0] === "fetch").length, 1);
+  assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: false, micros: null, tokens: null }]);
+});
+test("timeout sends the durable client ID and leaves its reservation blocked", async () => {
+  const { calls, deps } = fixture(reply(), { timeout: true });
+  await assert.rejects(orchestrateAi({}, deps));
+  assert.deepEqual(calls[3], ["trace", "reservation", null, null]);
+  assert.equal(calls[4][3]["X-Client-Request-Id"], "reservation");
+  assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: false, micros: null, tokens: null }]);
+});
+test("trace failure after dispatch preserves unknown cost", async () => {
+  const { calls, deps } = fixture(reply(), { traceHeaderFails: true });
+  await assert.rejects(orchestrateAi({}, deps), /trace unavailable/);
+  assert.equal(calls.filter(x => x[0] === "fetch").length, 2);
+  assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: false, micros: null, tokens: null }]);
 });
