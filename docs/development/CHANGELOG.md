@@ -2,6 +2,12 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-08 - Financial circuit breaker in Preview
+
+- Created a private consistent Preview backup and separate roles and ACL exports; the isolated restore and aggregate comparisons succeeded.
+- Applied migration 031 and its history atomically only in Preview after local validation and a rolled-back Preview dry run. RLS, backend function access, limits and ledger were verified.
+- Live OpenAI remained disabled; no paid calls, Production, DNS or main changes were made.
+
 ## 2026-12-07 — circuit breaker financiar local
 
 - Pregătită migrarea 031, fără aplicare remote: o singură rezervare financiară în curs, blocare persistentă pentru cost necunoscut și aceeași blocare tranzacțională la rezervare, reconciliere și recuperare.

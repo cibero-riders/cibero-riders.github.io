@@ -10,8 +10,10 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- 2026-12-08: Migration 031 was applied atomically only to cibero-preview after a private backup, verified isolated restore and rolled-back Preview dry run. RLS and backend-only execution were verified; budget limits and the reconciled simulated reservation remain unchanged. The previously confirmed Preview application flags were not independently checked during this session. No OpenAI calls were made.
+
 - TEST FINANCIAR 002 a fost validat în Preview cu furnizor simulat: rezervare reconciliată, estimare 1 microdolar și cost efectiv zero.
-- Circuit breaker-ul financiar este pregătit în migrarea locală 031, neaplicată remote. În testele izolate, rezervările în curs și cele cu cost necunoscut blochează cererile următoare; recuperarea backend păstrează contabilizarea conservatoare și o referință de dovadă. Autenticitatea dovezii trebuie verificată independent de operatorul backend; vezi OPENAI_LIVE_GATE.md. În modul live, numărul de tokeni este calculat pentru aceeași cerere structurată înainte de rezervare; modelul acceptat și prețurile verificate sunt limitate explicit, iar costurile necunoscute rămân rezervate. Testele folosesc răspunsuri simulate, fără apeluri plătite.
+- Circuit breaker-ul financiar din migrarea 031 este aplicat in Preview. În testele izolate, rezervările în curs și cele cu cost necunoscut blochează cererile următoare; recuperarea backend păstrează contabilizarea conservatoare și o referință de dovadă. Autenticitatea dovezii trebuie verificată independent de operatorul backend; vezi OPENAI_LIVE_GATE.md. În modul live, numărul de tokeni este calculat pentru aceeași cerere structurată înainte de rezervare; modelul acceptat și prețurile verificate sunt limitate explicit, iar costurile necunoscute rămân rezervate. Testele folosesc răspunsuri simulate, fără apeluri plătite.
 - REACH_AI_LIVE_ENABLED rămâne false; REACH_AI_FINANCIAL_BACKEND rămâne enabled conform configurației Preview confirmate. Activarea live și orice migrare remote necesită aprobare separată.
 
 

@@ -6,7 +6,7 @@ Păstrează maximum un task activ de implementare pe branch.
 
 | Branch | Task | Owner | Stare | Blocaj |
 | --- | --- | --- | --- | --- |
-| `codex/reach-live-provider` | Integrare OpenAI live cu furnizor simulat în teste | Utilizator + Codex | În lucru | Migrarea 031 este locală; verificarea dovezilor, aplicarea remote și activarea live necesită decizii separate |
+| `codex/reach-live-provider` | Integrare OpenAI live cu furnizor simulat în teste | Utilizator + Codex | În lucru | Migration 031 applied in Preview; evidence verification and live activation require separate decisions |
 | `feature/cibero-reach` | Functional Core & AI Intelligence | Utilizator + Codex | În lucru | AI live și activarea adaptorului financiar necesită aprobare separată |
 
 ## Finalizate recent
