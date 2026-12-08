@@ -23,8 +23,8 @@ export function ReachShell({ children, displayName }: { children: ReactNode; dis
           </>}
         </div>;
       })}</nav>
-      <button type="button" className="reach-guided-toggle" role="switch" aria-checked={guided} onClick={toggleGuided}>Mod ghidat <span aria-hidden="true">{guided ? "Pornit" : "Oprit"}</span></button>
-      <div className="reach-sidebar-footer"><ReachThemeSwitch /><span>Administrator</span><strong>{displayName}</strong></div>
+      <div className="reach-sidebar-preferences"><button type="button" className="reach-guided-toggle" role="switch" aria-checked={guided} onClick={toggleGuided}>Mod ghidat <span aria-hidden="true">{guided ? "Pornit" : "Oprit"}</span></button><ReachThemeSwitch /></div>
+      <div className="reach-sidebar-footer"><span>Administrator</span><strong>{displayName}</strong></div>
     </aside>
     <main className="reach-main">{children}</main>
   </div>;

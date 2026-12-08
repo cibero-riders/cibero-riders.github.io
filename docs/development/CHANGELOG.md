@@ -5,6 +5,7 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 ## 2026-12-09 — Reach mod ghidat
 
 - Comutatorul „Mod ghidat” afișează opțional textele de orientare, cu preferința păstrată local în browser. Avertizările, erorile și informațiile necesare utilizării rămân vizibile.
+- Selectorul de afișaj se află imediat sub „Mod ghidat”, indiferent de lungimea paginii.
 
 ## 2026-12-08 — Prima generare live controlată
 
