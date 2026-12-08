@@ -2,6 +2,17 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-08 - Request traceability Preview deployment
+
+- Suspended Preview financial reservations, created a private consistent backup with roles and ACL exports, restored it locally and compared aggregate counts.
+- Applied only migration 032 and its history entry atomically in Preview after rolled-back local and Preview dry runs. RLS, RPC privileges and unchanged financial ledger were verified.
+- Deferred the pre-existing migration 025 version/name/content mismatch as a separate task; its history and schema were not changed. No paid calls, Production, DNS or main changes.
+
+## 2026-12-08 - OpenAI request traceability preparation
+
+- Added a local-only versioned migration and backend-only trace for reservation-linked provider identifiers; no prompts or secrets are recorded. The reservation ID is sent as the client request ID only after trace initialization succeeds.
+- Added isolated tests for timeout, failed trace storage, authorization and immutable IDs. Unknown outcomes remain blocked and evidence still requires independent operator verification. No remote migration or paid call was performed.
+
 ## 2026-12-08 - Financial circuit breaker in Preview
 
 - Created a private consistent Preview backup and separate roles and ACL exports; the isolated restore and aggregate comparisons succeeded.
