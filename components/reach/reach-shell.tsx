@@ -6,6 +6,13 @@ import { useEffect, useState, type ReactNode } from "react";
 import { reachNavigation } from "@/lib/reach/navigation";
 import { ReachThemeSwitch } from "@/components/reach/reach-theme-switch";
 
+function PreferenceTooltip({ children, text, id }: { children: ReactNode; text: string; id: string }) {
+  const [visible, setVisible] = useState(false);
+  return <div className="reach-preference-tooltip" onMouseEnter={() => { if (window.matchMedia("(hover: hover)").matches) setVisible(true); }} onMouseLeave={() => setVisible(false)} onFocusCapture={(event) => { if (event.target.matches(":focus-visible")) setVisible(true); }} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setVisible(false); }} onKeyDown={(event) => { if (event.key === "Escape") setVisible(false); }}>
+    {children}<span id={id} role="tooltip" className="reach-tooltip" hidden={!visible}>{text}</span>
+  </div>;
+}
+
 export function ReachShell({ children, displayName }: { children: ReactNode; displayName: string }) {
   const pathname = usePathname().replace(/\/+$/, "") || "/";
   const [guided, setGuided] = useState(false);
@@ -23,8 +30,13 @@ export function ReachShell({ children, displayName }: { children: ReactNode; dis
           </>}
         </div>;
       })}</nav>
-      <div className="reach-sidebar-preferences"><button type="button" className="reach-guided-toggle" role="switch" aria-checked={guided} onClick={toggleGuided}>Mod ghidat <span aria-hidden="true">{guided ? "Pornit" : "Oprit"}</span></button><ReachThemeSwitch /></div>
-      <div className="reach-sidebar-footer"><span>Administrator</span><strong>{displayName}</strong></div>
+      <div className="reach-sidebar-bottom">
+        <div className="reach-sidebar-preferences">
+          <PreferenceTooltip id="reach-theme-tip" text="Selectează stilul de interfață dorit"><ReachThemeSwitch /></PreferenceTooltip>
+          <PreferenceTooltip id="reach-guided-tip" text="Afișează/Ascunde informațiile adiționale"><button type="button" className="reach-guided-toggle" role="switch" aria-label="Mod ghidat" aria-describedby="reach-guided-tip" aria-checked={guided} onClick={toggleGuided}><span aria-hidden="true">ⓘ</span></button></PreferenceTooltip>
+        </div>
+        <div className="reach-sidebar-footer"><span>Administrator</span><strong>{displayName}</strong></div>
+      </div>
     </aside>
     <main className="reach-main">{children}</main>
   </div>;

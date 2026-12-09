@@ -26,6 +26,18 @@
 .reach-workspace-form textarea, .reach-draft-editor textarea { resize: vertical; }
 .reach-workspace-form small { font-size: 12px; font-weight: 400; line-height: 1.4; }
 .reach-workspace-wide { grid-column: 1 / -1; }
+.reach-memory-form { min-width: 0; }
+.reach-memory-form label { min-width: 0; }
+.reach-memory-form input[type="file"] { max-width: 100%; }
+.reach-memory-import { position: relative; justify-items: start; cursor: pointer; }
+.reach-memory-import span { padding: 9px 12px; border: 1px solid #a48ab3; border-radius: 9px; font-size: 13px !important; font-weight: 700 !important; }
+.reach-memory-import input[type="file"] { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.reach-memory-import:focus-within span { outline: 3px solid #d6a64a; outline-offset: 2px; }
+.reach-form.reach-memory-form .reach-memory-checkbox { display: flex; align-items: center; gap: 10px; }
+.reach-memory-form .reach-memory-checkbox input { width: 18px; height: 18px; flex: 0 0 18px; accent-color: #6b358a; }
+.reach-memory-form textarea { background: #fff; color: #211633; }
+.reach-memory-form textarea::placeholder { color: #675a70; opacity: 1; }
+html[data-theme="night"] .reach-memory-form textarea::placeholder { color: #c5becb; }
 .reach-workspace-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .reach-workspace-actions span { color: var(--reach-muted); font-size: 12px; }
 .reach-workspace button:disabled { opacity: .55; cursor: not-allowed; }
@@ -59,3 +71,22 @@ html[data-theme="night"] .reach-draft-editor textarea { background: #111214; bor
   .reach-workspace-wide { grid-column: auto; }
   .reach-mode { white-space: normal; }
 }
+
+/* Keep the preferences and administrator together at the foot of the sidebar. */
+@media (min-width: 801px) {
+  .reach-sidebar { position: sticky; top: 0; height: 100vh; height: 100dvh; box-sizing: border-box; }
+  .reach-sidebar nav { min-height: 0; overflow-y: auto; }
+}
+.reach-sidebar-bottom { margin-top: auto; border-top: 1px solid #a48ab3; padding-top: 16px; }
+.reach-sidebar-preferences { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.reach-sidebar-footer { display: grid; margin: 12px 0 0; padding: 0; border: 0; }
+.reach-guided-toggle { display: grid; place-items: center; width: 39px; height: 39px; padding: 0; border: 1px solid #b98b3f; border-radius: 50%; background: transparent; color: #a77a27; cursor: pointer; font-size: 22px; line-height: 1; }
+.reach-guided-toggle[aria-checked="true"] { background: #715226; color: #fff2c7; }
+.reach-guided-toggle span { font-size: 22px; }
+.reach-guided-toggle:focus-visible { outline: 3px solid #d6a64a; outline-offset: 2px; }
+.reach-preference-tooltip { position: relative; }
+.reach-tooltip { position: absolute; z-index: 3; left: 0; bottom: calc(100% + 8px); width: max-content; max-width: 220px; padding: 7px 9px; border: 1px solid #b98b3f; border-radius: 7px; background: #261331; color: #fff; font-size: 12px; line-height: 1.35; pointer-events: none; }
+.reach-tooltip[hidden] { display: none; }
+.reach-sidebar-preferences .reach-theme-switch button.active { background: #715b36; color: #fff4d7; }
+html[data-theme="night"] .reach-sidebar-preferences .reach-theme-switch button.active { background: #715b36; color: #fff4d7; }
+@media (max-width: 800px) { .reach-sidebar-footer { display: grid; } }
