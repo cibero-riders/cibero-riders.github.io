@@ -2,6 +2,11 @@
 
 Deciziile sunt concise, publicabile și nu conțin secrete sau detalii comerciale confidențiale.
 
+## Regula permanentă de contrast
+
+- Textul și fundalul sunt alese împreună, prin tokenuri adaptate temei; text închis pe suprafețe deschise și text deschis pe suprafețe întunecate, cu accente mov-auriu lizibile.
+- Pentru text normal și placeholder se urmărește minimum 4,5:1, iar pentru text mare minimum 3:1. Verificarea include text introdus, ajutor, erori, focus și stări dezactivate în Day, Midday și Night, pe desktop și mobil, inclusiv viitoarele module.
+
 ## ADR-001 — GitHub este sursa comună de coordonare
 
 - **Data:** 2026-12-06

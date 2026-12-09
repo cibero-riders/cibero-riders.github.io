@@ -43,11 +43,13 @@ html[data-theme="night"] .reach-memory-form textarea::placeholder { color: #c5be
 .reach-workspace-actions span { color: var(--reach-muted); font-size: 12px; }
 .reach-workspace button:disabled { opacity: .55; cursor: not-allowed; }
 .reach-workspace-error { color: #a32020; font-size: 13px; }
+html[data-theme="midday"] .reach-workspace-error, html[data-theme="night"] .reach-workspace-error { color: #ffaaaa; }
 .reach-workspace-feedback { min-height: 1.5em; margin: 0 0 18px !important; font-size: 14px; }
 .reach-draft-editor, .reach-draft-card, .reach-draft-empty { padding: 22px; background: #fff; color: #211633; border: 1px solid #e6deed; border-radius: 14px; }
 .reach-draft-editor { display: grid; gap: 14px; margin-bottom: 32px; scroll-margin-top: 20px; }
 .reach-draft-editor label { font-size: 13px; font-weight: 700; }
 .reach-draft-editor textarea { background: #fff; color: #211633; }
+.reach-draft-editor textarea::placeholder { color: var(--reach-control-placeholder); opacity: 1; }
 .reach-draft-history { margin-top: 28px; }
 .reach-workspace-section-heading { margin-bottom: 18px; }
 .reach-workspace-section-heading > span { font-size: 12px; white-space: nowrap; }

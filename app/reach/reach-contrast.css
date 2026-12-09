@@ -6,6 +6,7 @@
   --reach-muted: #111111;
   --reach-violet: #4d2476;
   --reach-gold: #c58a22;
+  --reach-control-placeholder: #51465a;
   background: #ffffff;
   color: #111111;
 }
@@ -203,6 +204,15 @@ html[data-theme="night"] .reach-main { color:var(--reach-ink); }
 html[data-theme="night"] .reach-page-header h1,html[data-theme="night"] .reach-page-header > div > p:last-child,html[data-theme="night"] .reach-eyebrow,html[data-theme="night"] .reach-kpis span,html[data-theme="night"] .reach-kpis strong,html[data-theme="night"] .reach-empty,html[data-theme="night"] .reach-form label,html[data-theme="night"] .reach-login label,html[data-theme="night"] .reach-table-wrap th,html[data-theme="night"] .reach-table-wrap td,html[data-theme="night"] .reach-table-wrap small,html[data-theme="night"] .reach-login-card > p:not(.reach-eyebrow) { color:var(--reach-ink)!important; }
 html[data-theme="night"] .reach-kpis article,html[data-theme="night"] .reach-empty,html[data-theme="night"] .reach-table-wrap,html[data-theme="night"] .reach-form,html[data-theme="night"] .reach-notice,html[data-theme="night"] .reach-alert,html[data-theme="night"] .reach-login-card { background:#1d1e20; border-color:#424448; box-shadow:0 12px 32px #0008; color:var(--reach-ink); }
 html[data-theme="night"] .reach-form input,html[data-theme="night"] .reach-form select,html[data-theme="night"] .reach-form textarea,html[data-theme="night"] .reach-login input,html[data-theme="night"] .reach-toolbar input,html[data-theme="night"] .reach-toolbar select,html[data-theme="night"] .reach-community-form input:not([type="checkbox"]),html[data-theme="night"] .reach-community-form select,html[data-theme="night"] .reach-community-form textarea,html[data-theme="night"] .reach-discovery-form input:not([type="checkbox"]),html[data-theme="night"] .reach-discovery-form select { background:#111214!important; color:#f1f0ed!important; border-color:#5c5e63; }
+/* Placeholder foreground must follow the surface, including community controls. */
+html[data-theme="night"] .reach-shell, html[data-theme="night"] .reach-login { --reach-control-placeholder: #c5becb; }
+html[data-theme="night"] .reach-form input::placeholder,
+html[data-theme="night"] .reach-form textarea::placeholder,
+html[data-theme="night"] .reach-login input::placeholder,
+html[data-theme="night"] .reach-toolbar input::placeholder,
+html[data-theme="night"] .reach-community-form input::placeholder,
+html[data-theme="night"] .reach-community-form textarea::placeholder,
+html[data-theme="night"] .reach-discovery-form input::placeholder { color: var(--reach-control-placeholder); opacity: 1; }
 html[data-theme="night"] .reach-secondary { background:#1d1e20!important; color:#f1f0ed!important; border-color:#77717d!important; }
 html[data-theme="night"] .reach-table-wrap th,html[data-theme="night"] .reach-table-wrap td { border-bottom-color:#393b3e; }
 html[data-theme="night"] .reach-discovery summary { background:#242528; border-color:#595b60; color:#f2f0ec; }

@@ -23,6 +23,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Nu modifica schema Production direct fără instrucțiune explicită.
 - Preserve existing public URLs unless the task explicitly requires changing them.
 - Preserve existing visual design unless redesign is explicitly requested.
+- Pentru orice interfață, asociază culorile textului și fundalului prin tokenuri potrivite fiecărei teme; verifică cel puțin 4,5:1 pentru text normal și placeholder și 3:1 pentru text mare, inclusiv Day, Midday și Night în Reach. Verifică textul introdus, placeholder-ele, erorile, focalizarea și stările dezactivate; păstrează paleta CibeRO mov-auriu unde contrastul permite.
 - În Reach, textele explicative opționale folosesc `reach-guidance`; etichetele, stările, erorile și avertizările esențiale de securitate sau confidențialitate rămân vizibile și cu modul ghidat oprit.
 - Nu șterge assets sau cod legacy până nu confirmi că nu mai sunt utilizate.
 - Dacă există un branch sau PR activ pentru aceeași zonă, verifică mai întâi dacă modificările lui au ajuns deja în `main`.
