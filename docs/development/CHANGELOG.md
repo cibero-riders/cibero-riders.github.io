@@ -147,3 +147,5 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - Schimbările publice relevante.
 - Verificările executate și rezultatul.
 - Blocajele și deciziile care cer aprobare.
+
+- 2026-12-09: Pregătit compilatorul determinist Creative Intelligence v1.0; integrarea în MEDIA-001 și persistența rămân de implementat.

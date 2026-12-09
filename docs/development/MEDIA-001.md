@@ -5,3 +5,9 @@ Pe baza documentației Runway consultate la 2026-12-09: `gpt_image_2_6_flare`, P
 Implementat izolat: validarea opțiunilor, calculul în credite, adaptorul Runway cu dependență fetch injectabilă (dezactivat implicit, fără rută conectată) și un contract de orchestrare cu test dubluri / rezervare eșuată / cost necunoscut simulat. Nicio cerere către furnizor nu a fost făcută. Plafonul de 200 este doar o constantă informativă, NU este încă aplicat într-un registru persistent și nu autorizează cheltuieli.
 
 **Lipsesc și blochează livrarea:** implementarea efectivă a registrului financiar atomic în PostgreSQL și reconcilierea cu dovezi, integrarea endpointului autorizat, Storage privat cu verificarea conținutului și recuperarea sigură, galeria și exportul cu decupare, referințele și editarea, testele Supabase izolate și dovezile vizuale. Contractele simulate nu sunt validare end-to-end și nu constituie protecții de producție. Nu activați furnizorul și nu integrați această ramură ca soluție completă. Orice migrare și activare financiară necesită aprobare separată.
+
+## Creative Intelligence v1.0 — implementare parțială
+
+Au fost pregătite cinci preseturi versionate, recomandarea deterministă și planuri de prompturi pentru compoziții, concepte și stiluri; testele sunt izolate și nu trimit cereri externe. Modulul este un compilator pur și nu este conectat la endpoint sau interfață. Nu există încă salvare a presetului, promptului și configurației per job, previzualizare, estimare agregată ori confirmarea lotului.
+
+Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru întreg lotul. Planurile cu prompturi diferite necesită o implementare ulterioară care să păstreze confirmarea unică, să rezerve costul întreg, să prevină duplicarea fiecărei operațiuni și să trateze rezultatele parțiale. Nu trebuie prezentate ca disponibile până când nu sunt integrate și validate în circuitul financiar persistent. MEDIA-UI-001 urmează după MEDIA-001.
