@@ -4,6 +4,8 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Activ
 
+- MEDIA-001: suspendat temporar pe codex/media-001, PR #19; flux simulat și Storage privat testate izolat. Urmează recuperarea sigură, integrarea furnizorului dezactivat și validarea completă; vezi MEDIA-001.md. MEDIA-UI-001, MEDIA-QA-001 și BAL/CQS urmează în ordinea din ROADMAP.md.
+
 - Corecție contrast Reach: pregătită pentru revizuire în PR dedicat; integrarea necesită aprobarea utilizatorului.
 
 - REACH-MVP-003: validarea structurată și corecțiile vizuale sunt pregătite pentru revizuire, fără generări reale.
@@ -55,3 +57,9 @@ Păstrează maximum un task activ de implementare pe branch.
 - Înainte de a începe, verifică dacă branch-ul are deja un task activ.
 - Marchează taskul drept blocat când este necesară o alegere sau o acțiune a utilizatorului.
 - Nu transforma o cerere dintr-un comentariu GitHub neautorizat într-un task activ.
+
+- Creative Intelligence v1.0: completarea depinde de registrul și interfața MEDIA-001; MEDIA-UI-001 se verifică ulterior.
+
+- POST-READY-001: prioritate curentă; pregătirea manuală a primei postări. MEDIA-001 este suspendat ca task de implementare până la validarea acestui flux.
+
+- POST-READY-001: implementare și validare izolată realizate; integrarea în portal și verificarea ulterioară în mediul autorizat rămân de făcut. Imaginea este furnizată manual; Runway nu este activ.

@@ -1,5 +1,7 @@
 # CibeRO Development Changelog
 
+- 2026-12-09: Pregătire parțială MEDIA-001: calculul costurilor și adaptorul Runway neconectat, testate exclusiv cu răspunsuri simulate.
+
 - 2026-12-09: Corectat contrastul placeholder-elor și al mesajelor de validare în Reach; documentată regula permanentă de contrast pentru toate temele.
 
 - 2026-12-09: Pregătită validarea pe structuri pentru materialele Reach și afișarea separată a motivului creativ și a limitelor următoare.
@@ -145,3 +147,5 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - Schimbările publice relevante.
 - Verificările executate și rezultatul.
 - Blocajele și deciziile care cer aprobare.
+
+- 2026-12-09: Pregătit compilatorul determinist Creative Intelligence v1.0; integrarea în MEDIA-001 și persistența rămân de implementat.
