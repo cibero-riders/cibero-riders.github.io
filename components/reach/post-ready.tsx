@@ -5,7 +5,7 @@ type Post={id:string;brief:string;caption:string;hasImage:boolean;updatedAt:stri
 const initialBrief="Sub-flote, independență și evoluție — Pe traseu. La birou. Sau ambele.";
 export function PostReady({aiCaption,aiCaptions=[]}:{aiCaption:string;aiCaptions?:{platform:string;text:string}[]}) {
   const [aiPlatform,setAiPlatform]=useState("");
-  const [format,setFormat]=useState("4:5"); const [fit,setFit]=useState("contain"); const [localPreview,setLocalPreview]=useState("");
+  const [format,setFormat]=useState("4:5"); const [fit,setFit]=useState("original"); const [localPreview,setLocalPreview]=useState("");
   const [id,setId]=useState(""); const [brief,setBrief]=useState(initialBrief); const [caption,setCaption]=useState("");
   const [image,setImage]=useState<File|null>(null); const [hasImage,setHasImage]=useState(false);
   useEffect(()=>{ if(!image){setLocalPreview("");return;} const url=URL.createObjectURL(image); setLocalPreview(url); return ()=>URL.revokeObjectURL(url); },[image]);

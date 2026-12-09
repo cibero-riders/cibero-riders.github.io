@@ -41,7 +41,7 @@ const edited=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.co
 const reopened=(await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json()).posts.find(item=>item.id===postId); assert.equal(reopened.caption,"Caption revizuit"); assert.equal(reopened.hasImage,true);
 const postImage=`${postUrl}image/?id=${postId}&download=1`;
 assert.equal((await fetch(postImage,{headers:{Cookie:regular.cookie}})).status,403);
-const postExported=await fetch(postImage,{headers:{Cookie:administrator.cookie}}); assert.equal(postExported.status,200); const exportedMeta=await sharp(Buffer.from(await postExported.arrayBuffer())).metadata(); assert.equal(exportedMeta.width/exportedMeta.height,4/5);
+const postExported=await fetch(postImage,{headers:{Cookie:administrator.cookie}}); assert.equal(postExported.status,200); const exportedMeta=await sharp(Buffer.from(await postExported.arrayBuffer())).metadata(); assert.equal(exportedMeta.width/exportedMeta.height,1);
 for (const mode of ["contain","cover","original"]) { const res=await fetch(`${postImage}&mode=${mode}`,{headers:{Cookie:administrator.cookie}}); assert.equal(res.status,200); const meta=await sharp(Buffer.from(await res.arrayBuffer())).metadata(); assert.equal(meta.width/meta.height,mode==="original"?1:4/5); }
 
 const memoryUrl = "http://127.0.0.1:3000/api/reach/memory/";

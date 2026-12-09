@@ -15,7 +15,7 @@ export async function GET(request:Request) {
     if(row.error || !row.data?.storage_path) throw Error();
     const image=await access.supabase.storage.from("reach-media").download(row.data.storage_path);
     if(image.error || !image.data || image.data.size>10*1024*1024) throw Error();
-    const mode=url.searchParams.get("mode") ?? "contain";
+    const mode=url.searchParams.get("mode") ?? "original";
     if (!["contain","cover","original"].includes(mode)) return NextResponse.json({error:"Mod invalid."},{status:400});
     const format=url.searchParams.get("format") ?? "4:5";
     if (!["4:5","9:16","1:1"].includes(format)) return NextResponse.json({error:"Format invalid."},{status:400});
