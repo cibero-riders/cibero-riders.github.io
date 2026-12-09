@@ -10,6 +10,8 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- 2026-12-09 — Pregătite corecții pentru reconcilierea consumului valid independent de acceptarea conținutului și pentru interfața Reach. Recuperarea financiară autorizată rămâne neexecutată: politica locală de execuție a blocat scriptul înaintea oricărei operațiuni remote. Controlul financiar rămâne suspendat.
+
 - 2026-12-09 — incidentul unei generări Reach este investigat; cauza precisă nu poate fi stabilită din dovezile disponibile. Este pregătită o diagnosticare limitată la coduri prestabilite pentru erori viitoare, fără conținut sau identificatori în jurnale. Starea financiară incertă rămâne blocată; recuperarea necesită dovezi verificate și aprobare separată.
 
 - 2026-12-09 — REACH-LIVE-001: pregătire pentru prima generare comercială, fără activare. O limită conservatoare per cerere este pregătită pentru revizuire, dar nu este integrată. Configurația și controalele trebuie verificate înainte de activare. Detalii și prerechizite: `OPENAI_LIVE_GATE.md`.

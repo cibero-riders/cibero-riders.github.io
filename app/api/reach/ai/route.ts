@@ -3,7 +3,7 @@ import { getReachAdmin } from "@/lib/reach/access";
 import { ReachAiError, simulateReachAi, validateAiInput, type AiResult } from "@/lib/reach/ai";
 import { orchestrateAi } from "@/lib/reach/ai-orchestrator";
 import { financialDependencies } from "@/lib/reach/ai-financial";
-import { liveFinancialDependencies } from "@/lib/reach/ai-live-financial";
+import { liveFinancialDependencies, ReachCreativeError } from "@/lib/reach/ai-live-financial";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { financialBlockMessage, reservationErrorMessage } from "@/lib/reach/financial-status";
 
@@ -107,7 +107,7 @@ export async function POST(request: Request) {
       },
     });
     return NextResponse.json({ generation: data, simulated: true });
-  } catch (error) { const message = error instanceof ReachAiError ? error.message : "Cererea AI nu a putut fi procesată."; return NextResponse.json({ error: message }, { status: error instanceof ReachAiError && error.code === "invalid_input" ? 400 : 503 }); }
+  } catch (error) { const message = error instanceof ReachAiError || error instanceof ReachCreativeError ? error.message : "Cererea AI nu a putut fi procesată."; return NextResponse.json({ error: message }, { status: error instanceof ReachCreativeError ? 422 : error instanceof ReachAiError && error.code === "invalid_input" ? 400 : 503 }); }
 }
 
 export async function GET() {

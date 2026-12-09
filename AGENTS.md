@@ -23,6 +23,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Nu modifica schema Production direct fără instrucțiune explicită.
 - Preserve existing public URLs unless the task explicitly requires changing them.
 - Preserve existing visual design unless redesign is explicitly requested.
+- În Reach, textele explicative opționale folosesc `reach-guidance`; etichetele, stările, erorile și avertizările esențiale de securitate sau confidențialitate rămân vizibile și cu modul ghidat oprit.
 - Nu șterge assets sau cod legacy până nu confirmi că nu mai sunt utilizate.
 - Dacă există un branch sau PR activ pentru aceeași zonă, verifică mai întâi dacă modificările lui au ajuns deja în `main`.
 
