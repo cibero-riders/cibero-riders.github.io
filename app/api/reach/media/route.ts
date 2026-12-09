@@ -9,6 +9,7 @@ import { createMediaLedger } from "@/lib/reach/media-ledger";
 import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
 import { submitVariantBatch } from "@/lib/reach/media-variant-orchestrator";
 import { createMediaVariantDependencies } from "@/lib/reach/media-variant-backend";
+import { saveMediaOutputs } from "@/lib/reach/media-save-outputs";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -135,18 +136,16 @@ export async function POST(request: Request) {
       await db.from("reach_media_sessions").update({ status: "failed" }).eq("id", created.data.id);
       return NextResponse.json({ error: "Bugetul simulat nu a putut fi verificat." }, { status: 503 });
     }
-    let saved = 0;
-    for (const variant of plan.variants) {
+    const saved = await saveMediaOutputs(plan.variants, async variant => {
       const result = await makeSimulatedImage(plan.ratio as SimulatedRatio, variant.index, referenceBuffers[0]);
       const normalized = await normalizeStudioImage(result.bytes);
       const path = `${created.data.id}/${variant.index}.png`;
       const uploaded = await db.storage.from(bucket).upload(path, normalized.bytes, { contentType: "image/png", upsert: false });
-      if (uploaded.error) break;
+      if (uploaded.error) throw uploaded.error;
       const asset = await db.from("reach_media_assets").insert({ session_id: created.data.id, variant_index: variant.index, storage_path: path, width: normalized.width, height: normalized.height });
-      if (asset.error) break;
-      saved++;
-    }
-    const status = saved === plan.variants.length ? "completed" : saved > 0 ? "partial" : "failed";
+      if (asset.error) throw asset.error;
+    });
+    const status = saved.status;
     const updated = await db.from("reach_media_sessions").update({ status }).eq("id", created.data.id);
     if (updated.error) throw updated.error;
     return NextResponse.json({ id: created.data.id, status, resumed: false });

@@ -105,6 +105,22 @@ assert.deepEqual(recoveredTasks.data,originalTasks.data);
 const repairedStates = await administrator.client.from("reach_media_tasks").select("variant_index,status").eq("job_id",mediaVariantJobs.data.id).order("variant_index"); assert.ifError(repairedStates.error);
 assert.deepEqual(repairedStates.data,[{variant_index:1,status:"stored"},{variant_index:2,status:"stored"}]);
 assert.equal((await recover(administrator.cookie)).status,409);
+// Both uploads can fail after provider acceptance. A zero-asset partial session
+// must recover the same tasks and never trigger another provider submission.
+const emptyKey = "00000000-0000-4000-8000-000000000314";
+const emptyStart = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action:"simulate", approvalHash:previewData.planHash, requestKey:emptyKey });
+assert.equal(emptyStart.status,200,await emptyStart.clone().text());
+const emptyId = (await emptyStart.json()).id;
+const emptyJob = await administrator.client.from("reach_media_jobs").select("id").eq("request_key",emptyKey).single(); assert.ifError(emptyJob.error);
+const emptyTasksBefore = await administrator.client.from("reach_media_tasks").select("variant_index,provider_task_id").eq("job_id",emptyJob.data.id).order("variant_index"); assert.ifError(emptyTasksBefore.error);
+const removed = await service.storage.from("reach-studio-private").remove([`${emptyId}/1.png`,`${emptyId}/2.png`]); assert.ifError(removed.error);
+mediaSql(`delete from public.reach_media_assets where session_id='${emptyId}'; update public.reach_media_sessions set status='partial' where id='${emptyId}';`);
+const emptyRecovery = await fetch(recoverUrl,{method:"POST",headers:{Cookie:administrator.cookie,"Content-Type":"application/json"},body:JSON.stringify({sessionId:emptyId})});
+assert.equal(emptyRecovery.status,200,await emptyRecovery.clone().text());
+const emptyHistory = await (await mediaRequest("GET",administrator.cookie)).json();
+assert.equal(emptyHistory.sessions.find(item=>item.id===emptyId).assets.length,2);
+const emptyTasksAfter = await administrator.client.from("reach_media_tasks").select("variant_index,provider_task_id").eq("job_id",emptyJob.data.id).order("variant_index"); assert.ifError(emptyTasksAfter.error);
+assert.deepEqual(emptyTasksAfter.data,emptyTasksBefore.data);
 mediaSql("update public.reach_media_settings set budget_credits=0");
 const blockedMedia = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action: "simulate", approvalHash:previewData.planHash, requestKey: "00000000-0000-4000-8000-000000000312" });
 assert.equal(blockedMedia.status, 503);
