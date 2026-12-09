@@ -2,6 +2,10 @@
 
 Referință pentru planificare, nu o confirmare că funcționalitățile sunt implementate. Execuția respectă prioritățile, aprobările și restricțiile din ROADMAP.md și MEDIA-001.md.
 
+## Prioritate temporară — Commercial Recovery Sprint 001
+
+Ordinea curentă: GEN-FIX-001 și Gate 1; POST-READY-002 și Gate 2; apoi GRAPHIC-MVP-001 și Gate 3. Restul roadmap-ului rămâne păstrat. GEN-FIX-001 este în PR #21 și nu este validat live. Nu se dezvoltă Runway, News Radar sau Social Publisher înaintea acestor gate-uri.
+
 # 1. PRODUCT VISION
 
 CibeRO Reach trebuie să evolueze într-un sistem integrat de inteligență editorială, marketing, producție multimedia, control al calității, distribuire și analiză.
