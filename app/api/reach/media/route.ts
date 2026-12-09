@@ -3,7 +3,8 @@ import { getReachAdmin } from "@/lib/reach/access";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { planCreative } from "@/lib/reach/creative-intelligence";
 import { makeSimulatedImage, normalizeStudioImage, type SimulatedRatio } from "@/lib/reach/media-simulation";
-import { estimateMediaCredits, type MediaRatio } from "@/lib/reach/media-pricing";
+import { beginMediaBatch, estimateMediaCredits, type MediaRatio } from "@/lib/reach/media-pricing";
+import { createMediaLedger } from "@/lib/reach/media-ledger";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -60,6 +61,22 @@ export async function POST(request: Request) {
       const existing = await auth.access.supabase.from("reach_media_sessions").select("id,created_by,configuration,status").eq("request_key", value.requestKey).single();
       if (existing.error || !existing.data || existing.data.created_by !== auth.access.user.id || canonical(existing.data.configuration) !== canonical(configuration)) return NextResponse.json({ error: "Identificator deja folosit pentru altă cerere." }, { status: 409 });
       return NextResponse.json({ id: existing.data.id, status: existing.data.status, resumed: true });
+    }
+    // Only the isolated, explicitly enabled simulation may exercise this ledger.
+    // No Runway client or paid call is constructed in this endpoint.
+    let financialJobId: string;
+    try {
+      const ledger = createMediaLedger(db, auth.access.user.id);
+      const simulated = await beginMediaBatch({ prompt: String(creative.concept), ratio: plan.ratio, quality: "low", count: plan.variants.length, references: [] }, value.requestKey, ledger, { submit: async () => crypto.randomUUID() });
+      financialJobId = simulated.batchId;
+      if (simulated.resumed) throw Error("Rezervare existentă fără sesiune finalizată.");
+      const settled = await db.rpc("mark_reach_media_job", { p_job: financialJobId, p_status: "reconciled", p_task: null, p_actual: 0 });
+      if (settled.error) throw settled.error;
+      const linked = await db.from("reach_media_sessions").update({ financial_job_id: financialJobId }).eq("id", created.data.id);
+      if (linked.error) throw linked.error;
+    } catch {
+      await db.from("reach_media_sessions").update({ status: "failed" }).eq("id", created.data.id);
+      return NextResponse.json({ error: "Bugetul simulat nu a putut fi verificat." }, { status: 503 });
     }
     let saved = 0;
     for (const variant of plan.variants) {

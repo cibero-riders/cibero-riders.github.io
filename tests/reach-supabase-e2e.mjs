@@ -34,9 +34,18 @@ assert.equal(mediaRepeat.status, 200, await mediaRepeat.clone().text()); assert.
 const mediaList = await mediaRequest("GET", administrator.cookie); assert.equal(mediaList.status, 200, await mediaList.clone().text());
 const mediaSession = (await mediaList.json()).sessions.find(item => item.id === mediaJob.id);
 assert.equal(mediaSession.assets.length, 2);
+const mediaReservations = await administrator.client.from("reach_media_jobs").select("status,actual_credits").eq("request_key", mediaBody.requestKey); assert.ifError(mediaReservations.error); assert.deepEqual(mediaReservations.data, [{ status: "reconciled", actual_credits: 0 }]);
 const png = await fetch(mediaSession.assets[0].url); assert.equal(png.status, 200); assert.match(png.headers.get("content-type"),/image\/png/);
 const deniedObject = await regular.client.storage.from("reach-studio-private").download(`${mediaJob.id}/1.png`); assert.ok(deniedObject.error, "private bucket must block ordinary users");
 assert.equal((await mediaRequest("GET", regular.cookie)).status, 403);
+assert.equal(url, "http://127.0.0.1:54321");
+const mediaSql = statement => execFileSync("psql", ["-h", "127.0.0.1", "-p", "54322", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-c", statement], { env: { ...process.env, PGPASSWORD: "postgres" }, stdio: "ignore" });
+mediaSql("update public.reach_media_settings set budget_credits=0");
+const blockedMedia = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action: "simulate", requestKey: "00000000-0000-4000-8000-000000000312" });
+assert.equal(blockedMedia.status, 503);
+const blockedReservations = await administrator.client.from("reach_media_jobs").select("id").eq("request_key", "00000000-0000-4000-8000-000000000312");
+assert.ifError(blockedReservations.error); assert.equal(blockedReservations.data.length, 0);
+mediaSql("update public.reach_media_settings set budget_credits=200");
 const memoryUrl = "http://127.0.0.1:3000/api/reach/memory/";
 async function memory(method, cookie, body) { return fetch(memoryUrl, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }
 assert.equal((await memory("GET", "")).status, 401);
