@@ -4,9 +4,9 @@ create table public.reach_media_tasks (
   job_id uuid not null references public.reach_media_jobs(id),
   variant_index smallint not null check(variant_index between 1 and 5),
   plan jsonb not null check(jsonb_typeof(plan)='object' and length(plan::text)<=35000),
-  status text not null default 'planned' check(status in ('planned','sending','submitted','unknown_cost')),
+  status text not null default 'planned' check(status in ('planned','sending','submitted','unknown_cost','storage_failed','stored','provider_failed','status_unknown')),
   provider_task_id uuid unique,
-  check ((status='submitted' and provider_task_id is not null) or (status <> 'submitted' and provider_task_id is null)),
+  check ((status in ('submitted','storage_failed','stored','provider_failed','status_unknown') and provider_task_id is not null) or (status in ('planned','sending','unknown_cost') and provider_task_id is null)),
   unique(job_id,variant_index)
 );
 alter table public.reach_media_tasks enable row level security;
@@ -85,3 +85,20 @@ begin
 end $$;
 revoke all on function public.guard_reach_media_multivariant_settlement() from public,anon,authenticated,service_role;
 create trigger guard_reach_media_multivariant_settlement before update of status on public.reach_media_jobs for each row execute function public.guard_reach_media_multivariant_settlement();
+-- A known task ID may be polled again, but the provider must never be resubmitted.
+-- No live cost is inferred from success, failure, or file persistence.
+create function public.record_reach_media_result(p_job uuid,p_index integer,p_status text)
+returns void language plpgsql security definer set search_path=pg_catalog,public,auth as $$
+declare task public.reach_media_tasks;
+begin
+  if auth.role() is distinct from 'service_role' then raise exception 'Backend only' using errcode='42501'; end if;
+  if p_job is null or p_index is null or p_status is null or p_status not in ('stored','storage_failed','provider_failed','status_unknown') then raise exception 'Invalid parameters' using errcode='22023'; end if;
+  perform pg_advisory_xact_lock(hashtext('reach_media_finance'));
+  select * into task from public.reach_media_tasks where job_id=p_job and variant_index=p_index for update;
+  if not found or task.status not in ('submitted','storage_failed','status_unknown') then raise exception 'Invalid transition' using errcode='22023'; end if;
+  if p_status='stored' and not exists(select 1 from public.reach_media_sessions s join public.reach_media_assets a on a.session_id=s.id where s.financial_job_id=p_job and a.variant_index=p_index) then raise exception 'Stored asset required' using errcode='22023'; end if;
+  update public.reach_media_tasks set status=p_status where id=task.id;
+  update public.reach_media_jobs set status='unknown_cost' where id=p_job and status='reserved' and configuration->>'provider'='live';
+end $$;
+revoke all on function public.record_reach_media_result(uuid,integer,text) from public,anon,authenticated;
+grant execute on function public.record_reach_media_result(uuid,integer,text) to service_role;

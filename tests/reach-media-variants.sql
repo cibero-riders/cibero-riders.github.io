@@ -37,3 +37,19 @@ do $$ begin begin perform public.mark_reach_media_job('00000000-0000-4000-8000-0
 select public.claim_reach_media_task('00000000-0000-4000-8000-000000000431',2);
 select public.finish_reach_media_task('00000000-0000-4000-8000-000000000431',2,'submitted','00000000-0000-4000-8000-000000000442');
 select public.mark_reach_media_job('00000000-0000-4000-8000-000000000431','reconciled',null,0);
+-- Minimal local fixtures for the result-ownership invariant; never applied remotely.
+create table public.reach_media_sessions(id uuid primary key,financial_job_id uuid);
+create table public.reach_media_assets(id uuid primary key,session_id uuid,variant_index integer);
+insert into public.reach_media_jobs(id,request_key,created_by,configuration,estimated_credits,status) values ('00000000-0000-4000-8000-000000000451','00000000-0000-4000-8000-000000000452','00000000-0000-4000-8000-000000000001','{"provider":"live"}',10,'reserved');
+insert into public.reach_media_tasks(id,job_id,variant_index,plan,status,provider_task_id) values ('00000000-0000-4000-8000-000000000453','00000000-0000-4000-8000-000000000451',1,'{"prompt":"test"}','submitted','00000000-0000-4000-8000-000000000454');
+select public.record_reach_media_result('00000000-0000-4000-8000-000000000451',1,'storage_failed');
+do $$ begin
+  if (select status from public.reach_media_jobs where id='00000000-0000-4000-8000-000000000451') <> 'unknown_cost' then raise exception 'Uncertain live cost must remain held'; end if;
+  begin perform public.record_reach_media_result('00000000-0000-4000-8000-000000000451',1,'stored'); raise exception 'Expected missing asset rejection'; exception when invalid_parameter_value then null; end;
+end $$;
+insert into public.reach_media_sessions(id,financial_job_id) values ('00000000-0000-4000-8000-000000000455','00000000-0000-4000-8000-000000000451');
+insert into public.reach_media_assets(id,session_id,variant_index) values ('00000000-0000-4000-8000-000000000456','00000000-0000-4000-8000-000000000455',1);
+select public.record_reach_media_result('00000000-0000-4000-8000-000000000451',1,'stored');
+do $$ begin
+  if (select status from public.reach_media_jobs where id='00000000-0000-4000-8000-000000000451') <> 'unknown_cost' then raise exception 'Stored file must not release unknown cost'; end if;
+end $$;

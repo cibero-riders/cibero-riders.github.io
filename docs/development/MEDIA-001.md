@@ -54,3 +54,5 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - Verificare vizuală punctuală în browser pentru selecția referințelor simulate: checkbox 16×16 px, fără overflow la viewport 390 px. Este o verificare parțială; MEDIA-UI-001 complet se execută după MEDIA-001.
 
 - În lucru: adaptorul comun leagă orchestratorul pe variante la RPC-urile financiare și la un furnizor injectabil; endpointul CI folosește un furnizor fictiv. Au trecut testele locale pentru ordinea apelurilor, refuzul bugetului și claim invalid. Activarea Runway real rămâne neconectată și interzisă; sunt necesare recuperarea și reconcilierea cu dovezi, plus verificarea gazdelor și a mediului.
+
+- În lucru: mecanismul read-only de recuperare pe variantă distinge rezultat stocat, eșec de stocare, eșec de furnizor și status necunoscut. Pentru un lot live, costul rămâne necunoscut și blocat; salvarea fișierului nu eliberează bugetul. Testele PostgreSQL izolate și cele cu răspunsuri simulate au trecut. Fluxul live complet și reconcilierea cu dovezi nu sunt încă activate sau validate end-to-end.
