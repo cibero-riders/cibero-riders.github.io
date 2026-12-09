@@ -58,6 +58,13 @@ const mediaHistory = await mediaList.json();
 assert.equal(mediaHistory.budget.budget_credits,200); assert.equal(mediaHistory.budget.confirmed_credits,0); assert.equal(mediaHistory.budget.available_credits,200);
 const mediaSession = mediaHistory.sessions.find(item => item.id === mediaJob.id);
 assert.equal(mediaSession.assets.length, 2);
+for (const field of ["style", "variation", "audience", "objective", "ratio", "count", "concept", "operator", "editInstruction"]) {
+  assert.equal(mediaSession.configuration.creative[field], mediaBody.creative[field], `reopened setting ${field}`);
+}
+assert.equal(mediaSession.configuration.quality, mediaBody.quality);
+assert.deepEqual(mediaSession.configuration.referenceIds, [referenceId]);
+assert.equal(mediaSession.configuration.plan.variants.length, 2);
+assert.ok(mediaSession.configuration.plan.variants.every(variant => variant.preset && variant.presetVersion && variant.prompt));
 const chosenAsset = mediaSession.assets.find(item=>item.index===1); assert.ok(chosenAsset);
 const selectUrl = "http://127.0.0.1:3000/api/reach/media/select/";
 const selectAsset = (cookie,assetId=chosenAsset.id) => fetch(selectUrl,{method:"POST",headers:{ ...(cookie?{Cookie:cookie}:{}),"Content-Type":"application/json" },body:JSON.stringify({sessionId:mediaJob.id,assetId})});

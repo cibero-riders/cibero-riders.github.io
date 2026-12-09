@@ -84,3 +84,5 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - În lucru: Creative Studio încarcă automat istoricul privat, referințele, campaniile și starea bugetului la deschiderea componentei; cererea este anulată la demontare. Typecheck și cele 92 de teste locale au trecut. Rularea CI pentru buget: https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48291495366 (în curs la acest checkpoint).
 
 - În lucru: configurația unei sesiuni simulate poate fi redeschisă și editată, cu avertizare pentru referințele indisponibile; este necesară o nouă previzualizare și confirmare. Typecheck și 92 teste locale trecute; interacțiunea vizuală și CI pentru acest checkpoint rămân de verificat. Toate cele patru joburi pentru buget au trecut: https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48291495366.
+
+- Testul HTTP cu Supabase temporar verifică suplimentar că setările, referințele, versiunea presetului și prompturile salvate sunt disponibile la redeschidere; rezultatul pentru acest test trebuie confirmat în CI.
