@@ -6,6 +6,7 @@ import { makeSimulatedImage, normalizeStudioImage, type SimulatedRatio } from "@
 import { estimateMediaCredits, type MediaRatio } from "@/lib/reach/media-pricing";
 import { createMediaLedger } from "@/lib/reach/media-ledger";
 import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
+import { submitVariantBatch } from "@/lib/reach/media-variant-orchestrator";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -82,19 +83,17 @@ export async function POST(request: Request) {
       const referenceData = await Promise.all(referencePaths.map(async path => { const result = await db.storage.from(bucket).download(path); if (result.error || !result.data) throw Error("Referință indisponibilă."); const normalized = await normalizeStudioImage(Buffer.from(await result.data.arrayBuffer())); if (normalized.bytes.length > 700_000) throw Error("Referință prea mare."); return `data:image/png;base64,${normalized.bytes.toString("base64")}`; }));
       referenceBuffers = referenceData.map(item => Buffer.from(item.slice("data:image/png;base64,".length), "base64"));
       const financialInput = { prompt: String(creative.concept), ratio: plan.ratio as MediaRatio, quality: "low" as const, count: plan.variants.length, references: referenceData };
-      const reservation = await ledger.reserveAndClaim(value.requestKey, financialInput, estimateMediaCredits(financialInput));
-      financialJobId = reservation.batchId;
-      if (!reservation.shouldSubmit) throw Error("Rezervare existentă fără sesiune finalizată.");
       const tasks = plan.variants.map(item => ({ preset: item.preset, version: item.presetVersion, prompt: item.prompt }));
-      const prepared = await db.rpc("prepare_reach_media_tasks", { p_job: financialJobId, p_plan: tasks });
-      if (prepared.error) throw prepared.error;
-      for (const variant of plan.variants) {
-        const claim = await db.rpc("claim_reach_media_task", { p_job: financialJobId, p_index: variant.index });
-        if (claim.error || claim.data !== true) throw Error("Varianta nu poate fi revendicată.");
-        // A simulated task ID is recorded without any external request.
-        const recorded = await db.rpc("finish_reach_media_task", { p_job: financialJobId, p_index: variant.index, p_status: "submitted", p_provider_task: crypto.randomUUID() });
-        if (recorded.error) throw recorded.error;
-      }
+      const simulated = await submitVariantBatch(financialInput, tasks, {
+        reserve: async input => { const result = await ledger.reserveAndClaim(value.requestKey as string, input, estimateMediaCredits(input)); return { jobId: result.batchId, shouldSubmit: result.shouldSubmit }; },
+        prepare: async (jobId, variants) => { const result = await db.rpc("prepare_reach_media_tasks", { p_job: jobId, p_plan: variants }); if (result.error) throw result.error; },
+        claim: async (jobId, index) => { const result = await db.rpc("claim_reach_media_task", { p_job: jobId, p_index: index }); if (result.error) throw result.error; return result.data === true; },
+        submit: async () => crypto.randomUUID(), // Simulated only; no external request.
+        submitted: async (jobId, index, taskId) => { const result = await db.rpc("finish_reach_media_task", { p_job: jobId, p_index: index, p_status: "submitted", p_provider_task: taskId }); if (result.error) throw result.error; },
+        unknown: async (jobId, index) => { const result = await db.rpc("finish_reach_media_task", { p_job: jobId, p_index: index, p_status: "unknown_cost", p_provider_task: null }); if (result.error) throw result.error; },
+      });
+      financialJobId = simulated.jobId;
+      if (simulated.resumed) throw Error("Rezervare existentă fără sesiune finalizată.");
       const settled = await db.rpc("mark_reach_media_job", { p_job: financialJobId, p_status: "reconciled", p_task: null, p_actual: 0 });
       if (settled.error) throw settled.error;
       const linked = await db.from("reach_media_sessions").update({ financial_job_id: financialJobId }).eq("id", created.data.id);

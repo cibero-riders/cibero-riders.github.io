@@ -1,0 +1,8 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { submitVariantBatch } from "../lib/reach/media-variant-orchestrator.ts";
+const variants=[{preset:"a",version:"1",prompt:"unu"},{preset:"b",version:"1",prompt:"doi"}];
+function deps(options={}) { const calls=[]; return {calls,methods:{reserve:async()=>{calls.push("reserve");if(options.reserveFail)throw Error("buget");return {jobId:"job",shouldSubmit:!options.resume}},prepare:async()=>calls.push("prepare"),claim:async(_id,i)=>{calls.push(`claim${i}`);return true},submit:async(_input,_variants,i)=>{calls.push(`send${i}`);if(options.fail===i)throw Error("timeout");return `task${i}`},submitted:async(_id,i)=>{calls.push(`record${i}`);if(options.recordFail===i)throw Error("database")},unknown:async(_id,i)=>calls.push(`unknown${i}`)}}; }
+test("rezervă întregul lot și revendică fiecare variantă înainte de apel",async()=>{const d=deps();assert.deepEqual(await submitVariantBatch({},variants,d.methods),{jobId:"job",resumed:false});assert.deepEqual(d.calls,["reserve","prepare","claim1","send1","record1","claim2","send2","record2"])});
+test("eșecul bugetului și redeschiderea nu apelează furnizorul",async()=>{const a=deps({reserveFail:true});await assert.rejects(submitVariantBatch({},variants,a.methods));assert.deepEqual(a.calls,["reserve"]);const b=deps({resume:true});await submitVariantBatch({},variants,b.methods);assert.deepEqual(b.calls,["reserve"])});
+test("eroarea după trimitere blochează lotul și nu pornește următoarea variantă",async()=>{for(const opts of [{fail:1},{recordFail:1}]){const d=deps(opts);await assert.rejects(submitVariantBatch({},variants,d.methods));assert.deepEqual(d.calls.slice(-1),["unknown1"]);assert.ok(!d.calls.includes("send2"));}});

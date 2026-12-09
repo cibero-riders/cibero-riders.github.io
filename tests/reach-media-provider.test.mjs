@@ -56,3 +56,8 @@ test("planul pe variante are un singur rezultat per apel și costul complet",asy
  assert.equal(plan.estimatedCredits,18); assert.deepEqual(plan.requests.map(x=>x.outputCount),[1,1,1]); assert.equal(new Set(plan.requests.map(x=>x.promptText)).size,3);
  assert.throws(()=>runwayVariantRequests(request,[{prompt:"unu"}])); assert.throws(()=>runwayVariantRequests(request,[{prompt:""},{prompt:"doi"},{prompt:"trei"}]));
 });
+test("trimiterea variantei pregătește exact o imagine și nu repetă apelul",async()=>{
+ let calls=0; const adapter=runwayAdapter({enabled:true,key:"test-fictiv",fetch:async (_url,opts)=>{calls++;const body=JSON.parse(opts.body);assert.equal(body.outputCount,1);assert.equal(body.promptText,"Al doilea");return Response.json({id:"497f6eca-6276-4993-bfeb-53cbbbba6f08"})}});
+ await adapter.submitVariant(request,[{prompt:"Primul"},{prompt:"Al doilea"},{prompt:"Al treilea"}],2); assert.equal(calls,1);
+ await assert.rejects(adapter.submitVariant(request,[{prompt:"Primul"},{prompt:"Al doilea"},{prompt:"Al treilea"}],4)); assert.equal(calls,1);
+});

@@ -30,6 +30,17 @@ export function runwayRequest(input: MediaRequest) {
 /** Never wire to an endpoint until a durable, atomic media ledger and storage are verified. */
 export function runwayAdapter(config: { enabled?: boolean; key: string; fetch: typeof fetch }) {
   if (config.enabled !== true || !config.key) throw new Error("Furnizorul este dezactivat.");
+  async function send(payload: ReturnType<typeof runwayRequest>): Promise<string> {
+    // The calling backend must persist a claim before this request. Never retry automatically.
+    const response = await config.fetch("https://api.dev.runwayml.com/v1/text_to_image", {
+      method: "POST", headers: { Authorization: `Bearer ${config.key}`, "X-Runway-Version": "2024-11-06", "Content-Type": "application/json" },
+      body: JSON.stringify(payload), signal: AbortSignal.timeout(30000), redirect: "error",
+    });
+    if (!response.ok) throw new Error("Trimiterea nu a putut fi confirmată; costul poate fi necunoscut.");
+    const result: unknown = await response.json();
+    if (!result || typeof result !== "object" || !("id" in result) || typeof result.id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(result.id)) throw new Error("Identificator furnizor invalid; costul poate fi necunoscut.");
+    return result.id;
+  }
   return {
     async poll(taskId: string): Promise<{ status: "pending" | "running" | "succeeded" | "failed"; outputs: string[] }> {
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(taskId)) throw Error("Identificator invalid.");
@@ -47,16 +58,12 @@ export function runwayAdapter(config: { enabled?: boolean; key: string; fetch: t
     },
     async submit(input: MediaRequest): Promise<string> {
       estimateMediaCredits(input);
-      // A caller must persist a reservation and mark submission as attempted before this call.
-      // No automatic retries: a lost response may have already incurred charges.
-      const response = await config.fetch("https://api.dev.runwayml.com/v1/text_to_image", {
-        method: "POST", headers: { Authorization: `Bearer ${config.key}`, "X-Runway-Version": "2024-11-06", "Content-Type": "application/json" },
-        body: JSON.stringify(runwayRequest(input)), signal: AbortSignal.timeout(30000), redirect: "error",
-      });
-      if (!response.ok) throw new Error("Trimiterea nu a putut fi confirmată; costul poate fi necunoscut.");
-      const result: unknown = await response.json();
-      if (!result || typeof result !== "object" || !("id" in result) || typeof result.id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(result.id)) throw new Error("Identificator furnizor invalid; costul poate fi necunoscut.");
-      return result.id;
+      return send(runwayRequest(input));
+    },
+    async submitVariant(input: MediaRequest, variants: { prompt: string }[], index: number): Promise<string> {
+      if (!Number.isInteger(index) || index < 1 || index > input.count) throw Error("Variantă invalidă.");
+      const plan = runwayVariantRequests(input, variants);
+      return send(plan.requests[index - 1]);
     },
   };
 }
