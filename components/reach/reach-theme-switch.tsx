@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const themes = [
   { value: "light", icon: "☀", label: "Day mode" },
-  { value: "midday", icon: "◐", label: "Midday mode" },
+  { value: "midday", icon: "☼", label: "Midday mode" },
   { value: "night", icon: "☾", label: "Night mode" },
 ] as const;
 
@@ -26,6 +26,6 @@ export function ReachThemeSwitch() {
   }
 
   return <div className="reach-theme-switch" role="group" aria-label="Stil afișaj">
-    {themes.map((option) => <button key={option.value} type="button" className={theme === option.value ? "active" : ""} onClick={() => selectTheme(option.value)} aria-label={option.label} aria-pressed={theme === option.value} title={option.label}>{option.icon}</button>)}
+    {themes.map((option) => <button key={option.value} type="button" className={theme === option.value ? "active" : ""} onClick={() => selectTheme(option.value)} aria-label={option.label} aria-pressed={theme === option.value} aria-describedby="reach-theme-tip">{option.icon}</button>)}
   </div>;
 }

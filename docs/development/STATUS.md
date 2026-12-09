@@ -10,6 +10,8 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- 2026-12-09: Corecțiile UI Reach pentru memoria de conținut și selectorul compact al temei/modului ghidat sunt pregătite pe branch izolat pentru revizuire în portalul unic `feature/cibero-reach`. Comportamentul API și limitele financiare nu sunt modificate. Verificarea vizuală interactivă în Preview rămâne de făcut după integrarea aprobată.
+
 - REACH-MVP-001 este pregătit pentru review pe branch dedicat: exemplele de conținut se păstrează separat de faptele aprobate, iar direcțiile creative și drafturile individuale folosesc fluxul financiar existent. Rezultatele simulate sunt etichetate; activarea live, verificarea facturării și orice test plătit necesită aprobare separată.
 
 - Reach UX Phase 1: navigation now groups existing routes into Dashboard, Communities, Content, Leads and Settings. AI Workspace collects an optional audience and editorial angle as part of the existing brief, and saved drafts appear as separate cards with an editor. The existing security, financial logic and URLs are unchanged. Visual browser validation was unavailable locally; isolated typecheck and build passed.

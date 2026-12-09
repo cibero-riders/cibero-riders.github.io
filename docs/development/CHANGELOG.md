@@ -1,5 +1,7 @@
 # CibeRO Development Changelog
 
+- 2026-12-09: Pregătite corecții UI pentru memoria de conținut și preferințele compacte Reach; funcțiile existente de import, salvare și selecție a temei sunt păstrate.
+
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
 ## 2026-12-09 — Reach MVP campanii
