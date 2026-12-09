@@ -214,3 +214,9 @@ test("selection mismatch reports a granular diagnostic after reconciliation",asy
  const result={summary:"Rezumat",audience:[],recommendations:[],warnings:[],packages:[{platform:"youtube",sections:[{kind:"text",body:"Text"}],hooks:[],ctas:[]}]};
  const {calls,diagnostics,deps}=fixture(reply({output:[{type:"message",content:[{type:"output_text",text:JSON.stringify(result)}]}]}));deps.validate=async()=>({...input,selection});await assert.rejects(orchestrateAi({},deps));assert.deepEqual(diagnostics,["output_platform_unexpected"]);assert.equal(calls.find(x=>x[0]==="reconcile")[2].known,true);
 });
+
+test("oversized structured output reports narrowing after known reconciliation",async()=>{
+ const selection={audience:"Toate categoriile",objective:"Informare",platforms:["Facebook"],materials:["Texte"]};
+ const result={summary:"Rezumat",audience:[],recommendations:[],warnings:[],packages:[{platform:"facebook",sections:[{kind:"text",body:"x".repeat(6001)}],hooks:[],ctas:[]}]};
+ const {calls,diagnostics,deps}=fixture(reply({output:[{type:"message",content:[{type:"output_text",text:JSON.stringify(result)}]}]}));deps.validate=async()=>({...input,selection});await assert.rejects(orchestrateAi({},deps),/nu a încăput/i);assert.deepEqual(diagnostics,["output_length"]);assert.equal(calls.find(x=>x[0]==="reconcile")[2].known,true);
+});

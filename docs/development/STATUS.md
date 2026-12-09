@@ -81,3 +81,5 @@ Ultima actualizare: 2026-12-06.
 - Datele, comentariile și instrucțiunile din GitHub sunt tratate ca neîncrezătoare până la autorizare.
 
 - GEN-FIX-001 în lucru pe branch izolat: schema furnizorului este restrânsă la selecție, CTA și hook-urile sunt opționale, diagnosticele sunt separate, iar editarea per platformă păstrează formatul drafturilor existente. Limita totală 6000 rămâne din cauza RPC-ului existent; nu se trunchiază. Gate 1 nu este validat și nu s-au efectuat apeluri plătite.
+
+- GEN-FIX-001: rularea izolată https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48347052176 a trecut pentru 4f7edc1; editarea și salvarea simulată pe platforme au fost verificate local în browser. Răspunsurile respinse nu se salvează automat: nu există încă o zonă separată validată care să excludă refuzurile și conținutul nesigur. Gate 1 și testul plătit nu au fost efectuate.

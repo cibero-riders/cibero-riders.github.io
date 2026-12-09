@@ -203,7 +203,7 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
         parsed = candidate;
       }
       } catch { report(phase); }
-      return { result: parsed, inputTokens: usage.input_tokens, outputTokens: usage.output_tokens, costMicros, overrun, reportOverrun, needsNarrowing: payload.status === "incomplete" };
+      return { result: parsed, inputTokens: usage.input_tokens, outputTokens: usage.output_tokens, costMicros, overrun, reportOverrun, needsNarrowing: payload.status === "incomplete" || phase === "output_length" };
       } catch (error) { report(phase); throw error; }
     },
     reconcile: async (reservation: { reservationId: string }, response: Result | null) => {
