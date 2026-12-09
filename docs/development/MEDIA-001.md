@@ -62,3 +62,5 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - În lucru: sesiunea simulată poate fi asociată opțional cu un draft și o campanie Reach vizibile administratorului; referințele sunt validate înaintea salvării. Testele locale au trecut, iar scenariul Auth/Storage/Campaign este inclus în CI. Următorul pas rămâne validarea completă a circuitului live dezactivat, fără apeluri plătite și fără migrări remote.
 
 - În lucru: verificări HTTP suplimentare pentru administrator inactiv și conflict de idempotency; testele locale au trecut, iar verificarea cu JWT-uri reale este inclusă în CI.
+
+- În lucru: selecția unui material simulat este salvată printr-o funcție backend care verifică apartenența la sesiune, fără modificarea datelor financiare; interfața restaurează selecția după reîncărcare. Testele locale au trecut, iar verificarea cu JWT-uri reale și reîncărcare urmează în CI. Testele pentru administrator inactiv și conflictul de idempotency au trecut în rularea https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48288263494.

@@ -68,3 +68,16 @@ begin
 end $$;
 revoke all on function public.claim_reach_media_simulated_recovery(uuid) from public,anon,authenticated;
 grant execute on function public.claim_reach_media_simulated_recovery(uuid) to service_role;
+-- An asset selection cannot alter financial or provider metadata.
+alter table public.reach_media_sessions add column selected_asset_id uuid references public.reach_media_assets(id);
+create function public.select_reach_media_asset(p_session uuid,p_asset uuid) returns void
+language plpgsql security definer set search_path=pg_catalog,public,auth as $$
+begin
+  if auth.role() is distinct from 'service_role' then raise exception 'Backend only' using errcode='42501'; end if;
+  if p_session is null or p_asset is null then raise exception 'Invalid parameters' using errcode='22023'; end if;
+  perform 1 from public.reach_media_sessions where id=p_session and mode='simulated' for update;
+  if not found or not exists(select 1 from public.reach_media_assets where id=p_asset and session_id=p_session) then raise exception 'Asset not in session' using errcode='22023'; end if;
+  update public.reach_media_sessions set selected_asset_id=p_asset where id=p_session;
+end $$;
+revoke all on function public.select_reach_media_asset(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.select_reach_media_asset(uuid,uuid) to service_role;

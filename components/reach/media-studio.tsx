@@ -4,7 +4,7 @@ import { audiences, objectives } from "@/lib/reach/ai-selection";
 import { StatusBadge } from "@/components/reach/status-badge";
 
 type Asset = { id: string; index: number; width: number; height: number; url: string };
-type Session = { id: string; status: string; assets: Asset[] };
+type Session = { id: string; status: string; selectedAssetId: string | null; assets: Asset[] };
 type Reference = { id: string; width: number; height: number; url: string };
 type Preview = { plan: { variants: { index: number; preset: string; prompt: string }[] }; estimatedCredits: number; simulatedCost: number };
 const styles = [["auto","Automat"],["cibero_cinematic","CibeRO Cinematic"],["cibero_premium","CibeRO Premium"],["cibero_authentic","CibeRO Authentic"],["cibero_urban_motion","CibeRO Urban Motion"],["cibero_legacy","CibeRO Legacy"],["custom","Personalizat"]] as const;
@@ -14,7 +14,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
   const [audience,setAudience]=useState<string>(audiences[0]); const [objective,setObjective]=useState<string>(objectives[0]);
   const [ratio,setRatio]=useState("1:1"); const [count,setCount]=useState(2); const [quality,setQuality]=useState("low");
   const [preview,setPreview]=useState<Preview|null>(null); const [sessions,setSessions]=useState<Session[]>([]);
-  const [busy,setBusy]=useState(false); const [message,setMessage]=useState(""); const [selected,setSelected]=useState<string|null>(null);
+  const [busy,setBusy]=useState(false); const [message,setMessage]=useState(""); const [selected,setSelected]=useState<Record<string,string>>({});
   const [key,setKey]=useState<string|null>(null);
   const [campaigns,setCampaigns]=useState<{id:string;title:string}[]>([]); const [campaignId,setCampaignId]=useState("");
   const [references,setReferences]=useState<Reference[]>([]); const [referenceIds,setReferenceIds]=useState<string[]>([]);
@@ -22,7 +22,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
   function changed() { setPreview(null); setKey(null); }
   async function load() {
     const response=await fetch("/api/reach/media/"); const data=await response.json();
-    if (!response.ok) throw Error(data.error||"Istoricul nu este disponibil."); setSessions(data.sessions); setReferences(data.references || []); setCampaigns(data.campaigns || []);
+    if (!response.ok) throw Error(data.error||"Istoricul nu este disponibil."); setSessions(data.sessions); setSelected(Object.fromEntries(data.sessions.filter((item:Session)=>item.selectedAssetId).map((item:Session)=>[item.id,item.selectedAssetId]))); setReferences(data.references || []); setCampaigns(data.campaigns || []);
   }
   async function upload(file: File | undefined) {
     if (!file) return; if (file.size > 700000 || !["image/png","image/jpeg","image/webp"].includes(file.type)) { setMessage("Alege o imagine PNG, JPG sau WebP de cel mult 700 KB."); return; }
@@ -40,6 +40,14 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
       const data=await response.json(); if (!response.ok) throw Error(data.error||"Referința nu este disponibilă.");
       setReferences(items=>[data,...items]); setReferenceIds([data.id]); changed(); setMessage("Imaginea este selectată ca referință. Adaugă instrucțiunile de editare și previzualizează planul.");
     } catch(error) { setMessage(error instanceof Error ? error.message : "Referința nu este disponibilă."); } finally { setBusy(false); }
+  }
+  async function selectAsset(sessionId:string,assetId:string) {
+    if(busy) return; setBusy(true); setMessage("");
+    try {
+      const response=await fetch("/api/reach/media/select/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId,assetId})});
+      const data=await response.json(); if(!response.ok) throw Error(data.error||"Selecția nu a putut fi salvată.");
+      setSelected(items=>({...items,[sessionId]:assetId})); setMessage("Selecția a fost salvată.");
+    } catch(error) { setMessage(error instanceof Error?error.message:"Selecția nu a putut fi salvată."); } finally { setBusy(false); }
   }
   async function recover(sessionId:string) {
     if(busy) return; setBusy(true); setMessage("");
@@ -83,6 +91,6 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
     </div>
     {preview && <div className="reach-draft-editor"><h3>Plan de simulare</h3><p>Estimare orientativă live: {preview.estimatedCredits} credite; simularea costă 0. Generarea live este dezactivată.</p><ol>{preview.plan.variants.map(v=><li key={v.index}><strong>Varianta {v.index} · {v.preset}</strong><details><summary>Prompt</summary><p>{v.prompt}</p></details></li>)}</ol><button type="button" onClick={()=>void send("simulate")} disabled={busy}>Generează simularea</button></div>}
     <p className="reach-workspace-feedback" role="status">{message}</p>
-    {sessions.map(session=><article key={session.id} className="reach-draft-card"><h3>Simulare · <StatusBadge status={session.status} context="media" /></h3>{session.status==="partial" && <button type="button" className="reach-secondary" disabled={busy} onClick={()=>void recover(session.id)}>Recuperează imaginile lipsă</button>}<div className="reach-media-grid">{session.assets.map(asset=><div key={asset.id}><img src={asset.url} alt={`Simulare ${asset.index}`} /><p>{asset.width} × {asset.height}</p><button type="button" className="reach-secondary" onClick={()=>setSelected(asset.id)}>{selected===asset.id?"Selectată":"Selectează"}</button>{selected===asset.id && <><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void useAsset(asset.id)}>Folosește pentru editare</button><a href={asset.url} download={`cibero-simulare-${asset.index}.png`}>Descarcă PNG</a></>}</div>)}</div></article>)}
+    {sessions.map(session=><article key={session.id} className="reach-draft-card"><h3>Simulare · <StatusBadge status={session.status} context="media" /></h3>{session.status==="partial" && <button type="button" className="reach-secondary" disabled={busy} onClick={()=>void recover(session.id)}>Recuperează imaginile lipsă</button>}<div className="reach-media-grid">{session.assets.map(asset=><div key={asset.id}><img src={asset.url} alt={`Simulare ${asset.index}`} /><p>{asset.width} × {asset.height}</p><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void selectAsset(session.id,asset.id)}>{selected[session.id]===asset.id?"Selectată":"Selectează"}</button>{selected[session.id]===asset.id && <><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void useAsset(asset.id)}>Folosește pentru editare</button><a href={asset.url} download={`cibero-simulare-${asset.index}.png`}>Descarcă PNG</a></>}</div>)}</div></article>)}
   </section>;
 }

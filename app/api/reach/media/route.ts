@@ -25,7 +25,7 @@ export async function GET() {
   const auth = await authorised(); if (auth.error) return auth.error;
   try {
     const db = createAdminClient();
-    const { data: sessions, error } = await auth.access.supabase.from("reach_media_sessions").select("id,status,configuration,created_at,reach_media_assets(id,variant_index,storage_path,width,height)").eq("mode", "simulated").order("created_at", { ascending: false }).limit(20);
+    const { data: sessions, error } = await auth.access.supabase.from("reach_media_sessions").select("id,status,configuration,created_at,selected_asset_id,reach_media_assets(id,variant_index,storage_path,width,height)").eq("mode", "simulated").order("created_at", { ascending: false }).limit(20);
     if (error) throw error;
     const result = await Promise.all((sessions ?? []).map(async (session) => {
       const assets = await Promise.all((session.reach_media_assets ?? []).map(async (asset: { id: string; variant_index: number; storage_path: string; width: number; height: number }) => {
@@ -33,7 +33,7 @@ export async function GET() {
         if (signed.error || !signed.data?.signedUrl) throw Error("Accesul la imagine este indisponibil.");
         return { id: asset.id, index: asset.variant_index, width: asset.width, height: asset.height, url: signed.data.signedUrl };
       }));
-      return { id: session.id, status: session.status, configuration: session.configuration, createdAt: session.created_at, assets };
+      return { id: session.id, status: session.status, selectedAssetId: session.selected_asset_id, configuration: session.configuration, createdAt: session.created_at, assets };
     }));
     const references = await auth.access.supabase.from("reach_media_references").select("id,width,height,storage_path").order("created_at", { ascending: false }).limit(20);
     if (references.error) throw references.error;
