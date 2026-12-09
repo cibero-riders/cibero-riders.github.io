@@ -4,6 +4,8 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Activ
 
+- Corecție contrast Reach: pregătită pentru revizuire în PR dedicat; integrarea necesită aprobarea utilizatorului.
+
 - REACH-MVP-003: validarea structurată și corecțiile vizuale sunt pregătite pentru revizuire, fără generări reale.
 
 - Ajustări vizuale Reach: gruparea criteriilor și alinierea selectorului de afișaj sunt pregătite pentru revizuire.
