@@ -53,3 +53,4 @@ select public.record_reach_media_result('00000000-0000-4000-8000-000000000451',1
 do $$ begin
   if (select status from public.reach_media_jobs where id='00000000-0000-4000-8000-000000000451') <> 'unknown_cost' then raise exception 'Stored file must not release unknown cost'; end if;
 end $$;
+select public.record_reach_media_result('00000000-0000-4000-8000-000000000451',1,'stored');

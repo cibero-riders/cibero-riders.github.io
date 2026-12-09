@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
 import { planCreative } from "@/lib/reach/creative-intelligence";
 import { makeSimulatedImage, normalizeStudioImage, type SimulatedRatio } from "@/lib/reach/media-simulation";
+import { resumeMediaVariant } from "@/lib/reach/media-variant-recovery";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -19,7 +20,7 @@ export async function POST(request:Request) {
     const body:unknown=JSON.parse(text);
     if(!body || typeof body!=="object" || Array.isArray(body) || Object.keys(body).join(",")!=="sessionId" || typeof (body as {sessionId?:unknown}).sessionId!=="string" || !uuid.test((body as {sessionId:string}).sessionId)) throw Error("Cerere invalidă");
     sessionId=(body as {sessionId:string}).sessionId;
-    const session=await access.supabase.from("reach_media_sessions").select("id,mode,status,configuration").eq("id",sessionId).single();
+    const session=await access.supabase.from("reach_media_sessions").select("id,mode,status,configuration,financial_job_id").eq("id",sessionId).single();
     if(session.error || !session.data || session.data.mode!=="simulated" || session.data.status!=="partial") return NextResponse.json({error:"Sesiunea nu poate fi recuperată."},{status:409});
     const config=session.data.configuration as {creative?:unknown;referenceIds?:unknown};
     const plan=planCreative(config.creative);
@@ -38,17 +39,29 @@ export async function POST(request:Request) {
     const rows=await access.supabase.from("reach_media_assets").select("variant_index").eq("session_id",sessionId);
     if(rows.error) throw rows.error;
     const present=new Set((rows.data||[]).map(row=>row.variant_index));
+    if(typeof session.data.financial_job_id!=="string") throw Error("Registrul nu este disponibil.");
+    const tasks=await access.supabase.from("reach_media_tasks").select("variant_index,provider_task_id").eq("job_id",session.data.financial_job_id);
+    if(tasks.error) throw tasks.error;
     for(const variant of plan.variants) {
       if(present.has(variant.index)) continue;
-      const normalized=await normalizeStudioImage((await makeSimulatedImage(plan.ratio as SimulatedRatio,variant.index,firstReference)).bytes);
-      const path=`${sessionId}/${variant.index}.png`;
-      const uploaded=await db.storage.from(bucket).upload(path,normalized.bytes,{contentType:"image/png",upsert:false});
-      if(uploaded.error) {
-        const existing=await db.storage.from(bucket).download(path);
-        if(existing.error || !existing.data || existing.data.size!==normalized.bytes.length || !Buffer.from(await existing.data.arrayBuffer()).equals(normalized.bytes)) throw Error("Fișierul nu poate fi recuperat.");
-      }
-      const asset=await db.from("reach_media_assets").insert({session_id:sessionId,variant_index:variant.index,storage_path:path,width:normalized.width,height:normalized.height});
-      if(asset.error) throw asset.error;
+      const task=(tasks.data||[]).find(item=>item.variant_index===variant.index);
+      if(!task || typeof task.provider_task_id!=="string") throw Error("Varianta nu are identificator.");
+      const status=await resumeMediaVariant(task.provider_task_id, {
+        poll:async()=>({status:"succeeded",outputs:["simulation"]}),
+        retrieve:async()=>normalizeStudioImage((await makeSimulatedImage(plan.ratio as SimulatedRatio,variant.index,firstReference)).bytes),
+        store:async normalized=>{
+          const path=`${sessionId}/${variant.index}.png`;
+          const uploaded=await db.storage.from(bucket).upload(path,normalized.bytes,{contentType:"image/png",upsert:false});
+          if(uploaded.error) {
+            const existing=await db.storage.from(bucket).download(path);
+            if(existing.error || !existing.data || existing.data.size!==normalized.bytes.length || !Buffer.from(await existing.data.arrayBuffer()).equals(normalized.bytes)) throw Error("Fișierul nu poate fi recuperat.");
+          }
+          const asset=await db.from("reach_media_assets").insert({session_id:sessionId,variant_index:variant.index,storage_path:path,width:normalized.width,height:normalized.height});
+          if(asset.error) throw asset.error;
+        },
+        record:async status=>{ const result=await db.rpc("record_reach_media_result",{p_job:session.data.financial_job_id,p_index:variant.index,p_status:status}); if(result.error) throw result.error; },
+      });
+      if(status!=="stored") throw Error("Varianta nu a fost stocată.");
     }
     const update=await db.from("reach_media_sessions").update({status:"completed"}).eq("id",sessionId).eq("status","processing");
     if(update.error) throw update.error;

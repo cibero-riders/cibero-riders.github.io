@@ -95,7 +95,7 @@ begin
   if p_job is null or p_index is null or p_status is null or p_status not in ('stored','storage_failed','provider_failed','status_unknown') then raise exception 'Invalid parameters' using errcode='22023'; end if;
   perform pg_advisory_xact_lock(hashtext('reach_media_finance'));
   select * into task from public.reach_media_tasks where job_id=p_job and variant_index=p_index for update;
-  if not found or task.status not in ('submitted','storage_failed','status_unknown') then raise exception 'Invalid transition' using errcode='22023'; end if;
+  if not found or task.status not in ('submitted','storage_failed','status_unknown','stored') or (task.status='stored' and p_status <> 'stored') then raise exception 'Invalid transition' using errcode='22023'; end if;
   if p_status='stored' and not exists(select 1 from public.reach_media_sessions s join public.reach_media_assets a on a.session_id=s.id where s.financial_job_id=p_job and a.variant_index=p_index) then raise exception 'Stored asset required' using errcode='22023'; end if;
   update public.reach_media_tasks set status=p_status where id=task.id;
   update public.reach_media_jobs set status='unknown_cost' where id=p_job and status='reserved' and configuration->>'provider'='live';
