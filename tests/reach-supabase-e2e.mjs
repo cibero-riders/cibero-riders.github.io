@@ -32,6 +32,7 @@ assert.equal((await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.c
 const postForm=new FormData(); postForm.set("id",postId); postForm.set("brief","Postare pentru parteneri"); postForm.set("caption","Pe traseu. La birou. Sau ambele."); postForm.set("image",new Blob([fakePng],{type:"image/png"}),"fixture.png");
 const postSaved=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:postForm}); assert.equal(postSaved.status,200,await postSaved.clone().text());
 const postRow=await administrator.client.from("reach_content").select("storage_path").eq("id",postId).single(); assert.ifError(postRow.error);
+const storedOriginal=await administrator.client.storage.from("reach-media").download(postRow.data.storage_path); assert.ifError(storedOriginal.error); assert.deepEqual(Buffer.from(await storedOriginal.data.arrayBuffer()),fakePng);
 const deniedPostImage=await regular.client.storage.from("reach-media").download(postRow.data.storage_path); assert.ok(deniedPostImage.error,"post image must remain private");
 const postList=await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json(); const manualPost=postList.posts.find(item=>item.id===postId);
 assert.equal(manualPost.caption,"Pe traseu. La birou. Sau ambele."); assert.equal(manualPost.hasImage,true);
@@ -41,6 +42,7 @@ const reopened=(await (await fetch(postUrl,{headers:{Cookie:administrator.cookie
 const postImage=`${postUrl}image/?id=${postId}&download=1`;
 assert.equal((await fetch(postImage,{headers:{Cookie:regular.cookie}})).status,403);
 const postExported=await fetch(postImage,{headers:{Cookie:administrator.cookie}}); assert.equal(postExported.status,200); const exportedMeta=await sharp(Buffer.from(await postExported.arrayBuffer())).metadata(); assert.equal(exportedMeta.width/exportedMeta.height,4/5);
+for (const mode of ["contain","cover","original"]) { const res=await fetch(`${postImage}&mode=${mode}`,{headers:{Cookie:administrator.cookie}}); assert.equal(res.status,200); const meta=await sharp(Buffer.from(await res.arrayBuffer())).metadata(); assert.equal(meta.width/meta.height,mode==="original"?1:4/5); }
 
 const memoryUrl = "http://127.0.0.1:3000/api/reach/memory/";
 async function memory(method, cookie, body) { return fetch(memoryUrl, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }

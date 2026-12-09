@@ -90,3 +90,5 @@ Ultima actualizare: 2026-12-06.
 
 
 - GEN-FIX Gate 1: Product Owner confirmă o generare comercială reală cu patru platforme; verificarea read-only confirmă reconcilierea, fără rezervări incerte. Persistența și redeschiderea versiunii generate rămân de confirmat manual. POST-READY-002 este în validare înainte de Gate 2.
+
+- POST-READY-002: corecție pentru imagine integrală implicită, decupare opțională și proporții originale; validarea Preview și CI sunt necesare înainte de Gate 2. Originalele noi sunt păstrate privat.

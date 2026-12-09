@@ -38,10 +38,11 @@ export async function POST(request:Request) {
     if(current.error || (current.data && current.data.category!==category)) throw Error("Draft indisponibil.");
     let path=current.data?.storage_path ?? null;
     if(image instanceof File) {
-      const normalized=await normalizeStudioImage(Buffer.from(await image.arrayBuffer()));
-      if(normalized.bytes.length>4_000_000) throw Error("Imaginea procesată este prea mare.");
-      path=`post-ready/${id}/${crypto.randomUUID()}.png`;
-      const upload=await auth.access.supabase.storage.from(bucket).upload(path,normalized.bytes,{contentType:"image/png",upsert:false});
+      const original=Buffer.from(await image.arrayBuffer());
+      await normalizeStudioImage(original);
+      if(original.length>4_000_000) throw Error("Imaginea procesată este prea mare.");
+      path=`post-ready/${id}/${crypto.randomUUID()}`;
+      const upload=await auth.access.supabase.storage.from(bucket).upload(path,original,{contentType:image.type,upsert:false});
       if(upload.error) throw Error("Imaginea nu a putut fi salvată.");
     }
     const row={id,title:brief.trim(),body:caption,category,content_type:path?"image":"text",storage_path:path};

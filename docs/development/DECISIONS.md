@@ -48,3 +48,7 @@ Deciziile sunt concise, publicabile și nu conțin secrete sau detalii comercial
 - **Data:** 2026-12-06
 - **Decizie:** AI Workspace rulează numai simulări până când migrarea 029 este aprobată și aplicată în Preview, iar limitele și bugetul sunt configurate explicit.
 - **Consecință:** Nu se fac apeluri OpenAI plătite; drafturile simulate pot fi testate, editate și salvate prin RLS.
+
+## ADR — Adresa în materialele promoționale
+
+- **Decizie:** În materialele promoționale CibeRO se folosește exclusiv `cibero.delivery/`; nu se folosește calea `/inregistrare`.

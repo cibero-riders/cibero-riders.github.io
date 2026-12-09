@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getReachAdmin } from "@/lib/reach/access";
-import { cropStudioImage } from "@/lib/reach/media-crop";
+import { exportPostImage } from "@/lib/reach/post-export";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,7 +15,10 @@ export async function GET(request:Request) {
     if(row.error || !row.data?.storage_path) throw Error();
     const image=await access.supabase.storage.from("reach-media").download(row.data.storage_path);
     if(image.error || !image.data || image.data.size>10*1024*1024) throw Error();
-    const cropped=await cropStudioImage(Buffer.from(await image.data.arrayBuffer()),"4:5");
+    const mode=url.searchParams.get("mode") ?? "contain";
+    if (!["contain","cover","original"].includes(mode)) return NextResponse.json({error:"Mod invalid."},{status:400});
+    const bytes=await exportPostImage(Buffer.from(await image.data.arrayBuffer()),mode);
+    const cropped={bytes};
     if(cropped.bytes.length>4_000_000) return NextResponse.json({error:"Exportul depășește limita. Alege o imagine mai mică."},{status:413});
     return new Response(new Uint8Array(cropped.bytes),{headers:{"Content-Type":"image/png","Cache-Control":"private, no-store","Content-Disposition":url.searchParams.get("download")==="1"?'attachment; filename="cibero-postare.png"':"inline"}});
   } catch { return NextResponse.json({error:"Imaginea nu este disponibilă."},{status:404}); }
