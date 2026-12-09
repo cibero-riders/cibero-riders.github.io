@@ -83,18 +83,27 @@ assert.equal(reuseAsset.status, 200, await reuseAsset.clone().text()); assert.ok
 const mediaReservations = await administrator.client.from("reach_media_jobs").select("status,actual_credits").eq("request_key", mediaBody.requestKey); assert.ifError(mediaReservations.error); assert.deepEqual(mediaReservations.data, [{ status: "reconciled", actual_credits: 0 }]);
 const mediaVariantJobs = await administrator.client.from("reach_media_jobs").select("id").eq("request_key", mediaBody.requestKey).single(); assert.ifError(mediaVariantJobs.error);
 const mediaVariants = await administrator.client.from("reach_media_tasks").select("variant_index,status").eq("job_id", mediaVariantJobs.data.id).order("variant_index"); assert.ifError(mediaVariants.error); assert.deepEqual(mediaVariants.data, [{variant_index:1,status:"submitted"},{variant_index:2,status:"submitted"}]);
+const originalTasks = await administrator.client.from("reach_media_tasks").select("variant_index,provider_task_id").eq("job_id",mediaVariantJobs.data.id).order("variant_index"); assert.ifError(originalTasks.error);
 const png = await fetch(mediaSession.assets[0].url); assert.equal(png.status, 200); assert.match(png.headers.get("content-type"),/image\/png/);
 const deniedObject = await regular.client.storage.from("reach-studio-private").download(`${mediaJob.id}/1.png`); assert.ok(deniedObject.error, "private bucket must block ordinary users");
 assert.equal((await mediaRequest("GET", regular.cookie)).status, 403);
 assert.equal(url, "http://127.0.0.1:54321");
 const mediaSql = statement => execFileSync("psql", ["-h", "127.0.0.1", "-p", "54322", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-c", statement], { env: { ...process.env, PGPASSWORD: "postgres" }, stdio: "ignore" });
-const removedMock = await service.storage.from("reach-studio-private").remove([`${mediaJob.id}/2.png`]); assert.ifError(removedMock.error);
+// Simulate a successful upload followed by a failed asset-record insert. The
+// existing private object must be reused rather than submitted/generated again.
+const existingMock = await service.storage.from("reach-studio-private").download(`${mediaJob.id}/2.png`); assert.ifError(existingMock.error);
 mediaSql(`delete from public.reach_media_assets where session_id='${mediaJob.id}' and variant_index=2; update public.reach_media_sessions set status='partial' where id='${mediaJob.id}';`);
 const recoverUrl = "http://127.0.0.1:3000/api/reach/media/recover/";
 const recover = (cookie) => fetch(recoverUrl, { method:"POST", headers:{ ...(cookie ? { Cookie:cookie } : {}), "Content-Type":"application/json" }, body:JSON.stringify({sessionId:mediaJob.id}) });
 assert.equal((await recover(regular.cookie)).status,403);
 const recoveredMedia = await recover(administrator.cookie); assert.equal(recoveredMedia.status,200,await recoveredMedia.clone().text());
 assert.equal((await (await mediaRequest("GET",administrator.cookie)).json()).sessions.find(item=>item.id===mediaJob.id).assets.length,2);
+const recoveredMock = await service.storage.from("reach-studio-private").download(`${mediaJob.id}/2.png`); assert.ifError(recoveredMock.error);
+assert.deepEqual(Buffer.from(await recoveredMock.data.arrayBuffer()), Buffer.from(await existingMock.data.arrayBuffer()));
+const recoveredTasks = await administrator.client.from("reach_media_tasks").select("variant_index,provider_task_id").eq("job_id",mediaVariantJobs.data.id).order("variant_index"); assert.ifError(recoveredTasks.error);
+assert.deepEqual(recoveredTasks.data,originalTasks.data);
+const repairedStates = await administrator.client.from("reach_media_tasks").select("variant_index,status").eq("job_id",mediaVariantJobs.data.id).order("variant_index"); assert.ifError(repairedStates.error);
+assert.deepEqual(repairedStates.data,[{variant_index:1,status:"stored"},{variant_index:2,status:"stored"}]);
 assert.equal((await recover(administrator.cookie)).status,409);
 mediaSql("update public.reach_media_settings set budget_credits=0");
 const blockedMedia = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action: "simulate", approvalHash:previewData.planHash, requestKey: "00000000-0000-4000-8000-000000000312" });

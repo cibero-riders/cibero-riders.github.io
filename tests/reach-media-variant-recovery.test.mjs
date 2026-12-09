@@ -15,6 +15,14 @@ test("timeout-ul la verificarea statusului este marcat incert",async()=>{
  let record=""; const status=await resumeMediaVariant(id,{claimPoll:async()=>true,poll:async()=>{throw Error("timeout")},retrieve:async()=>0,store:async()=>{},record:async s=>{record=s}}); assert.equal(status,"status_unknown"); assert.equal(record,"status_unknown");
 });
 
+test("o salvare eșuată poate fi reluată cu același task fără o nouă trimitere",async()=>{
+ const calls=[]; let first=true;
+ const deps={claimPoll:async()=>true,poll:async task=>{calls.push(["poll",task]);return {status:"succeeded",outputs:["fictiv"]}},retrieve:async()=>new Uint8Array([1]),store:async()=>{if(first){first=false;throw Error("storage offline")}},record:async status=>calls.push(["record",status])};
+ assert.equal(await resumeMediaVariant(id,deps),"storage_failed");
+ assert.equal(await resumeMediaVariant(id,deps),"stored");
+ assert.deepEqual(calls,[["poll",id],["record","storage_failed"],["poll",id],["record","stored"]]);
+});
+
 test("verificările prea dese nu apelează furnizorul",async()=>{
  let calls=0; const result=await resumeMediaVariant(id,{claimPoll:async()=>false,poll:async()=>{calls++;return {status:"running",outputs:[]}},retrieve:async()=>0,store:async()=>{},record:async()=>{}}); assert.equal(result,"rate_limited"); assert.equal(calls,0);
 });

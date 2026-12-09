@@ -86,3 +86,5 @@ Pe baza documentației Runway consultate la 2026-12-09: gpt_image_2_6_flare, PNG
 - În lucru: configurația unei sesiuni simulate poate fi redeschisă și editată, cu avertizare pentru referințele indisponibile; este necesară o nouă previzualizare și confirmare. Typecheck și 92 teste locale trecute; interacțiunea vizuală și CI pentru acest checkpoint rămân de verificat. Toate cele patru joburi pentru buget au trecut: https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48291495366.
 
 - Testul HTTP cu Supabase temporar verifică suplimentar că setările, referințele, versiunea presetului și prompturile salvate sunt disponibile la redeschidere; rezultatul pentru acest test trebuie confirmat în CI.
+
+- În lucru: recuperarea simulată repară starea variantelor deja înregistrate numai după verificarea fișierului privat; testul HTTP acoperă încărcarea reușită urmată de lipsa metadatelor, fără task nou și fără modificarea fișierului. Typecheck și 93 teste locale au trecut; testul Supabase trebuie confirmat în CI. Nu este recuperare Runway live.
