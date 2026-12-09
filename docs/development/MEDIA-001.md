@@ -48,3 +48,5 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - În lucru: recuperare explicită, numai pentru o sesiune simulată parțială cu registru reconciliat la zero; o revendicare atomică previne recuperările simultane și sunt refăcute doar fișierele lipsă, fără apel extern sau rezervare suplimentară. Testele locale și typecheck au trecut; testul Auth/Storage care simulează pierderea unui fișier este pregătit pentru CI. Nu constituie încă recuperare a unui rezultat Runway real.
 
 - În lucru: previzualizarea referințelor folosește URL-uri private cu expirare și păstrează proporțiile imaginii. Modificările sunt testate local; validarea HTTP în Supabase temporar urmează în CI. Rezultatele și next steps trebuie actualizate după rulare.
+
+- În lucru: selecția calității (economică, medie, ridicată) este inclusă în estimarea server-side și în configurația sesiunii; testele locale au trecut, iar CI va verifica valorile pentru două niveluri. Calitatea nu schimbă aspectul imaginilor fictive. În continuare nu există generare live sau autorizare de cheltuieli.

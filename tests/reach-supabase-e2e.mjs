@@ -21,7 +21,7 @@ const administrator = await user("reach-admin@example.invalid", true);
 const regular = await user("reach-user@example.invalid", false);
 const mediaUrl = "http://127.0.0.1:3000/api/reach/media/";
 const mediaRequest = async (method, cookie, body) => fetch(mediaUrl, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) });
-const mediaBody = { action: "preview", referenceIds: [], draftId: null, requestKey: "00000000-0000-4000-8000-000000000311", creative: { style: "auto", variation: "composition", audience: "Toate categoriile", objective: "Informare", ratio: "4:5", count: 2, concept: "Curier în oraș", operator: "", approvedContext: "", editInstruction: "" } };
+const mediaBody = { action: "preview", referenceIds: [], draftId: null, quality: "low", requestKey: "00000000-0000-4000-8000-000000000311", creative: { style: "auto", variation: "composition", audience: "Toate categoriile", objective: "Informare", ratio: "4:5", count: 2, concept: "Curier în oraș", operator: "", approvedContext: "", editInstruction: "" } };
 assert.equal((await mediaRequest("POST", "", mediaBody)).status, 401);
 assert.equal((await mediaRequest("POST", regular.cookie, mediaBody)).status, 403);
 const referenceUrl = "http://127.0.0.1:3000/api/reach/media/reference/";
@@ -37,6 +37,7 @@ const deniedReference = await regular.client.storage.from("reach-studio-private"
 const mediaPreview = await mediaRequest("POST", administrator.cookie, mediaBody);
 assert.equal(mediaPreview.status, 200, await mediaPreview.clone().text());
 const previewData = await mediaPreview.json(); assert.equal(previewData.plan.variants.length, 2); assert.equal(previewData.estimatedCredits, 10);
+const highPreview = await mediaRequest("POST", administrator.cookie, { ...mediaBody, quality:"high" }); assert.equal(highPreview.status,200); assert.equal((await highPreview.json()).estimatedCredits,18);
 const mediaStart = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action: "simulate" });
 assert.equal(mediaStart.status, 200, await mediaStart.clone().text());
 const mediaJob = await mediaStart.json(); assert.equal(mediaJob.status, "completed");

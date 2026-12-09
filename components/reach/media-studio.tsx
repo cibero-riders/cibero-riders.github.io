@@ -12,7 +12,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
   const [linkedDraft,setLinkedDraft]=useState<string|null>(null); const [concept,setConcept]=useState(""); const [operator,setOperator]=useState(""); const [editInstruction,setEditInstruction]=useState("");
   const [style,setStyle]=useState("auto"); const [variation,setVariation]=useState("composition");
   const [audience,setAudience]=useState<string>(audiences[0]); const [objective,setObjective]=useState<string>(objectives[0]);
-  const [ratio,setRatio]=useState("1:1"); const [count,setCount]=useState(2);
+  const [ratio,setRatio]=useState("1:1"); const [count,setCount]=useState(2); const [quality,setQuality]=useState("low");
   const [preview,setPreview]=useState<Preview|null>(null); const [sessions,setSessions]=useState<Session[]>([]);
   const [busy,setBusy]=useState(false); const [message,setMessage]=useState(""); const [selected,setSelected]=useState<string|null>(null);
   const [key,setKey]=useState<string|null>(null);
@@ -54,14 +54,14 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
     setBusy(true); setMessage("");
     try {
       const requestKey=key||crypto.randomUUID(); if (!key) setKey(requestKey);
-      const response=await fetch("/api/reach/media/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,requestKey,creative,referenceIds,draftId:linkedDraft})});
+      const response=await fetch("/api/reach/media/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,requestKey,creative,referenceIds,draftId:linkedDraft,quality})});
       const data=await response.json(); if (!response.ok) throw Error(data.error||"Operația nu a reușit.");
       if(action==="preview") setPreview(data); else { setMessage(data.resumed?"Cererea existentă a fost redeschisă.":"Simularea a fost procesată."); await load(); setPreview(null); setKey(null); }
     } catch(error) { setMessage(error instanceof Error?error.message:"Operația nu a reușit."); }
     finally { setBusy(false); }
   }
   return <section className="reach-workspace reach-draft-history" aria-labelledby="media-title">
-    <div className="reach-workspace-section-heading"><div><h2 id="media-title">Creative Studio</h2><p>Simulare locală: imaginile sunt marcate și nu folosesc credite.</p></div></div>
+    <div className="reach-workspace-section-heading"><div><h2 id="media-title">Creative Studio</h2><p>Simulare locală: imaginile sunt marcate și nu folosesc credite. Calitatea aleasă influențează doar estimarea live.</p></div></div>
     <div className="reach-form reach-workspace-form">
       <label className="reach-workspace-wide">Concept<textarea value={concept} maxLength={1000} rows={3} onChange={e=>{setConcept(e.target.value);changed()}} placeholder="Descrie imaginea dorită." /></label>
       {linkedDraft && <p className="reach-workspace-wide">Asociat draftului selectat. <button type="button" className="reach-secondary" onClick={()=>{setLinkedDraft(null);changed()}}>Elimină asocierea</button></p>}
@@ -71,6 +71,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
       <label>Public<select value={audience} onChange={e=>{setAudience(e.target.value);changed()}}>{audiences.map(x=><option key={x}>{x}</option>)}</select></label>
       <label>Obiectiv<select value={objective} onChange={e=>{setObjective(e.target.value);changed()}}>{objectives.map(x=><option key={x}>{x}</option>)}</select></label>
       <label>Format<select value={ratio} onChange={e=>{setRatio(e.target.value);changed()}}>{["1:1","4:5","9:16","16:9"].map(x=><option key={x}>{x}</option>)}</select></label>
+      <label>Calitate<select value={quality} onChange={e=>{setQuality(e.target.value);changed()}}><option value="low">Economică</option><option value="medium">Medie</option><option value="high">Ridicată</option></select></label>
       <label>Număr variante<select value={count} onChange={e=>{setCount(Number(e.target.value));changed()}}>{[2,3,4,5].map(x=><option key={x}>{x}</option>)}</select></label>
       <label className="reach-workspace-wide">Instrucțiuni suplimentare<textarea value={operator} maxLength={1000} rows={2} onChange={e=>{setOperator(e.target.value);changed()}} placeholder="Opțional; obligatoriu pentru stil personalizat." /></label>
       <label className="reach-workspace-wide">Instrucțiuni de editare<textarea value={editInstruction} maxLength={500} rows={2} onChange={e=>{setEditInstruction(e.target.value);changed()}} placeholder="Ce dorești să modifici?" /></label>

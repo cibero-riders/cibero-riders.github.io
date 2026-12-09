@@ -3,7 +3,7 @@ import { getReachAdmin } from "@/lib/reach/access";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { planCreative } from "@/lib/reach/creative-intelligence";
 import { makeSimulatedImage, normalizeStudioImage, type SimulatedRatio } from "@/lib/reach/media-simulation";
-import { estimateMediaCredits, type MediaRatio } from "@/lib/reach/media-pricing";
+import { estimateMediaCredits, type MediaQuality, type MediaRatio } from "@/lib/reach/media-pricing";
 import { createMediaLedger } from "@/lib/reach/media-ledger";
 import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
 import { submitVariantBatch } from "@/lib/reach/media-variant-orchestrator";
@@ -51,12 +51,14 @@ export async function POST(request: Request) {
     const body: unknown = JSON.parse(raw);
     if (!body || typeof body !== "object" || Array.isArray(body)) throw Error("invalid");
     const value = body as Record<string, unknown>;
-    if (Object.keys(value).sort().join(",") !== "action,creative,draftId,referenceIds,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
+    if (Object.keys(value).sort().join(",") !== "action,creative,draftId,quality,referenceIds,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
     if (value.draftId !== null) {
       if (typeof value.draftId !== "string" || !uuid.test(value.draftId)) throw Error("Draft invalid.");
       const draft = await auth.access.supabase.from("reach_ai_generations").select("id").eq("id", value.draftId).maybeSingle();
       if (draft.error || !draft.data) throw Error("Draft indisponibil.");
     }
+    if (typeof value.quality !== "string" || !["low","medium","high"].includes(value.quality)) throw Error("Calitate invalidă.");
+    const quality = value.quality as MediaQuality;
     const creative = value.creative as Record<string, unknown>;
     if (creative.approvedContext !== "") throw Error("invalid");
     if (!Array.isArray(value.referenceIds) || value.referenceIds.length > 3 || !value.referenceIds.every(id => typeof id === "string" && uuid.test(id)) || new Set(value.referenceIds).size !== value.referenceIds.length) throw Error("Referințe invalide.");
@@ -69,9 +71,9 @@ export async function POST(request: Request) {
     }
     const plan = planCreative(creative);
     if (value.action !== "preview" && value.action !== "simulate") throw Error("invalid");
-    const credits = estimateMediaCredits({ prompt: "preview", ratio: plan.ratio as MediaRatio, quality: "low", count: plan.variants.length, references: referenceIds.map(() => "data:image/png;base64,AAAA") });
+    const credits = estimateMediaCredits({ prompt: "preview", ratio: plan.ratio as MediaRatio, quality, count: plan.variants.length, references: referenceIds.map(() => "data:image/png;base64,AAAA") });
     if (value.action === "preview") return NextResponse.json({ plan, estimatedCredits: credits, simulatedCost: 0 });
-    const configuration = { creative, plan, referenceIds, draftId: value.draftId, provider: "simulated" };
+    const configuration = { creative, plan, quality, referenceIds, draftId: value.draftId, provider: "simulated" };
     const db = createAdminClient();
     const created = await db.from("reach_media_sessions").insert({ request_key: value.requestKey, created_by: auth.access.user.id, draft_id: value.draftId, mode: "simulated", status: "processing", configuration }).select("id").single();
     if (created.error) {
@@ -87,7 +89,7 @@ export async function POST(request: Request) {
       const ledger = createMediaLedger(db, auth.access.user.id, "simulated");
       const referenceData = await Promise.all(referencePaths.map(async path => { const result = await db.storage.from(bucket).download(path); if (result.error || !result.data) throw Error("Referință indisponibilă."); const normalized = await normalizeStudioImage(Buffer.from(await result.data.arrayBuffer())); if (normalized.bytes.length > 700_000) throw Error("Referință prea mare."); return `data:image/png;base64,${normalized.bytes.toString("base64")}`; }));
       referenceBuffers = referenceData.map(item => Buffer.from(item.slice("data:image/png;base64,".length), "base64"));
-      const financialInput = { prompt: String(creative.concept), ratio: plan.ratio as MediaRatio, quality: "low" as const, count: plan.variants.length, references: referenceData };
+      const financialInput = { prompt: String(creative.concept), ratio: plan.ratio as MediaRatio, quality, count: plan.variants.length, references: referenceData };
       const tasks = plan.variants.map(item => ({ preset: item.preset, version: item.presetVersion, prompt: item.prompt }));
       const simulated = await submitVariantBatch(financialInput, tasks, {
         reserve: async input => { const result = await ledger.reserveAndClaim(value.requestKey as string, input, estimateMediaCredits(input)); return { jobId: result.batchId, shouldSubmit: result.shouldSubmit }; },
