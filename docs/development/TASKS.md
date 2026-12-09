@@ -4,7 +4,7 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Activ
 
-- MEDIA-001: implementare incompletă, cu adaptor și estimare testate izolat; persistă blocajele documentate în MEDIA-001.md.
+- MEDIA-001: task activ pe codex/media-001, PR #19; flux simulat și Storage privat testate izolat. Urmează recuperarea sigură, integrarea furnizorului dezactivat și validarea completă; vezi MEDIA-001.md. MEDIA-UI-001, MEDIA-QA-001 și BAL/CQS urmează în ordinea din ROADMAP.md.
 
 - Corecție contrast Reach: pregătită pentru revizuire în PR dedicat; integrarea necesită aprobarea utilizatorului.
 

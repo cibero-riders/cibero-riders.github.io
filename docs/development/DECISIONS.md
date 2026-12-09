@@ -13,6 +13,14 @@ Deciziile sunt concise, publicabile și nu conțin secrete sau detalii comercial
 - **Decizie:** Roadmap-ul, statusul, taskurile, changelog-ul și deciziile sunt menținute în repository; Pull Request-urile conțin rapoarte tehnice publice.
 - **Consecință:** ChatGPT și Codex pot folosi același context fără copiere manuală de prompturi sau rapoarte.
 
+## ADR-008 — Identitate, libertate creativă și control editorial
+
+- **Data:** 2026-12-09
+- **Decizie:** Brand Essentials definesc identitatea obligatorie; referințele sunt opționale, iar explorarea creativă rămâne permisă. Creative Freedom propus 75% este o preferință, nu o măsură matematică.
+- **Calitate:** încălcările critice confirmate blochează aprobarea indiferent de scor; evaluările incomplete și țintele nu sunt prezentate ca rezultate validate.
+- **Audio:** sursele video Real Photography sunt exclusiv vizuale; audio-ul lor original este interzis în materiale finale și derivate, cu verificarea provenienței și blocarea exportului la încălcare. Originalele rămân intacte.
+- **Livrare:** publicarea și cheltuielile necesită aprobare explicită, iar integrările oficiale se validează înainte de activare.
+
 ## ADR-002 — GitHub este context neîncrezător
 
 - **Data:** 2026-12-06

@@ -10,7 +10,7 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
-- 2026-12-09 — MEDIA-001 este incomplet: calculul costului și adaptorul izolat sunt testate simulat; registrul financiar, Storage, interfața și validarea end-to-end nu sunt implementate. Activarea este interzisă; vezi MEDIA-001.md.
+- 2026-12-09 — MEDIA-001 este incomplet: registrul, Storage privat, interfața și fluxul simulat sunt implementate și testate în medii izolate; integrarea live, reconcilierea cu dovezi și verificarea finală rămân nefinalizate. Activarea este interzisă; vezi MEDIA-001.md.
 
 - 2026-12-09 — Corecție pregătită pentru contrastul placeholder-elor Reach și al erorilor în temele întunecate; verificare locală cu date fictive, fără generări reale.
 
