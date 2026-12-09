@@ -17,7 +17,9 @@ export async function GET(request:Request) {
     if(image.error || !image.data || image.data.size>10*1024*1024) throw Error();
     const mode=url.searchParams.get("mode") ?? "contain";
     if (!["contain","cover","original"].includes(mode)) return NextResponse.json({error:"Mod invalid."},{status:400});
-    const bytes=await exportPostImage(Buffer.from(await image.data.arrayBuffer()),mode);
+    const format=url.searchParams.get("format") ?? "4:5";
+    if (!["4:5","9:16","1:1"].includes(format)) return NextResponse.json({error:"Format invalid."},{status:400});
+    const bytes=await exportPostImage(Buffer.from(await image.data.arrayBuffer()),mode,format);
     const cropped={bytes};
     if(cropped.bytes.length>4_000_000) return NextResponse.json({error:"Exportul depășește limita. Alege o imagine mai mică."},{status:413});
     return new Response(new Uint8Array(cropped.bytes),{headers:{"Content-Type":"image/png","Cache-Control":"private, no-store","Content-Disposition":url.searchParams.get("download")==="1"?'attachment; filename="cibero-postare.png"':"inline"}});
