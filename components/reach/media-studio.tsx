@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { audiences, objectives } from "@/lib/reach/ai-selection";
 import { StatusBadge } from "@/components/reach/status-badge";
 
@@ -26,6 +26,27 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
     const response=await fetch("/api/reach/media/"); const data=await response.json();
     if (!response.ok) throw Error(data.error||"Istoricul nu este disponibil."); setSessions(data.sessions); setSelected(Object.fromEntries(data.sessions.filter((item:Session)=>item.selectedAssetId).map((item:Session)=>[item.id,item.selectedAssetId]))); setReferences(data.references || []); setCampaigns(data.campaigns || []); setBudget(data.budget || null);
   }
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+    async function loadInitial() {
+      try {
+        const response = await fetch("/api/reach/media/", { signal: controller.signal });
+        const data = await response.json();
+        if (!response.ok) throw Error(data.error || "Istoricul nu este disponibil.");
+        if (!active) return;
+        setSessions(data.sessions);
+        setSelected(Object.fromEntries(data.sessions.filter((item: Session) => item.selectedAssetId).map((item: Session) => [item.id, item.selectedAssetId])));
+        setReferences(data.references || []);
+        setCampaigns(data.campaigns || []);
+        setBudget(data.budget || null);
+      } catch (error) {
+        if (active) setMessage(error instanceof Error ? error.message : "Istoricul nu este disponibil.");
+      }
+    }
+    void loadInitial();
+    return () => { active = false; controller.abort(); };
+  }, []);
   async function upload(file: File | undefined) {
     if (!file) return; if (!rightsConfirmed) { setMessage("Confirmă că ai dreptul să folosești imaginea."); return; } if (file.size > 700000 || !["image/png","image/jpeg","image/webp"].includes(file.type)) { setMessage("Alege o imagine PNG, JPG sau WebP de cel mult 700 KB."); return; }
     setBusy(true); setMessage("");
