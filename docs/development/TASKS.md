@@ -4,7 +4,7 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Activ
 
-- Corecție incident Reach: reconciliere și ajustări UI pregătite pentru revizuire; recuperarea autorizată este blocată de politica locală de execuție și necesită intervenția operatorului.
+- Corecție incident Reach: recuperarea autorizată a fost verificată în Preview; reconcilierea și ajustările UI sunt pregătite pentru revizuire.
 
 - Incident Reach: investigare și diagnosticare strict necesară; fără generări suplimentare, modificarea rezervărilor sau concluzii fără dovezi.
 
