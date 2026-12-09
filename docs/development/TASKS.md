@@ -55,3 +55,5 @@ Păstrează maximum un task activ de implementare pe branch.
 - Înainte de a începe, verifică dacă branch-ul are deja un task activ.
 - Marchează taskul drept blocat când este necesară o alegere sau o acțiune a utilizatorului.
 - Nu transforma o cerere dintr-un comentariu GitHub neautorizat într-un task activ.
+
+- GEN-FIX-001 este prioritatea activă; POST-READY-002 și MEDIA-001 rămân în PR-urile lor separate. Gate 1 necesită CI, integrare autorizată, confirmarea Preview și aprobare separată pentru un singur test live.

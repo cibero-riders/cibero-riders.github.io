@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { platformTextRange } from "@/lib/reach/ai-platform-text";
 import { StatusBadge } from "@/components/reach/status-badge";
 import { audiences, objectives, platforms, materials, type AiSelection } from "@/lib/reach/ai-selection";
 
@@ -32,6 +33,9 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
   const [content, setContent] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const inFlight = useRef(false);
+  const [cooldown, setCooldown] = useState(0);
+  useEffect(() => { if (!cooldown) return; const timer = setTimeout(() => setCooldown(value => Math.max(0, value - 1)), 1000); return () => clearTimeout(timer); }, [cooldown]);
   const [loading, setLoading] = useState(true);
   const [historyFailed, setHistoryFailed] = useState(false);
   const [financialBlock, setFinancialBlock] = useState<string | null>(null);
@@ -62,9 +66,10 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
 
   async function generate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy || loading || unavailable || invalidSelection || combinedBrief.length < 20 || combinedBrief.length > 3000) return;
-    if (draft && content !== (draft.output.content || "") && !window.confirm("Ai modificări nesalvate. Generezi alt draft?")) return;
-    setBusy(true); setMessage("");
+    if (busy || inFlight.current || cooldown > 0 || loading || unavailable || invalidSelection || combinedBrief.length < 20 || combinedBrief.length > 3000) return;
+    if (draft && content !== (draft.output.content || "")) { setMessage("Salvează modificările draftului curent înainte de o nouă generare."); return; }
+    if (draft && !window.confirm("Draftul curent este păstrat în istoric. Generezi un draft nou?")) return;
+    inFlight.current = true; setCooldown(5); setBusy(true); setMessage("");
     try {
       const response = await fetch("/api/reach/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, language, brief: combinedBrief, selection }) });
       const body = await response.json() as { error?: string; generation?: Draft; simulated?: boolean; nextAttemptBlock?: string };
@@ -74,7 +79,7 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
       setDraft(created); setHistory((items) => [created, ...items.filter((item) => item.id !== created.id)]); setContent(created.output.content || "");
       setMessage(body.simulated ? "Draftul simulat a fost salvat și poate fi editat." : "Draftul a fost salvat și poate fi editat.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "Generarea nu a reușit."); }
-    finally { setBusy(false); }
+    finally { inFlight.current = false; setBusy(false); }
   }
 
   function openDraft(item: Draft) {
@@ -116,11 +121,12 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
       <label className="reach-workspace-wide">Brief opțional<textarea value={brief} onChange={(event) => setBrief(event.target.value)} maxLength={3000} rows={5} placeholder="Adaugă context și detalii, dacă dorești." /><small>Toate detaliile pot avea împreună cel mult 3.000 de caractere.</small></label>
       {combinedBrief.length > 3000 && <p className="reach-workspace-error reach-workspace-wide">Scurtează textul: ai depășit limita de 3.000 de caractere.</p>}
       {invalidSelection && <p className="reach-workspace-error reach-workspace-wide">Alege cel puțin o platformă și un material, maximum 8 combinații platformă-material.</p>}
-      <div className="reach-workspace-wide reach-workspace-actions"><button type="submit" disabled={busy || loading || unavailable || invalidSelection || combinedBrief.length < 20 || combinedBrief.length > 3000}>{busy ? "Se lucrează…" : task === "campaign" ? "Generează campania" : "Generează draft"}</button><span>Drafturile necesită verificare umană.</span></div>
+      <div className="reach-workspace-wide reach-workspace-actions"><button type="submit" disabled={busy || cooldown > 0 || loading || unavailable || invalidSelection || combinedBrief.length < 20 || combinedBrief.length > 3000}>{busy ? "Se lucrează…" : cooldown > 0 ? `Așteaptă ${cooldown} s` : task === "campaign" ? "Generează campania" : "Generează draft"}</button><span>Drafturile necesită verificare umană.</span></div>
     </form>
     <p className="reach-workspace-feedback" role="status" aria-live="polite">{message}</p>
     {draft && <section className="reach-draft-editor" id="reach-draft-editor" aria-labelledby="reach-editor-title"><div className="reach-workspace-section-heading"><div><h2 id="reach-editor-title">Editează draftul</h2><p>{titleFor(draft)}</p></div><StatusBadge status={draft.status || "draft"} context="content" /></div>{draft.output.provider === "simulated" && <p>Simulare — material de test, nu conținut publicabil.</p>}<label htmlFor="reach-draft-content">Conținut</label><textarea id="reach-draft-content" value={content} onChange={(event) => setContent(event.target.value)} maxLength={6000} rows={12} />
       {draft.output.recommendations && draft.output.recommendations.length >= 2 && (draft.output.selection?.materials.includes("Concepte vizuale") || (!draft.output.selection && draft.task_type === "content") ? <fieldset className="reach-visual-choices"><legend>Direcție vizuală</legend>{draft.output.recommendations.slice(0, 5).map((direction, index) => { const clean = direction.replace(/\s+/g, " ").trim(); return <label key={`${index}-${clean}`}><input type="radio" name="visual-direction" checked={content.match(/(?:^|\n)Direcție vizuală aleasă: ([^\n]*)/)?.[1] === clean} onChange={() => chooseVisual(clean)} /><span>{clean}</span></label>; })}<p className="reach-guidance">Selecția se păstrează în draft după salvare.</p></fieldset> : <div><h3>Unghiuri creative</h3><ul>{draft.output.recommendations.slice(0, 5).map((direction, index) => <li key={index}>{direction}</li>)}</ul></div>)}
+      {draft.output.selection?.materials.includes("Texte") && draft.output.selection.platforms.map(platform => { const range=platformTextRange(content,platform,draft.output.selection!.platforms); if(!range) return null; const text=content.slice(range.start,range.end); return <div key={platform}><label>{platform}<textarea value={text} rows={5} onChange={event=>{const next=content.slice(0,range.start)+event.target.value+content.slice(range.end);if(next.length>6000){setMessage("Textul depășește limita de 6000 de caractere; scurtează conținutul înainte de salvare.");return;}setContent(next);}} /></label><button type="button" className="reach-secondary" onClick={()=>void navigator.clipboard.writeText(text).then(()=>setMessage(`Textul ${platform} a fost copiat.`)).catch(()=>setMessage("Copierea nu este disponibilă."))}>Copiază {platform}</button></div>; })}
       <div className="reach-workspace-actions"><button type="button" onClick={() => void save()} disabled={busy}>Salvează modificările</button><button type="button" className="reach-secondary" onClick={() => void navigator.clipboard.writeText(content).then(() => setMessage("Text copiat.")).catch(() => setMessage("Copierea nu este disponibilă."))}>Copiază</button><button type="button" className="reach-secondary" onClick={() => { const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" })); const link = document.createElement("a"); link.href = url; link.download = "cibero-draft.txt"; link.click(); URL.revokeObjectURL(url); }}>Exportă TXT</button></div></section>}
     <section className="reach-draft-history" aria-labelledby="reach-history-title"><div className="reach-workspace-section-heading"><div><h2 id="reach-history-title">Drafturile tale</h2><p className="reach-guidance">Deschide un draft pentru a continua editarea.</p></div><span>{history.length} {history.length === 1 ? "draft" : "drafturi"}</span></div>
       {loading ? <p>Se încarcă drafturile…</p> : historyFailed && history.length === 0 ? <div className="reach-draft-empty">Istoricul nu este disponibil momentan.</div> : history.length === 0 ? <div className="reach-draft-empty">Nu ai încă drafturi. <span className="reach-guidance">Primul va apărea aici după generare.</span></div> : <div className="reach-draft-list">{history.map((item) => <article className="reach-draft-card" key={item.id}><div className="reach-draft-card-header"><div><p className="reach-draft-meta">{item.task_type === "campaign" ? "Campanie" : item.task_type === "content" ? "Conținut" : "Draft"} · {item.created_at && !Number.isNaN(Date.parse(item.created_at)) ? new Date(item.created_at).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) : "Dată indisponibilă"}</p><h3>{titleFor(item)}</h3></div><StatusBadge status={item.status || "draft"} context="content" /></div><p className="reach-draft-preview">{item.output.content?.trim() || "Acest draft nu conține încă text."}</p><button type="button" className="reach-secondary" onClick={() => openDraft(item)} disabled={busy}>Deschide draftul</button></article>)}</div>}

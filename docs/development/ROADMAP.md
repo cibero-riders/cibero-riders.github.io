@@ -40,3 +40,7 @@ Acest document este planul public de lucru. Nu include secrete, date personale s
 
 - Nicio publicare automată, scraping neautorizat, mesagerie nesolicitată sau automatizare a conturilor personale.
 - Nicio migrare remote, schimbare Production sau consum plătit fără aprobare explicită.
+
+## Prioritate temporară — Commercial Recovery Sprint 001
+
+GEN-FIX-001 → Gate 1 → POST-READY-002 / Gate 2 → GRAPHIC-MVP-001 / Gate 3. Roadmap-ul strategic și MEDIA-001 rămân păstrate; nu se dezvoltă Runway sau alte module în paralel. Generările plătite necesită aprobare separată.

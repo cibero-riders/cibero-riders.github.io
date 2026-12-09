@@ -1,0 +1,16 @@
+/** Locate a rendered platform text without altering older/unrecognised drafts. */
+export function platformTextRange(content:string, platform:string, platforms:readonly string[]) {
+  const divider="\n\n---\n\n";
+  const blocks=content.split(divider);
+  if(blocks.length!==platforms.length) return null;
+  const index=platforms.indexOf(platform);
+  if(index<0 || blocks.some((part,i)=>!part.startsWith(`${platforms[i]}\n\n`))) return null;
+  const block=blocks[index], marker="\n\nTexte:\n";
+  const at=block.indexOf(marker);
+  if(at<0 || block.indexOf(marker,at+marker.length)>=0) return null;
+  const start=at+marker.length;
+  const boundaries=["\n\nConcepte vizuale:\n","\n\nScenarii video:\n","\n\nCalendar editorial:\n","\n\nUnghiuri:\n","\n\nHooks:\n","\n\nCTA:\n"].map(x=>block.indexOf(x,start)).filter(x=>x>=0);
+  const end=boundaries.length?Math.min(...boundaries):block.length;
+  const offset=blocks.slice(0,index).reduce((sum,part)=>sum+part.length+divider.length,0);
+  return {start:offset+start,end:offset+end};
+}

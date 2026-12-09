@@ -8,21 +8,22 @@ const example = () => ({ summary: "Summary", audience: ["Couriers"], recommendat
 test("natural Romanian and English prose renders without literal labels", () => {
   for (const language of ["ro", "en"]) { const input = example(); if (language === "ro") { input.packages[0].sections[0].body = "Un mesaj firesc, fără etichete numerotate."; input.packages[0].hooks = ["O idee practică", "Primii pași"]; input.packages[0].ctas = ["Cere detalii", "Discută cu echipa"]; } const result = validateStructured(input, selection, language); assert.equal(result.ok, true); assert.match(result.value.content, language === "ro" ? /Un mesaj firesc/ : /A natural message/); assert.match(result.value.content, /Facebook/); assert.match(result.value.content, /YouTube/); }
 });
-test("missing, duplicate, empty or extra platform/material coverage fails", () => {
-  for (const mutate of [x => x.packages.pop(), x => x.packages[1].platform = "facebook", x => x.packages[0].sections.pop(), x => x.packages[0].sections[0].body = "  ", x => x.packages[0].sections[0].kind = "video"]) { const x=example(); mutate(x); assert.deepEqual(validateStructured(x, selection, "ro"), {ok:false,reason:"output_scope"}); }
+test("coverage failures have separate sanitized diagnostics", () => {
+  for (const [mutate,reason] of [[x=>x.packages.pop(),"output_platform_missing"],[x=>x.packages[1].platform="facebook","output_platform_duplicate"],[x=>x.packages[0].sections.pop(),"output_material_missing"],[x=>x.packages[0].sections[0].body="  ","output_section_content"],[x=>x.packages[0].sections[0].kind="video","output_material_unexpected"]]) { const x=example();mutate(x);assert.deepEqual(validateStructured(x,selection,"ro"),{ok:false,reason}); }
 });
-test("missing or duplicate hooks and CTA alternatives fail", () => {
-  for (const mutate of [x => x.packages[0].hooks.pop(), x => x.packages[0].ctas.pop(), x => x.packages[0].ctas[1] = x.packages[0].ctas[0]]) { const x=example(); mutate(x); assert.deepEqual(validateStructured(x, selection, "en"), {ok:false,reason:"output_alternatives"}); }
+test("hooks and CTA can be omitted but duplicate alternatives remain invalid",()=>{
+ const x=example();x.packages[0].hooks=[];x.packages[0].ctas=[];assert.equal(validateStructured(x,selection,"ro").ok,true);
+ x.packages[0].ctas=["same","same"];assert.deepEqual(validateStructured(x,selection,"ro"),{ok:false,reason:"output_ctas"});
 });
 test("visual-only scope does not invent text or require CTA alternatives", () => {
   const selected = { ...selection, platforms: ["Facebook"], materials: ["Concepte vizuale"] };
   const x = example(); x.packages = [{ platform: "facebook", sections: [{ kind: "visual", body: "A quiet street scene." }], hooks: [], ctas: [] }];
   const result = validateStructured(x, selected, "en"); assert.equal(result.ok, true); assert.doesNotMatch(result.value.content, /CTA:/);
-  x.packages[0].ctas.push("Unrequested CTA"); assert.deepEqual(validateStructured(x, selected, "en"), {ok:false,reason:"output_alternatives"});
+  x.packages[0].ctas.push("Unrequested CTA"); assert.deepEqual(validateStructured(x, selected, "en"), {ok:false,reason:"output_ctas"});
 });
 test("oversized content fails closed", () => {
   const x = example(); x.packages[0].sections[0].body = "x".repeat(6000);
-  assert.deepEqual(validateStructured(x, selection, "ro"), {ok:false,reason:"output_scope"});
+  assert.deepEqual(validateStructured(x, selection, "ro"), {ok:false,reason:"output_length"});
 });
 test("reconciled creative error is preserved for exhausted limits, not uncertain finance", () => {
   assert.equal(creativeErrorDisposition("ready"), "show_creative");

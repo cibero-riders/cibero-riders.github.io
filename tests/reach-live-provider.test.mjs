@@ -200,3 +200,17 @@ test("incomplete content with actual overrun still trips the financial breaker",
   assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: true, micros: 1200, tokens: 350 }]);
   assert.equal(calls.some(x => x[0] === "save"), false);
 });
+
+for(const materials of [["Texte"],["Texte","Concepte vizuale"]]) test(`four platforms use an exact provider schema: ${materials.join("+")}`,async()=>{
+ const selection={audience:"Toate categoriile",objective:"Informare",platforms:["Facebook","Instagram","TikTok","YouTube"],materials};
+ const result={summary:"Rezumat",audience:[],recommendations:materials.length===2?["Direcția A","Direcția B"]:[],warnings:[],packages:["facebook","instagram","tiktok","youtube"].map(platform=>({platform,sections:materials.map(kind=>({kind:kind==="Texte"?"text":"visual",body:kind==="Texte"?"Poveste editorială fără CTA.":"Un cadru urban."})),hooks:[],ctas:[]}))};
+ const {calls,deps}=fixture(reply({output:[{type:"message",content:[{type:"output_text",text:JSON.stringify(result)}]}]}));deps.validate=async()=>({...input,selection});
+ assert.equal(await orchestrateAi({},deps),"saved");const requests=calls.filter(x=>x[0]==="fetch");const schema=requests[1][2].text.format.schema;const p=schema.properties.packages;
+ assert.deepEqual(p.items.properties.platform.enum,["facebook","instagram","tiktok","youtube"]);assert.equal(p.minItems,4);assert.equal(p.maxItems,4);assert.equal(p.items.properties.sections.minItems,materials.length);assert.equal(p.items.properties.sections.maxItems,materials.length);assert.deepEqual(requests[0][2].text,requests[1][2].text);
+ assert.deepEqual(calls.find(x=>x[0]==="reconcile").slice(1),["reservation",{known:true,micros:300,tokens:150}]);
+});
+test("selection mismatch reports a granular diagnostic after reconciliation",async()=>{
+ const selection={audience:"Toate categoriile",objective:"Informare",platforms:["Facebook"],materials:["Texte"]};
+ const result={summary:"Rezumat",audience:[],recommendations:[],warnings:[],packages:[{platform:"youtube",sections:[{kind:"text",body:"Text"}],hooks:[],ctas:[]}]};
+ const {calls,diagnostics,deps}=fixture(reply({output:[{type:"message",content:[{type:"output_text",text:JSON.stringify(result)}]}]}));deps.validate=async()=>({...input,selection});await assert.rejects(orchestrateAi({},deps));assert.deepEqual(diagnostics,["output_platform_unexpected"]);assert.equal(calls.find(x=>x[0]==="reconcile")[2].known,true);
+});
