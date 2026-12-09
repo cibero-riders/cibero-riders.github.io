@@ -1,8 +1,11 @@
 import type { AiLanguage, AiResult, AiTask } from "./ai";
 
 type Input = { task: AiTask; language: AiLanguage; brief: string; brandKnowledge: unknown[] };
-type Result = { result: AiResult; inputTokens: number; outputTokens: number; costMicros: number; overrun: boolean; reportOverrun: boolean };
+type Result = { result: AiResult | null; inputTokens: number; outputTokens: number; costMicros: number; overrun: boolean; reportOverrun: boolean };
 type Cost = { known: boolean; micros: number | null; tokens: number | null };
+export class ReachCreativeError extends Error {
+  constructor() { super("Conținutul generat nu este valid; consumul a fost reconciliat."); this.name = "ReachCreativeError"; }
+}
 type Diagnostic = "pre_dispatch_trace" | "provider_transport" | "provider_http" | "request_trace" | "response_json" | "response_trace" | "response_status" | "incomplete_max_output_tokens" | "response_model" | "response_tier" | "response_output" | "response_refusal" | "output_json" | "output_schema" | "output_recommendations" | "response_usage" | "reconcile_known" | "reconcile_unknown";
 type Backend<Saved> = {
   createDraft(input: Input): Promise<string>;
@@ -89,12 +92,24 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
       phase = "pre_dispatch_trace";
       await backend.trace(reservation.reservationId, null, null);
       const payload = await post("", { ...request, max_output_tokens: config.maxOutputTokens, service_tier: "default", store: false }, reservation.reservationId);
-      phase = payload.status === "incomplete" && (payload.incomplete_details as { reason?: unknown } | null)?.reason === "max_output_tokens" ? "incomplete_max_output_tokens" : "response_status";
-      if (payload.status !== "completed") throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
       phase = "response_model";
       if (payload.model !== config.model) throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
       phase = "response_tier";
       if (payload.service_tier !== "default") throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
+      phase = "response_status";
+      if (payload.status !== "completed" && payload.status !== "incomplete") throw new Error("Starea răspunsului nu permite verificarea costului.");
+      phase = "response_usage";
+      const usage = payload.usage as { input_tokens?: unknown; output_tokens?: unknown; total_tokens?: unknown; input_tokens_details?: { cached_tokens?: unknown; cache_write_tokens?: unknown } } | undefined;
+      const cached = usage?.input_tokens_details?.cached_tokens;
+      const written = usage?.input_tokens_details?.cache_write_tokens ?? 0;
+      if (!tokens(usage?.input_tokens) || !tokens(usage?.output_tokens) || !tokens(usage?.total_tokens) || usage.total_tokens !== usage.input_tokens + usage.output_tokens || !tokens(cached) || cached > usage.input_tokens || !tokens(written) || written !== 0 || usage.input_tokens < 1 || usage.output_tokens < 1 || usage.input_tokens > 400_000 || usage.output_tokens > 128_000) throw new Error("Costul nu poate fi verificat.");
+      const costMicros = cost(usage.input_tokens, usage.output_tokens, config.regionalProcessing, cached);
+      const overrun = usage.input_tokens > maxInput || usage.output_tokens > config.maxOutputTokens || costMicros > maxCost;
+      const reportOverrun = costMicros > maxCost || usage.input_tokens + usage.output_tokens > maxInput + config.maxOutputTokens;
+      let parsed: AiResult | null = null;
+      try {
+      phase = payload.status === "incomplete" && (payload.incomplete_details as { reason?: unknown } | null)?.reason === "max_output_tokens" ? "incomplete_max_output_tokens" : "response_status";
+      if (payload.status !== "completed") throw new Error("Răspuns incomplet.");
       phase = "response_output";
       if (!Array.isArray(payload.output)) throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
       const messages: unknown[] = payload.output.flatMap((item: { type?: string; content?: unknown[] }) => item.type === "message" && Array.isArray(item.content) ? item.content : []);
@@ -104,19 +119,13 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
       const texts = messages.filter((item) => !!item && typeof item === "object" && (item as { type?: string }).type === "output_text" && typeof (item as { text?: unknown }).text === "string");
       if (texts.length !== 1) throw new Error("Răspuns OpenAI invalid.");
       phase = "output_json";
-      const parsed: unknown = JSON.parse((texts[0] as { text: string }).text);
+      const candidate: unknown = JSON.parse((texts[0] as { text: string }).text);
       phase = "output_schema";
-      if (!validResult(parsed)) throw new Error("Răspuns OpenAI invalid.");
+      if (!validResult(candidate)) throw new Error("Răspuns OpenAI invalid.");
       phase = "output_recommendations";
-      if (parsed.recommendations.length < 2 || parsed.recommendations.length > 5 || new Set(parsed.recommendations.map((value) => value.trim().toLocaleLowerCase())).size !== parsed.recommendations.length || parsed.recommendations.some((value) => !value.trim())) throw new Error("Direcțiile creative sunt incomplete sau duplicate.");
-      phase = "response_usage";
-      const usage = payload.usage as { input_tokens?: unknown; output_tokens?: unknown; total_tokens?: unknown; input_tokens_details?: { cached_tokens?: unknown; cache_write_tokens?: unknown } } | undefined;
-      const cached = usage?.input_tokens_details?.cached_tokens;
-      const written = usage?.input_tokens_details?.cache_write_tokens ?? 0;
-      if (!tokens(usage?.input_tokens) || !tokens(usage?.output_tokens) || !tokens(usage?.total_tokens) || usage.total_tokens !== usage.input_tokens + usage.output_tokens || !tokens(cached) || cached > usage.input_tokens || !tokens(written) || written !== 0 || usage.input_tokens < 1 || usage.output_tokens < 1 || usage.input_tokens > 400_000 || usage.output_tokens > 128_000) throw new Error("Costul nu poate fi verificat.");
-      const costMicros = cost(usage.input_tokens, usage.output_tokens, config.regionalProcessing, cached);
-      const overrun = usage.input_tokens > maxInput || usage.output_tokens > config.maxOutputTokens || costMicros > maxCost;
-      const reportOverrun = costMicros > maxCost || usage.input_tokens + usage.output_tokens > maxInput + config.maxOutputTokens;
+      if (candidate.recommendations.length < 2 || candidate.recommendations.length > 5 || new Set(candidate.recommendations.map((value) => value.trim().toLocaleLowerCase())).size !== candidate.recommendations.length || candidate.recommendations.some((value) => !value.trim())) throw new Error("Direcțiile creative sunt incomplete sau duplicate.");
+      parsed = candidate;
+      } catch { report(phase); }
       return { result: parsed, inputTokens: usage.input_tokens, outputTokens: usage.output_tokens, costMicros, overrun, reportOverrun };
       } catch (error) { report(phase); throw error; }
     },
@@ -126,6 +135,7 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
     },
     save: async (input: Input, response: Result, reservation: { draftId: string }) => {
       if (response.overrun) throw new Error("Consumul a depășit estimarea și necesită verificare.");
+      if (!response.result) throw new ReachCreativeError();
       return backend.save(reservation.draftId, input, response);
     },
   };

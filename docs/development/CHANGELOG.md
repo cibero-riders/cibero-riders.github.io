@@ -1,5 +1,7 @@
 # CibeRO Development Changelog
 
+- 2026-12-09: Pregătită reconcilierea consumului valid pentru răspunsuri creative respinse și ajustate controalele Reach; comportamentul financiar rămâne conservator la date neverificate.
+
 - 2026-12-09: Pregătite coduri de diagnostic sanitizate pentru etapele generării și reconcilierii AI; controlul financiar nu este relaxat.
 
 - 2026-12-09: Pregătită o limită conservatoare de 0,02 USD pentru fiecare cerere live Reach, cu teste simulate la prag și peste prag; încă neintegrată sau activată.

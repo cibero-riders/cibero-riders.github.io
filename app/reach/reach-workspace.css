@@ -82,7 +82,8 @@ html[data-theme="night"] .reach-draft-editor textarea { background: #111214; bor
 .reach-sidebar-footer { display: grid; margin: 12px 0 0; padding: 0; border: 0; }
 .reach-guided-toggle { display: grid; place-items: center; width: 39px; height: 39px; padding: 0; border: 1px solid #b98b3f; border-radius: 50%; background: transparent; color: #a77a27; cursor: pointer; font-size: 22px; line-height: 1; }
 .reach-guided-toggle[aria-checked="true"] { background: #715226; color: #fff2c7; }
-.reach-guided-toggle span { font-size: 22px; }
+html[data-theme] .reach-guided-toggle[aria-checked="true"] { color: #fff2c7; }
+.reach-guided-toggle svg, .reach-theme-switch svg { display: block; width: 18px; height: 18px; }
 .reach-guided-toggle:focus-visible { outline: 3px solid #d6a64a; outline-offset: 2px; }
 .reach-preference-tooltip { position: relative; }
 .reach-tooltip { position: absolute; z-index: 3; left: 0; bottom: calc(100% + 8px); width: max-content; max-width: 220px; padding: 7px 9px; border: 1px solid #b98b3f; border-radius: 7px; background: #261331; color: #fff; font-size: 12px; line-height: 1.35; pointer-events: none; }
