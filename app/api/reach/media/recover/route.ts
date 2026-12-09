@@ -1,0 +1,60 @@
+import { NextResponse } from "next/server";
+import { getReachAdmin } from "@/lib/reach/access";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
+import { planCreative } from "@/lib/reach/creative-intelligence";
+import { makeSimulatedImage, normalizeStudioImage, type SimulatedRatio } from "@/lib/reach/media-simulation";
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const bucket="reach-studio-private";
+export async function POST(request:Request) {
+  const access=await getReachAdmin();
+  if(!access) return NextResponse.json({error:"Autentificare necesară."},{status:401});
+  if(access.kind!=="admin") return NextResponse.json({error:"Acces interzis."},{status:403});
+  if(!isReachMediaLocalSimulation(process.env)) return NextResponse.json({error:"Simularea nu este disponibilă."},{status:503});
+  let claimed=false; let sessionId=""; const db=createAdminClient();
+  try {
+    const text=await request.text(); if(text.length>200) throw Error("Cerere invalidă");
+    const body:unknown=JSON.parse(text);
+    if(!body || typeof body!=="object" || Array.isArray(body) || Object.keys(body).join(",")!=="sessionId" || typeof (body as {sessionId?:unknown}).sessionId!=="string" || !uuid.test((body as {sessionId:string}).sessionId)) throw Error("Cerere invalidă");
+    sessionId=(body as {sessionId:string}).sessionId;
+    const session=await access.supabase.from("reach_media_sessions").select("id,mode,status,configuration").eq("id",sessionId).single();
+    if(session.error || !session.data || session.data.mode!=="simulated" || session.data.status!=="partial") return NextResponse.json({error:"Sesiunea nu poate fi recuperată."},{status:409});
+    const config=session.data.configuration as {creative?:unknown;referenceIds?:unknown};
+    const plan=planCreative(config.creative);
+    if(!Array.isArray(config.referenceIds) || config.referenceIds.length>3 || !config.referenceIds.every(id=>typeof id==="string" && uuid.test(id))) throw Error("Referințe invalide");
+    let firstReference:Buffer|undefined;
+    if(config.referenceIds.length) {
+      const ref=await access.supabase.from("reach_media_references").select("storage_path").eq("id",config.referenceIds[0]).single();
+      if(ref.error || !ref.data) throw Error("Referință indisponibilă");
+      const stored=await db.storage.from(bucket).download(ref.data.storage_path);
+      if(stored.error || !stored.data || stored.data.size>700000) throw Error("Referință indisponibilă");
+      firstReference=(await normalizeStudioImage(Buffer.from(await stored.data.arrayBuffer()))).bytes;
+    }
+    const claim=await db.rpc("claim_reach_media_simulated_recovery",{p_session:sessionId});
+    if(claim.error || claim.data!==true) return NextResponse.json({error:"Recuperarea este deja în curs sau nu este permisă."},{status:409});
+    claimed=true;
+    const rows=await access.supabase.from("reach_media_assets").select("variant_index").eq("session_id",sessionId);
+    if(rows.error) throw rows.error;
+    const present=new Set((rows.data||[]).map(row=>row.variant_index));
+    for(const variant of plan.variants) {
+      if(present.has(variant.index)) continue;
+      const normalized=await normalizeStudioImage((await makeSimulatedImage(plan.ratio as SimulatedRatio,variant.index,firstReference)).bytes);
+      const path=`${sessionId}/${variant.index}.png`;
+      const uploaded=await db.storage.from(bucket).upload(path,normalized.bytes,{contentType:"image/png",upsert:false});
+      if(uploaded.error) {
+        const existing=await db.storage.from(bucket).download(path);
+        if(existing.error || !existing.data || existing.data.size!==normalized.bytes.length || !Buffer.from(await existing.data.arrayBuffer()).equals(normalized.bytes)) throw Error("Fișierul nu poate fi recuperat.");
+      }
+      const asset=await db.from("reach_media_assets").insert({session_id:sessionId,variant_index:variant.index,storage_path:path,width:normalized.width,height:normalized.height});
+      if(asset.error) throw asset.error;
+    }
+    const update=await db.from("reach_media_sessions").update({status:"completed"}).eq("id",sessionId).eq("status","processing");
+    if(update.error) throw update.error;
+    return NextResponse.json({status:"completed"});
+  } catch {
+    if(claimed) await db.from("reach_media_sessions").update({status:"partial"}).eq("id",sessionId).eq("status","processing");
+    return NextResponse.json({error:"Recuperarea nu a putut fi finalizată."},{status:503});
+  }
+}

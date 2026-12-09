@@ -54,6 +54,14 @@ const deniedObject = await regular.client.storage.from("reach-studio-private").d
 assert.equal((await mediaRequest("GET", regular.cookie)).status, 403);
 assert.equal(url, "http://127.0.0.1:54321");
 const mediaSql = statement => execFileSync("psql", ["-h", "127.0.0.1", "-p", "54322", "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-c", statement], { env: { ...process.env, PGPASSWORD: "postgres" }, stdio: "ignore" });
+const removedMock = await service.storage.from("reach-studio-private").remove([`${mediaJob.id}/2.png`]); assert.ifError(removedMock.error);
+mediaSql(`delete from public.reach_media_assets where session_id='${mediaJob.id}' and variant_index=2; update public.reach_media_sessions set status='partial' where id='${mediaJob.id}';`);
+const recoverUrl = "http://127.0.0.1:3000/api/reach/media/recover/";
+const recover = (cookie) => fetch(recoverUrl, { method:"POST", headers:{ ...(cookie ? { Cookie:cookie } : {}), "Content-Type":"application/json" }, body:JSON.stringify({sessionId:mediaJob.id}) });
+assert.equal((await recover(regular.cookie)).status,403);
+const recoveredMedia = await recover(administrator.cookie); assert.equal(recoveredMedia.status,200,await recoveredMedia.clone().text());
+assert.equal((await (await mediaRequest("GET",administrator.cookie)).json()).sessions.find(item=>item.id===mediaJob.id).assets.length,2);
+assert.equal((await recover(administrator.cookie)).status,409);
 mediaSql("update public.reach_media_settings set budget_credits=0");
 const blockedMedia = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action: "simulate", requestKey: "00000000-0000-4000-8000-000000000312" });
 assert.equal(blockedMedia.status, 503);

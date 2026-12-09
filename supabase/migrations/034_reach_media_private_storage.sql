@@ -52,3 +52,18 @@ revoke all on public.reach_media_references from public, anon, authenticated, se
 grant select on public.reach_media_references to authenticated;
 grant select, insert on public.reach_media_references to service_role;
 create policy "media references admin read" on public.reach_media_references for select to authenticated using(public.is_cibero_admin() is true);
+-- Recovery only claims a simulated partial session backed by a reconciled zero-cost ledger.
+create function public.claim_reach_media_simulated_recovery(p_session uuid) returns boolean
+language plpgsql security definer set search_path=pg_catalog,public,auth as $$
+declare affected integer;
+begin
+  if auth.role() is distinct from 'service_role' then raise exception 'Backend only' using errcode='42501'; end if;
+  if p_session is null then raise exception 'Invalid session' using errcode='22023'; end if;
+  update public.reach_media_sessions s set status='processing'
+  where s.id=p_session and s.mode='simulated' and s.status='partial'
+    and exists(select 1 from public.reach_media_jobs j where j.id=s.financial_job_id and j.status='reconciled' and j.actual_credits=0 and j.configuration->>'provider'='simulated');
+  get diagnostics affected = row_count;
+  return affected=1;
+end $$;
+revoke all on function public.claim_reach_media_simulated_recovery(uuid) from public,anon,authenticated;
+grant execute on function public.claim_reach_media_simulated_recovery(uuid) to service_role;
