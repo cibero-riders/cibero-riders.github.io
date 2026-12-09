@@ -30,6 +30,18 @@ assert.equal((await mediaRequest("POST", regular.cookie, mediaBody)).status, 403
 assert.equal((await mediaRequest("POST", inactive.cookie, mediaBody)).status, 403);
 const referenceUrl = "http://127.0.0.1:3000/api/reach/media/reference/";
 const fakePng = await sharp({ create: { width: 32, height: 32, channels: 3, background: "#4d2476" } }).png().toBuffer();
+// Manual first-post flow: authenticated storage, persisted caption and 4:5 export.
+const postUrl="http://127.0.0.1:3000/api/reach/post-ready/";
+assert.equal((await fetch(postUrl)).status,401);
+assert.equal((await fetch(postUrl,{headers:{Cookie:regular.cookie}})).status,403);
+const postId="00000000-0000-4000-8000-000000000315";
+const postForm=new FormData(); postForm.set("id",postId); postForm.set("brief","Postare pentru parteneri"); postForm.set("caption","Pe traseu. La birou. Sau ambele."); postForm.set("image",new Blob([fakePng],{type:"image/png"}),"fixture.png");
+const postSaved=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:postForm}); assert.equal(postSaved.status,200,await postSaved.clone().text());
+const postList=await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json(); const post=postList.posts.find(item=>item.id===postId);
+assert.equal(post.caption,"Pe traseu. La birou. Sau ambele."); assert.equal(post.hasImage,true);
+const postImage=`${postUrl}image/?id=${postId}&download=1`;
+assert.equal((await fetch(postImage,{headers:{Cookie:regular.cookie}})).status,403);
+const exported=await fetch(postImage,{headers:{Cookie:administrator.cookie}}); assert.equal(exported.status,200); const exportedMeta=await sharp(Buffer.from(await exported.arrayBuffer())).metadata(); assert.equal(exportedMeta.width/exportedMeta.height,4/5);
 const upload = async (cookie, bytes, type="image/png", rights=true) => fetch(referenceUrl, { method:"POST", headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type":type, ...(rights ? { "X-Reach-Rights":"confirmed" } : {}) }, body:bytes });
 assert.equal((await upload("", fakePng)).status, 401);
 assert.equal((await upload(regular.cookie, fakePng)).status, 403);

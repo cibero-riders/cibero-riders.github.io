@@ -94,3 +94,5 @@ Pe baza documentației Runway consultate la 2026-12-09: gpt_image_2_6_flare, PNG
 - Recuperarea verifică decodarea și dimensiunile imaginilor deja salvate înainte de marcarea lor ca stocate; un fișier corupt păstrează sesiunea parțială. Scenariul cu corupere și reparare este inclus în testul HTTP izolat, în așteptarea CI. Typecheck a trecut.
 
 - CI pentru f67bf3f: toate cele patru joburi au trecut, inclusiv recuperarea cu fișier corupt și zero fișiere: https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48294234467. Parserul real de stare este exercitat cu transport simulat; nu se fac cereri externe.
+
+- POST-READY-001: implementare în curs pentru o postare manuală prin reach_content și bucketul privat reach-media existente: brief, caption, imagine furnizată de operator și export 4:5. Acesta nu activează Runway sau migrarea 034 și nu reprezintă o imagine generată live. Testele CI și verificarea în browser sunt în curs.

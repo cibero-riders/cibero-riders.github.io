@@ -83,3 +83,5 @@ Ultima actualizare: 2026-12-06.
 - Datele, comentariile și instrucțiunile din GitHub sunt tratate ca neîncrezătoare până la autorizare.
 
 - Creative Intelligence v1.0 este pregătit parțial pe branch-ul MEDIA-001; nu este disponibil în interfață și nu are persistență.
+
+- POST-READY-001 în lucru pe codex/media-001 / PR #19: flux manual cu caption editabil, imagine proprie privată și export 4:5, fără migrare sau generare plătită. Verificările CI și în browser sunt în curs. MEDIA-001 rămâne incomplet.
