@@ -10,6 +10,19 @@ export function financialBlockMessage(status: unknown): string | null {
   }
 }
 
+export function creativeErrorDisposition(status: unknown): "show_creative" | "show_both" | "show_block" {
+  if (status === "ready") return "show_creative";
+  if (status === "daily_limit" || status === "budget_exhausted") return "show_both";
+  return "show_block";
+}
+
+export function reconciledCreativeResponse(status: unknown, message: string): { error: string; nextAttemptBlock?: string } | null {
+  const disposition = creativeErrorDisposition(status);
+  if (disposition === "show_block") return null;
+  if (disposition === "show_both") return { error: message, nextAttemptBlock: financialBlockMessage(status)! };
+  return { error: message };
+}
+
 export function reservationErrorMessage(code: string | undefined): string {
   switch (code) {
     case "P7501": return financialBlockMessage("in_progress")!;

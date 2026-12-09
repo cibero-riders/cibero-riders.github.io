@@ -5,7 +5,7 @@ import { orchestrateAi } from "@/lib/reach/ai-orchestrator";
 import { financialDependencies } from "@/lib/reach/ai-financial";
 import { liveFinancialDependencies, ReachCreativeError } from "@/lib/reach/ai-live-financial";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { financialBlockMessage, reservationErrorMessage } from "@/lib/reach/financial-status";
+import { reconciledCreativeResponse, financialBlockMessage, reservationErrorMessage } from "@/lib/reach/financial-status";
 
 export const dynamic = "force-dynamic";
 function simulateWithVisuals(input: ReturnType<typeof validateAiInput>) {
@@ -73,7 +73,9 @@ export async function POST(request: Request) {
           return NextResponse.json({ generation, simulated: false });
         } catch (error) {
           const latest = await backend.rpc("reach_ai_financial_status");
-          const reason = financialBlockMessage(latest.error ? undefined : latest.data);
+          const currentStatus = latest.error ? undefined : latest.data;
+          const reason = financialBlockMessage(currentStatus);
+          if (error instanceof ReachCreativeError) { const result = reconciledCreativeResponse(currentStatus, error.message); if (result) return NextResponse.json(result, { status: 422 }); }
           if (reason) throw new ReachAiError(reason, "provider");
           throw error;
         }

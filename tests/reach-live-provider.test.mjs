@@ -53,17 +53,19 @@ test("campaign accepts distinct directions and sends examples as untrusted data"
 });
 test("selected platforms and materials reach the single provider request", async () => {
   const selected = { ...input, selection: { audience: "Toate categoriile", objective: "Informare", platforms: ["Facebook", "YouTube"], materials: ["Texte", "Calendar editorial"] } };
-  const result = { ...output, content: "Facebook YouTube Texte Calendar editorial Hook 1 Hook 2 CTA 1 CTA 2" };
+  const result = { summary: "Rezumat", audience: ["curieri"], recommendations: ["Idee A", "Idee B"], warnings: [], packages: ["facebook", "youtube"].map(platform => ({ platform, sections: [{ kind: "text", body: "Un mesaj natural fără etichete forțate." }, { kind: "calendar", body: "Luni: publicăm un ghid." }], hooks: ["Află cum începi", "Organizarea zilei"], ctas: ["Cere detalii", "Discută cu echipa"] })) };
   const { calls, deps } = fixture(reply({ output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(result) }] }] })); deps.validate = async () => selected;
   await orchestrateAi({}, deps);
   const requests = calls.filter(x => x[0] === "fetch");
   assert.equal(requests.length, 2);
   assert.deepEqual(JSON.parse(requests[1][2].input[1].content[0].text).selection, selected.selection);
-  assert.match(requests[1][2].input[0].content[0].text, /numai materialele solicitate/);
+  assert.match(requests[1][2].input[0].content[0].text, /fiecare material selectat/i);
+  assert.match(calls.find(x => x[0] === "save")[1].result.content, /Un mesaj natural/);
 });
 test("missing selected material is rejected after accounting", async () => {
   const selected = { ...input, selection: { audience: "Toate categoriile", objective: "Informare", platforms: ["Facebook"], materials: ["Texte", "Calendar editorial"] } };
-  const { calls, deps } = fixture(); deps.validate = async () => selected;
+  const result = { summary: "Rezumat", audience: ["curieri"], recommendations: ["Idee A", "Idee B"], warnings: [], packages: [{ platform: "facebook", sections: [{ kind: "text", body: "Mesaj" }], hooks: ["A", "B"], ctas: ["C", "D"] }] };
+  const { calls, deps } = fixture(reply({ output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(result) }] }] })); deps.validate = async () => selected;
   await assert.rejects(orchestrateAi({}, deps), /reconciliat/i);
   assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: true, micros: 300, tokens: 150 }]);
   assert.equal(calls.some(x => x[0] === "save"), false);
