@@ -68,3 +68,5 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - Conform documentației Runway privind etichetele de cerere (https://docs.dev.runwayml.com/usage/request-tags/), raportarea consumului se actualizează periodic și poate întârzia. Adaptorul pregătit atribuie fiecărei variante o etichetă tehnică derivată din ID-ul lotului, fără date personale. Etichetele nu sunt dovadă că lipsa unui cost înseamnă zero; reconcilierea live automată rămâne blocată. Testele folosesc doar fetch injectat.
 
 - Identificat în CI: selecția persistentă a introdus două relații între sesiune și asset, făcând ambiguă interogarea PostgREST a galeriei. A fost precizată cheia externă folosită; rularea ulterioară trebuie verificată. Etichetele tehnice Runway sunt pregătite pentru atribuire, dar raportarea poate întârzia, iar absența unui rezultat nu dovedește cost zero.
+
+- Limitarea persistentă a verificărilor la minimum cinci secunde este acum folosită de recuperarea simulată; cererile prea dese nu ajung la furnizor. Verificată local în PostgreSQL și cu teste simulate. Reconcilierea live continuă să rămână blocată.

@@ -6,6 +6,7 @@ create table public.reach_media_tasks (
   plan jsonb not null check(jsonb_typeof(plan)='object' and length(plan::text)<=35000),
   status text not null default 'planned' check(status in ('planned','sending','submitted','unknown_cost','storage_failed','stored','provider_failed','status_unknown')),
   provider_task_id uuid unique,
+  last_polled_at timestamptz,
   check ((status in ('submitted','storage_failed','stored','provider_failed','status_unknown') and provider_task_id is not null) or (status in ('planned','sending','unknown_cost') and provider_task_id is null)),
   unique(job_id,variant_index)
 );
@@ -102,3 +103,18 @@ begin
 end $$;
 revoke all on function public.record_reach_media_result(uuid,integer,text) from public,anon,authenticated;
 grant execute on function public.record_reach_media_result(uuid,integer,text) to service_role;
+-- Rate limit read-only provider polling across workers; never starts a task.
+create function public.claim_reach_media_poll(p_job uuid,p_index integer) returns boolean
+language plpgsql security definer set search_path=pg_catalog,public,auth as $$
+declare task public.reach_media_tasks;
+begin
+  if auth.role() is distinct from 'service_role' then raise exception 'Backend only' using errcode='42501'; end if;
+  if p_job is null or p_index is null or p_index not between 1 and 5 then raise exception 'Invalid parameters' using errcode='22023'; end if;
+  select * into task from public.reach_media_tasks where job_id=p_job and variant_index=p_index for update;
+  if not found or task.status not in ('submitted','storage_failed','status_unknown','stored') or task.provider_task_id is null then raise exception 'Task cannot be polled' using errcode='22023'; end if;
+  if task.last_polled_at is not null and task.last_polled_at > clock_timestamp() - interval '5 seconds' then return false; end if;
+  update public.reach_media_tasks set last_polled_at=clock_timestamp() where id=task.id;
+  return true;
+end $$;
+revoke all on function public.claim_reach_media_poll(uuid,integer) from public,anon,authenticated;
+grant execute on function public.claim_reach_media_poll(uuid,integer) to service_role;

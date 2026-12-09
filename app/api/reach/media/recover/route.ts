@@ -47,6 +47,7 @@ export async function POST(request:Request) {
       const task=(tasks.data||[]).find(item=>item.variant_index===variant.index);
       if(!task || typeof task.provider_task_id!=="string") throw Error("Varianta nu are identificator.");
       const status=await resumeMediaVariant(task.provider_task_id, {
+        claimPoll:async()=>{ const result=await db.rpc("claim_reach_media_poll",{p_job:session.data.financial_job_id,p_index:variant.index}); if(result.error || typeof result.data!=="boolean") throw Error("Verificarea nu este disponibilă."); return result.data; },
         poll:async()=>({status:"succeeded",outputs:["simulation"]}),
         retrieve:async()=>normalizeStudioImage((await makeSimulatedImage(plan.ratio as SimulatedRatio,variant.index,firstReference)).bytes),
         store:async normalized=>{

@@ -14,6 +14,11 @@ do $$ begin
   begin perform public.mark_reach_media_job('00000000-0000-4000-8000-000000000401','reconciled',null,0); raise exception 'Expected settlement block'; exception when object_not_in_prerequisite_state then null; end;
 end $$;
 select public.finish_reach_media_task('00000000-0000-4000-8000-000000000401',1,'submitted','00000000-0000-4000-8000-000000000411');
+do $$ begin
+  if public.claim_reach_media_poll('00000000-0000-4000-8000-000000000401',1) is distinct from true then raise exception 'Initial poll rejected'; end if;
+  if public.claim_reach_media_poll('00000000-0000-4000-8000-000000000401',1) is distinct from false then raise exception 'Rapid repeated poll accepted'; end if;
+  if has_function_privilege('authenticated','public.claim_reach_media_poll(uuid,integer)','EXECUTE') then raise exception 'Authenticated poll claim permitted'; end if;
+end $$;
 do $$ begin if public.claim_reach_media_task('00000000-0000-4000-8000-000000000401',2) is distinct from true then raise exception 'Second claim failed'; end if; end $$;
 select public.finish_reach_media_task('00000000-0000-4000-8000-000000000401',2,'unknown_cost',null);
 do $$ begin
