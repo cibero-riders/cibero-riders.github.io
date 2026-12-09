@@ -10,6 +10,8 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- 2026-12-09 — incidentul unei generări Reach este investigat; cauza precisă nu poate fi stabilită din dovezile disponibile. Este pregătită o diagnosticare limitată la coduri prestabilite pentru erori viitoare, fără conținut sau identificatori în jurnale. Starea financiară incertă rămâne blocată; recuperarea necesită dovezi verificate și aprobare separată.
+
 - 2026-12-09 — REACH-LIVE-001: pregătire pentru prima generare comercială, fără activare. O limită conservatoare per cerere este pregătită pentru revizuire, dar nu este integrată. Configurația și controalele trebuie verificate înainte de activare. Detalii și prerechizite: `OPENAI_LIVE_GATE.md`.
 
 - 2026-12-09: Corecțiile UI Reach pentru memoria de conținut și selectorul compact al temei/modului ghidat sunt pregătite pe branch izolat pentru revizuire în portalul unic `feature/cibero-reach`. Comportamentul API și limitele financiare nu sunt modificate. Verificarea vizuală interactivă în Preview rămâne de făcut după integrarea aprobată.
