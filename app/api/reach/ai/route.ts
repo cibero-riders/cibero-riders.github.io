@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isCanonicalReachDeployment } from "@/lib/reach/deployment-policy";
 import { getReachAdmin } from "@/lib/reach/access";
 import { ReachAiError, simulateReachAi, validateAiInput, type AiResult } from "@/lib/reach/ai";
 import { orchestrateAi } from "@/lib/reach/ai-orchestrator";
@@ -51,6 +52,7 @@ export async function POST(request: Request) {
         },
       } satisfies Pick<Parameters<typeof financialDependencies<Input, AiResult, unknown>>[0], "createDraft" | "reserve" | "reconcile">;
       if (live) {
+        if (!isCanonicalReachDeployment(process.env)) throw new ReachAiError("AI live este disponibil doar în portalul canonic Reach.", "disabled");
         // A missing migration or inaccessible status must block live before any OpenAI request.
         const status = await backend.rpc("reach_ai_financial_status");
         const block = financialBlockMessage(status.error ? undefined : status.data);
