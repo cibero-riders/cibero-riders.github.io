@@ -54,7 +54,9 @@ assert.equal(mediaRepeat.status, 200, await mediaRepeat.clone().text()); assert.
 const conflictingMedia = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action:"simulate", approvalHash:previewData.planHash, creative:{...mediaBody.creative,concept:"Alt concept"} });
 assert.equal(conflictingMedia.status,409);
 const mediaList = await mediaRequest("GET", administrator.cookie); assert.equal(mediaList.status, 200, await mediaList.clone().text());
-const mediaSession = (await mediaList.json()).sessions.find(item => item.id === mediaJob.id);
+const mediaHistory = await mediaList.json();
+assert.equal(mediaHistory.budget.budget_credits,200); assert.equal(mediaHistory.budget.confirmed_credits,0); assert.equal(mediaHistory.budget.available_credits,200);
+const mediaSession = mediaHistory.sessions.find(item => item.id === mediaJob.id);
 assert.equal(mediaSession.assets.length, 2);
 const chosenAsset = mediaSession.assets.find(item=>item.index===1); assert.ok(chosenAsset);
 const selectUrl = "http://127.0.0.1:3000/api/reach/media/select/";

@@ -45,7 +45,11 @@ export async function GET() {
     }));
     const campaigns = await auth.access.supabase.from("reach_campaigns").select("id,title").order("title").limit(100);
     if (campaigns.error) throw campaigns.error;
-    return NextResponse.json({ sessions: result, references: referencePreviews, campaigns: campaigns.data ?? [] });
+    const budget = await db.rpc("reach_media_budget_status");
+    if (budget.error || !Array.isArray(budget.data) || budget.data.length !== 1) throw Error("Bugetul nu este disponibil.");
+    const summary = budget.data[0];
+    if (![summary.budget_credits,summary.confirmed_credits,summary.held_credits,summary.available_credits].every(Number.isSafeInteger) || typeof summary.uncertain !== "boolean" || typeof summary.enabled !== "boolean") throw Error("Buget invalid.");
+    return NextResponse.json({ sessions: result, references: referencePreviews, campaigns: campaigns.data ?? [], budget: summary });
   } catch { return NextResponse.json({ error: "Istoricul imaginilor este indisponibil." }, { status: 503 }); }
 }
 export async function POST(request: Request) {

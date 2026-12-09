@@ -6,6 +6,7 @@ import { StatusBadge } from "@/components/reach/status-badge";
 type Asset = { id: string; index: number; width: number; height: number; url: string };
 type Session = { id: string; status: string; selectedAssetId: string | null; configuration: { creative: { ratio: string } }; assets: Asset[] };
 type Reference = { id: string; width: number; height: number; url: string };
+type Budget = { budget_credits:number; confirmed_credits:number; held_credits:number; available_credits:number; uncertain:boolean; enabled:boolean };
 type Preview = { planHash:string; ratioNotice:string|null; plan: { variants: { index: number; preset: string; prompt: string }[] }; estimatedCredits: number; simulatedCost: number };
 const styles = [["auto","Automat"],["cibero_cinematic","CibeRO Cinematic"],["cibero_premium","CibeRO Premium"],["cibero_authentic","CibeRO Authentic"],["cibero_urban_motion","CibeRO Urban Motion"],["cibero_legacy","CibeRO Legacy"],["custom","Personalizat"]] as const;
 export function MediaStudio({ draft, draftId }: { draft: string; draftId: string | null }) {
@@ -16,14 +17,14 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
   const [preview,setPreview]=useState<Preview|null>(null); const [sessions,setSessions]=useState<Session[]>([]);
   const [busy,setBusy]=useState(false); const [message,setMessage]=useState(""); const [selected,setSelected]=useState<Record<string,string>>({});
   const [key,setKey]=useState<string|null>(null);
-  const [campaigns,setCampaigns]=useState<{id:string;title:string}[]>([]); const [campaignId,setCampaignId]=useState("");
+  const [budget,setBudget]=useState<Budget|null>(null); const [campaigns,setCampaigns]=useState<{id:string;title:string}[]>([]); const [campaignId,setCampaignId]=useState("");
   const [rightsConfirmed,setRightsConfirmed]=useState(false);
   const [references,setReferences]=useState<Reference[]>([]); const [referenceIds,setReferenceIds]=useState<string[]>([]);
   const creative={style,variation,audience,objective,ratio,count,concept,operator,approvedContext:"",editInstruction};
   function changed() { setPreview(null); setKey(null); }
   async function load() {
     const response=await fetch("/api/reach/media/"); const data=await response.json();
-    if (!response.ok) throw Error(data.error||"Istoricul nu este disponibil."); setSessions(data.sessions); setSelected(Object.fromEntries(data.sessions.filter((item:Session)=>item.selectedAssetId).map((item:Session)=>[item.id,item.selectedAssetId]))); setReferences(data.references || []); setCampaigns(data.campaigns || []);
+    if (!response.ok) throw Error(data.error||"Istoricul nu este disponibil."); setSessions(data.sessions); setSelected(Object.fromEntries(data.sessions.filter((item:Session)=>item.selectedAssetId).map((item:Session)=>[item.id,item.selectedAssetId]))); setReferences(data.references || []); setCampaigns(data.campaigns || []); setBudget(data.budget || null);
   }
   async function upload(file: File | undefined) {
     if (!file) return; if (!rightsConfirmed) { setMessage("Confirmă că ai dreptul să folosești imaginea."); return; } if (file.size > 700000 || !["image/png","image/jpeg","image/webp"].includes(file.type)) { setMessage("Alege o imagine PNG, JPG sau WebP de cel mult 700 KB."); return; }
@@ -92,6 +93,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
       <div className="reach-workspace-wide reach-workspace-actions"><button type="button" onClick={()=>void send("preview")} disabled={busy||!concept.trim()}>Previzualizează planul</button><button type="button" className="reach-secondary" onClick={()=>void load().catch(e=>setMessage(e.message))} disabled={busy}>Redeschide galeria</button></div>
     </div>
     {preview && <div className="reach-draft-editor"><h3>Plan de simulare</h3><p>Estimare orientativă live: {preview.estimatedCredits} credite; simularea costă 0. Generarea live este dezactivată.</p>{preview.ratioNotice && <p>{preview.ratioNotice}</p>}<ol>{preview.plan.variants.map(v=><li key={v.index}><strong>Varianta {v.index} · {v.preset}</strong><details><summary>Prompt</summary><p>{v.prompt}</p></details></li>)}</ol><button type="button" onClick={()=>void send("simulate")} disabled={busy}>Generează simularea</button></div>}
+    {budget && <p>Buget simulat: {budget.available_credits} / {budget.budget_credits} credite disponibile · {budget.confirmed_credits} consumate · {budget.held_credits} rezervate{budget.uncertain ? " · cost incert, generarea este blocată" : ""}</p>}
     <p className="reach-workspace-feedback" role="status">{message}</p>
     {sessions.map(session=><article key={session.id} className="reach-draft-card"><h3>Simulare · <StatusBadge status={session.status} context="media" /></h3>{session.status==="partial" && <button type="button" className="reach-secondary" disabled={busy} onClick={()=>void recover(session.id)}>Recuperează imaginile lipsă</button>}<div className="reach-media-grid">{session.assets.map(asset=><div key={asset.id}><img src={asset.url} alt={`Simulare ${asset.index}`} /><p>{asset.width} × {asset.height}</p><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void selectAsset(session.id,asset.id)}>{selected[session.id]===asset.id?"Selectată":"Selectează"}</button>{selected[session.id]===asset.id && <><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void useAsset(asset.id)}>Folosește pentru editare</button><a href={`/api/reach/media/export/?asset=${encodeURIComponent(asset.id)}&ratio=${encodeURIComponent(session.configuration.creative.ratio)}`} download={`cibero-simulare-${asset.index}.png`}>Descarcă PNG</a></>}</div>)}</div></article>)}
   </section>;

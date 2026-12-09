@@ -70,3 +70,18 @@ begin
 end $$;
 revoke all on function public.reserve_reach_media_job(uuid,uuid,jsonb,integer), public.mark_reach_media_job(uuid,text,uuid,integer) from public, anon, authenticated;
 grant execute on function public.reserve_reach_media_job(uuid,uuid,jsonb,integer), public.mark_reach_media_job(uuid,text,uuid,integer) to service_role;
+-- Backend-only summary; the browser cannot forge ledger state or totals.
+create function public.reach_media_budget_status()
+returns table(budget_credits integer,confirmed_credits bigint,held_credits bigint,available_credits bigint,uncertain boolean,enabled boolean)
+language plpgsql security definer set search_path=pg_catalog,public,auth as $$
+declare settings public.reach_media_settings; confirmed bigint; held bigint; uncertain_value boolean;
+begin
+  if auth.role() is distinct from 'service_role' then raise exception 'Backend only' using errcode='42501'; end if;
+  select * into settings from public.reach_media_settings where singleton=true;
+  if not found then raise exception 'Missing settings' using errcode='55000'; end if;
+  select coalesce(sum(actual_credits) filter(where status='reconciled'),0),coalesce(sum(estimated_credits) filter(where status<>'reconciled'),0),coalesce(bool_or(status='unknown_cost'),false)
+    into confirmed,held,uncertain_value from public.reach_media_jobs;
+  return query select settings.budget_credits,confirmed,held,greatest(settings.budget_credits::bigint-confirmed-held,0),uncertain_value,settings.enabled;
+end $$;
+revoke all on function public.reach_media_budget_status() from public,anon,authenticated;
+grant execute on function public.reach_media_budget_status() to service_role;

@@ -23,6 +23,11 @@ do $$ begin
 end $$;
 create temporary table unknown_job as select * from public.reserve_reach_media_job('00000000-0000-4000-8000-000000000012','00000000-0000-4000-8000-000000000001','{}',100);
 select public.mark_reach_media_job(job_id,'unknown_cost',null,null) from unknown_job;
+do $$ declare b record; begin
+  select * into b from public.reach_media_budget_status();
+  if b.budget_credits <> 200 or b.confirmed_credits <> 100 or b.held_credits <> 100 or b.available_credits <> 0 or b.uncertain is not true then raise exception 'Incorrect media budget status'; end if;
+  if has_function_privilege('authenticated','public.reach_media_budget_status()','EXECUTE') then raise exception 'Budget RPC exposed'; end if;
+end $$;
 do $$ begin
  begin perform public.reserve_reach_media_job('00000000-0000-4000-8000-000000000013','00000000-0000-4000-8000-000000000001','{}',1); raise exception 'expected unknown cost block'; exception when object_not_in_prerequisite_state then null; end;
 end $$;
