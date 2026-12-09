@@ -18,6 +18,25 @@ async function user(email, admin) {
 }
 const administrator = await user("reach-admin@example.invalid", true);
 const regular = await user("reach-user@example.invalid", false);
+const mediaUrl = "http://127.0.0.1:3000/api/reach/media/";
+const mediaRequest = async (method, cookie, body) => fetch(mediaUrl, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) });
+const mediaBody = { action: "preview", requestKey: "00000000-0000-4000-8000-000000000311", creative: { style: "auto", variation: "composition", audience: "Toate categoriile", objective: "Informare", ratio: "4:5", count: 2, concept: "Curier în oraș", operator: "", approvedContext: "", editInstruction: "" } };
+assert.equal((await mediaRequest("POST", "", mediaBody)).status, 401);
+assert.equal((await mediaRequest("POST", regular.cookie, mediaBody)).status, 403);
+const mediaPreview = await mediaRequest("POST", administrator.cookie, mediaBody);
+assert.equal(mediaPreview.status, 200, await mediaPreview.clone().text());
+assert.equal((await mediaPreview.json()).plan.variants.length, 2);
+const mediaStart = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action: "simulate" });
+assert.equal(mediaStart.status, 200, await mediaStart.clone().text());
+const mediaJob = await mediaStart.json(); assert.equal(mediaJob.status, "completed");
+const mediaRepeat = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action: "simulate" });
+assert.equal(mediaRepeat.status, 200, await mediaRepeat.clone().text()); assert.equal((await mediaRepeat.json()).resumed, true);
+const mediaList = await mediaRequest("GET", administrator.cookie); assert.equal(mediaList.status, 200, await mediaList.clone().text());
+const mediaSession = (await mediaList.json()).sessions.find(item => item.id === mediaJob.id);
+assert.equal(mediaSession.assets.length, 2);
+const png = await fetch(mediaSession.assets[0].url); assert.equal(png.status, 200); assert.match(png.headers.get("content-type"),/image\/png/);
+const deniedObject = await regular.client.storage.from("reach-studio-private").download(`${mediaJob.id}/1.png`); assert.ok(deniedObject.error, "private bucket must block ordinary users");
+assert.equal((await mediaRequest("GET", regular.cookie)).status, 403);
 const memoryUrl = "http://127.0.0.1:3000/api/reach/memory/";
 async function memory(method, cookie, body) { return fetch(memoryUrl, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }
 assert.equal((await memory("GET", "")).status, 401);
