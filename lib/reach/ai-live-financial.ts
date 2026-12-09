@@ -3,6 +3,7 @@ import type { AiLanguage, AiResult, AiTask } from "./ai";
 type Input = { task: AiTask; language: AiLanguage; brief: string; brandKnowledge: unknown[] };
 type Result = { result: AiResult; inputTokens: number; outputTokens: number; costMicros: number; overrun: boolean; reportOverrun: boolean };
 type Cost = { known: boolean; micros: number | null; tokens: number | null };
+type Diagnostic = "pre_dispatch_trace" | "provider_transport" | "provider_http" | "request_trace" | "response_json" | "response_trace" | "response_status" | "incomplete_max_output_tokens" | "response_model" | "response_tier" | "response_output" | "response_refusal" | "output_json" | "output_schema" | "output_recommendations" | "response_usage" | "reconcile_known" | "reconcile_unknown";
 type Backend<Saved> = {
   createDraft(input: Input): Promise<string>;
   reserve(id: string, micros: number, tokens: number): Promise<string>;
@@ -38,7 +39,7 @@ function cost(input: number, output: number, regional: boolean, cached = 0): num
   return Math.ceil(((input - cached) * INPUT_MICROS + cached * CACHED_INPUT_MICROS + output * OUTPUT_MICROS) * (regional ? 11 : 10) / 10_000_000);
 }
 
-export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config: { key: string; model: string; maxOutputTokens: number; regionalProcessing: boolean; fetch: typeof fetch }) {
+export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config: { key: string; model: string; maxOutputTokens: number; regionalProcessing: boolean; fetch: typeof fetch; diagnostic?: (code: Diagnostic) => void }) {
   if (config.model !== MODEL || !config.key || !Number.isSafeInteger(config.maxOutputTokens) || config.maxOutputTokens < 1 || config.maxOutputTokens > 16000) throw new Error("Configurația sau prețul modelului live nu este verificat.");
   // This integration only uses the global hostname. A pricing flag cannot guarantee
   // regional processing or residency; fail closed until a regional route is verified.
@@ -46,14 +47,18 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
   let request: Record<string, unknown> | undefined;
   let maxInput = 0;
   let maxCost = 0;
+  let phase: Diagnostic = "provider_transport";
+  const report = (code: Diagnostic) => { try { if (config.diagnostic) config.diagnostic(code); else console.error("[reach-ai-diagnostic]", code); } catch { /* Diagnostics must not change financial handling. */ } };
   const post = async (path: string, body: unknown, reservationId?: string) => {
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 20_000);
     try {
+      if (reservationId) phase = "provider_transport";
       const response = await config.fetch(`https://api.openai.com/v1/responses${path}`, { method: "POST", signal: controller.signal, headers: { Authorization: `Bearer ${config.key}`, "Content-Type": "application/json", ...(reservationId ? { "X-Client-Request-Id": reservationId } : {}) }, body: JSON.stringify(body) });
-      if (reservationId) await backend.trace(reservationId, response.headers.get("x-request-id"), null);
+      if (reservationId) { phase = "request_trace"; await backend.trace(reservationId, response.headers.get("x-request-id"), null); phase = "provider_http"; }
       if (!response.ok) throw new Error("Cererea către furnizor a eșuat.");
+      if (reservationId) phase = "response_json";
       const payload = await response.json() as Record<string, unknown>;
-      if (reservationId && typeof payload.id === "string") await backend.trace(reservationId, null, payload.id);
+      if (reservationId && typeof payload.id === "string") { phase = "response_trace"; await backend.trace(reservationId, null, payload.id); }
       return payload;
     } finally { clearTimeout(timer); }
   };
@@ -77,19 +82,34 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
       return { draftId, reservationId: await backend.reserve(draftId, estimate.micros, estimate.tokens) };
     },
     generate: async (_input: Input, reservation: { reservationId: string }) => {
+      try {
       if (!request || !maxCost) throw new Error("Rezervarea nu a fost pregătită.");
       // The durable reservation ID is the client request ID, even on timeout.
       // Require the trace migration before dispatching a billable request.
+      phase = "pre_dispatch_trace";
       await backend.trace(reservation.reservationId, null, null);
       const payload = await post("", { ...request, max_output_tokens: config.maxOutputTokens, service_tier: "default", store: false }, reservation.reservationId);
-      if (payload.status !== "completed" || payload.model !== config.model || payload.service_tier !== "default" || !Array.isArray(payload.output)) throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
+      phase = payload.status === "incomplete" && (payload.incomplete_details as { reason?: unknown } | null)?.reason === "max_output_tokens" ? "incomplete_max_output_tokens" : "response_status";
+      if (payload.status !== "completed") throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
+      phase = "response_model";
+      if (payload.model !== config.model) throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
+      phase = "response_tier";
+      if (payload.service_tier !== "default") throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
+      phase = "response_output";
+      if (!Array.isArray(payload.output)) throw new Error("Răspuns OpenAI incomplet sau configurație diferită.");
       const messages: unknown[] = payload.output.flatMap((item: { type?: string; content?: unknown[] }) => item.type === "message" && Array.isArray(item.content) ? item.content : []);
+      phase = "response_refusal";
       if (messages.some((item) => !!item && typeof item === "object" && (item as { type?: string }).type === "refusal")) throw new Error("Cererea a fost refuzată.");
+      phase = "response_output";
       const texts = messages.filter((item) => !!item && typeof item === "object" && (item as { type?: string }).type === "output_text" && typeof (item as { text?: unknown }).text === "string");
       if (texts.length !== 1) throw new Error("Răspuns OpenAI invalid.");
+      phase = "output_json";
       const parsed: unknown = JSON.parse((texts[0] as { text: string }).text);
+      phase = "output_schema";
       if (!validResult(parsed)) throw new Error("Răspuns OpenAI invalid.");
+      phase = "output_recommendations";
       if (parsed.recommendations.length < 2 || parsed.recommendations.length > 5 || new Set(parsed.recommendations.map((value) => value.trim().toLocaleLowerCase())).size !== parsed.recommendations.length || parsed.recommendations.some((value) => !value.trim())) throw new Error("Direcțiile creative sunt incomplete sau duplicate.");
+      phase = "response_usage";
       const usage = payload.usage as { input_tokens?: unknown; output_tokens?: unknown; total_tokens?: unknown; input_tokens_details?: { cached_tokens?: unknown; cache_write_tokens?: unknown } } | undefined;
       const cached = usage?.input_tokens_details?.cached_tokens;
       const written = usage?.input_tokens_details?.cache_write_tokens ?? 0;
@@ -98,8 +118,12 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
       const overrun = usage.input_tokens > maxInput || usage.output_tokens > config.maxOutputTokens || costMicros > maxCost;
       const reportOverrun = costMicros > maxCost || usage.input_tokens + usage.output_tokens > maxInput + config.maxOutputTokens;
       return { result: parsed, inputTokens: usage.input_tokens, outputTokens: usage.output_tokens, costMicros, overrun, reportOverrun };
+      } catch (error) { report(phase); throw error; }
     },
-    reconcile: async (reservation: { reservationId: string }, response: Result | null) => backend.reconcile(reservation.reservationId, response === null || (response.overrun && !response.reportOverrun) ? { known: false, micros: null, tokens: null } : { known: true, micros: response.costMicros, tokens: response.inputTokens + response.outputTokens }),
+    reconcile: async (reservation: { reservationId: string }, response: Result | null) => {
+      const result = response === null || (response.overrun && !response.reportOverrun) ? { known: false, micros: null, tokens: null } : { known: true, micros: response.costMicros, tokens: response.inputTokens + response.outputTokens };
+      try { await backend.reconcile(reservation.reservationId, result); } catch (error) { report(result.known ? "reconcile_known" : "reconcile_unknown"); throw error; }
+    },
     save: async (input: Input, response: Result, reservation: { draftId: string }) => {
       if (response.overrun) throw new Error("Consumul a depășit estimarea și necesită verificare.");
       return backend.save(reservation.draftId, input, response);

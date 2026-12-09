@@ -1,5 +1,7 @@
 # CibeRO Development Changelog
 
+- 2026-12-09: Pregătite coduri de diagnostic sanitizate pentru etapele generării și reconcilierii AI; controlul financiar nu este relaxat.
+
 - 2026-12-09: Pregătită o limită conservatoare de 0,02 USD pentru fiecare cerere live Reach, cu teste simulate la prag și peste prag; încă neintegrată sau activată.
 
 - 2026-12-09: Pregătite corecții UI pentru memoria de conținut și preferințele compacte Reach; funcțiile existente de import, salvare și selecție a temei sunt păstrate.

@@ -9,6 +9,7 @@ const output = { summary: "Rezumat", audience: ["curieri"], recommendations: ["C
 const reply = (overrides = {}) => ({ id: "resp_test12345678", status: "completed", model, service_tier: "default", output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify(output) }] }], usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150, input_tokens_details: { cached_tokens: 0 } }, ...overrides });
 function fixture(response = reply(), options = {}) {
   const calls = [];
+  const diagnostics = [];
   const backend = {
     createDraft: async () => { calls.push(["draft"]); return "draft"; },
     reserve: async (...args) => { calls.push(["reserve", ...args]); if (options.reserveFails) throw Error("budget"); return "reservation"; },
@@ -22,8 +23,8 @@ function fixture(response = reply(), options = {}) {
     if (options.timeout) throw new DOMException("timeout", "AbortError");
     return Response.json(response, { headers: { "x-request-id": "req_test12345678" } });
   };
-  const deps = liveFinancialDependencies(backend, { key: "test-only", model, maxOutputTokens: 200, regionalProcessing: false, fetch: mockFetch });
-  return { calls, deps: { authorize: async () => {}, validate: async () => input, ...deps } };
+  const deps = liveFinancialDependencies(backend, { key: "test-only", model, maxOutputTokens: 200, regionalProcessing: false, fetch: mockFetch, diagnostic: (code) => { diagnostics.push(code); if (options.diagnosticFails) throw Error("sensitive failure"); } });
+  return { calls, diagnostics, deps: { authorize: async () => {}, validate: async () => input, ...deps } };
 }
 test("live flow counts exact request, reserves maximum, reconciles actual usage and saves", async () => {
   const { calls, deps } = fixture();
@@ -129,4 +130,41 @@ test("trace failure after dispatch preserves unknown cost", async () => {
   await assert.rejects(orchestrateAi({}, deps), /trace unavailable/);
   assert.equal(calls.filter(x => x[0] === "fetch").length, 2);
   assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: false, micros: null, tokens: null }]);
+});
+for (const [label, response, options, expected] of [
+  ["incomplete output limit", reply({ status: "incomplete", incomplete_details: { reason: "max_output_tokens" } }), {}, "incomplete_max_output_tokens"],
+  ["unknown incomplete reason", reply({ status: "incomplete", incomplete_details: { reason: "private payload" } }), {}, "response_status"],
+  ["wrong model", reply({ model: "private payload" }), {}, "response_model"],
+  ["wrong tier", reply({ service_tier: "private payload" }), {}, "response_tier"],
+  ["refusal", reply({ output: [{ type: "message", content: [{ type: "refusal", refusal: "private payload" }] }] }), {}, "response_refusal"],
+  ["malformed JSON", reply({ output: [{ type: "message", content: [{ type: "output_text", text: "private payload" }] }] }), {}, "output_json"],
+  ["wrong schema", reply({ output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify({ secret: "private payload" }) }] }] }), {}, "output_schema"],
+  ["duplicate directions", reply({ output: [{ type: "message", content: [{ type: "output_text", text: JSON.stringify({ ...output, recommendations: ["same", "same"] }) }] }] }), {}, "output_recommendations"],
+  ["missing usage", reply({ usage: null }), {}, "response_usage"],
+  ["trace error", reply(), { traceHeaderFails: true }, "request_trace"],
+  ["timeout", reply(), { timeout: true }, "provider_transport"],
+]) test(`sanitized diagnostic distinguishes ${label} and preserves unknown cost`, async () => {
+  const { calls, diagnostics, deps } = fixture(response, options);
+  await assert.rejects(orchestrateAi({}, deps));
+  assert.deepEqual(diagnostics, [expected]);
+  assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: false, micros: null, tokens: null }]);
+  assert.doesNotMatch(JSON.stringify(diagnostics), /private payload|test-only|reservation|req_test|resp_test/);
+});
+test("diagnostics failure cannot interfere with financial handling", async () => {
+  const { calls, diagnostics, deps } = fixture(reply({ status: "incomplete" }), { diagnosticFails: true });
+  await assert.rejects(orchestrateAi({}, deps));
+  assert.deepEqual(diagnostics, ["response_status"]);
+  assert.deepEqual(calls.at(-1), ["reconcile", "reservation", { known: false, micros: null, tokens: null }]);
+});
+test("reconciliation errors get a sanitized phase without claiming success", async () => {
+  const { calls, diagnostics, deps } = fixture(reply(), { reconcileFails: true });
+  await assert.rejects(orchestrateAi({}, deps));
+  assert.deepEqual(diagnostics, ["reconcile_known"]);
+  assert.equal(calls.some(x => x[0] === "save"), false);
+});
+test("failed unknown-cost reconciliation reports both safe stages", async () => {
+  const { calls, diagnostics, deps } = fixture(reply({ status: "incomplete" }), { reconcileFails: true });
+  await assert.rejects(orchestrateAi({}, deps));
+  assert.deepEqual(diagnostics, ["response_status", "reconcile_unknown"]);
+  assert.equal(calls.some(x => x[0] === "save"), false);
 });
