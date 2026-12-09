@@ -3,7 +3,7 @@ import type { MediaLedger, MediaRequest } from "./media-pricing";
 type RpcResult = { data: unknown; error: unknown };
 type RpcClient = { rpc(name: string, args: Record<string, unknown>): PromiseLike<RpcResult> };
 /** Server-only dependency: pass an authenticated backend client, never a browser client. */
-export function createMediaLedger(client: RpcClient, userId: string): MediaLedger {
+export function createMediaLedger(client: RpcClient, userId: string, provider: "simulated" | "live" = "live"): MediaLedger {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) throw Error("Administrator invalid.");
   async function checked(name: string, args: Record<string, unknown>) {
     const result = await client.rpc(name, args);
@@ -17,7 +17,7 @@ export function createMediaLedger(client: RpcClient, userId: string): MediaLedge
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(reference));
         return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
       }));
-      const configuration = { prompt: input.prompt, ratio: input.ratio, quality: input.quality, count: input.count, referenceHashes: references, model: "gpt_image_2_6_flare" };
+      const configuration = { provider, prompt: input.prompt, ratio: input.ratio, quality: input.quality, count: input.count, referenceHashes: references, model: "gpt_image_2_6_flare" };
       const rows = await checked("reserve_reach_media_job", { p_request: key, p_user: userId, p_configuration: configuration, p_credits: credits });
       if (!Array.isArray(rows) || rows.length !== 1 || typeof rows[0]?.job_id !== "string" || typeof rows[0]?.should_submit !== "boolean") throw Error("Răspuns invalid din registrul multimedia.");
       return { batchId: rows[0].job_id, shouldSubmit: rows[0].should_submit };

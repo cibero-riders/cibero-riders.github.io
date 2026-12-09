@@ -47,6 +47,8 @@ assert.equal(mediaSession.assets.length, 2);
 const reuseAsset = await fetch(referenceUrl, { method:"POST", headers:{ Cookie:administrator.cookie, "Content-Type":"application/json" }, body:JSON.stringify({assetId:mediaSession.assets[0].id}) });
 assert.equal(reuseAsset.status, 200, await reuseAsset.clone().text()); assert.ok((await reuseAsset.json()).id);
 const mediaReservations = await administrator.client.from("reach_media_jobs").select("status,actual_credits").eq("request_key", mediaBody.requestKey); assert.ifError(mediaReservations.error); assert.deepEqual(mediaReservations.data, [{ status: "reconciled", actual_credits: 0 }]);
+const mediaVariantJobs = await administrator.client.from("reach_media_jobs").select("id").eq("request_key", mediaBody.requestKey).single(); assert.ifError(mediaVariantJobs.error);
+const mediaVariants = await administrator.client.from("reach_media_tasks").select("variant_index,status").eq("job_id", mediaVariantJobs.data.id).order("variant_index"); assert.ifError(mediaVariants.error); assert.deepEqual(mediaVariants.data, [{variant_index:1,status:"submitted"},{variant_index:2,status:"submitted"}]);
 const png = await fetch(mediaSession.assets[0].url); assert.equal(png.status, 200); assert.match(png.headers.get("content-type"),/image\/png/);
 const deniedObject = await regular.client.storage.from("reach-studio-private").download(`${mediaJob.id}/1.png`); assert.ok(deniedObject.error, "private bucket must block ordinary users");
 assert.equal((await mediaRequest("GET", regular.cookie)).status, 403);

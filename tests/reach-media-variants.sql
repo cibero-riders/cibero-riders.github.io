@@ -26,3 +26,14 @@ select public.prepare_reach_media_tasks('00000000-0000-4000-8000-000000000421','
 do $$ begin
   begin perform public.claim_reach_media_task('00000000-0000-4000-8000-000000000421',1); raise exception 'Expected global unknown block'; exception when object_not_in_prerequisite_state then null; end;
 end $$;
+-- Clear only the synthetic fixtures in this disposable database.
+delete from public.reach_media_tasks where job_id in ('00000000-0000-4000-8000-000000000401','00000000-0000-4000-8000-000000000421');
+delete from public.reach_media_jobs where id in ('00000000-0000-4000-8000-000000000401','00000000-0000-4000-8000-000000000421');
+insert into public.reach_media_jobs(id,request_key,created_by,configuration,estimated_credits,status) values ('00000000-0000-4000-8000-000000000431','00000000-0000-4000-8000-000000000432','00000000-0000-4000-8000-000000000001','{"provider":"simulated"}',10,'reserved');
+select public.prepare_reach_media_tasks('00000000-0000-4000-8000-000000000431','[{"preset":"a","version":"1","prompt":"Unu"},{"preset":"b","version":"1","prompt":"Doi"}]');
+select public.claim_reach_media_task('00000000-0000-4000-8000-000000000431',1);
+select public.finish_reach_media_task('00000000-0000-4000-8000-000000000431',1,'submitted','00000000-0000-4000-8000-000000000441');
+do $$ begin begin perform public.mark_reach_media_job('00000000-0000-4000-8000-000000000431','reconciled',null,0); raise exception 'Expected incomplete simulation block'; exception when object_not_in_prerequisite_state then null; end; end $$;
+select public.claim_reach_media_task('00000000-0000-4000-8000-000000000431',2);
+select public.finish_reach_media_task('00000000-0000-4000-8000-000000000431',2,'submitted','00000000-0000-4000-8000-000000000442');
+select public.mark_reach_media_job('00000000-0000-4000-8000-000000000431','reconciled',null,0);

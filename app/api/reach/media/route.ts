@@ -3,7 +3,7 @@ import { getReachAdmin } from "@/lib/reach/access";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { planCreative } from "@/lib/reach/creative-intelligence";
 import { makeSimulatedImage, normalizeStudioImage, type SimulatedRatio } from "@/lib/reach/media-simulation";
-import { beginMediaBatch, estimateMediaCredits, type MediaRatio } from "@/lib/reach/media-pricing";
+import { estimateMediaCredits, type MediaRatio } from "@/lib/reach/media-pricing";
 import { createMediaLedger } from "@/lib/reach/media-ledger";
 import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
 
@@ -78,12 +78,23 @@ export async function POST(request: Request) {
     // No Runway client or paid call is constructed in this endpoint.
     let financialJobId: string; let referenceBuffers: Buffer[] = [];
     try {
-      const ledger = createMediaLedger(db, auth.access.user.id);
+      const ledger = createMediaLedger(db, auth.access.user.id, "simulated");
       const referenceData = await Promise.all(referencePaths.map(async path => { const result = await db.storage.from(bucket).download(path); if (result.error || !result.data) throw Error("Referință indisponibilă."); const normalized = await normalizeStudioImage(Buffer.from(await result.data.arrayBuffer())); if (normalized.bytes.length > 700_000) throw Error("Referință prea mare."); return `data:image/png;base64,${normalized.bytes.toString("base64")}`; }));
       referenceBuffers = referenceData.map(item => Buffer.from(item.slice("data:image/png;base64,".length), "base64"));
-      const simulated = await beginMediaBatch({ prompt: String(creative.concept), ratio: plan.ratio, quality: "low", count: plan.variants.length, references: referenceData }, value.requestKey, ledger, { submit: async () => crypto.randomUUID() });
-      financialJobId = simulated.batchId;
-      if (simulated.resumed) throw Error("Rezervare existentă fără sesiune finalizată.");
+      const financialInput = { prompt: String(creative.concept), ratio: plan.ratio as MediaRatio, quality: "low" as const, count: plan.variants.length, references: referenceData };
+      const reservation = await ledger.reserveAndClaim(value.requestKey, financialInput, estimateMediaCredits(financialInput));
+      financialJobId = reservation.batchId;
+      if (!reservation.shouldSubmit) throw Error("Rezervare existentă fără sesiune finalizată.");
+      const tasks = plan.variants.map(item => ({ preset: item.preset, version: item.presetVersion, prompt: item.prompt }));
+      const prepared = await db.rpc("prepare_reach_media_tasks", { p_job: financialJobId, p_plan: tasks });
+      if (prepared.error) throw prepared.error;
+      for (const variant of plan.variants) {
+        const claim = await db.rpc("claim_reach_media_task", { p_job: financialJobId, p_index: variant.index });
+        if (claim.error || claim.data !== true) throw Error("Varianta nu poate fi revendicată.");
+        // A simulated task ID is recorded without any external request.
+        const recorded = await db.rpc("finish_reach_media_task", { p_job: financialJobId, p_index: variant.index, p_status: "submitted", p_provider_task: crypto.randomUUID() });
+        if (recorded.error) throw recorded.error;
+      }
       const settled = await db.rpc("mark_reach_media_job", { p_job: financialJobId, p_status: "reconciled", p_task: null, p_actual: 0 });
       if (settled.error) throw settled.error;
       const linked = await db.from("reach_media_sessions").update({ financial_job_id: financialJobId }).eq("id", created.data.id);

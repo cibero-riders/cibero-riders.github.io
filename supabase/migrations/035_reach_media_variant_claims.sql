@@ -52,7 +52,7 @@ begin
   select * into task from public.reach_media_tasks where job_id=p_job and variant_index=p_index for update;
   if not found then raise exception 'Unknown variant' using errcode='22023'; end if;
   if task.status <> 'planned' then return false; end if;
-  if exists(select 1 from public.reach_media_tasks where job_id=p_job and status in ('sending','unknown_cost')) then raise exception 'Previous submission unresolved' using errcode='55000'; end if;
+  if exists(select 1 from public.reach_media_tasks where status in ('sending','unknown_cost')) then raise exception 'Previous submission unresolved' using errcode='55000'; end if;
   update public.reach_media_tasks set status='sending' where id=task.id;
   return true;
 end $$;
@@ -77,7 +77,9 @@ create function public.guard_reach_media_multivariant_settlement() returns trigg
 language plpgsql security definer set search_path=pg_catalog,public as $$
 begin
   if new.status in ('submitted','reconciled') and old.status is distinct from new.status and exists(select 1 from public.reach_media_tasks where job_id=old.id) then
-    raise exception 'Multi-variant settlement is not enabled' using errcode='55000';
+    if (new.status='reconciled' and old.configuration->>'provider'='simulated' and new.actual_credits=0 and not exists(select 1 from public.reach_media_tasks where job_id=old.id and status <> 'submitted')) is not true then
+      raise exception 'Multi-variant live settlement is not enabled' using errcode='55000';
+    end if;
   end if;
   return new;
 end $$;
