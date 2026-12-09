@@ -3,7 +3,7 @@ import { getReachAdmin } from "@/lib/reach/access";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { planCreative } from "@/lib/reach/creative-intelligence";
 import { makeSimulatedImage, normalizeStudioImage, type SimulatedRatio } from "@/lib/reach/media-simulation";
-import { estimateMediaCredits, type MediaQuality, type MediaRatio } from "@/lib/reach/media-pricing";
+import { estimateMediaCredits, runwayAdapter, type MediaQuality, type MediaRatio } from "@/lib/reach/media-pricing";
 import { createMediaLedger } from "@/lib/reach/media-ledger";
 import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
 import { submitVariantBatch } from "@/lib/reach/media-variant-orchestrator";
@@ -99,7 +99,16 @@ export async function POST(request: Request) {
       referenceBuffers = referenceData.map(item => Buffer.from(item.slice("data:image/png;base64,".length), "base64"));
       const financialInput = { prompt: String(creative.concept), ratio: plan.ratio as MediaRatio, quality, count: plan.variants.length, references: referenceData };
       const tasks = plan.variants.map(item => ({ preset: item.preset, version: item.presetVersion, prompt: item.prompt }));
-      const dependencies = createMediaVariantDependencies(db, ledger, value.requestKey as string, estimateMediaCredits, { submitVariant: async () => crypto.randomUUID() });
+      // Exercise the real request serializer against a strictly local mock.
+      // No request can leave this injected fetch; no provider credential is read.
+      const provider = runwayAdapter({ enabled: true, key: "ci-mock-only", fetch: async (url, init) => {
+        if (url !== "https://api.dev.runwayml.com/v1/text_to_image" || init?.method !== "POST" || !init.body || typeof init.body !== "string") throw Error("Cerere simulată invalidă.");
+        const payload = JSON.parse(init.body) as { model?: unknown; outputCount?: unknown; promptText?: unknown };
+        const headers = new Headers(init.headers);
+        if (payload.model !== "gpt_image_2_6_flare" || payload.outputCount !== 1 || typeof payload.promptText !== "string" || !/^reach:[0-9a-f]{32}-[1-5]$/.test(headers.get("X-Runway-Tags") || "")) throw Error("Cerere simulată invalidă.");
+        return Response.json({ id: crypto.randomUUID() });
+      } });
+      const dependencies = createMediaVariantDependencies(db, ledger, value.requestKey as string, estimateMediaCredits, provider);
       const simulated = await submitVariantBatch(financialInput, tasks, dependencies);
       financialJobId = simulated.jobId;
       if (simulated.resumed) throw Error("Rezervare existentă fără sesiune finalizată.");
