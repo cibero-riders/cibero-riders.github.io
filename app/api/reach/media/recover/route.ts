@@ -5,6 +5,7 @@ import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
 import { planCreative } from "@/lib/reach/creative-intelligence";
 import { makeSimulatedImage, normalizeStudioImage, type SimulatedRatio } from "@/lib/reach/media-simulation";
 import { resumeMediaVariant } from "@/lib/reach/media-variant-recovery";
+import { runwayAdapter } from "@/lib/reach/media-pricing";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -55,9 +56,16 @@ export async function POST(request:Request) {
       }
       const task=(tasks.data||[]).find(item=>item.variant_index===variant.index);
       if(!task || typeof task.provider_task_id!=="string") throw Error("Varianta nu are identificator.");
+      // Exercise the real read-only provider parser against an injected mock.
+      // It accepts only this saved task and never accesses the network or a key.
+      const taskId=task.provider_task_id;
+      const provider=runwayAdapter({enabled:true,key:"ci-mock-only",fetch:async (url,init)=>{
+        if(url!==`https://api.dev.runwayml.com/v1/tasks/${taskId}` || init?.method!=="GET") throw Error("Verificare simulată invalidă.");
+        return Response.json({id:taskId,status:"SUCCEEDED",output:["simulation"]});
+      }});
       const status=await resumeMediaVariant(task.provider_task_id, {
         claimPoll:async()=>{ const result=await db.rpc("claim_reach_media_poll",{p_job:session.data.financial_job_id,p_index:variant.index}); if(result.error || typeof result.data!=="boolean") throw Error("Verificarea nu este disponibilă."); return result.data; },
-        poll:async()=>({status:"succeeded",outputs:["simulation"]}),
+        poll:provider.poll,
         retrieve:async()=>normalizeStudioImage((await makeSimulatedImage(plan.ratio as SimulatedRatio,variant.index,firstReference)).bytes),
         store:async normalized=>{
           const path=`${sessionId}/${variant.index}.png`;
