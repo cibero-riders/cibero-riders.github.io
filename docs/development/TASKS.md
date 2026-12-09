@@ -4,6 +4,8 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Activ
 
+- REACH-LIVE-001: limită per cerere pregătită și testată izolat; integrarea, rotația cheii, izolarea deploymenturilor vechi și prima cerere plătită necesită aprobare separată.
+
 - Corecții UI REACH-MVP-001: formularul Memorie conținut și controalele compacte din bara laterală sunt pregătite pentru revizuire; fără modificări backend sau activare AI.
 
 | Branch | Task | Owner | Stare | Blocaj |

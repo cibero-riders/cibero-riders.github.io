@@ -1,5 +1,24 @@
 # OpenAI live: verificare înainte de activare
 
+## REACH-LIVE-001 — pregătire pentru o primă cerere comercială
+
+Înainte de activare, verifică în mod privat configurația, proveniența credențialelor, bugetul și starea rezervărilor. Rezultatele verificărilor sunt instantanee și se pot schimba.
+
+Schimbarea propusă limitează estimarea conservatoare a unei cereri live la 20.000 microdolari înainte de crearea draftului și rezervare. Numărarea tokenilor are loc înaintea acestei verificări și trimite context către OpenAI; ea nu a fost apelată în acest task. Limita este aplicată numai de noul cod și nu poate garanta că furnizorul nu facturează peste estimare sau că un deployment vechi o respectă. Prețurile trebuie verificate din nou la activare. Testele folosesc exclusiv furnizor simulat.
+
+**Ordine propusă, numai după aprobări specifice:**
+
+1. Integrează schimbarea revizuită pe portalul unic și verifică exact commitul deploymentului. Păstrează blocarea financiară și live oprite în timpul pregătirii.
+2. Verifică și rotește credențialele conform procedurii private aprobate, cu permisiuni minime. Verifică dependențele înainte de revocare și controlează accesul la deploymenturile vechi. Simplul redeploy sau schimbarea variabilelor nu revocă secretele din deploymenturi vechi. Aceste acțiuni nu au fost executate.
+3. Confirmă că URL-ul public și cheia publică aparțin proiectului Preview autorizat și că secretul backend este emis de același proiect. Verifică efectiv variabilele deploymentului canonic, modelul fixat, maxim 1.000 tokeni output, ruta globală acceptată și protecția împotriva deploymenturilor vechi. Nu afișa valorile cheilor.
+4. Recontrolează soldul și registrul: fără rezervări `reserved`/`unknown_cost`, cel puțin 0,02 USD disponibili și limite zilnice suficiente. Pregătește oprirea de urgență și confirmă că nu există generări în curs. O eroare sau o stare incertă oprește procedura.
+5. După o aprobare explicită consolidată care specifică schimbările de configurare, activarea temporară, un singur apel cu buget estimat maxim 0,02 USD și absența reîncercărilor, activează strict fereastra de test și trimite o singură cerere. Verifică manual rezultatul, rezervarea, reconcilierea, tokenii și identificatorii de trasabilitate în spații private. Nu publica identificatorii sau conținutul sensibil.
+6. Suspendă din nou rezervările și live după test; o cerere deja pornită poate continua. La timeout, refuz sau cost incert nu repeta și nu elibera rezervarea: păstreaz-o blocată până la verificarea independentă a costului.
+
+**Brief propus pentru prima cerere:** „Scrie o postare în română pentru Facebook, adresată curierilor activi interesați să afle cum pot discuta cu CibeRO despre organizarea activității. Ton clar și prietenos; explică un beneficiu numai dacă este susținut de memoria de brand aprobată. Include un îndemn de a cere informații, fără link neconfirmat, venituri garantate sau promisiuni inventate. Oferă două direcții vizuale distincte.” Acceptare: text coerent și editabil, public și platformă potrivite, fără afirmații inventate, 2–5 direcții distincte, draft salvat și cost reconciliat.
+
+Validarea interactivă comercială a modului simulat în portalul canonic rămâne neconfirmată; controlul financiar dezactivat împiedică această generare și nu trebuie ocolit.
+
 OpenAI live rămâne dezactivat. Această pagină descrie o configurație propusă pentru o eventuală primă generare controlată, nu autorizează activarea ei.
 
 ## Request traceability and operator recovery

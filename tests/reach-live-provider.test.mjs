@@ -18,7 +18,7 @@ function fixture(response = reply(), options = {}) {
   };
   const mockFetch = async (url, init) => {
     const body = JSON.parse(init.body); calls.push(["fetch", url, body, init.headers]);
-    if (url.endsWith("/input_tokens")) return Response.json({ object: "response.input_tokens", input_tokens: 100 });
+    if (url.endsWith("/input_tokens")) return Response.json({ object: "response.input_tokens", input_tokens: options.inputTokens ?? 100 });
     if (options.timeout) throw new DOMException("timeout", "AbortError");
     return Response.json(response, { headers: { "x-request-id": "req_test12345678" } });
   };
@@ -61,6 +61,17 @@ test("budget refusal prevents generation", async () => {
   const { calls, deps } = fixture(reply(), { reserveFails: true });
   await assert.rejects(orchestrateAi({}, deps), /budget/);
   assert.equal(calls.filter(x => x[0] === "fetch").length, 1);
+});
+test("per-request cap blocks draft, reservation and generation when maximum exceeds two cents", async () => {
+  const { calls, deps } = fixture(reply(), { inputTokens: 23_043 });
+  await assert.rejects(orchestrateAi({}, deps), /0,02 USD/);
+  assert.deepEqual(calls.map(x => x[0]), ["fetch"]);
+  assert.match(calls[0][1], /\/input_tokens$/);
+});
+test("per-request cap permits the exact conservative two-cent boundary", async () => {
+  const { calls, deps } = fixture(reply(), { inputTokens: 23_042 });
+  assert.equal(await orchestrateAi({}, deps), "saved");
+  assert.equal(calls.find(x => x[0] === "reserve")[2], 20_000);
 });
 test("failed reconciliation prevents saving or treating the reservation as released", async () => {
   const { calls, deps } = fixture(reply(), { reconcileFails: true });

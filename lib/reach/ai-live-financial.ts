@@ -17,6 +17,9 @@ const MODEL = "gpt-5.4-mini-2026-03-17";
 const INPUT_MICROS = 750_000;
 const CACHED_INPUT_MICROS = 75_000;
 const OUTPUT_MICROS = 4_500_000;
+// First commercial validation: reject a request before reserving or generating
+// if its conservative maximum would exceed two US cents.
+const MAX_REQUEST_MICROS = 20_000;
 const schema = { type: "object", additionalProperties: false, properties: {
   summary: { type: "string" }, audience: { type: "array", items: { type: "string" } },
   recommendations: { type: "array", items: { type: "string" } }, warnings: { type: "array", items: { type: "string" } },
@@ -66,6 +69,7 @@ export function liveFinancialDependencies<Saved>(backend: Backend<Saved>, config
       maxInput = counted.input_tokens;
       // Ten percent extra covers regional processing; output is bounded by the API.
       maxCost = cost(maxInput, config.maxOutputTokens, true);
+      if (maxCost > MAX_REQUEST_MICROS) throw new Error("Costul maxim estimat depășește limita de 0,02 USD pe cerere.");
       return { micros: maxCost, tokens: maxInput + config.maxOutputTokens };
     },
     reserve: async (input: Input, estimate: { micros: number; tokens: number }) => {
