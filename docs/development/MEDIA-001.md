@@ -74,3 +74,5 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - În lucru: importul unei referințe cere confirmarea operatorului privind drepturile de folosire; proveniența este înregistrată în metadatele private. Referințele provenite dintr-un asset al simulării sunt identificate separat. Verificarea HTTP pentru refuzul importului neconfirmat este inclusă în CI; nu se fac cereri externe.
 
 - În lucru: endpointul CI folosește serializerul real Runway cu transport injectat exclusiv local, care verifică modelul, câte o imagine per cerere și eticheta tehnică. Nu citește cheia reală și nu permite ieșire în rețea. Testele locale au trecut; CI trebuie să valideze integrarea completă a acestei modificări.
+
+- În lucru: planul media folosește exclusiv contextul de brand `core` aprobat (nume și regulă comercială), iar hash-ul configurației leagă confirmarea de planul, calitatea, referințele și asocierile previzualizate. O modificare după previzualizare este respinsă; nu se fac apeluri AI suplimentare. Testele locale au trecut, iar CI va verifica scenariul cu JWT-uri reale.

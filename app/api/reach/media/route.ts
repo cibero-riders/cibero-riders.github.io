@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createHash } from "node:crypto";
 import { getReachAdmin } from "@/lib/reach/access";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { planCreative } from "@/lib/reach/creative-intelligence";
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
     const body: unknown = JSON.parse(raw);
     if (!body || typeof body !== "object" || Array.isArray(body)) throw Error("invalid");
     const value = body as Record<string, unknown>;
-    if (Object.keys(value).sort().join(",") !== "action,campaignId,creative,draftId,quality,referenceIds,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
+    if (Object.keys(value).sort().join(",") !== "action,approvalHash,campaignId,creative,draftId,quality,referenceIds,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
     if (value.campaignId !== null) {
       if (typeof value.campaignId !== "string" || !uuid.test(value.campaignId)) throw Error("Campanie invalidă.");
       const campaign = await auth.access.supabase.from("reach_campaigns").select("id").eq("id", value.campaignId).maybeSingle();
@@ -77,11 +78,21 @@ export async function POST(request: Request) {
       if (references.error || references.data?.length !== referenceIds.length) throw Error("Referințe indisponibile.");
       for (const id of referenceIds) { const found = references.data.find(item => item.id === id); if (!found) throw Error("Referință indisponibilă."); referencePaths.push(found.storage_path); }
     }
-    const plan = planCreative(creative);
+    const brand = await auth.access.supabase.from("reach_brand_knowledge").select("value").eq("key", "core").eq("is_approved", true).maybeSingle();
+    if (brand.error || !brand.data || !brand.data.value || typeof brand.data.value !== "object" || Array.isArray(brand.data.value)) throw Error("Contextul aprobat nu este disponibil.");
+    const facts = brand.data.value as Record<string, unknown>;
+    if (typeof facts.company !== "string" || !facts.company.trim() || facts.company.length > 100 || typeof facts.rule !== "string" || facts.rule.length > 500) throw Error("Contextul aprobat este invalid.");
+    const approvedContext = `Brand: ${facts.company}. Approved commercial restriction: ${facts.rule}`;
+    const plan = planCreative({ ...creative, approvedContext });
     if (value.action !== "preview" && value.action !== "simulate") throw Error("invalid");
     const credits = estimateMediaCredits({ prompt: "preview", ratio: plan.ratio as MediaRatio, quality, count: plan.variants.length, references: referenceIds.map(() => "data:image/png;base64,AAAA") });
-    if (value.action === "preview") return NextResponse.json({ plan, estimatedCredits: credits, simulatedCost: 0 });
     const configuration = { creative, plan, quality, referenceIds, draftId: value.draftId, campaignId: value.campaignId, provider: "simulated" };
+    const planHash = createHash("sha256").update(canonical(configuration)).digest("hex");
+    if (value.action === "preview") {
+      if (value.approvalHash !== null) throw Error("Confirmare invalidă.");
+      return NextResponse.json({ plan, planHash, estimatedCredits: credits, simulatedCost: 0 });
+    }
+    if (typeof value.approvalHash !== "string" || value.approvalHash !== planHash) return NextResponse.json({ error: "Planul s-a schimbat. Verifică din nou previzualizarea." }, { status: 409 });
     const db = createAdminClient();
     const created = await db.from("reach_media_sessions").insert({ request_key: value.requestKey, created_by: auth.access.user.id, draft_id: value.draftId, campaign_id: value.campaignId, mode: "simulated", status: "processing", configuration }).select("id").single();
     if (created.error) {

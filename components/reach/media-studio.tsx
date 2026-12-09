@@ -6,7 +6,7 @@ import { StatusBadge } from "@/components/reach/status-badge";
 type Asset = { id: string; index: number; width: number; height: number; url: string };
 type Session = { id: string; status: string; selectedAssetId: string | null; assets: Asset[] };
 type Reference = { id: string; width: number; height: number; url: string };
-type Preview = { plan: { variants: { index: number; preset: string; prompt: string }[] }; estimatedCredits: number; simulatedCost: number };
+type Preview = { planHash:string; plan: { variants: { index: number; preset: string; prompt: string }[] }; estimatedCredits: number; simulatedCost: number };
 const styles = [["auto","Automat"],["cibero_cinematic","CibeRO Cinematic"],["cibero_premium","CibeRO Premium"],["cibero_authentic","CibeRO Authentic"],["cibero_urban_motion","CibeRO Urban Motion"],["cibero_legacy","CibeRO Legacy"],["custom","Personalizat"]] as const;
 export function MediaStudio({ draft, draftId }: { draft: string; draftId: string | null }) {
   const [linkedDraft,setLinkedDraft]=useState<string|null>(null); const [concept,setConcept]=useState(""); const [operator,setOperator]=useState(""); const [editInstruction,setEditInstruction]=useState("");
@@ -64,7 +64,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
     setBusy(true); setMessage("");
     try {
       const requestKey=key||crypto.randomUUID(); if (!key) setKey(requestKey);
-      const response=await fetch("/api/reach/media/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,requestKey,creative,referenceIds,draftId:linkedDraft,campaignId:campaignId || null,quality})});
+      const response=await fetch("/api/reach/media/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,requestKey,creative,referenceIds,draftId:linkedDraft,campaignId:campaignId || null,quality,approvalHash:action==="simulate" ? preview?.planHash : null})});
       const data=await response.json(); if (!response.ok) throw Error(data.error||"Operația nu a reușit.");
       if(action==="preview") setPreview(data); else { setMessage(data.resumed?"Cererea existentă a fost redeschisă.":"Simularea a fost procesată."); await load(); setPreview(null); setKey(null); }
     } catch(error) { setMessage(error instanceof Error?error.message:"Operația nu a reușit."); }
