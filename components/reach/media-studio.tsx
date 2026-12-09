@@ -4,7 +4,7 @@ import { audiences, objectives } from "@/lib/reach/ai-selection";
 import { StatusBadge } from "@/components/reach/status-badge";
 
 type Asset = { id: string; index: number; width: number; height: number; url: string };
-type Session = { id: string; status: string; selectedAssetId: string | null; configuration: { creative: { ratio: string } }; assets: Asset[] };
+type Session = { id: string; status: string; selectedAssetId: string | null; configuration: { creative: { style: string; variation: string; audience: string; objective: string; ratio: string; count: number; concept: string; operator: string; editInstruction: string }; quality: string; referenceIds: string[]; draftId: string | null; campaignId: string | null }; assets: Asset[] };
 type Reference = { id: string; width: number; height: number; url: string };
 type Budget = { budget_credits:number; confirmed_credits:number; held_credits:number; available_credits:number; uncertain:boolean; enabled:boolean };
 type Preview = { planHash:string; ratioNotice:string|null; plan: { variants: { index: number; preset: string; prompt: string }[] }; estimatedCredits: number; simulatedCost: number };
@@ -80,6 +80,17 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
       await load(); setMessage("Imaginile simulate au fost recuperate fără apel extern.");
     } catch(error) { setMessage(error instanceof Error?error.message:"Recuperarea a eșuat."); } finally { setBusy(false); }
   }
+  function reopen(session: Session) {
+    const config = session.configuration;
+    const creative = config?.creative;
+    if (!creative || typeof creative.concept !== "string" || !Array.isArray(config.referenceIds)) { setMessage("Configurația acestei sesiuni nu poate fi redeschisă."); return; }
+    setStyle(creative.style); setVariation(creative.variation); setAudience(creative.audience); setObjective(creative.objective);
+    setRatio(creative.ratio); setCount(creative.count); setConcept(creative.concept); setOperator(creative.operator); setEditInstruction(creative.editInstruction);
+    setQuality(config.quality); setLinkedDraft(config.draftId); setCampaignId(config.campaignId || "");
+    const available = config.referenceIds.filter(id => references.some(ref => ref.id === id));
+    setReferenceIds(available); changed();
+    setMessage(available.length === config.referenceIds.length ? "Configurația a fost redeschisă. Verifică planul înainte de o nouă simulare." : "Configurația a fost redeschisă; unele referințe nu sunt disponibile și trebuie selectate din nou.");
+  }
   async function send(action:"preview"|"simulate") {
     if (busy) return;
     if (action==="simulate" && (!preview || !key || !window.confirm("Generezi imaginile de test simulate? Nu se consumă credite."))) return;
@@ -116,6 +127,6 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
     {preview && <div className="reach-draft-editor"><h3>Plan de simulare</h3><p>Estimare orientativă live: {preview.estimatedCredits} credite; simularea costă 0. Generarea live este dezactivată.</p>{preview.ratioNotice && <p>{preview.ratioNotice}</p>}<ol>{preview.plan.variants.map(v=><li key={v.index}><strong>Varianta {v.index} · {v.preset}</strong><details><summary>Prompt</summary><p>{v.prompt}</p></details></li>)}</ol><button type="button" onClick={()=>void send("simulate")} disabled={busy}>Generează simularea</button></div>}
     {budget && <p>Buget simulat: {budget.available_credits} / {budget.budget_credits} credite disponibile · {budget.confirmed_credits} consumate · {budget.held_credits} rezervate{budget.uncertain ? " · cost incert, generarea este blocată" : ""}</p>}
     <p className="reach-workspace-feedback" role="status">{message}</p>
-    {sessions.map(session=><article key={session.id} className="reach-draft-card"><h3>Simulare · <StatusBadge status={session.status} context="media" /></h3>{session.status==="partial" && <button type="button" className="reach-secondary" disabled={busy} onClick={()=>void recover(session.id)}>Recuperează imaginile lipsă</button>}<div className="reach-media-grid">{session.assets.map(asset=><div key={asset.id}><img src={asset.url} alt={`Simulare ${asset.index}`} /><p>{asset.width} × {asset.height}</p><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void selectAsset(session.id,asset.id)}>{selected[session.id]===asset.id?"Selectată":"Selectează"}</button>{selected[session.id]===asset.id && <><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void useAsset(asset.id)}>Folosește pentru editare</button><a href={`/api/reach/media/export/?asset=${encodeURIComponent(asset.id)}&ratio=${encodeURIComponent(session.configuration.creative.ratio)}`} download={`cibero-simulare-${asset.index}.png`}>Descarcă PNG</a></>}</div>)}</div></article>)}
+    {sessions.map(session=><article key={session.id} className="reach-draft-card"><h3>Simulare · <StatusBadge status={session.status} context="media" /></h3><button type="button" className="reach-secondary" disabled={busy} onClick={()=>reopen(session)}>Redeschide configurația</button>{session.status==="partial" && <button type="button" className="reach-secondary" disabled={busy} onClick={()=>void recover(session.id)}>Recuperează imaginile lipsă</button>}<div className="reach-media-grid">{session.assets.map(asset=><div key={asset.id}><img src={asset.url} alt={`Simulare ${asset.index}`} /><p>{asset.width} × {asset.height}</p><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void selectAsset(session.id,asset.id)}>{selected[session.id]===asset.id?"Selectată":"Selectează"}</button>{selected[session.id]===asset.id && <><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void useAsset(asset.id)}>Folosește pentru editare</button><a href={`/api/reach/media/export/?asset=${encodeURIComponent(asset.id)}&ratio=${encodeURIComponent(session.configuration.creative.ratio)}`} download={`cibero-simulare-${asset.index}.png`}>Descarcă PNG</a></>}</div>)}</div></article>)}
   </section>;
 }
