@@ -38,6 +38,7 @@ jobs:
       PGUSER: postgres
       PGPASSWORD: local-test-only
       PGDATABASE: reach_test
+      REACH_MEDIA_ISOLATED_TEST: '1'
     steps:
       - uses: actions/checkout@v4
       - run: psql -v ON_ERROR_STOP=1 -f tests/reach-ai-fixture.sql
@@ -50,6 +51,9 @@ jobs:
       - run: bash tests/reach-ai-circuit-concurrency.sh
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/032_reach_openai_request_trace.sql
       - run: psql -v ON_ERROR_STOP=1 -f tests/reach-ai-request-trace.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/033_reach_media_ledger.sql
+      - run: bash tests/reach-media-concurrency.sh
+      - run: psql -v ON_ERROR_STOP=1 -f tests/reach-media-ledger.sql
   supabase-e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20
