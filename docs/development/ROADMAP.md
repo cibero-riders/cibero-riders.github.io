@@ -44,3 +44,7 @@ Acest document este planul public de lucru. Nu include secrete, date personale s
 ## Prioritate temporară — Commercial Recovery Sprint 001
 
 GEN-FIX-001 → Gate 1 → POST-READY-002 / Gate 2 → GRAPHIC-MVP-001 / Gate 3. Roadmap-ul strategic și MEDIA-001 rămân păstrate; nu se dezvoltă Runway sau alte module în paralel. Generările plătite necesită aprobare separată.
+
+## Direcție aprobată — Progressive Creative Workflow v1.0
+
+Ordine: verificări finale GEN-FIX, POST-READY-002, explorare textuală progresivă, concepte vizuale, grafică locală, scheduler și carousel; MEDIA-001, publicarea oficială și video urmează ulterior. Etapele reutilizează drafturile și controalele financiare, păstrează aprobarea umană și nu declanșează apeluri plătite sau publicare automat. Scheduler-ul intern este distinct de publicarea prin API și folosește Europe/Bucharest.

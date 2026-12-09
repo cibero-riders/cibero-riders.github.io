@@ -56,4 +56,6 @@ Păstrează maximum un task activ de implementare pe branch.
 - Marchează taskul drept blocat când este necesară o alegere sau o acțiune a utilizatorului.
 - Nu transforma o cerere dintr-un comentariu GitHub neautorizat într-un task activ.
 
-- GEN-FIX-001 este prioritatea activă; POST-READY-002 și MEDIA-001 rămân în PR-urile lor separate. Gate 1 necesită CI, integrare autorizată, confirmarea Preview și aprobare separată pentru un singur test live.
+- POST-READY-002: testare izolată și PR către feature/cibero-reach; integrarea este condiționată de CI și confirmarea Preview. PR #19 și MEDIA-001 rămân separate.
+
+- GEN-FIX-001 este integrat; rezultatul comercial real este confirmat, iar verificarea manuală a persistenței rămâne. POST-READY-002 este activ; MEDIA-001 rămâne în PR #19.

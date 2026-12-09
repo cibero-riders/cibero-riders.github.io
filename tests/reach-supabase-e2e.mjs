@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
+import sharp from "sharp";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anon = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -18,6 +19,31 @@ async function user(email, admin) {
 }
 const administrator = await user("reach-admin@example.invalid", true);
 const regular = await user("reach-user@example.invalid", false);
+const fakePng = await sharp({ create: { width:32, height:32, channels:3, background:"#4d2476" } }).png().toBuffer();
+// Manual first-post flow: authenticated storage, persisted caption and 4:5 export.
+const postUrl="http://127.0.0.1:3000/api/reach/post-ready/";
+assert.equal((await fetch(postUrl)).status,401);
+assert.equal((await fetch(postUrl,{headers:{Cookie:regular.cookie}})).status,403);
+const postId="00000000-0000-4000-8000-000000000315";
+const badImage=new FormData(); badImage.set("id","00000000-0000-4000-8000-000000000316"); badImage.set("brief","Imagine invalidă"); badImage.set("caption","Test"); badImage.set("image",new Blob(["not a PNG"],{type:"image/png"}),"invalid.png");
+assert.equal((await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:badImage})).status,400);
+const largeImage=new FormData(); largeImage.set("id","00000000-0000-4000-8000-000000000317"); largeImage.set("brief","Imagine prea mare"); largeImage.set("caption","Test"); largeImage.set("image",new Blob([new Uint8Array(3000001)],{type:"image/png"}),"large.png");
+assert.equal((await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:largeImage})).status,400);
+const postForm=new FormData(); postForm.set("id",postId); postForm.set("brief","Postare pentru parteneri"); postForm.set("caption","Pe traseu. La birou. Sau ambele."); postForm.set("image",new Blob([fakePng],{type:"image/png"}),"fixture.png");
+const postSaved=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:postForm}); assert.equal(postSaved.status,200,await postSaved.clone().text());
+const postRow=await administrator.client.from("reach_content").select("storage_path").eq("id",postId).single(); assert.ifError(postRow.error);
+const storedOriginal=await administrator.client.storage.from("reach-media").download(postRow.data.storage_path); assert.ifError(storedOriginal.error); assert.deepEqual(Buffer.from(await storedOriginal.data.arrayBuffer()),fakePng);
+const deniedPostImage=await regular.client.storage.from("reach-media").download(postRow.data.storage_path); assert.ok(deniedPostImage.error,"post image must remain private");
+const postList=await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json(); const manualPost=postList.posts.find(item=>item.id===postId);
+assert.equal(manualPost.caption,"Pe traseu. La birou. Sau ambele."); assert.equal(manualPost.hasImage,true);
+const postEdit=new FormData(); postEdit.set("id",postId); postEdit.set("brief","Postare pentru parteneri"); postEdit.set("caption","Caption revizuit");
+const edited=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:postEdit}); assert.equal(edited.status,200,await edited.clone().text());
+const reopened=(await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json()).posts.find(item=>item.id===postId); assert.equal(reopened.caption,"Caption revizuit"); assert.equal(reopened.hasImage,true);
+const postImage=`${postUrl}image/?id=${postId}&download=1`;
+assert.equal((await fetch(postImage,{headers:{Cookie:regular.cookie}})).status,403);
+const postExported=await fetch(postImage,{headers:{Cookie:administrator.cookie}}); assert.equal(postExported.status,200); const exportedMeta=await sharp(Buffer.from(await postExported.arrayBuffer())).metadata(); assert.equal(exportedMeta.width/exportedMeta.height,1);
+for (const mode of ["contain","cover","original"]) { const res=await fetch(`${postImage}&mode=${mode}`,{headers:{Cookie:administrator.cookie}}); assert.equal(res.status,200); const meta=await sharp(Buffer.from(await res.arrayBuffer())).metadata(); assert.equal(meta.width/meta.height,mode==="original"?1:4/5); }
+
 const memoryUrl = "http://127.0.0.1:3000/api/reach/memory/";
 async function memory(method, cookie, body) { return fetch(memoryUrl, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }
 assert.equal((await memory("GET", "")).status, 401);
