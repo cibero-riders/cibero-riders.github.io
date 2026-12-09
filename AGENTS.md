@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # CibeRO Project Rules
 
-- Site-ul public curent este GitHub Pages, publicat din `main`. Nu utiliza Vercel pentru preview, deploy sau validare decât dacă utilizatorul solicită explicit o migrare la Vercel.
+- Site-ul public curent este GitHub Pages, publicat din `main`. Vercel Preview este autorizat exclusiv pentru dezvoltarea, deploymentul de test și validarea CibeRO Reach pe branchurile autorizate. Această excepție nu autorizează migrarea site-ului public, deployment Production, modificări în `main`, migrări remote sau apeluri API facturabile.
 - Înainte de orice schimbare, pornește din ultimul `main` disponibil.
 - Publică fiecare task numai pe branch-ul autorizat. Nu face merge automat în `main`; un push direct în `main` este permis doar când utilizatorul îl autorizează explicit pentru acel task.
 - Folosește branch și Pull Request atunci când utilizatorul le indică sau când schimbarea are nevoie de izolare. Păstrează cel mult un singur task activ de implementare pe același branch.

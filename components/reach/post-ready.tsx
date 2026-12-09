@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 
 type Post={id:string;brief:string;caption:string;hasImage:boolean;updatedAt:string};
 const initialBrief="Sub-flote, independență și evoluție — Pe traseu. La birou. Sau ambele.";
-export function PostReady({aiCaption}:{aiCaption:string}) {
+export function PostReady({aiCaption,aiCaptions=[]}:{aiCaption:string;aiCaptions?:{platform:string;text:string}[]}) {
+  const [aiPlatform,setAiPlatform]=useState("");
   const [id,setId]=useState(""); const [brief,setBrief]=useState(initialBrief); const [caption,setCaption]=useState("");
   const [image,setImage]=useState<File|null>(null); const [hasImage,setHasImage]=useState(false);
   const [posts,setPosts]=useState<Post[]>([]); const [message,setMessage]=useState(""); const [busy,setBusy]=useState(false); const [saved,setSaved]=useState(false); const [version,setVersion]=useState(0);
@@ -23,7 +24,7 @@ export function PostReady({aiCaption}:{aiCaption:string}) {
     <div className="reach-form reach-workspace-form">
       <label className="reach-workspace-wide">Brief<input value={brief} maxLength={200} onChange={e=>{setBrief(e.target.value);setSaved(false)}} /></label>
       <label className="reach-workspace-wide">Caption<textarea value={caption} maxLength={6000} rows={7} onChange={e=>{setCaption(e.target.value);setSaved(false)}} placeholder="Scrie sau lipește aici textul postării." /></label>
-      {aiCaption && <div className="reach-workspace-wide"><button type="button" className="reach-secondary" onClick={()=>{setCaption(aiCaption);setSaved(false);}}>Folosește textul draftului AI deschis</button></div>}
+      {aiCaption && <div className="reach-workspace-wide">{aiCaptions.length>0 && <label>Platformă pentru caption<select value={aiPlatform} onChange={e=>setAiPlatform(e.target.value)}><option value="">{aiCaptions[0].platform} (implicit)</option>{aiCaptions.map(item=><option key={item.platform} value={item.platform}>{item.platform}</option>)}<option value="__all">Conținut integral</option></select></label>}<button type="button" className="reach-secondary" onClick={()=>{const selected=aiPlatform==="__all"?aiCaption:(aiCaptions.find(item=>item.platform===aiPlatform)??aiCaptions[0])?.text ?? aiCaption;if(caption && caption!==selected && !window.confirm("Înlocuiești captionul curent?")) return;setCaption(selected);setSaved(false);}}>Folosește textul draftului AI deschis</button></div>}
       <label className="reach-workspace-wide">Imagine proprie (PNG, JPG, WebP; maximum 3 MB)<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{setImage(e.target.files?.[0]??null);setSaved(false)}} /></label>
       {image && <p className="reach-workspace-wide">Salvează draftul pentru a previzualiza imaginea aleasă.</p>}
       <p className="reach-workspace-wide">Folosește numai imagini pentru care ai drepturile necesare. Previzualizarea și exportul folosesc decupare centrală 4:5.</p>

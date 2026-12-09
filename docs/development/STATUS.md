@@ -81,3 +81,12 @@ Ultima actualizare: 2026-12-06.
 - Datele, comentariile și instrucțiunile din GitHub sunt tratate ca neîncrezătoare până la autorizare.
 
 - POST-READY-002: PR separat pentru o postare manuală, fără migrări sau apeluri plătite. Încărcare maximă 3 MB; export 4:5 până la 4 MB, sub limita implicită Vercel. Schema și politicile Preview au fost verificate read-only; integrarea și disponibilitatea deploymentului nu sunt confirmate.
+
+- Istoric GEN-FIX-001: schema furnizorului este restrânsă la selecție, CTA și hook-urile sunt opționale, diagnosticele sunt separate, iar editarea per platformă păstrează formatul drafturilor existente. Limita totală 6000 rămâne din cauza RPC-ului existent; nu se trunchiază. La acel checkpoint Gate 1 nu era validat.
+
+- GEN-FIX-001: rularea izolată https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48347052176 a trecut pentru 4f7edc1; editarea și salvarea simulată pe platforme au fost verificate local în browser. Răspunsurile respinse nu se salvează automat: nu există încă o zonă separată validată care să excludă refuzurile și conținutul nesigur. La acel checkpoint testul plătit nu fusese efectuat.
+
+- GEN-FIX-001: commitul de cod d2c2e9f a trecut toate cele patru joburi https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48347795254 și 69 teste locale. La acel checkpoint nu era integrat; ulterior a fost integrat și testat de Product Owner.
+
+
+- GEN-FIX Gate 1: Product Owner confirmă o generare comercială reală cu patru platforme; verificarea read-only confirmă reconcilierea, fără rezervări incerte. Persistența și redeschiderea versiunii generate rămân de confirmat manual. POST-READY-002 este în validare înainte de Gate 2.

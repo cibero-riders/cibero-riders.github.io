@@ -28,7 +28,8 @@ export function parseResponsesApiOutput(payload: unknown): AiResult {
   let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new ReachAiError("Răspunsul AI nu este JSON valid.", "invalid_output"); }
   const result = parsed as Partial<AiResult>;
   if (typeof result.summary !== "string" || typeof result.content !== "string" || !Array.isArray(result.audience) || !Array.isArray(result.recommendations) || !Array.isArray(result.warnings) || [...result.audience, ...result.recommendations, ...result.warnings].some((item) => typeof item !== "string")) throw new ReachAiError("Răspunsul AI nu respectă schema aprobată.", "invalid_output");
-  return { summary: result.summary.slice(0, 1200), content: result.content.slice(0, 6000), audience: result.audience.slice(0, 12), recommendations: result.recommendations.slice(0, 12), warnings: result.warnings.slice(0, 12) };
+  if (result.summary.length > 1200 || result.content.length > 6000 || [result.audience, result.recommendations, result.warnings].some(items => items.length > 12 || items.some(item => item.length > 500))) throw new ReachAiError("Răspunsul depășește limita de salvare; restrânge cererea.", "invalid_output");
+  return { summary: result.summary, content: result.content, audience: result.audience, recommendations: result.recommendations, warnings: result.warnings };
 }
 
 export function simulateReachAi({ task, language, brief, selection }: { task: AiTask; language: AiLanguage; brief: string; selection?: AiSelection }): AiResult {
