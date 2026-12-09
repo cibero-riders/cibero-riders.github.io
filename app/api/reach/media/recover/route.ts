@@ -37,19 +37,21 @@ export async function POST(request:Request) {
     const claim=await db.rpc("claim_reach_media_simulated_recovery",{p_session:sessionId});
     if(claim.error || claim.data!==true) return NextResponse.json({error:"Recuperarea este deja în curs sau nu este permisă."},{status:409});
     claimed=true;
-    const rows=await access.supabase.from("reach_media_assets").select("variant_index,storage_path").eq("session_id",sessionId);
+    const rows=await access.supabase.from("reach_media_assets").select("variant_index,storage_path,width,height").eq("session_id",sessionId);
     if(rows.error) throw rows.error;
-    const present=new Map((rows.data||[]).map(row=>[row.variant_index,row.storage_path]));
+    const present=new Map((rows.data||[]).map(row=>[row.variant_index,row]));
     if(typeof session.data.financial_job_id!=="string") throw Error("Registrul nu este disponibil.");
     const tasks=await access.supabase.from("reach_media_tasks").select("variant_index,provider_task_id").eq("job_id",session.data.financial_job_id);
     if(tasks.error) throw tasks.error;
     for(const variant of plan.variants) {
-      const existingPath=present.get(variant.index);
-      if(existingPath) {
+      const existingAsset=present.get(variant.index);
+      if(existingAsset) {
         // A crash can occur after inserting the asset but before recording its
         // outcome. Verify the private object before repairing task metadata.
-        const existing=await db.storage.from(bucket).download(existingPath);
-        if(existing.error || !existing.data || existing.data.size<1) throw Error("Fișierul salvat nu este disponibil.");
+        const existing=await db.storage.from(bucket).download(existingAsset.storage_path);
+        if(existing.error || !existing.data || existing.data.size<1 || existing.data.size>10*1024*1024) throw Error("Fișierul salvat nu este disponibil.");
+        const verified=await normalizeStudioImage(Buffer.from(await existing.data.arrayBuffer()));
+        if(verified.width!==existingAsset.width || verified.height!==existingAsset.height) throw Error("Dimensiunile fișierului sunt invalide.");
         const recorded=await db.rpc("record_reach_media_result",{p_job:session.data.financial_job_id,p_index:variant.index,p_status:"stored"});
         if(recorded.error) throw recorded.error;
         continue;

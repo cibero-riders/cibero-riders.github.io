@@ -96,6 +96,13 @@ mediaSql(`delete from public.reach_media_assets where session_id='${mediaJob.id}
 const recoverUrl = "http://127.0.0.1:3000/api/reach/media/recover/";
 const recover = (cookie) => fetch(recoverUrl, { method:"POST", headers:{ ...(cookie ? { Cookie:cookie } : {}), "Content-Type":"application/json" }, body:JSON.stringify({sessionId:mediaJob.id}) });
 assert.equal((await recover(regular.cookie)).status,403);
+const firstPath = `${mediaJob.id}/1.png`;
+const firstOriginal = await service.storage.from("reach-studio-private").download(firstPath); assert.ifError(firstOriginal.error);
+const firstBytes = Buffer.from(await firstOriginal.data.arrayBuffer());
+const corrupt = await service.storage.from("reach-studio-private").upload(firstPath,Buffer.from("corrupt"),{upsert:true,contentType:"image/png"}); assert.ifError(corrupt.error);
+assert.equal((await recover(administrator.cookie)).status,503);
+const stillPartial = await administrator.client.from("reach_media_sessions").select("status").eq("id",mediaJob.id).single(); assert.ifError(stillPartial.error); assert.equal(stillPartial.data.status,"partial");
+const restore = await service.storage.from("reach-studio-private").upload(firstPath,firstBytes,{upsert:true,contentType:"image/png"}); assert.ifError(restore.error);
 const recoveredMedia = await recover(administrator.cookie); assert.equal(recoveredMedia.status,200,await recoveredMedia.clone().text());
 assert.equal((await (await mediaRequest("GET",administrator.cookie)).json()).sessions.find(item=>item.id===mediaJob.id).assets.length,2);
 const recoveredMock = await service.storage.from("reach-studio-private").download(`${mediaJob.id}/2.png`); assert.ifError(recoveredMock.error);

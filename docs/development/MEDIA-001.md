@@ -90,3 +90,5 @@ Pe baza documentației Runway consultate la 2026-12-09: gpt_image_2_6_flare, PNG
 - În lucru: recuperarea simulată repară starea variantelor deja înregistrate numai după verificarea fișierului privat; testul HTTP acoperă încărcarea reușită urmată de lipsa metadatelor, fără task nou și fără modificarea fișierului. Typecheck și 93 teste locale au trecut; testul Supabase trebuie confirmat în CI. Nu este recuperare Runway live.
 
 - Recuperarea izolată utilizează acum și parserul real de stare Runway, alimentat exclusiv de un transport fictiv care acceptă numai ID-ul salvat; nu trimite cereri externe și nu citește chei. Typecheck și 96 teste locale trecute; circuitul complet rămâne de verificat în CI.
+
+- Recuperarea verifică decodarea și dimensiunile imaginilor deja salvate înainte de marcarea lor ca stocate; un fișier corupt păstrează sesiunea parțială. Scenariul cu corupere și reparare este inclus în testul HTTP izolat, în așteptarea CI. Typecheck a trecut.
