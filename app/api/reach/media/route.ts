@@ -90,7 +90,7 @@ export async function POST(request: Request) {
     const planHash = createHash("sha256").update(canonical(configuration)).digest("hex");
     if (value.action === "preview") {
       if (value.approvalHash !== null) throw Error("Confirmare invalidă.");
-      return NextResponse.json({ plan, planHash, estimatedCredits: credits, simulatedCost: 0 });
+      return NextResponse.json({ plan, planHash, estimatedCredits: credits, simulatedCost: 0, ratioNotice: plan.ratio === "9:16" || plan.ratio === "16:9" ? "Dimensiunile Runway sunt aproximative; exportul la raport exact folosește o decupare centrală care poate elimina marginile." : null });
     }
     if (typeof value.approvalHash !== "string" || value.approvalHash !== planHash) return NextResponse.json({ error: "Planul s-a schimbat. Verifică din nou previzualizarea." }, { status: 409 });
     const db = createAdminClient();
