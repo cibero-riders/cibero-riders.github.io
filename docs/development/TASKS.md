@@ -4,6 +4,8 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Activ
 
+- MEDIA-001: implementare incompletă, cu adaptor și estimare testate izolat; persistă blocajele documentate în MEDIA-001.md.
+
 - Corecție contrast Reach: pregătită pentru revizuire în PR dedicat; integrarea necesită aprobarea utilizatorului.
 
 - REACH-MVP-003: validarea structurată și corecțiile vizuale sunt pregătite pentru revizuire, fără generări reale.
