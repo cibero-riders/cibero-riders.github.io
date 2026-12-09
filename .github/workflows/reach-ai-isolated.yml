@@ -54,6 +54,8 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/033_reach_media_ledger.sql
       - run: bash tests/reach-media-concurrency.sh
       - run: psql -v ON_ERROR_STOP=1 -f tests/reach-media-ledger.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/035_reach_media_variant_claims.sql
+      - run: psql -v ON_ERROR_STOP=1 -f tests/reach-media-variants.sql
   supabase-e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -89,6 +91,7 @@ jobs:
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/032_reach_openai_request_trace.sql
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/033_reach_media_ledger.sql
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/034_reach_media_private_storage.sql
+          psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/035_reach_media_variant_claims.sql
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "update public.reach_ai_settings set enabled=true"
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "update public.reach_media_settings set enabled=true"
           psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "notify pgrst, 'reload schema'"
