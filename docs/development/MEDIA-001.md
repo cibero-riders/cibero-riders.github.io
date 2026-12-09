@@ -52,3 +52,5 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - În lucru: selecția calității (economică, medie, ridicată) este inclusă în estimarea server-side și în configurația sesiunii; testele locale au trecut, iar CI va verifica valorile pentru două niveluri. Calitatea nu schimbă aspectul imaginilor fictive. În continuare nu există generare live sau autorizare de cheltuieli.
 
 - Verificare vizuală punctuală în browser pentru selecția referințelor simulate: checkbox 16×16 px, fără overflow la viewport 390 px. Este o verificare parțială; MEDIA-UI-001 complet se execută după MEDIA-001.
+
+- În lucru: adaptorul comun leagă orchestratorul pe variante la RPC-urile financiare și la un furnizor injectabil; endpointul CI folosește un furnizor fictiv. Au trecut testele locale pentru ordinea apelurilor, refuzul bugetului și claim invalid. Activarea Runway real rămâne neconectată și interzisă; sunt necesare recuperarea și reconcilierea cu dovezi, plus verificarea gazdelor și a mediului.

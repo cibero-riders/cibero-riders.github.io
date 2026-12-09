@@ -7,6 +7,7 @@ import { estimateMediaCredits, type MediaQuality, type MediaRatio } from "@/lib/
 import { createMediaLedger } from "@/lib/reach/media-ledger";
 import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
 import { submitVariantBatch } from "@/lib/reach/media-variant-orchestrator";
+import { createMediaVariantDependencies } from "@/lib/reach/media-variant-backend";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -91,14 +92,8 @@ export async function POST(request: Request) {
       referenceBuffers = referenceData.map(item => Buffer.from(item.slice("data:image/png;base64,".length), "base64"));
       const financialInput = { prompt: String(creative.concept), ratio: plan.ratio as MediaRatio, quality, count: plan.variants.length, references: referenceData };
       const tasks = plan.variants.map(item => ({ preset: item.preset, version: item.presetVersion, prompt: item.prompt }));
-      const simulated = await submitVariantBatch(financialInput, tasks, {
-        reserve: async input => { const result = await ledger.reserveAndClaim(value.requestKey as string, input, estimateMediaCredits(input)); return { jobId: result.batchId, shouldSubmit: result.shouldSubmit }; },
-        prepare: async (jobId, variants) => { const result = await db.rpc("prepare_reach_media_tasks", { p_job: jobId, p_plan: variants }); if (result.error) throw result.error; },
-        claim: async (jobId, index) => { const result = await db.rpc("claim_reach_media_task", { p_job: jobId, p_index: index }); if (result.error) throw result.error; return result.data === true; },
-        submit: async () => crypto.randomUUID(), // Simulated only; no external request.
-        submitted: async (jobId, index, taskId) => { const result = await db.rpc("finish_reach_media_task", { p_job: jobId, p_index: index, p_status: "submitted", p_provider_task: taskId }); if (result.error) throw result.error; },
-        unknown: async (jobId, index) => { const result = await db.rpc("finish_reach_media_task", { p_job: jobId, p_index: index, p_status: "unknown_cost", p_provider_task: null }); if (result.error) throw result.error; },
-      });
+      const dependencies = createMediaVariantDependencies(db, ledger, value.requestKey as string, estimateMediaCredits, { submitVariant: async () => crypto.randomUUID() });
+      const simulated = await submitVariantBatch(financialInput, tasks, dependencies);
       financialJobId = simulated.jobId;
       if (simulated.resumed) throw Error("Rezervare existentă fără sesiune finalizată.");
       const settled = await db.rpc("mark_reach_media_job", { p_job: financialJobId, p_status: "reconciled", p_task: null, p_actual: 0 });
