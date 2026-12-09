@@ -1,5 +1,5 @@
 export type ReachStatusTone = "success" | "danger" | "warning" | "paused" | "active" | "scheduled" | "neutral";
-export type ReachStatusContext = "default" | "community" | "campaign" | "content" | "distribution" | "lead" | "autopilot" | "nexus";
+export type ReachStatusContext = "default" | "community" | "campaign" | "content" | "distribution" | "lead" | "autopilot" | "nexus" | "media";
 
 type ReachStatusDefinition = {
   label: string;
@@ -20,9 +20,11 @@ export const reachStatusDictionary: Record<string, ReachStatusDefinition> = {
   scheduled: { label: "Programat", icon: "◷", tone: "scheduled", contextLabels: { campaign: "Programată" } },
   active: { label: "Activ", icon: "●", tone: "active", contextLabels: { campaign: "Activă" } },
   published: { label: "Publicat", icon: "↗", tone: "success" },
-  completed: { label: "Finalizat", icon: "✓", tone: "success", contextLabels: { campaign: "Finalizată" } },
+  completed: { label: "Finalizat", icon: "✓", tone: "success", contextLabels: { campaign: "Finalizată", media: "Finalizată" } },
   failed: { label: "Eroare", icon: "!", tone: "danger" },
   cancelled: { label: "Anulat", icon: "−", tone: "danger", contextLabels: { campaign: "Anulată" } },
+  processing: { label: "În procesare", icon: "◔", tone: "active" },
+  partial: { label: "Parțial", icon: "◔", tone: "warning", contextLabels: { media: "Parțială" } },
   blocked: { label: "Blocat", icon: "⊘", tone: "danger" },
   queued: { label: "În coadă", icon: "⋯", tone: "active" },
   pending: { label: "În așteptare", icon: "◔", tone: "warning" },

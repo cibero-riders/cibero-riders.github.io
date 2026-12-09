@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { audiences, objectives } from "@/lib/reach/ai-selection";
+import { StatusBadge } from "@/components/reach/status-badge";
 
 type Asset = { id: string; index: number; width: number; height: number; url: string };
 type Session = { id: string; status: string; assets: Asset[] };
@@ -70,6 +71,6 @@ export function MediaStudio({ draft }: { draft: string }) {
     </div>
     {preview && <div className="reach-draft-editor"><h3>Plan de simulare</h3><p>Estimare orientativă live: {preview.estimatedCredits} credite; simularea costă 0. Generarea live este dezactivată.</p><ol>{preview.plan.variants.map(v=><li key={v.index}><strong>Varianta {v.index} · {v.preset}</strong><details><summary>Prompt</summary><p>{v.prompt}</p></details></li>)}</ol><button type="button" onClick={()=>void send("simulate")} disabled={busy}>Generează simularea</button></div>}
     <p className="reach-workspace-feedback" role="status">{message}</p>
-    {sessions.map(session=><article key={session.id} className="reach-draft-card"><h3>Simulare · {session.status}</h3><div className="reach-media-grid">{session.assets.map(asset=><div key={asset.id}><img src={asset.url} alt={`Simulare ${asset.index}`} /><p>{asset.width} × {asset.height}</p><button type="button" className="reach-secondary" onClick={()=>setSelected(asset.id)}>{selected===asset.id?"Selectată":"Selectează"}</button>{selected===asset.id && <><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void useAsset(asset.id)}>Folosește pentru editare</button><a href={asset.url} download={`cibero-simulare-${asset.index}.png`}>Descarcă PNG</a></>}</div>)}</div></article>)}
+    {sessions.map(session=><article key={session.id} className="reach-draft-card"><h3>Simulare · <StatusBadge status={session.status} context="media" /></h3><div className="reach-media-grid">{session.assets.map(asset=><div key={asset.id}><img src={asset.url} alt={`Simulare ${asset.index}`} /><p>{asset.width} × {asset.height}</p><button type="button" className="reach-secondary" onClick={()=>setSelected(asset.id)}>{selected===asset.id?"Selectată":"Selectează"}</button>{selected===asset.id && <><button type="button" className="reach-secondary" disabled={busy} onClick={()=>void useAsset(asset.id)}>Folosește pentru editare</button><a href={asset.url} download={`cibero-simulare-${asset.index}.png`}>Descarcă PNG</a></>}</div>)}</div></article>)}
   </section>;
 }

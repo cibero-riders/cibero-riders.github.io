@@ -43,3 +43,10 @@ test("eșecul rezervării blochează furnizorul; costul incert păstrează rezer
 
 test('adaptorul este dezactivat implicit', () => assert.throws(() => runwayAdapter({key:'test-fictiv',fetch:async()=>new Response()})));
 
+test("interogarea stării este doar GET și respinge răspunsuri nevalide",async()=>{
+ const id="497f6eca-6276-4993-bfeb-53cbbbba6f08"; let calls=0;
+ const adapter=runwayAdapter({enabled:true,key:"test-fictiv",fetch:async (_url,opts)=>{calls++;assert.equal(opts.method,"GET");return Response.json({id,status:"SUCCEEDED",output:["https://example.invalid/mock.png"]})}});
+ assert.deepEqual(await adapter.poll(id),{status:"succeeded",outputs:["https://example.invalid/mock.png"]});
+ await assert.rejects(adapter.poll("invalid")); assert.equal(calls,1);
+ const bad=runwayAdapter({enabled:true,key:"test-fictiv",fetch:async()=>Response.json({id,status:"SUCCEEDED",output:[]})}); await assert.rejects(bad.poll(id));
+});

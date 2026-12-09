@@ -31,6 +31,20 @@ export function runwayRequest(input: MediaRequest) {
 export function runwayAdapter(config: { enabled?: boolean; key: string; fetch: typeof fetch }) {
   if (config.enabled !== true || !config.key) throw new Error("Furnizorul este dezactivat.");
   return {
+    async poll(taskId: string): Promise<{ status: "pending" | "running" | "succeeded" | "failed"; outputs: string[] }> {
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(taskId)) throw Error("Identificator invalid.");
+      const response = await config.fetch(`https://api.dev.runwayml.com/v1/tasks/${taskId}`, { method: "GET", headers: { Authorization: `Bearer ${config.key}`, "X-Runway-Version": "2024-11-06" }, signal: AbortSignal.timeout(15000), redirect: "error" });
+      if (!response.ok) throw Error("Starea nu poate fi verificată.");
+      const body: unknown = await response.json();
+      if (!body || typeof body !== "object" || Array.isArray(body)) throw Error("Stare invalidă.");
+      const value = body as Record<string, unknown>;
+      if (value.id !== taskId || typeof value.status !== "string") throw Error("Stare invalidă.");
+      if (value.status === "PENDING" || value.status === "THROTTLED") return { status: "pending", outputs: [] };
+      if (value.status === "RUNNING") return { status: "running", outputs: [] };
+      if (value.status === "FAILED" || value.status === "CANCELLED") return { status: "failed", outputs: [] };
+      if (value.status === "SUCCEEDED" && Array.isArray(value.output) && value.output.length >= 1 && value.output.length <= 5 && value.output.every(x => typeof x === "string" && x.length <= 4096)) return { status: "succeeded", outputs: value.output as string[] };
+      throw Error("Stare sau rezultat invalid.");
+    },
     async submit(input: MediaRequest): Promise<string> {
       estimateMediaCredits(input);
       // A caller must persist a reservation and mark submission as attempted before this call.
@@ -69,4 +83,3 @@ export async function beginMediaBatch(raw: unknown, key: string, ledger: MediaLe
   }
   return { batchId: reservation.batchId, resumed: false };
 }
-
