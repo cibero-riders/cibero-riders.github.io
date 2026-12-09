@@ -45,7 +45,12 @@ export async function POST(request: Request) {
     const body: unknown = JSON.parse(raw);
     if (!body || typeof body !== "object" || Array.isArray(body)) throw Error("invalid");
     const value = body as Record<string, unknown>;
-    if (Object.keys(value).sort().join(",") !== "action,creative,referenceIds,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
+    if (Object.keys(value).sort().join(",") !== "action,creative,draftId,referenceIds,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
+    if (value.draftId !== null) {
+      if (typeof value.draftId !== "string" || !uuid.test(value.draftId)) throw Error("Draft invalid.");
+      const draft = await auth.access.supabase.from("reach_ai_generations").select("id").eq("id", value.draftId).maybeSingle();
+      if (draft.error || !draft.data) throw Error("Draft indisponibil.");
+    }
     const creative = value.creative as Record<string, unknown>;
     if (creative.approvedContext !== "") throw Error("invalid");
     if (!Array.isArray(value.referenceIds) || value.referenceIds.length > 3 || !value.referenceIds.every(id => typeof id === "string" && uuid.test(id)) || new Set(value.referenceIds).size !== value.referenceIds.length) throw Error("Referințe invalide.");
@@ -60,9 +65,9 @@ export async function POST(request: Request) {
     if (value.action !== "preview" && value.action !== "simulate") throw Error("invalid");
     const credits = estimateMediaCredits({ prompt: "preview", ratio: plan.ratio as MediaRatio, quality: "low", count: plan.variants.length, references: referenceIds.map(() => "data:image/png;base64,AAAA") });
     if (value.action === "preview") return NextResponse.json({ plan, estimatedCredits: credits, simulatedCost: 0 });
-    const configuration = { creative, plan, referenceIds, provider: "simulated" };
+    const configuration = { creative, plan, referenceIds, draftId: value.draftId, provider: "simulated" };
     const db = createAdminClient();
-    const created = await db.from("reach_media_sessions").insert({ request_key: value.requestKey, created_by: auth.access.user.id, mode: "simulated", status: "processing", configuration }).select("id").single();
+    const created = await db.from("reach_media_sessions").insert({ request_key: value.requestKey, created_by: auth.access.user.id, draft_id: value.draftId, mode: "simulated", status: "processing", configuration }).select("id").single();
     if (created.error) {
       if (created.error.code !== "23505") throw created.error;
       const existing = await auth.access.supabase.from("reach_media_sessions").select("id,created_by,configuration,status").eq("request_key", value.requestKey).single();

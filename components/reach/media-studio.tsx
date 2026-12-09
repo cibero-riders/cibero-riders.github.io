@@ -8,8 +8,8 @@ type Session = { id: string; status: string; assets: Asset[] };
 type Reference = { id: string; width: number; height: number };
 type Preview = { plan: { variants: { index: number; preset: string; prompt: string }[] }; estimatedCredits: number; simulatedCost: number };
 const styles = [["auto","Automat"],["cibero_cinematic","CibeRO Cinematic"],["cibero_premium","CibeRO Premium"],["cibero_authentic","CibeRO Authentic"],["cibero_urban_motion","CibeRO Urban Motion"],["cibero_legacy","CibeRO Legacy"],["custom","Personalizat"]] as const;
-export function MediaStudio({ draft }: { draft: string }) {
-  const [concept,setConcept]=useState(""); const [operator,setOperator]=useState(""); const [editInstruction,setEditInstruction]=useState("");
+export function MediaStudio({ draft, draftId }: { draft: string; draftId: string | null }) {
+  const [linkedDraft,setLinkedDraft]=useState<string|null>(null); const [concept,setConcept]=useState(""); const [operator,setOperator]=useState(""); const [editInstruction,setEditInstruction]=useState("");
   const [style,setStyle]=useState("auto"); const [variation,setVariation]=useState("composition");
   const [audience,setAudience]=useState<string>(audiences[0]); const [objective,setObjective]=useState<string>(objectives[0]);
   const [ratio,setRatio]=useState("1:1"); const [count,setCount]=useState(2);
@@ -46,7 +46,7 @@ export function MediaStudio({ draft }: { draft: string }) {
     setBusy(true); setMessage("");
     try {
       const requestKey=key||crypto.randomUUID(); if (!key) setKey(requestKey);
-      const response=await fetch("/api/reach/media/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,requestKey,creative,referenceIds})});
+      const response=await fetch("/api/reach/media/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,requestKey,creative,referenceIds,draftId:linkedDraft})});
       const data=await response.json(); if (!response.ok) throw Error(data.error||"Operația nu a reușit.");
       if(action==="preview") setPreview(data); else { setMessage(data.resumed?"Cererea existentă a fost redeschisă.":"Simularea a fost procesată."); await load(); setPreview(null); setKey(null); }
     } catch(error) { setMessage(error instanceof Error?error.message:"Operația nu a reușit."); }
@@ -56,7 +56,8 @@ export function MediaStudio({ draft }: { draft: string }) {
     <div className="reach-workspace-section-heading"><div><h2 id="media-title">Creative Studio</h2><p>Simulare locală: imaginile sunt marcate și nu folosesc credite.</p></div></div>
     <div className="reach-form reach-workspace-form">
       <label className="reach-workspace-wide">Concept<textarea value={concept} maxLength={1000} rows={3} onChange={e=>{setConcept(e.target.value);changed()}} placeholder="Descrie imaginea dorită." /></label>
-      {draft && <div className="reach-workspace-wide"><button type="button" className="reach-secondary" onClick={()=>{setConcept(draft.slice(0,1000));changed()}}>Folosește draftul deschis</button></div>}
+      {linkedDraft && <p className="reach-workspace-wide">Asociat draftului selectat. <button type="button" className="reach-secondary" onClick={()=>{setLinkedDraft(null);changed()}}>Elimină asocierea</button></p>}
+      {draft && <div className="reach-workspace-wide"><button type="button" className="reach-secondary" onClick={()=>{setConcept(draft.slice(0,1000));setLinkedDraft(draftId);changed()}}>Folosește draftul deschis</button></div>}
       <label>Stil<select value={style} onChange={e=>{setStyle(e.target.value);changed()}}>{styles.map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></label>
       <label>Variații<select value={variation} onChange={e=>{setVariation(e.target.value);changed()}}><option value="composition">Același concept, compoziții diferite</option><option value="concept">Concepte distincte</option><option value="style">Stiluri diferite</option></select></label>
       <label>Public<select value={audience} onChange={e=>{setAudience(e.target.value);changed()}}>{audiences.map(x=><option key={x}>{x}</option>)}</select></label>

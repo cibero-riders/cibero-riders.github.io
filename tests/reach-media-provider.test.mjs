@@ -50,3 +50,9 @@ test("interogarea stării este doar GET și respinge răspunsuri nevalide",async
  await assert.rejects(adapter.poll("invalid")); assert.equal(calls,1);
  const bad=runwayAdapter({enabled:true,key:"test-fictiv",fetch:async()=>Response.json({id,status:"SUCCEEDED",output:[]})}); await assert.rejects(bad.poll(id));
 });
+test("planul pe variante are un singur rezultat per apel și costul complet",async()=>{
+ const { runwayVariantRequests }=await import("../lib/reach/media-pricing.ts");
+ const plan=runwayVariantRequests(request,[{prompt:"Compoziția unu"},{prompt:"Compoziția doi"},{prompt:"Compoziția trei"}]);
+ assert.equal(plan.estimatedCredits,18); assert.deepEqual(plan.requests.map(x=>x.outputCount),[1,1,1]); assert.equal(new Set(plan.requests.map(x=>x.promptText)).size,3);
+ assert.throws(()=>runwayVariantRequests(request,[{prompt:"unu"}])); assert.throws(()=>runwayVariantRequests(request,[{prompt:""},{prompt:"doi"},{prompt:"trei"}]));
+});

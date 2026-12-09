@@ -83,3 +83,12 @@ export async function beginMediaBatch(raw: unknown, key: string, ledger: MediaLe
   }
   return { batchId: reservation.batchId, resumed: false };
 }
+/** Build a fixed, reviewable per-variant request plan. This does not send anything.
+ * Execution requires a durable claim per variant and full-batch reservation.
+ */
+export function runwayVariantRequests(input: MediaRequest, variants: { prompt: string }[]) {
+  const clean = validateMediaRequest(input);
+  if (!Array.isArray(variants) || variants.length !== clean.count || !variants.every(v => v && typeof v === "object" && typeof v.prompt === "string" && v.prompt.trim().length > 0 && v.prompt.length <= 32000)) throw Error("Plan de variante invalid.");
+  const common = runwayRequest(clean);
+  return { estimatedCredits: estimateMediaCredits(clean), requests: variants.map(v => ({ ...common, promptText: v.prompt.trim(), outputCount: 1 })) };
+}
