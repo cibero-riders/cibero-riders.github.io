@@ -1,4 +1,5 @@
 import "server-only";
+import { validateSelection, type AiSelection } from "./ai-selection";
 
 export type AiTask = "campaign" | "content";
 export type AiLanguage = "ro" | "en";
@@ -6,14 +7,16 @@ export type AiResult = { summary: string; audience: string[]; recommendations: s
 
 export class ReachAiError extends Error { constructor(message: string, readonly code: "invalid_input" | "disabled" | "timeout" | "refusal" | "provider" | "invalid_output") { super(message); } }
 
-export function validateAiInput(input: unknown): { task: AiTask; language: AiLanguage; brief: string } {
+export function validateAiInput(input: unknown): { task: AiTask; language: AiLanguage; brief: string; selection?: AiSelection } {
   if (!input || typeof input !== "object") throw new ReachAiError("Cerere AI invalidă.", "invalid_input");
   const value = input as Record<string, unknown>;
   if (value.task !== "campaign" && value.task !== "content") throw new ReachAiError("Tipul de generare nu este valid.", "invalid_input");
   if (value.language !== "ro" && value.language !== "en") throw new ReachAiError("Limba aleasă nu este validă.", "invalid_input");
   if (typeof value.brief !== "string") throw new ReachAiError("Brief-ul este obligatoriu.", "invalid_input");
   const brief = value.brief.trim(); if (brief.length < 20 || brief.length > 3000) throw new ReachAiError("Brief-ul trebuie să aibă între 20 și 3000 de caractere.", "invalid_input");
-  return { task: value.task, language: value.language, brief };
+  let selection: AiSelection | undefined;
+  if (value.selection !== undefined) { try { selection = validateSelection(value.selection); } catch (error) { throw new ReachAiError(error instanceof Error ? error.message : "Selecție invalidă.", "invalid_input"); } }
+  return { task: value.task, language: value.language, brief, ...(selection ? { selection } : {}) };
 }
 
 export function parseResponsesApiOutput(payload: unknown): AiResult {
@@ -28,9 +31,10 @@ export function parseResponsesApiOutput(payload: unknown): AiResult {
   return { summary: result.summary.slice(0, 1200), content: result.content.slice(0, 6000), audience: result.audience.slice(0, 12), recommendations: result.recommendations.slice(0, 12), warnings: result.warnings.slice(0, 12) };
 }
 
-export function simulateReachAi({ task, language, brief }: { task: AiTask; language: AiLanguage; brief: string }): AiResult {
+export function simulateReachAi({ task, language, brief, selection }: { task: AiTask; language: AiLanguage; brief: string; selection?: AiSelection }): AiResult {
   const ro = language === "ro"; const noun = task === "campaign" ? (ro ? "campanie" : "campaign") : (ro ? "material de conținut" : "content draft");
-  return { summary: ro ? `SIMULARE — ${noun}` : `SIMULATION — ${noun}`, audience: ro ? ["curieri independenți", "operatori de subflote"] : ["independent couriers", "subfleet operators"], recommendations: ro ? ["Claritate: explică pașii de început fără promisiuni.", "Ziua de lucru: prezintă un context familiar de livrare.", "Organizare: ilustrează rolul infrastructurii pentru o subflotă."] : ["Clarity: explain the first steps.", "A working day: show a familiar delivery context.", "Organization: illustrate subfleet infrastructure."], warnings: [ro ? "Simulare: material de test, nu rezultat AI publicabil." : "Simulation: test material, not publishable AI output."], content: ro ? `SIMULARE — nu publica\n\nContext: ${brief}\n\nHook: Cum îți organizezi activitatea?\nText: Exemplu de text de verificat și rescris.\nCTA: Află mai multe pe site.\nScenariu video: prezintă o scenă de livrare, apoi un cadru de organizare.\nBrief vizual: livrare și management, mov-auriu, text restrâns; variante 9:16, 1:1 și 16:9.` : `SIMULATION — do not publish\n\nContext: ${brief}\n\nHook: How do you organize your work?\nCopy: Example text for review and revision.\nCTA: Learn more on the website.\nVideo: show delivery, then a management scene.\nVisual: delivery and management, purple and gold; 9:16, 1:1 and 16:9.` };
+  const content = selection ? `${ro ? "SIMULARE — nu publica" : "SIMULATION — do not publish"}\n\n${selection.platforms.map(platform => `${platform}:\n${selection.materials.map(material => `• ${material}: ${material === "Texte" ? (ro ? "Exemplu de verificat și rescris.\nHook 1: Claritate.\nHook 2: Organizare.\nCTA 1: Cere detalii.\nCTA 2: Discută cu echipa." : "Example for review and revision.\nHook 1: Clarity.\nHook 2: Organization.\nCTA 1: Ask for details.\nCTA 2: Talk to the team.") : (ro ? "exemplu de verificat și rescris" : "example for review and revision")}`).join("\n")}`).join("\n\n")}` : (ro ? `SIMULARE — nu publica\n\nContext: ${brief}\n\nText: Exemplu de verificat și rescris.` : `SIMULATION — do not publish\n\nContext: ${brief}\n\nCopy: Example for review and revision.`);
+  return { summary: ro ? `SIMULARE — ${noun}` : `SIMULATION — ${noun}`, audience: selection ? [selection.audience] : ["curieri independenți"], recommendations: ro ? ["Claritate: explică pașii de început fără promisiuni.", "Ziua de lucru: prezintă un context familiar de livrare.", "Organizare: ilustrează rolul infrastructurii pentru o subflotă."] : ["Clarity: explain the first steps.", "A working day: show a familiar delivery context.", "Organization: illustrate subfleet infrastructure."], warnings: [ro ? "Simulare: material de test, nu rezultat AI publicabil." : "Simulation: test material, not publishable AI output."], content };
 }
 
 export type AiPrice = { inputMicrosPerMillion: number; outputMicrosPerMillion: number; maxOutputTokens: number };

@@ -37,6 +37,15 @@ assert.ok(unauthorized.error, "authenticated JWT must not execute financial RPC"
 const created = await request("POST", administrator.cookie, brief);
 assert.equal(created.status, 200, await created.clone().text());
 const { generation } = await created.json(); assert.ok(generation.id);
+const selection = { audience: "Toate categoriile", objective: "Informare", platforms: ["Facebook", "YouTube"], materials: ["Texte", "Calendar editorial"] };
+assert.equal((await request("POST", administrator.cookie, { ...brief, selection: { ...selection, platforms: [] } })).status, 400);
+const scoped = await request("POST", administrator.cookie, { ...brief, selection });
+assert.equal(scoped.status, 200);
+const scopedDraft = (await scoped.json()).generation;
+assert.deepEqual(scopedDraft.output.selection, selection);
+for (const value of [...selection.platforms, ...selection.materials]) assert.ok(scopedDraft.output.content.includes(value));
+assert.ok(!scopedDraft.output.content.includes("Instagram"));
+assert.ok(!scopedDraft.output.content.includes("Scenarii video"));
 assert.equal((await request("PUT", administrator.cookie, { id: generation.id, content: "Draft editat în test." })).status, 200);
 const history = await request("GET", administrator.cookie); assert.equal(history.status, 200);
 assert.ok((await history.json()).generations.some((draft) => draft.id === generation.id && draft.output.content === "Draft editat în test."));

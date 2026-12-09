@@ -33,7 +33,7 @@ export function ReachShell({ children, displayName }: { children: ReactNode; dis
       <div className="reach-sidebar-bottom">
         <div className="reach-sidebar-preferences">
           <PreferenceTooltip id="reach-theme-tip" text="Selectează stilul de interfață dorit"><ReachThemeSwitch /></PreferenceTooltip>
-          <PreferenceTooltip id="reach-guided-tip" text="Afișează/Ascunde informațiile adiționale"><button type="button" className="reach-guided-toggle" role="switch" aria-label="Mod ghidat" aria-describedby="reach-guided-tip" aria-checked={guided} onClick={toggleGuided}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M12 10.5v6M12 7.5h.01" /></svg></button></PreferenceTooltip>
+          <PreferenceTooltip id="reach-guided-tip" text="Afișează/Ascunde informațiile adiționale"><button type="button" className="reach-guided-toggle" role="switch" aria-label="Mod ghidat" aria-describedby="reach-guided-tip" aria-checked={guided} onClick={toggleGuided}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 9v9M12 5h.01" /></svg></button></PreferenceTooltip>
         </div>
         <div className="reach-sidebar-footer"><span>Administrator</span><strong>{displayName}</strong></div>
       </div>
