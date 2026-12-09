@@ -4,6 +4,8 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Activ
 
+- REACH-MVP-002: selecții directe și conținut pe platforme/materiale pregătite pentru revizuire, fără apeluri plătite sau migrare.
+
 - Corecție incident Reach: recuperarea autorizată a fost verificată în Preview; reconcilierea și ajustările UI sunt pregătite pentru revizuire.
 
 - Incident Reach: investigare și diagnosticare strict necesară; fără generări suplimentare, modificarea rezervărilor sau concluzii fără dovezi.

@@ -1,5 +1,7 @@
 # CibeRO Development Changelog
 
+- 2026-12-09: Pregătit AI Workspace cu selecții directe și direcții vizuale în editor; verificare browser cu simulare izolată, fără schimbări financiare.
+
 - 2026-12-09: Pregătită reconcilierea consumului valid pentru răspunsuri creative respinse și ajustate controalele Reach; comportamentul financiar rămâne conservator la date neverificate.
 
 - 2026-12-09: Pregătite coduri de diagnostic sanitizate pentru etapele generării și reconcilierii AI; controlul financiar nu este relaxat.

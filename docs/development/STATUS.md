@@ -10,6 +10,8 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- 2026-12-09 — REACH-MVP-002: pregătite selecții directe pentru public, platforme și materiale, cu verificare server-side și editor de direcții vizuale. Interfața a fost verificată în browser cu date simulate pe desktop și mobil, în cele trei teme; integrarea și testarea comercială live necesită aprobare separată.
+
 - 2026-12-09 — Pregătite corecții pentru reconcilierea consumului valid independent de acceptarea conținutului și pentru interfața Reach. Recuperarea financiară autorizată a fost efectuată exclusiv în Preview și verificată conservator; controlul financiar rămâne suspendat.
 
 - 2026-12-09 — incidentul unei generări Reach este investigat; cauza precisă nu poate fi stabilită din dovezile disponibile. Este pregătită o diagnosticare limitată la coduri prestabilite pentru erori viitoare, fără conținut sau identificatori în jurnale. Starea financiară incertă rămâne blocată; recuperarea necesită dovezi verificate și aprobare separată.
