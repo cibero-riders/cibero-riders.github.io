@@ -1,5 +1,9 @@
 # CibeRO Development Changelog
 
+- 2026-12-09: Pregătită validarea pe structuri pentru materialele Reach și afișarea separată a motivului creativ și a limitelor următoare.
+
+- 2026-12-09: Pregătită compactarea grupurilor AI Workspace și uniformizarea controalelor de afișaj.
+
 - 2026-12-09: Pregătit AI Workspace cu selecții directe și direcții vizuale în editor; verificare browser cu simulare izolată, fără schimbări financiare.
 
 - 2026-12-09: Pregătită reconcilierea consumului valid pentru răspunsuri creative respinse și ajustate controalele Reach; comportamentul financiar rămâne conservator la date neverificate.

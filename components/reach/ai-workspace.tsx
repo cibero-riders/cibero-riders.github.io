@@ -67,7 +67,8 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
     setBusy(true); setMessage("");
     try {
       const response = await fetch("/api/reach/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, language, brief: combinedBrief, selection }) });
-      const body = await response.json() as { error?: string; generation?: Draft; simulated?: boolean };
+      const body = await response.json() as { error?: string; generation?: Draft; simulated?: boolean; nextAttemptBlock?: string };
+      if (body.nextAttemptBlock) setFinancialBlock(body.nextAttemptBlock);
       if (!response.ok || !body.generation || typeof body.simulated !== "boolean") throw new Error(body.error || "Generarea nu a reușit.");
       const created = { task_type: task, status: "draft", input_summary: combinedBrief, created_at: new Date().toISOString(), ...body.generation };
       setDraft(created); setHistory((items) => [created, ...items.filter((item) => item.id !== created.id)]); setContent(created.output.content || "");

@@ -10,6 +10,10 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- 2026-12-09 — REACH-MVP-003: pregătită validarea structurată a materialelor și afișarea distinctă a erorilor, împreună cu compactarea interfeței. Testarea folosește exclusiv servicii simulate; controlul financiar rămâne suspendat, iar verificarea comercială live necesită aprobare separată.
+
+- 2026-12-09 — Pregătite grupări compacte pentru AI Workspace și proporții uniforme pentru controalele din bara laterală. Verificate în browser local, cu date fictive, pe desktop și mobil în cele trei teme; integrarea necesită aprobare.
+
 - 2026-12-09 — REACH-MVP-002: pregătite selecții directe pentru public, platforme și materiale, cu verificare server-side și editor de direcții vizuale. Interfața a fost verificată în browser cu date simulate pe desktop și mobil, în cele trei teme; integrarea și testarea comercială live necesită aprobare separată.
 
 - 2026-12-09 — Pregătite corecții pentru reconcilierea consumului valid independent de acceptarea conținutului și pentru interfața Reach. Recuperarea financiară autorizată a fost efectuată exclusiv în Preview și verificată conservator; controlul financiar rămâne suspendat.
