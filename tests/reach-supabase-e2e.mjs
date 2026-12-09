@@ -37,8 +37,8 @@ assert.equal((await fetch(postUrl,{headers:{Cookie:regular.cookie}})).status,403
 const postId="00000000-0000-4000-8000-000000000315";
 const postForm=new FormData(); postForm.set("id",postId); postForm.set("brief","Postare pentru parteneri"); postForm.set("caption","Pe traseu. La birou. Sau ambele."); postForm.set("image",new Blob([fakePng],{type:"image/png"}),"fixture.png");
 const postSaved=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:postForm}); assert.equal(postSaved.status,200,await postSaved.clone().text());
-const postList=await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json(); const post=postList.posts.find(item=>item.id===postId);
-assert.equal(post.caption,"Pe traseu. La birou. Sau ambele."); assert.equal(post.hasImage,true);
+const postList=await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json(); const manualPost=postList.posts.find(item=>item.id===postId);
+assert.equal(manualPost.caption,"Pe traseu. La birou. Sau ambele."); assert.equal(manualPost.hasImage,true);
 const postEdit=new FormData(); postEdit.set("id",postId); postEdit.set("brief","Postare pentru parteneri"); postEdit.set("caption","Caption revizuit");
 const edited=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:postEdit}); assert.equal(edited.status,200,await edited.clone().text());
 const reopened=(await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json()).posts.find(item=>item.id===postId); assert.equal(reopened.caption,"Caption revizuit"); assert.equal(reopened.hasImage,true);
