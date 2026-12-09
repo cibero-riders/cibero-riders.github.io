@@ -9,3 +9,5 @@ test("legacy and ambiguous formats are not edited automatically",()=>{
  assert.equal(platformTextRange("Draft anterior","Facebook",["Facebook"]),null);
  assert.equal(platformTextRange(content+"\n\n---\n\nAlt text","Facebook",["Facebook","Instagram"]),null);
 });
+
+test("CTA headings inside editorial text remain part of the platform caption",()=>{const text="Facebook\n\nTexte:\nSalut\n\nCTA:\nAflă mai multe";const range=platformTextRange(text,"Facebook",["Facebook"],["Texte"]);assert.equal(text.slice(range.start,range.end),"Salut\n\nCTA:\nAflă mai multe");});

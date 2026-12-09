@@ -33,3 +33,7 @@ test("reconciled creative error is preserved for exhausted limits, not uncertain
   assert.equal(result.error, "Conținut invalid; consum reconciliat."); assert.match(result.nextAttemptBlock, /limita zilnică/);
   assert.equal(reconciledCreativeResponse("unknown_cost", "Conținut invalid; consum reconciliat."), null);
 });
+
+test("duplicate materials are rejected with a distinct diagnostic",()=>{
+ const x=example();x.packages[0].sections[1].kind="text";assert.deepEqual(validateStructured(x,selection,"ro"),{ok:false,reason:"output_material_duplicate"});
+});
