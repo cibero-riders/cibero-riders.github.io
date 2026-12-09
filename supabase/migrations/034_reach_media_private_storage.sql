@@ -14,6 +14,7 @@ create table public.reach_media_sessions (
   request_key uuid not null unique,
   created_by uuid not null references auth.users(id),
   draft_id uuid references public.reach_ai_generations(id),
+  campaign_id uuid references public.reach_campaigns(id),
   mode text not null check(mode in ('simulated','live')),
   status text not null check(status in ('processing','completed','partial','failed')),
   configuration jsonb not null check(jsonb_typeof(configuration)='object' and length(configuration::text)<=40000),

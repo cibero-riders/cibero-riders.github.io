@@ -16,12 +16,13 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
   const [preview,setPreview]=useState<Preview|null>(null); const [sessions,setSessions]=useState<Session[]>([]);
   const [busy,setBusy]=useState(false); const [message,setMessage]=useState(""); const [selected,setSelected]=useState<string|null>(null);
   const [key,setKey]=useState<string|null>(null);
+  const [campaigns,setCampaigns]=useState<{id:string;title:string}[]>([]); const [campaignId,setCampaignId]=useState("");
   const [references,setReferences]=useState<Reference[]>([]); const [referenceIds,setReferenceIds]=useState<string[]>([]);
   const creative={style,variation,audience,objective,ratio,count,concept,operator,approvedContext:"",editInstruction};
   function changed() { setPreview(null); setKey(null); }
   async function load() {
     const response=await fetch("/api/reach/media/"); const data=await response.json();
-    if (!response.ok) throw Error(data.error||"Istoricul nu este disponibil."); setSessions(data.sessions); setReferences(data.references || []);
+    if (!response.ok) throw Error(data.error||"Istoricul nu este disponibil."); setSessions(data.sessions); setReferences(data.references || []); setCampaigns(data.campaigns || []);
   }
   async function upload(file: File | undefined) {
     if (!file) return; if (file.size > 700000 || !["image/png","image/jpeg","image/webp"].includes(file.type)) { setMessage("Alege o imagine PNG, JPG sau WebP de cel mult 700 KB."); return; }
@@ -54,7 +55,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
     setBusy(true); setMessage("");
     try {
       const requestKey=key||crypto.randomUUID(); if (!key) setKey(requestKey);
-      const response=await fetch("/api/reach/media/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,requestKey,creative,referenceIds,draftId:linkedDraft,quality})});
+      const response=await fetch("/api/reach/media/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,requestKey,creative,referenceIds,draftId:linkedDraft,campaignId:campaignId || null,quality})});
       const data=await response.json(); if (!response.ok) throw Error(data.error||"Operația nu a reușit.");
       if(action==="preview") setPreview(data); else { setMessage(data.resumed?"Cererea existentă a fost redeschisă.":"Simularea a fost procesată."); await load(); setPreview(null); setKey(null); }
     } catch(error) { setMessage(error instanceof Error?error.message:"Operația nu a reușit."); }
@@ -66,6 +67,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
       <label className="reach-workspace-wide">Concept<textarea value={concept} maxLength={1000} rows={3} onChange={e=>{setConcept(e.target.value);changed()}} placeholder="Descrie imaginea dorită." /></label>
       {linkedDraft && <p className="reach-workspace-wide">Asociat draftului selectat. <button type="button" className="reach-secondary" onClick={()=>{setLinkedDraft(null);changed()}}>Elimină asocierea</button></p>}
       {draft && <div className="reach-workspace-wide"><button type="button" className="reach-secondary" onClick={()=>{setConcept(draft.slice(0,1000));setLinkedDraft(draftId);changed()}}>Folosește draftul deschis</button></div>}
+      <label>Campanie opțională<select value={campaignId} onChange={e=>{setCampaignId(e.target.value);changed()}}><option value="">Fără campanie</option>{campaigns.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select><small>Reîncarcă galeria pentru lista de campanii.</small></label>
       <label>Stil<select value={style} onChange={e=>{setStyle(e.target.value);changed()}}>{styles.map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></label>
       <label>Variații<select value={variation} onChange={e=>{setVariation(e.target.value);changed()}}><option value="composition">Același concept, compoziții diferite</option><option value="concept">Concepte distincte</option><option value="style">Stiluri diferite</option></select></label>
       <label>Public<select value={audience} onChange={e=>{setAudience(e.target.value);changed()}}>{audiences.map(x=><option key={x}>{x}</option>)}</select></label>

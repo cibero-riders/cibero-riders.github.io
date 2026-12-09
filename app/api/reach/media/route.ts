@@ -42,7 +42,9 @@ export async function GET() {
       if (signed.error || !signed.data?.signedUrl) throw Error("Referința este indisponibilă.");
       return { id:item.id, width:item.width, height:item.height, url:signed.data.signedUrl };
     }));
-    return NextResponse.json({ sessions: result, references: referencePreviews });
+    const campaigns = await auth.access.supabase.from("reach_campaigns").select("id,title").order("title").limit(100);
+    if (campaigns.error) throw campaigns.error;
+    return NextResponse.json({ sessions: result, references: referencePreviews, campaigns: campaigns.data ?? [] });
   } catch { return NextResponse.json({ error: "Istoricul imaginilor este indisponibil." }, { status: 503 }); }
 }
 export async function POST(request: Request) {
@@ -52,7 +54,12 @@ export async function POST(request: Request) {
     const body: unknown = JSON.parse(raw);
     if (!body || typeof body !== "object" || Array.isArray(body)) throw Error("invalid");
     const value = body as Record<string, unknown>;
-    if (Object.keys(value).sort().join(",") !== "action,creative,draftId,quality,referenceIds,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
+    if (Object.keys(value).sort().join(",") !== "action,campaignId,creative,draftId,quality,referenceIds,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
+    if (value.campaignId !== null) {
+      if (typeof value.campaignId !== "string" || !uuid.test(value.campaignId)) throw Error("Campanie invalidă.");
+      const campaign = await auth.access.supabase.from("reach_campaigns").select("id").eq("id", value.campaignId).maybeSingle();
+      if (campaign.error || !campaign.data) throw Error("Campanie indisponibilă.");
+    }
     if (value.draftId !== null) {
       if (typeof value.draftId !== "string" || !uuid.test(value.draftId)) throw Error("Draft invalid.");
       const draft = await auth.access.supabase.from("reach_ai_generations").select("id").eq("id", value.draftId).maybeSingle();
@@ -74,9 +81,9 @@ export async function POST(request: Request) {
     if (value.action !== "preview" && value.action !== "simulate") throw Error("invalid");
     const credits = estimateMediaCredits({ prompt: "preview", ratio: plan.ratio as MediaRatio, quality, count: plan.variants.length, references: referenceIds.map(() => "data:image/png;base64,AAAA") });
     if (value.action === "preview") return NextResponse.json({ plan, estimatedCredits: credits, simulatedCost: 0 });
-    const configuration = { creative, plan, quality, referenceIds, draftId: value.draftId, provider: "simulated" };
+    const configuration = { creative, plan, quality, referenceIds, draftId: value.draftId, campaignId: value.campaignId, provider: "simulated" };
     const db = createAdminClient();
-    const created = await db.from("reach_media_sessions").insert({ request_key: value.requestKey, created_by: auth.access.user.id, draft_id: value.draftId, mode: "simulated", status: "processing", configuration }).select("id").single();
+    const created = await db.from("reach_media_sessions").insert({ request_key: value.requestKey, created_by: auth.access.user.id, draft_id: value.draftId, campaign_id: value.campaignId, mode: "simulated", status: "processing", configuration }).select("id").single();
     if (created.error) {
       if (created.error.code !== "23505") throw created.error;
       const existing = await auth.access.supabase.from("reach_media_sessions").select("id,created_by,configuration,status").eq("request_key", value.requestKey).single();

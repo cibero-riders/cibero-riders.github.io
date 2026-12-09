@@ -5,3 +5,9 @@ create policy "users read own role" on public.admin_users for select to authenti
 create function public.is_cibero_admin() returns boolean language sql stable security definer set search_path=public as $$
   select exists (select 1 from public.admin_users where user_id=auth.uid() and role='admin' and is_active);
 $$;
+-- Test-only minimal campaign fixture; production uses migration 026.
+create table public.reach_campaigns (id uuid primary key default gen_random_uuid(), title text not null);
+alter table public.reach_campaigns enable row level security;
+grant select on public.reach_campaigns to authenticated;
+grant all on public.reach_campaigns to service_role;
+create policy "test admins read campaigns" on public.reach_campaigns for select to authenticated using(public.is_cibero_admin());
