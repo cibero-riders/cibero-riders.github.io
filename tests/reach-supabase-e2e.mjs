@@ -19,11 +19,15 @@ async function user(email, admin) {
 }
 const administrator = await user("reach-admin@example.invalid", true);
 const regular = await user("reach-user@example.invalid", false);
+const inactive = await user("reach-inactive@example.invalid", true);
+const inactiveUser = await inactive.client.auth.getUser(); assert.ifError(inactiveUser.error);
+const inactiveUpdate = await service.from("admin_users").update({is_active:false}).eq("user_id",inactiveUser.data.user.id); assert.ifError(inactiveUpdate.error);
 const mediaUrl = "http://127.0.0.1:3000/api/reach/media/";
 const mediaRequest = async (method, cookie, body) => fetch(mediaUrl, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) });
 const mediaBody = { action: "preview", referenceIds: [], draftId: null, campaignId: null, quality: "low", requestKey: "00000000-0000-4000-8000-000000000311", creative: { style: "auto", variation: "composition", audience: "Toate categoriile", objective: "Informare", ratio: "4:5", count: 2, concept: "Curier în oraș", operator: "", approvedContext: "", editInstruction: "" } };
 assert.equal((await mediaRequest("POST", "", mediaBody)).status, 401);
 assert.equal((await mediaRequest("POST", regular.cookie, mediaBody)).status, 403);
+assert.equal((await mediaRequest("POST", inactive.cookie, mediaBody)).status, 403);
 const referenceUrl = "http://127.0.0.1:3000/api/reach/media/reference/";
 const fakePng = await sharp({ create: { width: 32, height: 32, channels: 3, background: "#4d2476" } }).png().toBuffer();
 const upload = async (cookie, bytes, type="image/png") => fetch(referenceUrl, { method:"POST", headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type":type }, body:bytes });
@@ -43,6 +47,8 @@ assert.equal(mediaStart.status, 200, await mediaStart.clone().text());
 const mediaJob = await mediaStart.json(); assert.equal(mediaJob.status, "completed");
 const mediaRepeat = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action: "simulate" });
 assert.equal(mediaRepeat.status, 200, await mediaRepeat.clone().text()); assert.equal((await mediaRepeat.json()).resumed, true);
+const conflictingMedia = await mediaRequest("POST", administrator.cookie, { ...mediaBody, action:"simulate", creative:{...mediaBody.creative,concept:"Alt concept"} });
+assert.equal(conflictingMedia.status,409);
 const mediaList = await mediaRequest("GET", administrator.cookie); assert.equal(mediaList.status, 200, await mediaList.clone().text());
 const mediaSession = (await mediaList.json()).sessions.find(item => item.id === mediaJob.id);
 assert.equal(mediaSession.assets.length, 2);

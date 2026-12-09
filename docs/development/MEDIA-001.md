@@ -60,3 +60,5 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - În lucru: recuperarea fișierelor simulate parțiale folosește acum același orchestrator read-only pe variantă, cu identificatorul persistent și verificarea că fișierul există înainte de marcarea ca stocat. Nu se creează o nouă cerere către furnizor. Verificarea locală a trecut; CI va verifica scenariul complet cu Storage temporar.
 
 - În lucru: sesiunea simulată poate fi asociată opțional cu un draft și o campanie Reach vizibile administratorului; referințele sunt validate înaintea salvării. Testele locale au trecut, iar scenariul Auth/Storage/Campaign este inclus în CI. Următorul pas rămâne validarea completă a circuitului live dezactivat, fără apeluri plătite și fără migrări remote.
+
+- În lucru: verificări HTTP suplimentare pentru administrator inactiv și conflict de idempotency; testele locale au trecut, iar verificarea cu JWT-uri reale este inclusă în CI.
