@@ -5,21 +5,18 @@ import { planCreative } from "@/lib/reach/creative-intelligence";
 import { makeSimulatedImage, normalizeStudioImage, type SimulatedRatio } from "@/lib/reach/media-simulation";
 import { beginMediaBatch, estimateMediaCredits, type MediaRatio } from "@/lib/reach/media-pricing";
 import { createMediaLedger } from "@/lib/reach/media-ledger";
+import { isReachMediaLocalSimulation } from "@/lib/reach/media-environment";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const bucket = "reach-studio-private";
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function canonical(value: unknown): string { if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`; if (value && typeof value === "object") return `{${Object.entries(value).sort(([a],[b]) => a.localeCompare(b)).map(([k,v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(",")}}`; return JSON.stringify(value); }
-function isolatedSimulation() {
-  const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "https://invalid.invalid");
-  return process.env.REACH_MEDIA_SIMULATED_ENABLED === "true" && process.env.CI === "true" && process.env.NODE_ENV !== "production" && url.origin === "http://127.0.0.1:54321" && url.pathname === "/" && !url.search && !url.hash && !url.username && !url.password;
-}
 async function authorised() {
   const access = await getReachAdmin();
   if (!access) return { error: NextResponse.json({ error: "Autentificare necesară." }, { status: 401 }) };
   if (access.kind !== "admin") return { error: NextResponse.json({ error: "Acces interzis." }, { status: 403 }) };
-  if (!isolatedSimulation()) return { error: NextResponse.json({ error: "Studio simulat indisponibil în acest mediu." }, { status: 503 }) };
+  if (!isReachMediaLocalSimulation(process.env)) return { error: NextResponse.json({ error: "Studio simulat indisponibil în acest mediu." }, { status: 503 }) };
   return { access };
 }
 export async function GET() {
@@ -36,7 +33,9 @@ export async function GET() {
       }));
       return { id: session.id, status: session.status, configuration: session.configuration, createdAt: session.created_at, assets };
     }));
-    return NextResponse.json({ sessions: result });
+    const references = await auth.access.supabase.from("reach_media_references").select("id,width,height").order("created_at", { ascending: false }).limit(20);
+    if (references.error) throw references.error;
+    return NextResponse.json({ sessions: result, references: references.data ?? [] });
   } catch { return NextResponse.json({ error: "Istoricul imaginilor este indisponibil." }, { status: 503 }); }
 }
 export async function POST(request: Request) {
@@ -46,14 +45,22 @@ export async function POST(request: Request) {
     const body: unknown = JSON.parse(raw);
     if (!body || typeof body !== "object" || Array.isArray(body)) throw Error("invalid");
     const value = body as Record<string, unknown>;
-    if (Object.keys(value).sort().join(",") !== "action,creative,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
+    if (Object.keys(value).sort().join(",") !== "action,creative,referenceIds,requestKey" || typeof value.requestKey !== "string" || !uuid.test(value.requestKey) || !value.creative || typeof value.creative !== "object" || Array.isArray(value.creative)) throw Error("invalid");
     const creative = value.creative as Record<string, unknown>;
     if (creative.approvedContext !== "") throw Error("invalid");
+    if (!Array.isArray(value.referenceIds) || value.referenceIds.length > 3 || !value.referenceIds.every(id => typeof id === "string" && uuid.test(id)) || new Set(value.referenceIds).size !== value.referenceIds.length) throw Error("Referințe invalide.");
+    const referenceIds = value.referenceIds as string[];
+    const referencePaths: string[] = [];
+    if (referenceIds.length) {
+      const references = await auth.access.supabase.from("reach_media_references").select("id,storage_path").in("id", referenceIds);
+      if (references.error || references.data?.length !== referenceIds.length) throw Error("Referințe indisponibile.");
+      for (const id of referenceIds) { const found = references.data.find(item => item.id === id); if (!found) throw Error("Referință indisponibilă."); referencePaths.push(found.storage_path); }
+    }
     const plan = planCreative(creative);
     if (value.action !== "preview" && value.action !== "simulate") throw Error("invalid");
-    const credits = estimateMediaCredits({ prompt: "preview", ratio: plan.ratio as MediaRatio, quality: "low", count: plan.variants.length, references: [] });
+    const credits = estimateMediaCredits({ prompt: "preview", ratio: plan.ratio as MediaRatio, quality: "low", count: plan.variants.length, references: referenceIds.map(() => "data:image/png;base64,AAAA") });
     if (value.action === "preview") return NextResponse.json({ plan, estimatedCredits: credits, simulatedCost: 0 });
-    const configuration = { creative, plan, provider: "simulated" };
+    const configuration = { creative, plan, referenceIds, provider: "simulated" };
     const db = createAdminClient();
     const created = await db.from("reach_media_sessions").insert({ request_key: value.requestKey, created_by: auth.access.user.id, mode: "simulated", status: "processing", configuration }).select("id").single();
     if (created.error) {
@@ -64,10 +71,12 @@ export async function POST(request: Request) {
     }
     // Only the isolated, explicitly enabled simulation may exercise this ledger.
     // No Runway client or paid call is constructed in this endpoint.
-    let financialJobId: string;
+    let financialJobId: string; let referenceBuffers: Buffer[] = [];
     try {
       const ledger = createMediaLedger(db, auth.access.user.id);
-      const simulated = await beginMediaBatch({ prompt: String(creative.concept), ratio: plan.ratio, quality: "low", count: plan.variants.length, references: [] }, value.requestKey, ledger, { submit: async () => crypto.randomUUID() });
+      const referenceData = await Promise.all(referencePaths.map(async path => { const result = await db.storage.from(bucket).download(path); if (result.error || !result.data) throw Error("Referință indisponibilă."); const normalized = await normalizeStudioImage(Buffer.from(await result.data.arrayBuffer())); if (normalized.bytes.length > 700_000) throw Error("Referință prea mare."); return `data:image/png;base64,${normalized.bytes.toString("base64")}`; }));
+      referenceBuffers = referenceData.map(item => Buffer.from(item.slice("data:image/png;base64,".length), "base64"));
+      const simulated = await beginMediaBatch({ prompt: String(creative.concept), ratio: plan.ratio, quality: "low", count: plan.variants.length, references: referenceData }, value.requestKey, ledger, { submit: async () => crypto.randomUUID() });
       financialJobId = simulated.batchId;
       if (simulated.resumed) throw Error("Rezervare existentă fără sesiune finalizată.");
       const settled = await db.rpc("mark_reach_media_job", { p_job: financialJobId, p_status: "reconciled", p_task: null, p_actual: 0 });
@@ -80,7 +89,7 @@ export async function POST(request: Request) {
     }
     let saved = 0;
     for (const variant of plan.variants) {
-      const result = await makeSimulatedImage(plan.ratio as SimulatedRatio, variant.index);
+      const result = await makeSimulatedImage(plan.ratio as SimulatedRatio, variant.index, referenceBuffers[0]);
       const normalized = await normalizeStudioImage(result.bytes);
       const path = `${created.data.id}/${variant.index}.png`;
       const uploaded = await db.storage.from(bucket).upload(path, normalized.bytes, { contentType: "image/png", upsert: false });

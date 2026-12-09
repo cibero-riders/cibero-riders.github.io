@@ -37,3 +37,17 @@ grant select on public.reach_media_sessions, public.reach_media_assets to authen
 grant select, insert, update on public.reach_media_sessions, public.reach_media_assets to service_role;
 create policy "media sessions admin read" on public.reach_media_sessions for select to authenticated using(public.is_cibero_admin() is true);
 create policy "media assets admin read" on public.reach_media_assets for select to authenticated using(public.is_cibero_admin() is true);
+-- References are stored privately and are immutable after upload.
+create table public.reach_media_references (
+  id uuid primary key default gen_random_uuid(),
+  created_by uuid not null references auth.users(id),
+  storage_path text not null unique check(storage_path ~ '^references/[0-9a-f-]{36}\.png$'),
+  width integer not null check(width between 1 and 4096),
+  height integer not null check(height between 1 and 4096),
+  created_at timestamptz not null default now()
+);
+alter table public.reach_media_references enable row level security;
+revoke all on public.reach_media_references from public, anon, authenticated, service_role;
+grant select on public.reach_media_references to authenticated;
+grant select, insert on public.reach_media_references to service_role;
+create policy "media references admin read" on public.reach_media_references for select to authenticated using(public.is_cibero_admin() is true);

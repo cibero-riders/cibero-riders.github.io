@@ -9,3 +9,7 @@ test("simularea produce PNG distincte și raporturile exacte",async()=>{
 test("respinge conținut invalid, format incorect și input excesiv",async()=>{
  await assert.rejects(normalizeStudioImage(Buffer.from("not an image"))); await assert.rejects(normalizeStudioImage(Buffer.alloc(10*1024*1024+1))); await assert.rejects(makeSimulatedImage("3:2",1)); await assert.rejects(makeSimulatedImage("1:1",0));
 });
+
+test("referința schimbă imaginea simulată fără un furnizor extern",async()=>{
+ const reference=await makeSimulatedImage("1:1",1); const without=await makeSimulatedImage("4:5",2); const withRef=await makeSimulatedImage("4:5",2,reference.bytes); assert.notDeepEqual(withRef.bytes,without.bytes); assert.equal(withRef.width,256); assert.equal(withRef.height,320);
+});
