@@ -39,9 +39,12 @@ const postForm=new FormData(); postForm.set("id",postId); postForm.set("brief","
 const postSaved=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:postForm}); assert.equal(postSaved.status,200,await postSaved.clone().text());
 const postList=await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json(); const post=postList.posts.find(item=>item.id===postId);
 assert.equal(post.caption,"Pe traseu. La birou. Sau ambele."); assert.equal(post.hasImage,true);
+const postEdit=new FormData(); postEdit.set("id",postId); postEdit.set("brief","Postare pentru parteneri"); postEdit.set("caption","Caption revizuit");
+const edited=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:postEdit}); assert.equal(edited.status,200,await edited.clone().text());
+const reopened=(await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json()).posts.find(item=>item.id===postId); assert.equal(reopened.caption,"Caption revizuit"); assert.equal(reopened.hasImage,true);
 const postImage=`${postUrl}image/?id=${postId}&download=1`;
 assert.equal((await fetch(postImage,{headers:{Cookie:regular.cookie}})).status,403);
-const exported=await fetch(postImage,{headers:{Cookie:administrator.cookie}}); assert.equal(exported.status,200); const exportedMeta=await sharp(Buffer.from(await exported.arrayBuffer())).metadata(); assert.equal(exportedMeta.width/exportedMeta.height,4/5);
+const postExported=await fetch(postImage,{headers:{Cookie:administrator.cookie}}); assert.equal(postExported.status,200); const exportedMeta=await sharp(Buffer.from(await postExported.arrayBuffer())).metadata(); assert.equal(exportedMeta.width/exportedMeta.height,4/5);
 const upload = async (cookie, bytes, type="image/png", rights=true) => fetch(referenceUrl, { method:"POST", headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type":type, ...(rights ? { "X-Reach-Rights":"confirmed" } : {}) }, body:bytes });
 assert.equal((await upload("", fakePng)).status, 401);
 assert.equal((await upload(regular.cookie, fakePng)).status, 403);
