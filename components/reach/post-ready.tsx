@@ -25,6 +25,7 @@ export function PostReady({aiCaption}:{aiCaption:string}) {
       <label className="reach-workspace-wide">Caption<textarea value={caption} maxLength={6000} rows={7} onChange={e=>{setCaption(e.target.value);setSaved(false)}} placeholder="Scrie sau lipește aici textul postării." /></label>
       {aiCaption && <div className="reach-workspace-wide"><button type="button" className="reach-secondary" onClick={()=>{setCaption(aiCaption);setSaved(false);}}>Folosește textul draftului AI deschis</button></div>}
       <label className="reach-workspace-wide">Imagine proprie (PNG, JPG, WebP; maximum 5 MB)<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{setImage(e.target.files?.[0]??null);setSaved(false)}} /></label>
+      {image && <p className="reach-workspace-wide">Salvează draftul pentru a previzualiza imaginea aleasă.</p>}
       <p className="reach-workspace-wide">Folosește numai imagini pentru care ai drepturile necesare. Previzualizarea și exportul folosesc decupare centrală 4:5.</p>
       <div className="reach-workspace-wide reach-workspace-actions"><button type="button" disabled={busy||brief.trim().length<2||!id} onClick={()=>void save()}>Salvează draftul</button><button type="button" className="reach-secondary" onClick={()=>void navigator.clipboard.writeText(caption).then(()=>setMessage("Caption copiat.")).catch(()=>setMessage("Copierea nu este disponibilă."))} disabled={!caption.trim()}>Copiază caption</button><button type="button" className="reach-secondary" onClick={fresh} disabled={busy}>Draft nou</button></div>
     </div>
