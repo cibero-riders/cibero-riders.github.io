@@ -85,3 +85,5 @@ Ultima actualizare: 2026-12-06.
 - Creative Intelligence v1.0 este pregătit parțial pe branch-ul MEDIA-001; nu este disponibil în interfață și nu are persistență.
 
 - POST-READY-001 în lucru pe codex/media-001 / PR #19: flux manual cu caption editabil, imagine proprie privată și export 4:5, fără migrare sau generare plătită. Verificările CI și în browser sunt în curs. MEDIA-001 rămâne incomplet.
+
+- POST-READY-001 pregătit în PR #19: testele izolate de salvare, redeschidere și export au trecut. Formularul a fost inspectat cu date fictive; funcția nu este încă integrată în portalul disponibil utilizatorului.

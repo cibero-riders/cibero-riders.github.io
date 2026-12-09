@@ -61,3 +61,5 @@ Păstrează maximum un task activ de implementare pe branch.
 - Creative Intelligence v1.0: completarea depinde de registrul și interfața MEDIA-001; MEDIA-UI-001 se verifică ulterior.
 
 - POST-READY-001: prioritate curentă; pregătirea manuală a primei postări. MEDIA-001 este suspendat ca task de implementare până la validarea acestui flux.
+
+- POST-READY-001: implementare și validare izolată realizate; integrarea în portal și verificarea ulterioară în mediul autorizat rămân de făcut. Imaginea este furnizată manual; Runway nu este activ.
