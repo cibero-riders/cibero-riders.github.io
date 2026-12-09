@@ -27,7 +27,7 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
   const [audience, setAudience] = useState<AiSelection["audience"]>(audiences[0]);
   const [angle, setAngle] = useState("");
   const [selectedPlatforms, setPlatforms] = useState<AiSelection["platforms"]>(["Facebook"]);
-  const [selectedMaterials, setMaterials] = useState<AiSelection["materials"]>(["Texte", "Concepte vizuale"]);
+  const [selectedMaterials, setMaterials] = useState<AiSelection["materials"]>(["Texte"]);
   const [objective, setObjective] = useState<AiSelection["objective"]>("Informare");
   const [brief, setBrief] = useState("");
   const [draft, setDraft] = useState<Draft | null>(null);

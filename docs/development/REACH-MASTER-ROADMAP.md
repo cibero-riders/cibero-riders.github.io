@@ -1,0 +1,9 @@
+
+
+### CREATIVE-FLOW-001 — conținut editorial amplu
+
+Lungimi inițiale: Micro 10–40, Scurt 40–100, Mediu 100–250, Lung 250–400, Long-form 400–800, Extended 800–1.500 de cuvinte și Custom. Rafinarea păstrează multiplicatorii 0,5×, 0,75×, 1×, 2×, 3×. Opțiunile avansate includ profunzime editorială și intensitate promoțională.
+
+CR-002 — Libertate, responsabilitate și evoluție: metafore originale, reflecție, argumentare progresivă, conexiune umană, beneficii CibeRO integrate natural și închidere memorabilă, fără repetiții sau promovare agresivă. Referințele inspiră calitatea, nu copierea.
+
+Masterul editorial este separat conceptual de adaptările individuale pe platforme; niciuna nu se generează automat. Starea actuală limitează conținutul cumulat la 6.000 caractere în editor, validare, API și salvare; 800–1.500 de cuvinte nu sunt garantate în acest spațiu. Înainte de cereri se verifică posibilitatea încadrării, tokenii și bugetul conservator; nu se trunchiază. Suportul complet necesită analizarea limitelor și compatibilității stocării și eventual migrare autorizată. Descrierile YouTube sunt limitate la 5.000 caractere: https://support.google.com/youtube/answer/12948449. Alte limite specifice trebuie verificate înainte de aplicare.
