@@ -1,5 +1,7 @@
 # CibeRO Roadmap
 
+Specificația strategică detaliată aprobată: [REACH-MASTER-ROADMAP.md](REACH-MASTER-ROADMAP.md).
+
 Acest document este planul public de lucru. Nu include secrete, date personale sau configurații sensibile.
 
 ## Direcție aprobată — actualizare 2026-12-09
