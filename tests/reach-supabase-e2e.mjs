@@ -18,6 +18,15 @@ async function user(email, admin) {
 }
 const administrator = await user("reach-admin@example.invalid", true);
 const regular = await user("reach-user@example.invalid", false);
+const memoryUrl = "http://127.0.0.1:3000/api/reach/memory/";
+async function memory(method, cookie, body) { return fetch(memoryUrl, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }
+assert.equal((await memory("GET", "")).status, 401);
+assert.equal((await memory("PUT", regular.cookie, { text: "Test public", used: true })).status, 403);
+const savedMemory = await memory("PUT", administrator.cookie, { text: "Exemplu public anterior", used: true });
+assert.equal(savedMemory.status, 200, await savedMemory.clone().text());
+const memoryKey = (await savedMemory.json()).key;
+assert.equal((await memory("PUT", administrator.cookie, { key: memoryKey, text: "Exemplu editat", used: true })).status, 200);
+assert.ok((await (await memory("GET", administrator.cookie)).json()).items.some((item) => item.key === memoryKey && item.value.text === "Exemplu editat"));
 const base = "http://127.0.0.1:3000/api/reach/ai/";
 async function request(method, cookie, body) { return fetch(base, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }
 const brief = { task: "content", language: "ro", brief: "Un mesaj informativ pentru curieri și parteneri locali." };
@@ -31,6 +40,19 @@ const { generation } = await created.json(); assert.ok(generation.id);
 assert.equal((await request("PUT", administrator.cookie, { id: generation.id, content: "Draft editat în test." })).status, 200);
 const history = await request("GET", administrator.cookie); assert.equal(history.status, 200);
 assert.ok((await history.json()).generations.some((draft) => draft.id === generation.id && draft.output.content === "Draft editat în test."));
+const campaignResponse = await request("POST", administrator.cookie, { ...brief, task: "campaign" });
+assert.equal(campaignResponse.status, 200, await campaignResponse.clone().text());
+const campaign = (await campaignResponse.json()).generation;
+assert.equal(campaign.output.provider, "simulated");
+assert.ok(campaign.output.recommendations.length >= 2 && campaign.output.recommendations.length <= 5);
+const postResponse = await request("POST", administrator.cookie, { ...brief, brief: `Platformă: Instagram; direcție: ${campaign.output.recommendations[0]}` });
+assert.equal(postResponse.status, 200, await postResponse.clone().text());
+const post = (await postResponse.json()).generation;
+assert.notEqual(post.id, campaign.id);
+assert.ok(post.output.recommendations.length >= 2 && post.output.recommendations.length <= 5);
+const editedPost = `Postare individuală editată.\n\nDirecție vizuală aleasă: ${post.output.recommendations[0]}`;
+assert.equal((await request("PUT", administrator.cookie, { id: post.id, content: editedPost })).status, 200);
+assert.ok((await (await request("GET", administrator.cookie)).json()).generations.some((item) => item.id === post.id && item.output.content === editedPost));
 if (process.env.TEST_MODE === "financial") {
   const reservations = await service.from("reach_ai_budget_reservations").select("status,actual_micros").eq("generation_id", generation.id);
   assert.ifError(reservations.error); assert.deepEqual(reservations.data, [{ status: "reconciled", actual_micros: 0 }]);

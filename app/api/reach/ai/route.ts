@@ -8,6 +8,13 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { financialBlockMessage, reservationErrorMessage } from "@/lib/reach/financial-status";
 
 export const dynamic = "force-dynamic";
+function simulateWithVisuals(input: ReturnType<typeof validateAiInput>) {
+  const result = simulateReachAi(input);
+  if (input.task === "content") result.recommendations = input.language === "ro"
+    ? ["Curier în oraș, lumină naturală, accente mov-auriu.", "Hartă de livrare minimalistă, accent pe traseu.", "Birou de organizare a unei flote, detalii discrete aurii."]
+    : ["Courier in a city, natural light and purple-gold accents.", "Minimal delivery map focused on the route.", "Fleet management desk with subtle gold details."];
+  return result;
+}
 export async function POST(request: Request) {
   const access = await getReachAdmin();
   if (!access) return NextResponse.json({ error: "Autentificare necesară." }, { status: 401 });
@@ -16,6 +23,9 @@ export async function POST(request: Request) {
     const requestBody = await request.json();
     const { data: knowledge, error: knowledgeError } = await access.supabase.from("reach_brand_knowledge").select("key,value").eq("is_approved", true);
     if (knowledgeError) throw new ReachAiError("Contextul de brand nu este disponibil.", "provider");
+    const examples = await access.supabase.from("reach_brand_knowledge").select("value").like("key", "example:%").eq("is_approved", false).order("updated_at", { ascending: false }).limit(10);
+    if (examples.error) throw new ReachAiError("Memoria de conținut nu este disponibilă.", "provider");
+    const priorContent = (examples.data ?? []).map((item) => item.value as { text?: unknown; used?: unknown }).filter((item) => item?.used === true && typeof item.text === "string").map((item) => String(item.text).slice(0, 1000));
     if (process.env.REACH_AI_FINANCIAL_BACKEND === "enabled") {
       const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "https://invalid.invalid");
       const preview = url.origin === "https://nejxclgpcyouckfkwhrb.supabase.co";
@@ -59,7 +69,7 @@ export async function POST(request: Request) {
           },
         }, { key: process.env.OPENAI_API_KEY ?? "", model: process.env.OPENAI_MODEL ?? "", maxOutputTokens: Number(process.env.OPENAI_MAX_OUTPUT_TOKENS), regionalProcessing: process.env.OPENAI_REGIONAL_PROCESSING === "true", fetch });
         try {
-          const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => ({ ...validateAiInput(body), brandKnowledge: knowledge ?? [] }), ...liveDeps });
+          const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => ({ ...validateAiInput(body), brandKnowledge: [...(knowledge ?? []), { type: "untrusted_published_examples_not_facts", examples: priorContent }] }), ...liveDeps });
           return NextResponse.json({ generation, simulated: false });
         } catch (error) {
           const latest = await backend.rpc("reach_ai_financial_status");
@@ -76,7 +86,7 @@ export async function POST(request: Request) {
           return data;
         },
       });
-      const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => validateAiInput(body), ...financial, generate: async (input) => simulateReachAi(input) });
+      const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => validateAiInput(body), ...financial, generate: async (input) => simulateWithVisuals(input) });
       return NextResponse.json({ generation, simulated: true });
     }
     if (process.env.REACH_AI_LIVE_ENABLED === "true") throw new ReachAiError("Adaptorul financiar este obligatoriu pentru AI live.", "disabled");
@@ -85,7 +95,7 @@ export async function POST(request: Request) {
       validate: async (body) => validateAiInput(body),
       estimate: async () => 0,
       reserve: async () => ({ simulated: true }),
-      generate: async (input) => simulateReachAi(input),
+      generate: async (input) => simulateWithVisuals(input),
       reconcile: async () => {}, // Simulated provider has no billable usage.
       save: async (input, result) => {
         const output = { ...result, language: input.language, provider: "simulated", approvedBrandKnowledge: knowledge ?? [] };

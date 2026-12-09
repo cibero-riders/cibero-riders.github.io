@@ -12,6 +12,8 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Deferred
 
+- DEV-001A rămâne suspendat, cu worktree-ul, migrarea locală 033 și dovezile păstrate; nu este o dependență a REACH-MVP-001.
+
 - Investigate the pre-existing migration 025 mismatch separately: Preview records a different migration under the same version than the repository. Do not repair, renumber or apply it as part of request traceability deployment.
 
 ## Finalizate recent

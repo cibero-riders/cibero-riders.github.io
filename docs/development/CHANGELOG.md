@@ -2,6 +2,12 @@
 
 Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal de secrete sau date operaționale.
 
+## 2026-12-09 — Reach MVP campanii
+
+- Memorie pentru exemple publicate, separat de faptele aprobate, cu import text, editare și marcarea utilizării. Exemplele sunt tratate ca date neîncrezătoare.
+- Direcții creative, selecție și postări individuale editabile pentru platforma aleasă, cu copiere și export text. Simulările sunt marcate ca nepublicabile.
+- Lansarea live rămâne separată: verificați identitatea cheii și izolarea Preview, starea blocării financiare, prețurile/modelul și accesul deployment-urilor vechi; aprobați explicit configurarea și un test plătit limitat înainte de activare. Nu s-au modificat permisiuni, chei sau baze remote.
+
 ## 2026-12-09 — Reach mod ghidat
 
 - Comutatorul „Mod ghidat” afișează opțional textele de orientare, cu preferința păstrată local în browser. Avertizările, erorile și informațiile necesare utilizării rămân vizibile.

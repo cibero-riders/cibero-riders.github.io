@@ -10,6 +10,8 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- REACH-MVP-001 este pregătit pentru review pe branch dedicat: exemplele de conținut se păstrează separat de faptele aprobate, iar direcțiile creative și drafturile individuale folosesc fluxul financiar existent. Rezultatele simulate sunt etichetate; activarea live, verificarea facturării și orice test plătit necesită aprobare separată.
+
 - Reach UX Phase 1: navigation now groups existing routes into Dashboard, Communities, Content, Leads and Settings. AI Workspace collects an optional audience and editorial angle as part of the existing brief, and saved drafts appear as separate cards with an editor. The existing security, financial logic and URLs are unchanged. Visual browser validation was unavailable locally; isolated typecheck and build passed.
 - The first controlled live generation was technically validated previously; new financial reservations remain suspended in the Preview database. The live runtime flag had been enabled by the user; this UI task does not change it. See PR #10 for the full validation report.
 
