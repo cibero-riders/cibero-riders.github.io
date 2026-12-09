@@ -71,7 +71,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/reach-supabase"
           cd "$RUNNER_TEMP/reach-supabase"
           supabase init
-          supabase start -x studio,imgproxy,analytics,vector,edge-runtime,storage-api,postgres-meta,logflare,inbucket,realtime
+          supabase start -x studio,imgproxy,analytics,vector,edge-runtime,postgres-meta,logflare,inbucket,realtime
           supabase status -o env > "$RUNNER_TEMP/reach-env"
       - name: Apply test schema to local container
         env:
