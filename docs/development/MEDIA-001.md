@@ -70,3 +70,5 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - Identificat în CI: selecția persistentă a introdus două relații între sesiune și asset, făcând ambiguă interogarea PostgREST a galeriei. A fost precizată cheia externă folosită; rularea ulterioară trebuie verificată. Etichetele tehnice Runway sunt pregătite pentru atribuire, dar raportarea poate întârzia, iar absența unui rezultat nu dovedește cost zero.
 
 - Limitarea persistentă a verificărilor la minimum cinci secunde este acum folosită de recuperarea simulată; cererile prea dese nu ajung la furnizor. Verificată local în PostgreSQL și cu teste simulate. Reconcilierea live continuă să rămână blocată.
+
+- În lucru: importul unei referințe cere confirmarea operatorului privind drepturile de folosire; proveniența este înregistrată în metadatele private. Referințele provenite dintr-un asset al simulării sunt identificate separat. Verificarea HTTP pentru refuzul importului neconfirmat este inclusă în CI; nu se fac cereri externe.

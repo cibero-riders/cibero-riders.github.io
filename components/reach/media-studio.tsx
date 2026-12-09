@@ -17,6 +17,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
   const [busy,setBusy]=useState(false); const [message,setMessage]=useState(""); const [selected,setSelected]=useState<Record<string,string>>({});
   const [key,setKey]=useState<string|null>(null);
   const [campaigns,setCampaigns]=useState<{id:string;title:string}[]>([]); const [campaignId,setCampaignId]=useState("");
+  const [rightsConfirmed,setRightsConfirmed]=useState(false);
   const [references,setReferences]=useState<Reference[]>([]); const [referenceIds,setReferenceIds]=useState<string[]>([]);
   const creative={style,variation,audience,objective,ratio,count,concept,operator,approvedContext:"",editInstruction};
   function changed() { setPreview(null); setKey(null); }
@@ -25,10 +26,10 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
     if (!response.ok) throw Error(data.error||"Istoricul nu este disponibil."); setSessions(data.sessions); setSelected(Object.fromEntries(data.sessions.filter((item:Session)=>item.selectedAssetId).map((item:Session)=>[item.id,item.selectedAssetId]))); setReferences(data.references || []); setCampaigns(data.campaigns || []);
   }
   async function upload(file: File | undefined) {
-    if (!file) return; if (file.size > 700000 || !["image/png","image/jpeg","image/webp"].includes(file.type)) { setMessage("Alege o imagine PNG, JPG sau WebP de cel mult 700 KB."); return; }
+    if (!file) return; if (!rightsConfirmed) { setMessage("Confirmă că ai dreptul să folosești imaginea."); return; } if (file.size > 700000 || !["image/png","image/jpeg","image/webp"].includes(file.type)) { setMessage("Alege o imagine PNG, JPG sau WebP de cel mult 700 KB."); return; }
     setBusy(true); setMessage("");
     try {
-      const response=await fetch("/api/reach/media/reference/",{method:"POST",headers:{"Content-Type":file.type},body:file});
+      const response=await fetch("/api/reach/media/reference/",{method:"POST",headers:{"Content-Type":file.type,"X-Reach-Rights":"confirmed"},body:file});
       const data=await response.json(); if (!response.ok) throw Error(data.error||"Importul a eșuat.");
       setReferences(items=>[data,...items]); setMessage("Referința este salvată privat. Selecteaz-o înainte de previzualizare.");
     } catch(error) { setMessage(error instanceof Error ? error.message : "Importul a eșuat."); } finally { setBusy(false); }
@@ -85,6 +86,7 @@ export function MediaStudio({ draft, draftId }: { draft: string; draftId: string
       <label>Număr variante<select value={count} onChange={e=>{setCount(Number(e.target.value));changed()}}>{[2,3,4,5].map(x=><option key={x}>{x}</option>)}</select></label>
       <label className="reach-workspace-wide">Instrucțiuni suplimentare<textarea value={operator} maxLength={1000} rows={2} onChange={e=>{setOperator(e.target.value);changed()}} placeholder="Opțional; obligatoriu pentru stil personalizat." /></label>
       <label className="reach-workspace-wide">Instrucțiuni de editare<textarea value={editInstruction} maxLength={500} rows={2} onChange={e=>{setEditInstruction(e.target.value);changed()}} placeholder="Ce dorești să modifici?" /></label>
+      <label className="reach-workspace-wide reach-media-rights"><input type="checkbox" checked={rightsConfirmed} onChange={e=>setRightsConfirmed(e.target.checked)} /> Confirm că am dreptul să folosesc imaginile de referință.</label>
       <label className="reach-workspace-wide">Referință privată (PNG, JPG, WebP; maximum 700 KB)<input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e=>{void upload(e.target.files?.[0]);e.target.value=""}} /></label>
       {references.length > 0 && <fieldset className="reach-workspace-wide reach-choice-group reach-media-references"><legend>Alege până la 3 referințe</legend><p>Simularea afișează prima referință; estimarea include toate referințele selectate.</p>{references.map((ref,index)=><label key={ref.id}><input type="checkbox" checked={referenceIds.includes(ref.id)} disabled={!referenceIds.includes(ref.id)&&referenceIds.length>=3} onChange={()=>{setReferenceIds(items=>items.includes(ref.id)?items.filter(id=>id!==ref.id):[...items,ref.id]);changed()}} /> Referința {index+1} · {ref.width} × {ref.height}<img src={ref.url} alt={`Previzualizare referința ${index+1}`} className="reach-media-reference" /></label>)}</fieldset>}
       <div className="reach-workspace-wide reach-workspace-actions"><button type="button" onClick={()=>void send("preview")} disabled={busy||!concept.trim()}>Previzualizează planul</button><button type="button" className="reach-secondary" onClick={()=>void load().catch(e=>setMessage(e.message))} disabled={busy}>Redeschide galeria</button></div>

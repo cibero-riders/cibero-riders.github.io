@@ -43,6 +43,7 @@ create policy "media assets admin read" on public.reach_media_assets for select 
 create table public.reach_media_references (
   id uuid primary key default gen_random_uuid(),
   created_by uuid not null references auth.users(id),
+  rights_basis text not null check(rights_basis in ('operator_confirmed','generated_asset')),
   storage_path text not null unique check(storage_path ~ '^references/[0-9a-f-]{36}\.png$'),
   width integer not null check(width between 1 and 4096),
   height integer not null check(height between 1 and 4096),

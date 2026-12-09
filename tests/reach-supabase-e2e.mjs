@@ -30,13 +30,15 @@ assert.equal((await mediaRequest("POST", regular.cookie, mediaBody)).status, 403
 assert.equal((await mediaRequest("POST", inactive.cookie, mediaBody)).status, 403);
 const referenceUrl = "http://127.0.0.1:3000/api/reach/media/reference/";
 const fakePng = await sharp({ create: { width: 32, height: 32, channels: 3, background: "#4d2476" } }).png().toBuffer();
-const upload = async (cookie, bytes, type="image/png") => fetch(referenceUrl, { method:"POST", headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type":type }, body:bytes });
+const upload = async (cookie, bytes, type="image/png", rights=true) => fetch(referenceUrl, { method:"POST", headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type":type, ...(rights ? { "X-Reach-Rights":"confirmed" } : {}) }, body:bytes });
 assert.equal((await upload("", fakePng)).status, 401);
 assert.equal((await upload(regular.cookie, fakePng)).status, 403);
+assert.equal((await upload(administrator.cookie, fakePng, "image/png", false)).status, 400);
 assert.equal((await upload(administrator.cookie, Buffer.from("invalid"))).status, 400);
 const savedReference = await upload(administrator.cookie, fakePng); assert.equal(savedReference.status, 200, await savedReference.clone().text());
 const referenceData = await savedReference.json(); const referenceId = referenceData.id; mediaBody.referenceIds = [referenceId];
 assert.equal((await fetch(referenceData.url)).status,200);
+const referenceRecord = await administrator.client.from("reach_media_references").select("rights_basis").eq("id",referenceId).single(); assert.ifError(referenceRecord.error); assert.equal(referenceRecord.data.rights_basis,"operator_confirmed");
 const deniedReference = await regular.client.storage.from("reach-studio-private").download(`references/${referenceId}.png`); assert.ok(deniedReference.error);
 const mediaPreview = await mediaRequest("POST", administrator.cookie, mediaBody);
 assert.equal(mediaPreview.status, 200, await mediaPreview.clone().text());
