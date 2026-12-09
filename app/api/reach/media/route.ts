@@ -34,9 +34,14 @@ export async function GET() {
       }));
       return { id: session.id, status: session.status, configuration: session.configuration, createdAt: session.created_at, assets };
     }));
-    const references = await auth.access.supabase.from("reach_media_references").select("id,width,height").order("created_at", { ascending: false }).limit(20);
+    const references = await auth.access.supabase.from("reach_media_references").select("id,width,height,storage_path").order("created_at", { ascending: false }).limit(20);
     if (references.error) throw references.error;
-    return NextResponse.json({ sessions: result, references: references.data ?? [] });
+    const referencePreviews = await Promise.all((references.data ?? []).map(async (item) => {
+      const signed = await db.storage.from(bucket).createSignedUrl(item.storage_path, 120);
+      if (signed.error || !signed.data?.signedUrl) throw Error("Referința este indisponibilă.");
+      return { id:item.id, width:item.width, height:item.height, url:signed.data.signedUrl };
+    }));
+    return NextResponse.json({ sessions: result, references: referencePreviews });
   } catch { return NextResponse.json({ error: "Istoricul imaginilor este indisponibil." }, { status: 503 }); }
 }
 export async function POST(request: Request) {

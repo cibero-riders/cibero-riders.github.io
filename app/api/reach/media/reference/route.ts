@@ -35,6 +35,8 @@ export async function POST(request: Request) {
     if (upload.error) throw upload.error;
     const record = await db.from("reach_media_references").insert({ id, created_by: access.user.id, storage_path: path, width: result.width, height: result.height });
     if (record.error) { await db.storage.from("reach-studio-private").remove([path]); throw record.error; }
-    return NextResponse.json({ id, width: result.width, height: result.height });
+    const signed = await db.storage.from("reach-studio-private").createSignedUrl(path, 120);
+    if (signed.error || !signed.data?.signedUrl) throw Error("Referința nu poate fi previzualizată.");
+    return NextResponse.json({ id, width: result.width, height: result.height, url: signed.data.signedUrl });
   } catch { return NextResponse.json({ error: "Imaginea de referință nu a putut fi importată." }, { status: 400 }); }
 }
