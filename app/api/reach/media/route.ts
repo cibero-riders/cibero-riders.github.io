@@ -25,7 +25,7 @@ export async function GET() {
   const auth = await authorised(); if (auth.error) return auth.error;
   try {
     const db = createAdminClient();
-    const { data: sessions, error } = await auth.access.supabase.from("reach_media_sessions").select("id,status,configuration,created_at,selected_asset_id,reach_media_assets(id,variant_index,storage_path,width,height)").eq("mode", "simulated").order("created_at", { ascending: false }).limit(20);
+    const { data: sessions, error } = await auth.access.supabase.from("reach_media_sessions").select("id,status,configuration,created_at,selected_asset_id,reach_media_assets!reach_media_assets_session_id_fkey(id,variant_index,storage_path,width,height)").eq("mode", "simulated").order("created_at", { ascending: false }).limit(20);
     if (error) throw error;
     const result = await Promise.all((sessions ?? []).map(async (session) => {
       const assets = await Promise.all((session.reach_media_assets ?? []).map(async (asset: { id: string; variant_index: number; storage_path: string; width: number; height: number }) => {

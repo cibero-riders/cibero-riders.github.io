@@ -30,10 +30,12 @@ export function runwayRequest(input: MediaRequest) {
 /** Never wire to an endpoint until a durable, atomic media ledger and storage are verified. */
 export function runwayAdapter(config: { enabled?: boolean; key: string; fetch: typeof fetch }) {
   if (config.enabled !== true || !config.key) throw new Error("Furnizorul este dezactivat.");
-  async function send(payload: ReturnType<typeof runwayRequest>): Promise<string> {
+  async function send(payload: ReturnType<typeof runwayRequest>, jobId: string, index: number): Promise<string> {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(jobId) || !Number.isInteger(index) || index < 0 || index > 5) throw Error("Identificator de trasabilitate invalid.");
+    const tag = `reach:${jobId.replace(/-/g, "").toLowerCase()}-${index}`;
     // The calling backend must persist a claim before this request. Never retry automatically.
     const response = await config.fetch("https://api.dev.runwayml.com/v1/text_to_image", {
-      method: "POST", headers: { Authorization: `Bearer ${config.key}`, "X-Runway-Version": "2024-11-06", "Content-Type": "application/json" },
+      method: "POST", headers: { Authorization: `Bearer ${config.key}`, "X-Runway-Version": "2024-11-06", "Content-Type": "application/json", "X-Runway-Tags": tag },
       body: JSON.stringify(payload), signal: AbortSignal.timeout(30000), redirect: "error",
     });
     if (!response.ok) throw new Error("Trimiterea nu a putut fi confirmată; costul poate fi necunoscut.");
@@ -56,14 +58,14 @@ export function runwayAdapter(config: { enabled?: boolean; key: string; fetch: t
       if (value.status === "SUCCEEDED" && Array.isArray(value.output) && value.output.length >= 1 && value.output.length <= 5 && value.output.every(x => typeof x === "string" && x.length <= 4096)) return { status: "succeeded", outputs: value.output as string[] };
       throw Error("Stare sau rezultat invalid.");
     },
-    async submit(input: MediaRequest): Promise<string> {
+    async submit(input: MediaRequest, jobId: string): Promise<string> {
       estimateMediaCredits(input);
-      return send(runwayRequest(input));
+      return send(runwayRequest(input), jobId, 0);
     },
-    async submitVariant(input: MediaRequest, variants: { prompt: string }[], index: number): Promise<string> {
+    async submitVariant(input: MediaRequest, variants: { prompt: string }[], index: number, jobId: string): Promise<string> {
       if (!Number.isInteger(index) || index < 1 || index > input.count) throw Error("Variantă invalidă.");
       const plan = runwayVariantRequests(input, variants);
-      return send(plan.requests[index - 1]);
+      return send(plan.requests[index - 1], jobId, index);
     },
   };
 }

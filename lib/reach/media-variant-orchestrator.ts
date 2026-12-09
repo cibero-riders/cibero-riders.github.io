@@ -6,7 +6,7 @@ export type VariantDependencies<Input> = {
   reserve: (input: Input) => Promise<{ jobId: string; shouldSubmit: boolean }>;
   prepare: (jobId: string, variants: PlannedVariant[]) => Promise<void>;
   claim: (jobId: string, index: number) => Promise<boolean>;
-  submit: (input: Input, variants: PlannedVariant[], index: number) => Promise<string>;
+  submit: (input: Input, variants: PlannedVariant[], index: number, jobId: string) => Promise<string>;
   submitted: (jobId: string, index: number, taskId: string) => Promise<void>;
   unknown: (jobId: string, index: number) => Promise<void>;
 };
@@ -18,7 +18,7 @@ export async function submitVariantBatch<Input>(input: Input, variants: PlannedV
   for (let index = 1; index <= variants.length; index++) {
     if (!await deps.claim(reservation.jobId, index)) throw Error("Varianta a fost deja revendicată.");
     try {
-      const taskId = await deps.submit(input, variants, index);
+      const taskId = await deps.submit(input, variants, index, reservation.jobId);
       await deps.submitted(reservation.jobId, index, taskId);
     } catch (error) {
       // If this write fails, the persisted 'sending' state still blocks other claims.

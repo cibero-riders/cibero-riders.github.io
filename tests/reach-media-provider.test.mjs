@@ -15,11 +15,11 @@ test("parametrii necunoscuți, numărul de imagini și referințele externe sunt
 test("adaptorul trimite un singur lot prin fetch injectat", async () => {
   let calls = 0;
   const adapter = runwayAdapter({ enabled:true, key:"test-fictiv", fetch: async (_url, init) => { calls++; const body=JSON.parse(init.body); assert.equal(body.outputCount, 3); assert.equal(body.model, "gpt_image_2_6_flare"); return Response.json({ id:"497f6eca-6276-4993-bfeb-53cbbbba6f08" }); } });
-  assert.equal(await adapter.submit(request), "497f6eca-6276-4993-bfeb-53cbbbba6f08"); assert.equal(calls, 1);
+  assert.equal(await adapter.submit(request,"497f6eca-6276-4993-bfeb-53cbbbba6f08"), "497f6eca-6276-4993-bfeb-53cbbbba6f08"); assert.equal(calls, 1);
 });
 test("o eroare de transport nu provoacă retrimiterea lotului", async () => {
   let calls=0; const adapter=runwayAdapter({enabled:true,key:"test-fictiv",fetch:async()=>{ calls++; throw new Error("timeout"); }});
-  await assert.rejects(adapter.submit(request)); assert.equal(calls,1);
+  await assert.rejects(adapter.submit(request,"497f6eca-6276-4993-bfeb-53cbbbba6f08")); assert.equal(calls,1);
 });
 
 test("orchestrarea rezervă înainte de furnizor și nu retrimite la redeschidere", async () => {
@@ -57,7 +57,11 @@ test("planul pe variante are un singur rezultat per apel și costul complet",asy
  assert.throws(()=>runwayVariantRequests(request,[{prompt:"unu"}])); assert.throws(()=>runwayVariantRequests(request,[{prompt:""},{prompt:"doi"},{prompt:"trei"}]));
 });
 test("trimiterea variantei pregătește exact o imagine și nu repetă apelul",async()=>{
- let calls=0; const adapter=runwayAdapter({enabled:true,key:"test-fictiv",fetch:async (_url,opts)=>{calls++;const body=JSON.parse(opts.body);assert.equal(body.outputCount,1);assert.equal(body.promptText,"Al doilea");return Response.json({id:"497f6eca-6276-4993-bfeb-53cbbbba6f08"})}});
- await adapter.submitVariant(request,[{prompt:"Primul"},{prompt:"Al doilea"},{prompt:"Al treilea"}],2); assert.equal(calls,1);
- await assert.rejects(adapter.submitVariant(request,[{prompt:"Primul"},{prompt:"Al doilea"},{prompt:"Al treilea"}],4)); assert.equal(calls,1);
+ let calls=0; const adapter=runwayAdapter({enabled:true,key:"test-fictiv",fetch:async (_url,opts)=>{calls++;const body=JSON.parse(opts.body);assert.equal(opts.headers["X-Runway-Tags"],"reach:497f6eca62764993bfeb53cbbbba6f08-2");assert.equal(body.outputCount,1);assert.equal(body.promptText,"Al doilea");return Response.json({id:"497f6eca-6276-4993-bfeb-53cbbbba6f08"})}});
+ await adapter.submitVariant(request,[{prompt:"Primul"},{prompt:"Al doilea"},{prompt:"Al treilea"}],2,"497f6eca-6276-4993-bfeb-53cbbbba6f08"); assert.equal(calls,1);
+ await assert.rejects(adapter.submitVariant(request,[{prompt:"Primul"},{prompt:"Al doilea"},{prompt:"Al treilea"}],4,"497f6eca-6276-4993-bfeb-53cbbbba6f08")); assert.equal(calls,1);
+});
+test("trasabilitatea lipsă blochează trimiterea înainte de fetch",async()=>{
+ let calls=0; const adapter=runwayAdapter({enabled:true,key:"test-fictiv",fetch:async()=>{calls++;return Response.json({})}});
+ await assert.rejects(adapter.submit(request,"invalid")); assert.equal(calls,0);
 });

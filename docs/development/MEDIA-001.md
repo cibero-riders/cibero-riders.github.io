@@ -64,3 +64,7 @@ Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru înt
 - În lucru: verificări HTTP suplimentare pentru administrator inactiv și conflict de idempotency; testele locale au trecut, iar verificarea cu JWT-uri reale este inclusă în CI.
 
 - În lucru: selecția unui material simulat este salvată printr-o funcție backend care verifică apartenența la sesiune, fără modificarea datelor financiare; interfața restaurează selecția după reîncărcare. Testele locale au trecut, iar verificarea cu JWT-uri reale și reîncărcare urmează în CI. Testele pentru administrator inactiv și conflictul de idempotency au trecut în rularea https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48288263494.
+
+- Conform documentației Runway privind etichetele de cerere (https://docs.dev.runwayml.com/usage/request-tags/), raportarea consumului se actualizează periodic și poate întârzia. Adaptorul pregătit atribuie fiecărei variante o etichetă tehnică derivată din ID-ul lotului, fără date personale. Etichetele nu sunt dovadă că lipsa unui cost înseamnă zero; reconcilierea live automată rămâne blocată. Testele folosesc doar fetch injectat.
+
+- Identificat în CI: selecția persistentă a introdus două relații între sesiune și asset, făcând ambiguă interogarea PostgREST a galeriei. A fost precizată cheia externă folosită; rularea ulterioară trebuie verificată. Etichetele tehnice Runway sunt pregătite pentru atribuire, dar raportarea poate întârzia, iar absența unui rezultat nu dovedește cost zero.
