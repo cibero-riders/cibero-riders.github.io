@@ -2,9 +2,13 @@
 
 Referință pentru planificare, nu o confirmare că funcționalitățile sunt implementate. Execuția respectă prioritățile, aprobările și restricțiile din ROADMAP.md și MEDIA-001.md.
 
-## Prioritate temporară — Commercial Recovery Sprint 001
+## Prioritate curentă — Progressive Creative Workflow v1.0
 
-Ordinea curentă: GEN-FIX-001 și Gate 1; POST-READY-002 și Gate 2; apoi GRAPHIC-MVP-001 și Gate 3. Restul roadmap-ului rămâne păstrat. GEN-FIX-001 este în PR #21 și nu este validat live. Nu se dezvoltă Runway, News Radar sau Social Publisher înaintea acestor gate-uri.
+GEN-FIX-001 este integrat; Product Owner a confirmat o generare comercială reală, iar reconcilierea și existența draftului au fost verificate read-only. Redeschiderea manuală rămâne de confirmat. POST-READY-002 se validează în PR #20 înaintea integrării și Gate 2.
+
+Ordinea ulterioară: CREATIVE-FLOW-001, VISUAL-FLOW-001, GRAPHIC-MVP-001, SCHEDULER-001, carousel narativ, MEDIA-001, Social Publisher, video. Pașii creativi sunt progresivi și opționali, reutilizează drafturile și controalele financiare, păstrează variantele și nu declanșează generări sau publicări automate. Varierea lungimii și vibe-ului necesită o acțiune explicită; limitele existente și aprobarea financiară rămân obligatorii.
+
+Creative Studio rămâne unic, cu moduri Graphic, AI Creative și Authentic. Programarea internă este distinctă de publicarea automată, folosește Europe/Bucharest și urmează după stabilizarea fluxului creativ. Materialele existente se păstrează când textul se schimbă și se semnalează posibila incompatibilitate; nu se regenerează automat.
 
 # 1. PRODUCT VISION
 
