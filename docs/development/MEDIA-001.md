@@ -1,16 +1,16 @@
 # MEDIA-001 — progres parțial, nu este gata de activare
 
-Pe baza documentației Runway consultate la 2026-12-09: `gpt_image_2_6_flare`, PNG 1K, folosește tarife în credite per imagine în funcție de calitate și format; fiecare referință adaugă un credit pentru fiecare rezultat. Exemplu: trei imagini 4:5 medium fără referințe = 18 credite; cu o referință = 21 credite. Surse: https://docs.dev.runwayml.com/guides/pricing/ și https://docs.dev.runwayml.com/assets/inputs/. Formatele 1088:1920 și 1920:1088 sunt apropiate de 9:16 și 16:9, dar necesită decupare explicită pentru raport exact.
+Stare curentă: Creative Studio rulează exclusiv cu furnizor simulat într-un mediu CI Supabase local izolat. Sunt implementate registrul financiar separat, Storage privat, sesiuni și variante persistente, referințe, galerie, selecție, export și planuri Creative Intelligence. Reconcilierea live cu dovezi, integrarea completă a furnizorului real și verificarea vizuală finală rămân de făcut. Nicio cerere plătită sau migrare remote nu a fost executată; activarea necesită aprobare separată.
 
-Implementat izolat: validarea opțiunilor, calculul în credite, adaptorul Runway cu dependență fetch injectabilă (dezactivat implicit, fără rută conectată) și un contract de orchestrare cu test dubluri / rezervare eșuată / cost necunoscut simulat. Nicio cerere către furnizor nu a fost făcută. Plafonul de 200 este doar o constantă informativă, NU este încă aplicat într-un registru persistent și nu autorizează cheltuieli.
+Ultimul checkpoint publicat este 4280e22; verificările lui sunt în curs: https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48292264182. Rularea precedentă a testelor financiare și Supabase izolate a trecut: https://github.com/cibero-riders/cibero-riders.github.io/actions/runs/48291495366. Typecheck și 92 de teste locale au trecut. Verificarea în browser a redeschiderii configurației rămâne de efectuat.
 
-**Lipsesc și blochează livrarea:** implementarea efectivă a registrului financiar atomic în PostgreSQL și reconcilierea cu dovezi, integrarea endpointului autorizat, Storage privat cu verificarea conținutului și recuperarea sigură, galeria și exportul cu decupare, referințele și editarea, testele Supabase izolate și dovezile vizuale. Contractele simulate nu sunt validare end-to-end și nu constituie protecții de producție. Nu activați furnizorul și nu integrați această ramură ca soluție completă. Orice migrare și activare financiară necesită aprobare separată.
+Următorul pas executabil: validați rezultatul CI pentru persistența configurației și remediați eventualele eșecuri; continuați conectarea și testarea sigură a recuperării și reconcilierii pe furnizor simulat, fără a activa apeluri externe. Apoi finalizați MEDIA-001 înaintea MEDIA-UI-001, MEDIA-QA-001 și validării integrate. Rulările și configurația locală nu autorizează activarea în Preview sau Production.
 
-## Creative Intelligence v1.0 — implementare parțială
+Pe baza documentației Runway consultate la 2026-12-09: gpt_image_2_6_flare, PNG 1K, folosește tarife în credite per imagine în funcție de calitate și format; fiecare referință adaugă un credit pentru fiecare rezultat. Exemplu: trei imagini 4:5 medium fără referințe = 18 credite; cu o referință = 21 credite. Surse: https://docs.dev.runwayml.com/guides/pricing/ și https://docs.dev.runwayml.com/assets/inputs/. Formatele 1088:1920 și 1920:1088 sunt apropiate de 9:16 și 16:9, dar necesită decupare explicită pentru raport exact.
 
-Au fost pregătite cinci preseturi versionate, recomandarea deterministă și planuri de prompturi pentru compoziții, concepte și stiluri; testele sunt izolate și nu trimit cereri externe. Modulul este un compilator pur și nu este conectat la endpoint sau interfață. Nu există încă salvare a presetului, promptului și configurației per job, previzualizare, estimare agregată ori confirmarea lotului.
+## Istoric de implementare
 
-Un apel Runway `text_to_image` cu `outputCount` are un singur prompt pentru întreg lotul. Planurile cu prompturi diferite necesită o implementare ulterioară care să păstreze confirmarea unică, să rezerve costul întreg, să prevină duplicarea fiecărei operațiuni și să trateze rezultatele parțiale. Nu trebuie prezentate ca disponibile până când nu sunt integrate și validate în circuitul financiar persistent. MEDIA-UI-001 urmează după MEDIA-001.
+Înregistrările următoare sunt cronologice; starea și următorii pași actuali sunt cei din secțiunea de mai sus.
 
 ## Progres execuție autonomă — 2026-12-09
 
