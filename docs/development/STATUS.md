@@ -96,3 +96,5 @@ Ultima actualizare: 2026-12-06.
 - DRAFT-MANAGEMENT-001: în dezvoltare izolată. Migrarea 036 pregătită local separă starea variantelor de registrul financiar; nu este aplicată remote. Duplicarea și gestionarea drafturilor editoriale aprobate sunt implementate; validarea izolată și vizuală rămâne necesară.
 
 - VISUAL-FLOW-001: în dezvoltare izolată. Sursă editorială aprobată verificată pe server; concepte text cu cost maxim afișat, confirmare live și persistență separată. Necesită validare CI și vizuală; nu au fost efectuate generări plătite.
+
+- GRAPHIC-MVP-001: în dezvoltare izolată. Editor local pentru text, logo, simbol și imaginea postării, cu formate și salvare separată; testarea CI și vizuală sunt în curs. Nu consumă credite multimedia.

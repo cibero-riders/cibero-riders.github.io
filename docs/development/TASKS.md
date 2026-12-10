@@ -63,3 +63,5 @@ Păstrează maximum un task activ de implementare pe branch.
 - DRAFT-MANAGEMENT-001: în curs; CI izolat și validarea vizuală rămân necesare înainte de integrare. Validarea comercială este amânată.
 
 - VISUAL-FLOW-001: în curs; verificarea izolată a sursei, conceptelor și permisiunilor este necesară înainte de integrare. GRAPHIC-MVP-001 rămâne ulterior.
+
+- GRAPHIC-MVP-001: în curs; validarea exportului, persistenței, autorizării și a interfeței este necesară înainte de integrare.

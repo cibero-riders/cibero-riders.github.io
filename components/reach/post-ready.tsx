@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
+import { GraphicEditor } from "@/components/reach/graphic-editor";
 
 type Post={id:string;brief:string;caption:string;hasImage:boolean;updatedAt:string};
 const initialBrief="Sub-flote, independență și evoluție — Pe traseu. La birou. Sau ambele.";
 export function PostReady({aiCaption,aiCaptions=[]}:{aiCaption:string;aiCaptions?:{platform:string;text:string}[]}) {
   const [aiPlatform,setAiPlatform]=useState("");
+  const [graphicDirty,setGraphicDirty]=useState(false);
   const [format,setFormat]=useState("4:5"); const [fit,setFit]=useState("original"); const [localPreview,setLocalPreview]=useState("");
   const [id,setId]=useState(""); const [brief,setBrief]=useState(initialBrief); const [caption,setCaption]=useState("");
   const [image,setImage]=useState<File|null>(null); const [hasImage,setHasImage]=useState(false);
@@ -12,8 +14,8 @@ export function PostReady({aiCaption,aiCaptions=[]}:{aiCaption:string;aiCaptions
   const [posts,setPosts]=useState<Post[]>([]); const [message,setMessage]=useState(""); const [busy,setBusy]=useState(false); const [saved,setSaved]=useState(false); const [version,setVersion]=useState(0);
   async function load() { const response=await fetch("/api/reach/post-ready/"); if(!response.ok) throw Error("Istoricul postărilor nu este disponibil."); const data=await response.json(); setPosts(data.posts); }
   useEffect(()=>{setId(crypto.randomUUID()); void load().catch(()=>setMessage("Istoricul postărilor nu este disponibil."));},[]);
-  function open(post:Post) { if(!saved && (caption.trim()||image) && !window.confirm("Ai modificări nesalvate. Deschizi alt draft?")) return; setId(post.id); setBrief(post.brief); setCaption(post.caption); setHasImage(post.hasImage); setImage(null); setSaved(true); setVersion(x=>x+1); setMessage(""); }
-  function fresh() { if(!saved && (caption.trim()||image) && !window.confirm("Ai modificări nesalvate. Începi un draft nou?")) return; setId(crypto.randomUUID()); setBrief(initialBrief); setCaption(""); setImage(null); setHasImage(false); setSaved(false); setMessage(""); }
+  function open(post:Post) { if((graphicDirty || (!saved && (caption.trim()||image))) && !window.confirm("Ai modificări nesalvate. Deschizi alt draft?")) return; setGraphicDirty(false); setId(post.id); setBrief(post.brief); setCaption(post.caption); setHasImage(post.hasImage); setImage(null); setSaved(true); setVersion(x=>x+1); setMessage(""); }
+  function fresh() { if((graphicDirty || (!saved && (caption.trim()||image))) && !window.confirm("Ai modificări nesalvate. Începi un draft nou?")) return; setGraphicDirty(false); setId(crypto.randomUUID()); setBrief(initialBrief); setCaption(""); setImage(null); setHasImage(false); setSaved(false); setMessage(""); }
   async function save() {
     if(busy||!id) return; if(image && image.size>3_000_000) {setMessage("Imaginea depășește 3 MB. Alege un fișier mai mic."); return;} setBusy(true); setMessage("");
     try { const form=new FormData(); form.set("id",id); form.set("brief",brief); form.set("caption",caption); if(image) form.set("image",image);
@@ -35,7 +37,8 @@ export function PostReady({aiCaption,aiCaptions=[]}:{aiCaption:string;aiCaptions
       <div className="reach-workspace-wide reach-workspace-actions"><button type="button" disabled={busy||brief.trim().length<2||!id} onClick={()=>void save()}>Salvează draftul</button><button type="button" className="reach-secondary" onClick={()=>void navigator.clipboard.writeText(caption).then(()=>setMessage("Caption copiat.")).catch(()=>setMessage("Copierea nu este disponibilă."))} disabled={!caption.trim()}>Copiază caption</button><button type="button" className="reach-secondary" onClick={fresh} disabled={busy}>Draft nou</button></div>
     </div>
     <p role="status">{message}</p>
-    {hasImage && <div className="reach-draft-card"><h3>Previzualizare</h3><img src={`/api/reach/post-ready/image/?id=${encodeURIComponent(id)}&v=${version}&mode=${fit}&format=${encodeURIComponent(format)}`} alt="Previzualizarea imaginii postării" style={{maxWidth:"280px",width:"100%",height:"auto"}} /><p style={{whiteSpace:"pre-wrap"}}>{caption}</p><a href={`/api/reach/post-ready/image/?id=${encodeURIComponent(id)}&download=1&mode=${fit}`} download="cibero-postare.png">Descarcă imaginea</a>{!saved && <p>Salvează modificările pentru a le păstra în draft.</p>}</div>}
+    {hasImage && <div className="reach-draft-card"><h3>Previzualizare</h3><img src={`/api/reach/post-ready/image/?id=${encodeURIComponent(id)}&v=${version}&mode=${fit}&format=${encodeURIComponent(format)}`} alt="Previzualizarea imaginii postării" style={{maxWidth:"280px",width:"100%",height:"auto"}} /><p style={{whiteSpace:"pre-wrap"}}>{caption}</p><a href={`/api/reach/post-ready/image/?id=${encodeURIComponent(id)}&download=1&mode=${fit}&format=${encodeURIComponent(format)}`} download="cibero-postare.png">Descarcă imaginea</a>{!saved && <p>Salvează modificările pentru a le păstra în draft.</p>}</div>}
+    {id && <GraphicEditor key={id} postId={id} postSaved={saved} hasImage={hasImage} version={version} onDirtyChange={setGraphicDirty} />}
     <h3>Drafturi salvate</h3>{posts.length===0?<p>Nu există încă drafturi pentru prima postare.</p>:posts.map(post=><article className="reach-draft-card" key={post.id}><strong>{post.brief}</strong><p>{post.caption.slice(0,160)}</p><button type="button" className="reach-secondary" disabled={busy} onClick={()=>open(post)}>Deschide draftul</button></article>)}
   </section>;
 }

@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import sharp from "sharp";
+import {defaultGraphic} from "../lib/reach/graphic.ts";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anon = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -34,6 +35,16 @@ const postSaved=await fetch(postUrl,{method:"POST",headers:{Cookie:administrator
 const postRow=await administrator.client.from("reach_content").select("storage_path").eq("id",postId).single(); assert.ifError(postRow.error);
 const storedOriginal=await administrator.client.storage.from("reach-media").download(postRow.data.storage_path); assert.ifError(storedOriginal.error); assert.deepEqual(Buffer.from(await storedOriginal.data.arrayBuffer()),fakePng);
 const deniedPostImage=await regular.client.storage.from("reach-media").download(postRow.data.storage_path); assert.ok(deniedPostImage.error,"post image must remain private");
+const graphicUrl="http://127.0.0.1:3000/api/reach/graphic/";
+const graphicRequest=(method,cookie,body)=>fetch(graphicUrl,{method,headers:{...(cookie?{Cookie:cookie}:{}),"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});
+assert.equal((await graphicRequest("POST",regular.cookie,{postId,config:defaultGraphic})).status,403);
+assert.equal((await graphicRequest("POST",administrator.cookie,{postId,config:{...defaultGraphic,text:"cibero.delivery/inregistrare"}})).status,400);
+const graphicSaved=await graphicRequest("POST",administrator.cookie,{postId,config:{...defaultGraphic,text:"Autonomie și evoluție",showImage:true}});assert.equal(graphicSaved.status,200,await graphicSaved.clone().text());const graphic=(await graphicSaved.json()).design;
+const savedGraphicList=await fetch(graphicUrl+"?postId="+postId,{headers:{Cookie:administrator.cookie}});assert.equal(savedGraphicList.status,200);assert.ok((await savedGraphicList.json()).designs.some(item=>item.id===graphic.id&&JSON.parse(item.body).text==="Autonomie și evoluție"));
+const newPng=await sharp({create:{width:32,height:32,channels:3,background:"#ff0000"}}).png().toBuffer();const replaceImage=new FormData();replaceImage.set("id",postId);replaceImage.set("brief","Postare pentru parteneri");replaceImage.set("caption","Pe traseu. La birou. Sau ambele.");replaceImage.set("image",new Blob([newPng],{type:"image/png"}),"new.png");assert.equal((await fetch(postUrl,{method:"POST",headers:{Cookie:administrator.cookie},body:replaceImage})).status,200);
+const graphicImage=await fetch(graphicUrl+"image/?id="+graphic.id,{headers:{Cookie:administrator.cookie}});assert.equal(graphicImage.status,200);assert.deepEqual(Buffer.from(await graphicImage.arrayBuffer()),fakePng);
+assert.equal((await fetch(graphicUrl+"image/?id="+graphic.id,{headers:{Cookie:regular.cookie}})).status,403);
+
 const postList=await (await fetch(postUrl,{headers:{Cookie:administrator.cookie}})).json(); const manualPost=postList.posts.find(item=>item.id===postId);
 assert.equal(manualPost.caption,"Pe traseu. La birou. Sau ambele."); assert.equal(manualPost.hasImage,true);
 const postEdit=new FormData(); postEdit.set("id",postId); postEdit.set("brief","Postare pentru parteneri"); postEdit.set("caption","Caption revizuit");
