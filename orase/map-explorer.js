@@ -6,6 +6,39 @@
   if (!svg || !viewport || !picker || !selection) return;
   const cities = [...citiesForMap].sort((a,b) => a.name.localeCompare(b.name,'ro'));
   const markers = new Map([...svg.querySelectorAll('.city-marker')].map(marker => [marker.dataset.cityKey, marker]));
+  // Connect nearby cities into one decorative network beneath the pins.
+  const nodes = [...markers].map(([key, marker]) => {
+    const position = marker.transform.baseVal.consolidate().matrix;
+    return {key, x:position.e, y:position.f};
+  });
+  const network = document.createElementNS('http://www.w3.org/2000/svg','g');
+  network.setAttribute('class','city-network');
+  network.setAttribute('aria-hidden','true');
+  const edges = new Set();
+  const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  function connect(a,b) {
+    const key = [a.key,b.key].sort().join('|');
+    if (edges.has(key)) return;
+    edges.add(key);
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    Object.entries({x1:a.x,y1:a.y,x2:b.x,y2:b.y}).forEach(([name,value]) => line.setAttribute(name,value));
+    line.dataset.from = a.key;
+    line.dataset.to = b.key;
+    network.append(line);
+  }
+  const connected = nodes.slice(0,1);
+  const remaining = nodes.slice(1);
+  while (remaining.length) {
+    let best = {distance:Infinity};
+    connected.forEach(a => remaining.forEach((b,index) => {
+      const length = distance(a,b);
+      if (length < best.distance) best = {a,b,index,distance:length};
+    }));
+    connect(best.a,best.b);
+    connected.push(remaining.splice(best.index,1)[0]);
+  }
+  nodes.forEach(a => nodes.filter(b => b !== a).sort((b,c) => distance(a,b)-distance(a,c)).slice(0,2).forEach(b => connect(a,b)));
+  svg.insertBefore(network,svg.querySelector('.city-layer'));
   const search = document.querySelector('#city-search-input');
   const english = () => document.documentElement.lang === 'en';
   let selected = null;
@@ -40,6 +73,9 @@
   }
   function updateOptions() {
     const query = normalizeCity(search.value);
+    network.querySelectorAll('line').forEach(line => {
+      line.style.display = !query || (line.dataset.from.includes(query) && line.dataset.to.includes(query)) ? '' : 'none';
+    });
     const matches = cities.filter(city => normalizeCity(city.name).includes(query));
     picker.replaceChildren(new Option(english() ? 'Choose a city…' : 'Alege un oraș…',''));
     matches.forEach(city => picker.add(new Option(city.name,normalizeCity(city.name))));

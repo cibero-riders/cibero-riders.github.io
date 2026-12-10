@@ -1,4 +1,8 @@
 /* City-page enhancements: a readable map and touch-friendly city selection. */
+.city-network { pointer-events:none; }
+.city-network line { stroke:#8ee5bf; stroke-width:.9; stroke-opacity:.28; vector-effect:non-scaling-stroke; }
+html[data-theme=light] .city-network line { stroke:#277554; stroke-opacity:.32; }
+html[data-theme=night] .city-network line { stroke:#8abfa7; stroke-opacity:.3; }
 .winter-map-note { position:absolute; z-index:2; top:12px; left:16px; max-width:245px; display:flex; align-items:center; gap:9px; margin:0; padding:0; border:0; border-radius:0; background:none!important; color:#f6e8d0; text-align:left; font-size:17px; line-height:1.4; pointer-events:none; }
 .winter-brooch { flex:0 0 52px; width:52px; height:66px; filter:drop-shadow(0 3px 4px #0006); }
 .map-explorer-tools { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:0 0 14px; }

@@ -122,6 +122,7 @@
     'Avem activitate în orașul tău?': 'Do we operate in your city?', 'Cel mai probabil, da. Activăm în peste 50 de orașe și avem o rețea suficient de remote încât să putem gestiona și de la distanță. Dă click pe': 'Most likely, yes. We operate in more than 50 cities and have a sufficiently remote network to manage things from a distance. Click', 'pentru a verifica orașul tău.': 'to check your city.',
     'Acoperire națională': 'Nationwide coverage',
     'CibeRO — acoperire națională': 'CibeRO — nationwide coverage',
+    'CibeRO — Harta Rețelei': 'CibeRO — Network Map',
     'acoperire națională': 'nationwide coverage',
     'România': 'Romania',
     'CibeRO activează în întreaga Românie, pe Bolt Food, Glovo și Wolt. Activarea depinde de disponibilitatea platformei în localitatea ta.': 'CibeRO operates throughout Romania on Bolt Food, Glovo and Wolt. Activation depends on platform availability in your area.',
