@@ -38,6 +38,21 @@
   window.addEventListener('scroll', schedulePosition, { passive: true });
   window.addEventListener('resize', schedulePosition, { passive: true });
   positionSnow();
+  const map = document.querySelector('[data-national-coverage]');
+  const mapFrame = map?.closest('.map-frame');
+  if (mapFrame) {
+    mapFrame.classList.add('winter-map');
+    const mapSnow = snow.cloneNode(true);
+    mapSnow.className = 'map-snow';
+    mapSnow.removeAttribute('style');
+    mapSnow.hidden = false;
+    mapFrame.append(mapSnow);
+    function sizeMapSnow() {
+      mapSnow.style.setProperty('--snow-travel', `${mapFrame.clientHeight + 10}px`);
+    }
+    new ResizeObserver(sizeMapSnow).observe(mapFrame);
+    sizeMapSnow();
+  }
   const status = document.createElement('a');
   status.className = 'national-status';
   status.href = '/orase/';

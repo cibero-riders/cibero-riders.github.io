@@ -38,3 +38,37 @@ html[data-theme=light] .header-snowflake { background: #829ab0; box-shadow: 0 0 
 [data-national-coverage] .marker-mobile-hit { r:7; }
 [data-national-coverage] .city-marker.is-filtered-match .marker-mobile-dot { r:10; fill:#f8cc6b; }
 [data-national-coverage] .county-shape { fill:#215c4540; stroke:#7bba8955; }
+.winter-map {
+  box-shadow: inset 0 2px 0 #e7f5ff75, inset 0 0 28px #aacfe51c;
+  border-color: #b6d9eb65;
+}
+.winter-map .country-outline {
+  stroke: #c7e9f4;
+  filter: drop-shadow(0 0 3px #8ecce86b);
+}
+.winter-map .county-shape {
+  stroke: #a4d6db75;
+}
+.map-snow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 12%, #000 75%, transparent);
+}
+.map-snow .header-snowflake {
+  animation-duration: calc(var(--flake-duration) * 2.5);
+  background: #e8f4ff;
+}
+.map-snow .header-snowflake:nth-child(4n) {
+  width: 7px;
+  height: 7px;
+  background: linear-gradient(#e8f4ff, #e8f4ff) center / 1px 100% no-repeat,
+              linear-gradient(#e8f4ff, #e8f4ff) center / 100% 1px no-repeat;
+  box-shadow: none;
+}
+html[data-theme=light] .winter-map .country-outline { stroke: #537c98; }
+html[data-theme=light] .map-snow .header-snowflake { opacity: .45; }
+html[data-theme=night] .winter-map { box-shadow: inset 0 2px 0 #e7f5ff50, inset 0 0 28px #b3cee712; }
+@media (prefers-reduced-motion: reduce) { .map-snow { display: none; } }
