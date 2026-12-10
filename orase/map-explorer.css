@@ -29,6 +29,9 @@ html[data-theme=light] .map-city-count { color:#236044; }
 .map-selection .map-platforms { justify-content:flex-start; margin-top:9px; }
 .map-selection .map-platforms b { font-size:14px; padding:5px 12px; }
 .map-selection p { margin:0; font-size:14px; }
+.map-selection:empty { display:none; }
+.map-selection .map-active-status { margin-top:7px; color:#93f5b0; font-size:15px; font-weight:700; }
+html[data-theme=light] .map-selection .map-active-status { color:#236044; }
 .map-selection-close { display:none; }
 @media(min-width:761px) {
   .map-city-picker { display:none; }

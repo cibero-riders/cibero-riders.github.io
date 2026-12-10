@@ -238,7 +238,7 @@ function showMapTooltip(city, x, y) {
   const svgRect = mapSvg.getBoundingClientRect();
   const frameRect = mapFrame.getBoundingClientRect();
   const english = document.documentElement.lang === 'en';
-  mapTooltip.innerHTML = `<strong>${city.name}</strong><span>${english ? 'Listed platforms' : 'Platforme disponibile'}</span><div class="map-platforms">${(city.platforms || []).map(platform => `<b class="platform-${platform === 'Bolt Food' ? 'bolt' : platform.toLowerCase()}">${platform}</b>`).join('')}</div>`;
+  mapTooltip.innerHTML = `<strong>${city.name}</strong><span>${english ? '✅ Active' : '✅ Activ'}</span>`;
   mapTooltip.classList.add("visible");
   const rawLeft = svgRect.left - frameRect.left + (x / 1000) * svgRect.width;
   const halfTooltip = mapTooltip.offsetWidth / 2;

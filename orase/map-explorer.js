@@ -18,16 +18,12 @@
   }
   mobile.addEventListener('change',placeSelection);
   placeSelection();
-  const count = document.createElement('p');
-  count.className = 'map-city-count';
-  count.setAttribute('aria-live','polite');
-  document.querySelector('.map-explorer-tools').before(count);
   function showSelection(city) {
     selected = city;
     selection.classList.add('has-city');
     picker.value = normalizeCity(city.name);
     markers.forEach((marker,key) => marker.classList.toggle('is-selected',key === picker.value));
-    selection.innerHTML = `<strong>${city.name}</strong><div class="map-platforms">${city.platforms.map(platform => `<b class="platform-${platform === 'Bolt Food' ? 'bolt' : platform.toLowerCase()}">${platform}</b>`).join('')}</div><button class="map-selection-close" type="button" aria-label="${english() ? 'Close city details' : 'Închide detaliile orașului'}">×</button>`;
+    selection.innerHTML = `<strong>${city.name}</strong><p class="map-active-status">${english() ? "✅ Active" : "✅ Activ"}</p><button class="map-selection-close" type="button" aria-label="${english() ? 'Close city details' : 'Închide detaliile orașului'}">×</button>`;
     selection.querySelector('button').addEventListener('click',() => {
       selected = null;
       selection.classList.remove('has-city');
@@ -45,14 +41,11 @@
   function updateOptions() {
     const query = normalizeCity(search.value);
     const matches = cities.filter(city => normalizeCity(city.name).includes(query));
-    count.textContent = english()
-      ? `${matches.length} of ${cities.length} locations shown · ${cities.filter(city => city.platforms.length === 3).length} with all 3 platforms`
-      : `${matches.length} din ${cities.length} de localități afișate · ${cities.filter(city => city.platforms.length === 3).length} cu toate cele 3 platforme`;
     picker.replaceChildren(new Option(english() ? 'Choose a city…' : 'Alege un oraș…',''));
     matches.forEach(city => picker.add(new Option(city.name,normalizeCity(city.name))));
     if (selected) picker.value = normalizeCity(selected.name);
     if (query && matches.length === 1) { showSelection(matches[0]); centerCity(matches[0]); }
-    if (!selected) selection.innerHTML = `<p>${english() ? 'Choose a city or tap a green pin to see the platforms.' : 'Alege un oraș sau apasă un pin verde pentru a vedea platformele.'}</p>`;
+    if (!selected) selection.replaceChildren();
     const status = document.querySelector('#city-search-status');
     if (query) status.textContent = english() ? `${matches.length} cities found` : `${matches.length} ${matches.length === 1 ? 'oraș găsit' : 'orașe găsite'}`;
   }
@@ -70,7 +63,7 @@
     const marker = markers.get(normalizeCity(city.name));
     if (!marker) return;
     marker.setAttribute('role','button');
-    marker.setAttribute('aria-label',`${city.name}: ${city.platforms.join(', ')}`);
+    marker.setAttribute('aria-label',`${city.name}: ${english() ? 'Active' : 'Activ'}`);
     marker.addEventListener('click',() => showSelection(city));
     marker.addEventListener('focus',() => showSelection(city));
     marker.addEventListener('keydown',event => {
