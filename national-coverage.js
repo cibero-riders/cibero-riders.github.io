@@ -58,6 +58,11 @@
   status.href = '/orase/';
   status.innerHTML = '<i aria-hidden="true"></i><span lang="ro">Activ în toată țara</span><span lang="en">Active nationwide</span>';
   const navigation = header.querySelector('nav');
-  if (navigation) navigation.prepend(status);
-  else header.append(status);
+  const mobileHeader = window.matchMedia('(max-width: 760px)');
+  function placeStatus() {
+    if (navigation && !mobileHeader.matches) navigation.prepend(status);
+    else header.append(status);
+  }
+  mobileHeader.addEventListener('change', placeStatus);
+  placeStatus();
 })();

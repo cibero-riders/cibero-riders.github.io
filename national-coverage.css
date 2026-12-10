@@ -2,6 +2,10 @@
 .national-status i { width:8px; height:8px; border-radius:50%; background:#63f1a0; box-shadow:0 0 9px #4dde9780; }
 .global-header nav .national-status, .subfleet-header > .national-status { margin: 0; padding: 6px 10px; font-size: 11px; flex-shrink: 0; color: #d5ffe8; }
 html[data-theme=light] .global-header nav .national-status { color: #175535; }
+@media (max-width: 760px) {
+  .site-header.global-header.winter-header { height: auto; min-height: 102px; padding-bottom: 32px; }
+  .global-header > .national-status { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); margin: 0; padding: 4px 11px; font-size: 11px; white-space: nowrap; }
+}
 .marker-snowcap { fill: #f0fbff; stroke: #b6deee; stroke-width: .5; pointer-events: none; }
 .winter-map .marker-mobile-dot { filter: drop-shadow(0 0 2px #c7e9f4); }
 .map-platforms { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
