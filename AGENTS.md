@@ -43,3 +43,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - La finalul unei sarcini, actualizează documentația de coordonare, publică schimbările pe branch-ul autorizat și adaugă în Pull Request un raport public cu commit-ul, verificările, blocajele, pașii următori și deciziile care necesită aprobarea utilizatorului.
 - Nu publica în repository sau comentarii secrete, date personale, referințe de credențiale, URL-uri semnate ori informații comerciale confidențiale.
 - Nu efectua migrări remote, modificări Production, merge în `main`, deploy în Production sau apeluri API plătite fără aprobare explicită a utilizatorului.
+
+## Reach — portal canonic
+
+- Product Owner utilizează pentru Reach exclusiv portalul Preview al branch-ului `feature/cibero-reach`; preview-urile branch-urilor auxiliare sunt pentru verificări interne.
+- Apelurile AI live sunt permise numai din deploymentul Preview canonic autorizat; nu se fac apeluri plătite fără autorizare.
+- După validarea checkpointurilor funcționale, integrează în branch-ul canonic conform delegării utilizatorului; protejează funcționalitățile incomplete prin feature flags dezactivate implicit când este necesar și sigur. Nu integra în main sau Production.
