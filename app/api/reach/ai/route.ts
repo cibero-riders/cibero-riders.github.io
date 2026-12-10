@@ -22,6 +22,14 @@ export async function POST(request: Request) {
   if (access.kind === "forbidden") return NextResponse.json({ error: "Acces rezervat administratorilor Reach." }, { status: 403 });
   try {
     const requestBody = await request.json();
+    const validateWithSource = async (body: unknown) => {
+      const input = validateAiInput(body);
+      if (!input.sourceGenerationId) return input;
+      const source = await access.supabase.from("reach_ai_generations").select("output").eq("id",input.sourceGenerationId).single();
+      const output = source.data?.output as {content?:unknown;sessionId?:unknown}|undefined;
+      if (source.error || !input.sessionId || output?.sessionId !== input.sessionId || typeof output?.content !== "string" || !output.content.trim() || output.content.length > 20000) throw new ReachAiError("Sursa rafinării nu este disponibilă în această sesiune.", "invalid_input");
+      return { ...input, refinementSource: output.content };
+    };
     const { data: knowledge, error: knowledgeError } = await access.supabase.from("reach_brand_knowledge").select("key,value").eq("is_approved", true);
     if (knowledgeError) throw new ReachAiError("Contextul de brand nu este disponibil.", "provider");
     const examples = await access.supabase.from("reach_brand_knowledge").select("value").like("key", "example:%").eq("is_approved", false).order("updated_at", { ascending: false }).limit(10);
@@ -71,7 +79,7 @@ export async function POST(request: Request) {
           },
         }, { key: process.env.OPENAI_API_KEY ?? "", model: process.env.OPENAI_MODEL ?? "", maxOutputTokens: Number(process.env.OPENAI_MAX_OUTPUT_TOKENS), regionalProcessing: process.env.OPENAI_REGIONAL_PROCESSING === "true", fetch });
         try {
-          const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => ({ ...validateAiInput(body), brandKnowledge: [...(knowledge ?? []), { type: "untrusted_published_examples_not_facts", examples: priorContent }] }), ...liveDeps });
+          const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => ({ ...await validateWithSource(body), brandKnowledge: [...(knowledge ?? []), { type: "untrusted_published_examples_not_facts", examples: priorContent }] }), ...liveDeps });
           return NextResponse.json({ generation, simulated: false });
         } catch (error) {
           const latest = await backend.rpc("reach_ai_financial_status");
@@ -90,7 +98,7 @@ export async function POST(request: Request) {
           return data;
         },
       });
-      const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => validateAiInput(body), ...financial, generate: async (input) => simulateWithVisuals(input) });
+      const generation = await orchestrateAi(requestBody, { authorize: async () => {}, validate: async (body) => validateWithSource(body), ...financial, generate: async (input) => simulateWithVisuals(input) });
       return NextResponse.json({ generation, simulated: true });
     }
     if (process.env.REACH_AI_LIVE_ENABLED === "true") throw new ReachAiError("Adaptorul financiar este obligatoriu pentru AI live.", "disabled");

@@ -15,3 +15,5 @@ Checkpoint următor: aprobarea creează un snapshot distinct în reach_content, 
 Checkpoint master: stocare separată în reach_content (maximum 20.000 caractere), cu acces administrativ, editare și redeschidere, fără migrare; acesta este momentan introdus manual. Generarea Extended și adaptările încă necesită conectare la circuitul financiar și teste; limita de 6.000 a generărilor existente nu a fost schimbată.
 
 Checkpoint sesiuni: variantele generate cu noul client primesc un identificator UUID al ideii salvat în rezultat; navigarea folosește doar variantele aceleiași sesiuni, iar istoricul vechi rămâne accesibil. Vibe personalizat este disponibil. Generarea masterului extins, rafinarea surselor ample și adaptările rămân neimplementate.
+
+Checkpoint rafinare: sursa unei variante salvate este încărcată server-side după autorizare și verificarea sesiunii; nu mai ocupă limita brief-ului, este inclusă în numărarea exactă a tokenilor și rămâne date neîncrezătoare. Momentan sursa este o generare salvată, nu masterul editorial separat. Generarea Extended și adaptările rămân neimplementate.
