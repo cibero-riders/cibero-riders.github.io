@@ -329,6 +329,7 @@ function renderActiveCitiesMap() {
 renderActiveCitiesMap();
 
 mapSvg?.addEventListener("mouseleave", () => mapTooltip?.classList.remove("visible"));
+window.addEventListener("resize", () => mapTooltip?.classList.remove("visible"), { passive: true });
 
 function filterCitiesOnMap() {
   const query = normalizeCity(citySearchInput?.value.trim() || "");

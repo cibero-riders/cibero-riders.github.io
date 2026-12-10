@@ -9,6 +9,7 @@ html[data-theme=light] .global-header nav .national-status { color: #175535; }
 .marker-snowcap { fill: #f0fbff; stroke: #b6deee; stroke-width: .5; pointer-events: none; }
 .winter-map .marker-mobile-dot { filter: drop-shadow(0 0 2px #c7e9f4); }
 .map-platforms { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.map-tooltip:not(.visible) { display: none; }
 .map-platforms b { padding: 3px 8px; border-radius: 12px; font-size: 12px; color: #141c1a; }
 .platform-bolt { background: #49d899; }
 .platform-glovo { background: #ffce35; }
