@@ -10,15 +10,30 @@
   const english = () => document.documentElement.lang === 'en';
   let selected = null;
   let zoom = 1;
+  const mobile = matchMedia('(max-width:760px)');
+  const frame = viewport.closest('.map-frame');
+  function placeSelection() {
+    if (mobile.matches) frame.append(selection);
+    else frame.after(selection);
+  }
+  mobile.addEventListener('change',placeSelection);
+  placeSelection();
   const count = document.createElement('p');
   count.className = 'map-city-count';
   count.setAttribute('aria-live','polite');
   document.querySelector('.map-explorer-tools').before(count);
   function showSelection(city) {
     selected = city;
+    selection.classList.add('has-city');
     picker.value = normalizeCity(city.name);
     markers.forEach((marker,key) => marker.classList.toggle('is-selected',key === picker.value));
-    selection.innerHTML = `<strong>${city.name}</strong><div class="map-platforms">${city.platforms.map(platform => `<b class="platform-${platform === 'Bolt Food' ? 'bolt' : platform.toLowerCase()}">${platform}</b>`).join('')}</div>`;
+    selection.innerHTML = `<strong>${city.name}</strong><div class="map-platforms">${city.platforms.map(platform => `<b class="platform-${platform === 'Bolt Food' ? 'bolt' : platform.toLowerCase()}">${platform}</b>`).join('')}</div><button class="map-selection-close" type="button" aria-label="${english() ? 'Close city details' : 'Închide detaliile orașului'}">×</button>`;
+    selection.querySelector('button').addEventListener('click',() => {
+      selected = null;
+      selection.classList.remove('has-city');
+      markers.forEach(marker => marker.classList.remove('is-selected'));
+      updateOptions();
+    });
   }
   function centerCity(city) {
     const marker = markers.get(normalizeCity(city.name));
@@ -78,6 +93,7 @@
   document.querySelector('#map-zoom-reset').addEventListener('click',() => {
     search.value = '';
     selected = null;
+    selection.classList.remove('has-city');
     markers.forEach(marker => marker.classList.remove('is-selected'));
     search.dispatchEvent(new Event('input',{bubbles:true}));
     zoom = 1;

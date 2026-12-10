@@ -29,6 +29,11 @@ html[data-theme=light] .map-city-count { color:#236044; }
 .map-selection .map-platforms { justify-content:flex-start; margin-top:9px; }
 .map-selection .map-platforms b { font-size:14px; padding:5px 12px; }
 .map-selection p { margin:0; font-size:14px; }
+.map-selection-close { display:none; }
+@media(min-width:761px) {
+  .map-city-picker { display:none; }
+  .map-explorer-tools { justify-content:flex-end; }
+}
 html[data-theme=light] .winter-map-note { color:#5b2638; }
 html[data-theme=light] .map-city-picker,html[data-theme=light] .map-explorer-hint { color:#4b354e; }
 html[data-theme=light] .map-city-picker select,html[data-theme=light] .map-zoom button { background:#fff7e7; color:#42263e; }
@@ -41,9 +46,15 @@ html[lang=ro] :is(.map-explorer-tools,.map-explorer-hint) [lang=en],html[lang=en
   .map-city-picker { width:100%; }
   .map-zoom { width:100%; }
   .map-zoom button:last-child { flex:1; }
-  .map-viewport { max-height:440px; }
+  .map-viewport { max-height:min(420px,55svh); padding-bottom:110px; box-sizing:border-box; }
   .map-explorer-hint { font-size:13px; line-height:1.5; }
   .winter-map .map-tooltip { display:none!important; }
-  .map-selection { padding:13px; }
+  .winter-map .map-selection { display:none; position:absolute; z-index:5; left:8px; right:8px; bottom:8px; margin:0; min-height:0; padding:12px 40px 12px 14px; background:#142c26f5; box-shadow:0 6px 24px #0006; }
+  .winter-map .map-selection.has-city { display:block; }
+  .map-selection-close { display:block; position:absolute; right:3px; top:3px; width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:inherit; font-size:24px; cursor:pointer; }
+  .map-selection .map-platforms { gap:5px; }
+  .map-selection .map-platforms b { padding:4px 9px; font-size:13px; }
+  html[data-theme=light] .winter-map .map-selection { background:#edf8ecfa; }
+  html[data-theme=night] .winter-map .map-selection { background:#202722fa; }
   .map-selection strong { font-size:20px; }
 }
