@@ -102,6 +102,16 @@ const approval=await editorialRequest("POST",administrator.cookie,{generationId:
 const approved=(await approval.json()).draft; assert.equal(approved.body,"Draft editat în test.");
 const reopenedEditorial=(await (await editorialRequest("GET",administrator.cookie)).json()).drafts.find(item=>item.id===approved.id); assert.equal(reopenedEditorial.body,"Draft editat în test."); assert.ok(reopenedEditorial.tags.includes(`generation:${generation.id}`));
 assert.equal((await editorialRequest("POST",administrator.cookie,{generationId:generation.id,body:"falsificat"})).status,400);
+assert.equal((await editorialRequest("PATCH",regular.cookie,{id:approved.id,action:"delete"})).status,403);
+const editEditorial=(action,title)=>editorialRequest("PATCH",administrator.cookie,{id:approved.id,action,...(title?{title}:{})});
+assert.equal((await editEditorial("rename","Draft nou" )).status,200);
+assert.equal((await editEditorial("archive")).status,200);
+assert.ok((await (await editorialRequest("GET",administrator.cookie)).json()).drafts.some(item=>item.id===approved.id&&item.category==="creative-editorial-archived-v1"));
+assert.equal((await editEditorial("restore")).status,200);
+const duplicate=await editEditorial("duplicate");assert.equal(duplicate.status,200);const copy=(await duplicate.json()).id;assert.notEqual(copy,approved.id);
+assert.equal((await editorialRequest("PATCH",administrator.cookie,{id:copy,action:"delete"})).status,200);
+assert.ok(!(await (await editorialRequest("GET",administrator.cookie)).json()).drafts.some(item=>item.id===copy));
+
 const campaignResponse = await request("POST", administrator.cookie, { ...brief, task: "campaign" });
 assert.equal(campaignResponse.status, 200, await campaignResponse.clone().text());
 const campaign = (await campaignResponse.json()).generation;
@@ -143,6 +153,11 @@ if (process.env.TEST_MODE === "financial") {
 const manage=(cookie,action,title)=>request("PATCH",cookie,{id:post.id,action,...(title?{title}:{})});
 assert.equal((await manage("","archive")).status,401);
 assert.equal((await manage(regular.cookie,"archive")).status,403);
+const beforeDuplicate=(await (await request("GET",administrator.cookie)).json()).generations;
+assert.equal((await manage(administrator.cookie,"duplicate")).status,200);
+const afterDuplicate=(await (await request("GET",administrator.cookie)).json()).generations;
+const manualCopy=afterDuplicate.find(item=>!beforeDuplicate.some(old=>old.id===item.id) && item.output.provider==="manual_copy"); assert.ok(manualCopy);assert.equal(manualCopy.output.content,editedPost);
+const copiedLedger=await service.from("reach_ai_budget_reservations").select("id").eq("generation_id",manualCopy.id);assert.ifError(copiedLedger.error);assert.equal(copiedLedger.data.length,0);
 assert.equal((await manage(administrator.cookie,"rename","Test editorial")).status,200);
 assert.equal((await manage(administrator.cookie,"archive")).status,200);
 const archived=(await (await request("GET",administrator.cookie)).json()).generations.find(item=>item.id===post.id);assert.equal(archived.management.state,"archived");assert.equal(archived.management.title,"Test editorial");

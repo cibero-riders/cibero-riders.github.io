@@ -48,3 +48,19 @@ begin
  return new;
 end $$;
 create trigger reach_guard_deleted_generation before update on public.reach_ai_generations for each row execute function public.reach_guard_deleted_generation();
+create function public.duplicate_reach_generation(p_id uuid) returns uuid
+language plpgsql security definer set search_path=pg_catalog,public,auth as $$
+declare src public.reach_ai_generations; new_id uuid;
+begin
+ if public.is_cibero_admin() is distinct from true or auth.uid() is null then raise exception 'Acces interzis' using errcode='42501'; end if;
+ if p_id is null then raise exception 'Parametru invalid' using errcode='22023'; end if;
+ perform pg_advisory_xact_lock(hashtext('reach_ai_budget'));
+ select * into src from public.reach_ai_generations where id=p_id and status='draft' and jsonb_typeof(output->'content')='string';
+ if not found or exists(select 1 from public.reach_draft_state where generation_id=p_id and state='deleted') or exists(select 1 from public.reach_ai_budget_reservations where generation_id=p_id and status in ('reserved','unknown_cost')) then raise exception 'Draft indisponibil' using errcode='P0002'; end if;
+ insert into public.reach_ai_generations(task_type,status,input_summary,model,usage,created_by,output)
+ values(src.task_type,'draft',src.input_summary,'manual-copy','{}'::jsonb,auth.uid(),jsonb_build_object('content',src.output->'content','summary',src.output->'summary','selection',src.output->'selection','sessionId',src.output->'sessionId','provider','manual_copy','copiedFrom',p_id)) returning id into new_id;
+ insert into public.reach_audit_logs(actor_id,action,entity_type,entity_id,details) values(auth.uid(),'duplicate','reach_ai_generation',new_id,jsonb_build_object('source_generation',p_id));
+ return new_id;
+end $$;
+revoke all on function public.duplicate_reach_generation(uuid) from public,anon;
+grant execute on function public.duplicate_reach_generation(uuid) to authenticated;
