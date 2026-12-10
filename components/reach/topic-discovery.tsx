@@ -28,7 +28,7 @@ export function TopicDiscovery({mode, unavailable, busy, onChoose}:{mode:"simula
       const previous=items.slice(0,8).map(x=>x.title).join("; ");
       const counts=categories.map(c=>`${c}: ${items.filter(item=>item.category==="topic-saved-v1" && item.tags?.includes(`topic-category:${c}`)).length}`).join(", ");
       const prompt=`Propune 2–5 teme editoriale distincte, fiecare cu titlu, unghi și brief concis. Categoria: ${category}. Public: ${audience.trim()}. Format recomandat: ${format}. Echilibru editorial: ${balance}. Numărul ideilor salvate pe categorii (nu dovadă de publicare): ${counts}. Evită repetarea ideilor deja salvate sau respinse: ${previous || "nu există istoric disponibil"}. Pentru știri nu inventa fapte și cere verificarea surselor. Nu genera materiale finale.`;
-      const response=await fetch("/api/reach/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"campaign",language:"ro",brief:prompt})});
+      const response=await fetch("/api/reach/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"campaign",language:"ro",brief:prompt,topicDiscovery:true})});
       const result=await response.json();
       if(!response.ok || !Array.isArray(result.generation?.output?.recommendations))throw Error(result.error||"Sugestiile nu sunt disponibile.");
       setSuggestions(result.generation.output.recommendations.filter((x:unknown):x is string=>typeof x==="string" && x.trim().length>0));

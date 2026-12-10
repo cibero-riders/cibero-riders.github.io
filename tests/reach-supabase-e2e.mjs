@@ -147,6 +147,8 @@ const duplicate=await editEditorial("duplicate");assert.equal(duplicate.status,2
 assert.equal((await editorialRequest("PATCH",administrator.cookie,{id:copy,action:"delete"})).status,200);
 assert.ok(!(await (await editorialRequest("GET",administrator.cookie)).json()).drafts.some(item=>item.id===copy));
 
+const topicGeneration=await request("POST",administrator.cookie,{...brief,task:"campaign",topicDiscovery:true});assert.equal(topicGeneration.status,200,await topicGeneration.clone().text());assert.ok((await topicGeneration.json()).generation.output.recommendations.every(value=>value.includes("Titlu:") && value.includes("Unghi:") && value.includes("Brief:")));
+assert.equal((await request("POST",administrator.cookie,{...brief,topicDiscovery:true})).status,400);
 const campaignResponse = await request("POST", administrator.cookie, { ...brief, task: "campaign" });
 assert.equal(campaignResponse.status, 200, await campaignResponse.clone().text());
 const campaign = (await campaignResponse.json()).generation;

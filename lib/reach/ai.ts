@@ -7,7 +7,7 @@ export type AiResult = { summary: string; audience: string[]; recommendations: s
 
 export class ReachAiError extends Error { constructor(message: string, readonly code: "invalid_input" | "disabled" | "timeout" | "refusal" | "provider" | "invalid_output") { super(message); } }
 
-export function validateAiInput(input: unknown): { task: AiTask; language: AiLanguage; brief: string; selection?: AiSelection; sessionId?: string; sourceGenerationId?: string; approvedEditorialId?: string; visualPresetCount?: number } {
+export function validateAiInput(input: unknown): { task: AiTask; language: AiLanguage; brief: string; selection?: AiSelection; sessionId?: string; sourceGenerationId?: string; approvedEditorialId?: string; visualPresetCount?: number; topicDiscovery?: boolean } {
   if (!input || typeof input !== "object") throw new ReachAiError("Cerere AI invalidă.", "invalid_input");
   const value = input as Record<string, unknown>;
   if (value.task !== "campaign" && value.task !== "content") throw new ReachAiError("Tipul de generare nu este valid.", "invalid_input");
@@ -24,7 +24,8 @@ export function validateAiInput(input: unknown): { task: AiTask; language: AiLan
   if (value.visualPresetCount !== undefined) { if (!approvedEditorialId || !Number.isInteger(value.visualPresetCount) || (value.visualPresetCount as number)<2 || (value.visualPresetCount as number)>5) throw new ReachAiError("Numărul de concepte este invalid.", "invalid_input"); visualPresetCount=value.visualPresetCount as number; }
   let selection: AiSelection | undefined;
   if (value.selection !== undefined) { try { selection = validateSelection(value.selection); } catch (error) { throw new ReachAiError(error instanceof Error ? error.message : "Selecție invalidă.", "invalid_input"); } }
-  return { task: value.task, language: value.language, brief, ...(selection ? { selection } : {}), ...(sessionId ? { sessionId } : {}), ...(sourceGenerationId ? { sourceGenerationId } : {}), ...(approvedEditorialId ? { approvedEditorialId } : {}), ...(visualPresetCount ? { visualPresetCount } : {}) };
+  if (value.topicDiscovery !== undefined && (value.topicDiscovery !== true || value.task !== "campaign" || selection || sourceGenerationId || approvedEditorialId)) throw new ReachAiError("Cerere de teme invalidă.", "invalid_input");
+  return { ...(value.topicDiscovery === true ? { topicDiscovery: true } : {}), task: value.task, language: value.language, brief, ...(selection ? { selection } : {}), ...(sessionId ? { sessionId } : {}), ...(sourceGenerationId ? { sourceGenerationId } : {}), ...(approvedEditorialId ? { approvedEditorialId } : {}), ...(visualPresetCount ? { visualPresetCount } : {}) };
 }
 
 export function parseResponsesApiOutput(payload: unknown): AiResult {
