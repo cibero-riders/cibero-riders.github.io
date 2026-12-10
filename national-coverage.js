@@ -2,6 +2,42 @@
   const header = document.querySelector('.global-header, .subfleet-header');
   if (!header) return;
   header.classList.add('winter-header');
+  const snow = document.createElement('div');
+  snow.className = 'header-snow';
+  snow.setAttribute('aria-hidden', 'true');
+  const fragment = document.createDocumentFragment();
+  for (let index = 0; index < 24; index += 1) {
+    const flake = document.createElement('i');
+    flake.className = 'header-snowflake';
+    flake.style.setProperty('--flake-x', `${(index * 37 + 11) % 100}%`);
+    flake.style.setProperty('--flake-size', `${2 + index % 3}px`);
+    flake.style.setProperty('--flake-drift', `${index % 2 ? 18 : -16}px`);
+    flake.style.setProperty('--flake-duration', `${4.8 + (index % 5) * 0.6}s`);
+    flake.style.setProperty('--flake-delay', `${-index * 0.63}s`);
+    fragment.append(flake);
+  }
+  snow.append(fragment);
+  document.body.append(snow);
+  let scheduled = false;
+  function positionSnow() {
+    const bounds = header.getBoundingClientRect();
+    snow.style.left = `${bounds.left}px`;
+    snow.style.top = `${bounds.top}px`;
+    snow.style.width = `${bounds.width}px`;
+    snow.style.height = `${bounds.height + 48}px`;
+    snow.style.setProperty('--snow-travel', `${bounds.height + 53}px`);
+    snow.hidden = bounds.bottom <= 0;
+    scheduled = false;
+  }
+  function schedulePosition() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(positionSnow);
+  }
+  new ResizeObserver(schedulePosition).observe(header);
+  window.addEventListener('scroll', schedulePosition, { passive: true });
+  window.addEventListener('resize', schedulePosition, { passive: true });
+  positionSnow();
   const status = document.createElement('a');
   status.className = 'national-status';
   status.href = '/orase/';
