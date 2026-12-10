@@ -53,7 +53,7 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
   const [history, setHistory] = useState<Draft[]>([]);
   const combinedBrief = [`Obiectiv: ${objective}`, `Public: ${audience}`, angle.trim() && `Unghi editorial: ${angle.trim()}`, `Lungime dorită: ${length} cuvinte; țintă aproximativă.`, vibe !== "Auto" && `Direcție editorială: ${vibe === "Custom" ? customVibe.trim() : vibe}`, refineSource && `Rafinează textul de referință salvat. Țintă de lungime relativă: ${multiplier}. Instrucțiuni: ${refinement}`, brief.trim()].filter(Boolean).join("\n\n");
   const selection: AiSelection = { audience, objective, platforms: selectedPlatforms, materials: selectedMaterials };
-  const invalidSelection = !selectedPlatforms.length || !selectedMaterials.length || selectedPlatforms.length * selectedMaterials.length > 8;
+  const invalidSelection = !selectedPlatforms.length || !selectedMaterials.length || selectedPlatforms.length * selectedMaterials.length > 8 || (length === "Long-form: 400–800" && selectedPlatforms.length !== 1);
   const unavailable = mode === "blocked" || Boolean(financialBlock);
 
   useEffect(() => {
@@ -81,6 +81,7 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
     if (busy || inFlight.current || cooldown > 0 || loading || unavailable || invalidSelection || !sessionId || (vibe === "Custom" && !customVibe.trim()) || !canRequestLength(length) || combinedBrief.length < 20 || combinedBrief.length > 3000) return;
     if (draft && content !== (draft.output.content || "")) { setMessage("Salvează modificările draftului curent înainte de o nouă generare."); return; }
     if (draft && !window.confirm("Draftul curent este păstrat în istoric. Generezi un draft nou?")) return;
+    if (mode === "live" && !window.confirm("Această generare poate costa până la 0,02 USD. Confirmi?")) return;
     inFlight.current = true; setCooldown(5); setBusy(true); setMessage("");
     try {
       const response = await fetch("/api/reach/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, language, brief: combinedBrief, selection, sessionId, ...(refineSource ? {sourceGenerationId:refineSource} : {}) }) });
@@ -93,6 +94,8 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
     } catch (error) { setMessage(error instanceof Error ? error.message : "Generarea nu a reușit."); }
     finally { inFlight.current = false; setBusy(false); }
   }
+
+  useEffect(() => { if (!draft || content === (draft.output.content || "")) return; const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; }; window.addEventListener("beforeunload",warn); return () => window.removeEventListener("beforeunload",warn); }, [draft,content]);
 
   function openDraft(item: Draft) {
     if (draft && content !== (draft.output.content || "") && !window.confirm("Ai modificări nesalvate. Deschizi alt draft?")) return;
@@ -148,6 +151,7 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
       <label>Unghi editorial <span>opțional</span><input value={angle} onChange={(event) => setAngle(event.target.value)} maxLength={300} placeholder="Perspectiva sau mesajul principal" /></label>
       <label className="reach-workspace-wide">Brief opțional<textarea value={brief} onChange={(event) => setBrief(event.target.value)} maxLength={3000} rows={5} placeholder="Adaugă context și detalii, dacă dorești." /><small>Toate detaliile pot avea împreună cel mult 3.000 de caractere.</small></label>
       {combinedBrief.length > 3000 && <p className="reach-workspace-error reach-workspace-wide">Scurtează textul: ai depășit limita de 3.000 de caractere.</p>}
+      {length === "Long-form: 400–800" && <p className="reach-workspace-wide">Pentru text amplu alege o singură platformă. Rezultatul complet trebuie să încapă în 6.000 de caractere; dacă nu încape, este respins, fără trunchiere.</p>}
       {invalidSelection && <p className="reach-workspace-error reach-workspace-wide">Alege cel puțin o platformă și un material, maximum 8 combinații platformă-material.</p>}
       <div className="reach-workspace-wide reach-workspace-actions"><button type="submit" disabled={busy || cooldown > 0 || loading || unavailable || invalidSelection || (vibe === "Custom" && !customVibe.trim()) || !canRequestLength(length) || combinedBrief.length < 20 || combinedBrief.length > 3000}>{busy ? "Se lucrează…" : cooldown > 0 ? `Așteaptă ${cooldown} s` : task === "campaign" ? "Generează campania" : "Generează draft"}</button><span>Drafturile necesită verificare umană.</span></div>
     </form>

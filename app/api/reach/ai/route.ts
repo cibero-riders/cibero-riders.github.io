@@ -104,7 +104,7 @@ export async function POST(request: Request) {
     if (process.env.REACH_AI_LIVE_ENABLED === "true") throw new ReachAiError("Adaptorul financiar este obligatoriu pentru AI live.", "disabled");
     const data = await orchestrateAi(requestBody, {
       authorize: async () => {}, // The verified administrator is captured above.
-      validate: async (body) => validateAiInput(body),
+      validate: async (body) => validateWithSource(body),
       estimate: async () => 0,
       reserve: async () => ({ simulated: true }),
       generate: async (input) => simulateWithVisuals(input),
