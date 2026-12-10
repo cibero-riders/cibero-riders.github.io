@@ -145,3 +145,5 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - Schimbările publice relevante.
 - Verificările executate și rezultatul.
 - Blocajele și deciziile care cer aprobare.
+
+- 2026-12-10 — TOPIC-DISCOVERY-001: început selectorul de teme și persistența separată, cu teste pentru validare și acces în CI. Implementarea este în curs de validare.

@@ -48,3 +48,9 @@ GEN-FIX-001 → Gate 1 → POST-READY-002 / Gate 2 → GRAPHIC-MVP-001 / Gate 3.
 ## Direcție aprobată — Progressive Creative Workflow v1.0
 
 Ordine: verificări finale GEN-FIX, POST-READY-002, explorare textuală progresivă, concepte vizuale, grafică locală, scheduler și carousel; MEDIA-001, publicarea oficială și video urmează ulterior. Etapele reutilizează drafturile și controalele financiare, păstrează aprobarea umană și nu declanșează apeluri plătite sau publicare automat. Scheduler-ul intern este distinct de publicarea prin API și folosește Europe/Bucharest.
+
+## Content Production Sprint 001
+
+Topic Discovery → Creative Playground → Content Production → Platform Adaptation → Final Review → Scheduler → Social Publisher → Performance Intelligence.
+
+Topic Discovery este în implementare; carousel urmează numai după validarea și integrarea primei etape. Scheduler și Publisher nu fac parte din sprint.

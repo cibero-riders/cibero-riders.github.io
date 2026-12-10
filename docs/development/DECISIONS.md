@@ -52,3 +52,5 @@ Deciziile sunt concise, publicabile și nu conțin secrete sau detalii comercial
 ## ADR — Adresa în materialele promoționale
 
 - **Decizie:** În materialele promoționale CibeRO se folosește exclusiv `cibero.delivery/`; nu se folosește calea `/inregistrare`.
+
+- TOPIC-DISCOVERY-001: ideile salvate și respinse folosesc categorii distincte în reach_content; istoricul ideilor salvate nu este interpretat drept dovadă a publicării. Generarea reutilizează limitele AI existente.

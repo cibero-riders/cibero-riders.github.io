@@ -1,4 +1,5 @@
 "use client";
+import { TopicDiscovery } from "./topic-discovery";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { editorialLengths, editorialVibes, canRequestLength } from "@/lib/reach/creative-flow";
@@ -154,6 +155,7 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
   return <div className="reach-workspace">
     <div className="reach-workspace-intro"><div><h2>{task === "campaign" ? "Creează o campanie" : "Creează o postare"}</h2><p className="reach-guidance">Spune-ne ce vrei să comunici. Poți ajusta textul după generare.</p></div><span className={`reach-mode reach-mode--${unavailable ? "blocked" : mode}`}>{mode === "blocked" ? "Mod live · blocat" : unavailable ? `${mode === "live" ? "Mod live" : "Mod simulat"} · indisponibil` : mode === "live" ? "Mod live · poate implica costuri" : "Mod simulat"}</span></div>
     {unavailable && <div className="reach-workspace-block"><p>Generarea nu este disponibilă momentan. Drafturile existente pot fi consultate și editate.</p>{financialBlock && <details><summary>Detalii pentru administrator</summary><p>{financialBlock}</p></details>}</div>}
+    {step === 1 && <TopicDiscovery mode={mode} unavailable={unavailable} busy={busy} onChoose={(title, idea) => { if ((angle.trim() || brief.trim()) && !window.confirm("Înlocuiești ideea curentă din formular?")) return; setAngle(title); setBrief(idea); setStep(1); }} />}
     <nav aria-label="Pași creativi"><button type="button" className="reach-secondary" onClick={()=>{if(draft && content !== (draft.output.content || "") && !window.confirm("Ai modificări nesalvate. Începi o idee nouă?"))return;const next=crypto.randomUUID();window.sessionStorage.setItem("reach-creative-session",next);setSessionId(next);setDraft(null);setContent("");setRefineSource("");setStep(1);}}>Idee nouă</button> <button type="button" className="reach-secondary" onClick={()=>setStep(1)}>1. Idee</button> <button type="button" className="reach-secondary" disabled={!draft} onClick={()=>setStep(2)}>2. Explorare</button></nav>
     <form className="reach-form reach-workspace-form" onSubmit={generate} style={{display:step === 1 ? undefined : "none"}}>
       <fieldset className="reach-choice-group"><legend>Tip de conținut</legend><div className="reach-choices">{([["campaign", "Campanie"], ["content", "Postare individuală"]] as const).map(([value, label]) => <label key={value}><input type="radio" name="task" checked={task === value} onChange={() => setTask(value)} />{label}</label>)}</div></fieldset>
