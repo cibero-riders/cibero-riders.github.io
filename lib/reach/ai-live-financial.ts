@@ -1,7 +1,7 @@
 import type { AiLanguage, AiResult, AiTask } from "./ai";
 import type { AiSelection } from "./ai-selection";
 
-type Input = { task: AiTask; language: AiLanguage; brief: string; brandKnowledge: unknown[]; selection?: AiSelection; sessionId?: string; refinementSource?: string };
+type Input = { task: AiTask; language: AiLanguage; brief: string; brandKnowledge: unknown[]; selection?: AiSelection; sessionId?: string; refinementSource?: string; approvedEditorialId?: string };
 type Result = { result: AiResult | null; inputTokens: number; outputTokens: number; costMicros: number; overrun: boolean; reportOverrun: boolean; needsNarrowing: boolean };
 type Cost = { known: boolean; micros: number | null; tokens: number | null };
 export class ReachCreativeError extends Error {
