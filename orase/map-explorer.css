@@ -5,6 +5,7 @@ html[data-theme=light] .city-network line { stroke:#277554; stroke-opacity:.32; 
 html[data-theme=night] .city-network line { stroke:#8abfa7; stroke-opacity:.3; }
 .winter-map-note { position:absolute; z-index:2; top:12px; left:16px; max-width:220px; display:flex; align-items:center; gap:7px; margin:0; padding:0; border:0; border-radius:0; background:none!important; color:#f6e8d0; text-align:left; font:italic 500 16px/1.35 'Caveat','Segoe Print',cursive; opacity:.85; pointer-events:none; }
 .winter-brooch { flex:0 0 32px; width:32px; height:42px; opacity:.75; filter:none; }
+html body .winter-map-note, html body .winter-map-note span { font-family:'Caveat','Segoe Print',cursive!important; }
 .map-explorer-tools { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:0 0 14px; }
 .map-city-picker { display:grid; gap:6px; width:min(430px,100%); color:#f8e6ae; font-size:14px; font-weight:700; }
 .map-city-picker select { width:100%; min-height:46px; padding:10px 12px; border:1px solid #d5b76d80; border-radius:10px; color:#fff1cf; background:#25132e; font:600 16px 'DM Sans',sans-serif; }
