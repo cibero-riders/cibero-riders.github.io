@@ -129,3 +129,13 @@ html[data-theme="midday"] .reach-choice-group legend, html[data-theme="night"] .
 .reach-shell .reach-sidebar .reach-theme-switch button { width: 32px; height: 32px; min-height: 32px; flex: 0 0 32px; }
 .reach-shell .reach-sidebar .reach-guided-toggle { width: 40px; height: 40px; min-height: 40px; flex: 0 0 40px; }
 .reach-shell .reach-sidebar .reach-theme-switch button svg, .reach-shell .reach-sidebar .reach-guided-toggle svg { width: 20px; height: 20px; min-width: 20px; max-width: 20px; flex-basis: 20px; }
+
+.reach-visual-flow { display: grid; gap: 14px; }
+.reach-visual-flow fieldset { min-width: 0; border: 1px solid #aa91ba; border-radius: 10px; padding: 12px; }
+.reach-visual-flow .reach-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.reach-visual-flow .reach-choices label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #aa91ba; border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 600; }
+.reach-visual-flow .reach-choices label:has(input:checked) { background: #e8d5a5; color: #28143d; border-color: #9c7430; }
+.reach-visual-flow .reach-choices input { accent-color: #6b358a; }
+.reach-visual-flow textarea, .reach-visual-flow input:not([type="checkbox"]) { width: 100%; box-sizing: border-box; border: 1px solid #a68cb5; border-radius: 8px; padding: 10px; background: #fff; color: #211633; font: inherit; }
+.reach-visual-flow textarea:disabled { opacity: 1; background: #fff; color: #211633; }
+.reach-visual-flow > button { justify-self: start; }

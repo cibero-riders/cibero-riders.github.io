@@ -61,3 +61,5 @@ Păstrează maximum un task activ de implementare pe branch.
 - GEN-FIX-001 este integrat; rezultatul comercial real este confirmat, iar verificarea manuală a persistenței rămâne. POST-READY-002 este activ; MEDIA-001 rămâne în PR #19.
 
 - DRAFT-MANAGEMENT-001: în curs; CI izolat și validarea vizuală rămân necesare înainte de integrare. Validarea comercială este amânată.
+
+- VISUAL-FLOW-001: în curs; verificarea izolată a sursei, conceptelor și permisiunilor este necesară înainte de integrare. GRAPHIC-MVP-001 rămâne ulterior.

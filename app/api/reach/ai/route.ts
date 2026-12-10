@@ -14,6 +14,10 @@ function simulateWithVisuals(input: ReturnType<typeof validateAiInput>) {
   if (input.task === "content" && (!input.selection || input.selection.materials.includes("Concepte vizuale"))) result.recommendations = input.language === "ro"
     ? ["Curier în oraș, lumină naturală, accente mov-auriu.", "Hartă de livrare minimalistă, accent pe traseu.", "Birou de organizare a unei flote, detalii discrete aurii."]
     : ["Courier in a city, natural light and purple-gold accents.", "Minimal delivery map focused on the route.", "Fleet management desk with subtle gold details."];
+  if (input.visualPresetCount && input.selection?.materials.includes("Concepte vizuale")) {
+    const extras = input.language === "ro" ? ["Metaforă vizuală a autonomiei, compoziție editorială.","Portret documentar, accent pe colaborare și încredere."] : ["Visual metaphor for autonomy, editorial composition.","Documentary portrait focused on collaboration and trust."];
+    result.recommendations = [...result.recommendations,...extras].slice(0,input.visualPresetCount);
+  }
   return result;
 }
 export async function POST(request: Request) {
@@ -24,6 +28,12 @@ export async function POST(request: Request) {
     const requestBody = await request.json();
     const validateWithSource = async (body: unknown) => {
       const input = validateAiInput(body);
+      if (input.approvedEditorialId) {
+        if (!input.selection || input.selection.materials.length !== 1 || input.selection.materials[0] !== "Concepte vizuale" || input.selection.platforms.length !== 1) throw new ReachAiError("Selecția vizuală este invalidă.", "invalid_input");
+        const editorial = await access.supabase.from("reach_content").select("body").eq("id",input.approvedEditorialId).eq("category","creative-editorial-v1").eq("content_type","text").single();
+        if (editorial.error || typeof editorial.data?.body !== "string" || !editorial.data.body.trim() || editorial.data.body.length > 6000) throw new ReachAiError("Textul aprobat nu este disponibil.", "invalid_input");
+        return {...input, refinementSource:editorial.data.body};
+      }
       if (!input.sourceGenerationId) return input;
       const source = await access.supabase.from("reach_ai_generations").select("output").eq("id",input.sourceGenerationId).single();
       const output = source.data?.output as {content?:unknown;sessionId?:unknown}|undefined;
@@ -73,7 +83,7 @@ export async function POST(request: Request) {
             if (error) throw new ReachAiError("Trasabilitatea cererii nu este disponibilă.", "provider");
           },
           save: async (id, input, response) => {
-            const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...response.result, language: input.language, provider: "openai", selection: input.selection ?? null, sessionId: input.sessionId ?? null, approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 1, input_tokens: response.inputTokens, output_tokens: response.outputTokens, cost_micros: response.costMicros } }).eq("id", id).select("id,output,status").single();
+            const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...response.result, language: input.language, provider: "openai", selection: input.selection ?? null, sessionId: input.sessionId ?? null, approvedEditorialId: input.approvedEditorialId ?? null, approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 1, input_tokens: response.inputTokens, output_tokens: response.outputTokens, cost_micros: response.costMicros } }).eq("id", id).select("id,output,status").single();
             if (error || !data) throw new ReachAiError("Draftul nu a putut fi salvat.", "provider");
             return data;
           },
@@ -93,7 +103,7 @@ export async function POST(request: Request) {
       const financial = financialDependencies<Input, AiResult, unknown>({
         ...draftBackend,
         save: async (id, input, result) => {
-          const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...result, language: input.language, provider: "simulated", selection: input.selection ?? null, sessionId: input.sessionId ?? null, approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 } }).eq("id", id).select("id,output,status").single();
+          const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...result, language: input.language, provider: "simulated", selection: input.selection ?? null, sessionId: input.sessionId ?? null, approvedEditorialId: input.approvedEditorialId ?? null, approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 } }).eq("id", id).select("id,output,status").single();
           if (error || !data) throw new ReachAiError("Draftul nu a putut fi salvat.", "provider");
           return data;
         },
@@ -110,7 +120,7 @@ export async function POST(request: Request) {
       generate: async (input) => simulateWithVisuals(input),
       reconcile: async () => {}, // Simulated provider has no billable usage.
       save: async (input, result) => {
-        const output = { ...result, language: input.language, provider: "simulated", selection: input.selection ?? null, sessionId: input.sessionId ?? null, approvedBrandKnowledge: knowledge ?? [] };
+        const output = { ...result, language: input.language, provider: "simulated", selection: input.selection ?? null, sessionId: input.sessionId ?? null, approvedEditorialId: input.approvedEditorialId ?? null, approvedBrandKnowledge: knowledge ?? [] };
         const usage = { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 };
         let { data: draft, error } = await access.supabase.rpc("create_reach_simulated_draft", { p_task_type: input.task, p_input_summary: input.brief, p_content: output });
         if (error?.code === "PGRST202") ({ data: draft, error } = await access.supabase.from("reach_ai_generations").insert({ task_type: input.task, status: "draft", input_summary: input.brief, output, model: "simulated", usage }).select("id,output,status").single());
