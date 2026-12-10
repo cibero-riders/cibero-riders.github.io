@@ -12,14 +12,14 @@
   <meta name="twitter:image:alt" content="Logo CibeRO — Bolt Food, Glovo și Wolt" />
   <link rel="image_src" href="https://cibero.delivery/assets/cibero-social-logo-20261002.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="description" content="Harta orașelor în care flota CibeRO este activă." />
+  <meta name="description" content="CibeRO are acoperire națională în România pe Bolt Food, Glovo și Wolt." />
   <link rel="canonical" href="https://cibero-riders.github.io/orase/" />
   <meta property="og:locale" content="ro_RO" /><meta property="og:type" content="website" /><meta property="og:site_name" content="CibeRO" />
   <meta property="og:title" content="Orașe active | CibeRO" />
-  <meta property="og:description" content="Harta orașelor în care flota CibeRO este activă." />
+  <meta property="og:description" content="CibeRO are acoperire națională în România pe Bolt Food, Glovo și Wolt." />
   <meta property="og:url" content="https://cibero-riders.github.io/orase/" />
   <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Orașe active | CibeRO" />
-  <meta name="twitter:description" content="Harta orașelor în care flota CibeRO este activă." />
+  <meta name="twitter:description" content="CibeRO are acoperire națională în România pe Bolt Food, Glovo și Wolt." />
   <title>Orașe active | CibeRO</title>
   <link rel="icon" type="image/png" sizes="any" href="../assets/cibero-favicon.png?v=6" />
   <link rel="apple-touch-icon" href="../assets/cibero-favicon.png?v=6" />
@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="../smooth-typography.css?v=1" />
   <link rel="stylesheet" href="../site-theme.css?v=13" />
   <link rel="stylesheet" href="../site-footer.css?v=2" />
-</head>
+<link rel="stylesheet" href="/national-coverage.css?v=1"></head>
 <body>
   <header class="site-header global-header">
     <a class="brand brand-wordmark" href="../" aria-label="CibeRO, pagina principală"><img src="../assets/cibero-header-wordmark.png" alt="CibeRO" /></a>
@@ -56,12 +56,12 @@
     <section class="cities-section standalone-cities" aria-labelledby="cities-title">
       <header class="cities-heading">
         <p>Acoperire CibeRO</p>
-        <h1 id="cities-title">Orașele în care flota este activă</h1>
+        <h1 id="cities-title">CibeRO — acoperire națională</h1>
         <span>Harta prezintă exclusiv orașele în care poți colabora în prezent cu flota noastră.</span>
       </header>
       <div class="map-shell">
         <div class="map-controls">
-          <div class="map-summary-block"><div class="map-summary"><strong id="map-active-count">50</strong><span>orașe active</span></div><p>Poți livra pentru Bolt Food, Glovo sau Wolt, în orașele următoare.</p></div>
+          <div class="map-summary-block"><div class="map-summary"><strong id="map-active-count">România</strong><span>acoperire națională</span></div><p>CibeRO activează în întreaga Românie, pe Bolt Food, Glovo și Wolt. Activarea depinde de disponibilitatea platformei în localitatea ta.</p></div>
           <label class="city-search" for="city-search-input">
             <span>Caută un oraș activ</span>
             <span class="city-search-field"><i aria-hidden="true">⌕</i><input id="city-search-input" type="text" autocomplete="off" placeholder="Scrie numele orașului…" /><button id="city-search-clear" type="button" aria-label="Șterge căutarea" hidden>×</button></span>
@@ -69,9 +69,9 @@
           </label>
         </div>
         <div class="map-frame">
-          <svg id="romania-map" class="romania-map" viewBox="0 0 1000 620" role="group" aria-labelledby="map-svg-title map-svg-description">
+          <svg id="romania-map" data-national-coverage class="romania-map" viewBox="0 0 1000 620" role="group" aria-labelledby="map-svg-title map-svg-description">
             <title id="map-svg-title">Harta orașelor active CibeRO din România</title>
-            <desc id="map-svg-description">Harta României este segmentată pe județe. Etichetele verzi indică exclusiv orașele în care flota CibeRO este activă.</desc>
+            <desc id="map-svg-description">Harta României este segmentată pe județe. Rețeaua CibeRO are acoperire națională. Punctele marchează orașe din România.</desc>
           </svg>
           <div class="map-tooltip" id="map-tooltip" role="status" aria-live="polite"></div>
         </div>
@@ -91,7 +91,7 @@
   </footer>
   <script src="../assets/romania-map-data.js?v=2"></script>
   <script src="../assets/romania-counties.js?v=1"></script>
-  <script src="../main-page.js?v=9"></script>
+  <script src="../main-page.js?v=14"></script>
   <script src="../site-theme.js?v=7"></script>
-</body>
+<script defer src="/national-coverage.js?v=1"></script></body>
 </html>

@@ -1,0 +1,10 @@
+.national-status { display:flex; align-items:center; justify-content:center; gap:9px; width:fit-content; margin:14px auto 0; padding:7px 15px; border:1px solid #35ba7b80; border-radius:999px; background:#103a29; color:#d5ffe8; font:700 13px/1.4 "DM Sans",sans-serif; text-decoration:none; }
+.national-status i { width:8px; height:8px; border-radius:50%; background:#63f1a0; box-shadow:0 0 9px #4dde9780; }
+html[lang=ro] .national-status [lang=en],html[lang=en] .national-status [lang=ro] { display:none; }
+html[data-theme=light] .national-status { background:#e5f7ea; color:#175535; }
+.winter-header { background-image:radial-gradient(circle at 8% 12%,#dceaff99 1px,transparent 2px),radial-gradient(circle at 28% 78%,#dceaff60 1px,transparent 2px),radial-gradient(circle at 69% 24%,#dceaff80 1px,transparent 2px),radial-gradient(circle at 94% 70%,#dceaff66 1px,transparent 2px); background-size:180px 70px; box-shadow:inset 0 2px 0 #e7f2ff35; }
+[data-national-coverage] .marker-visual { display:none; }
+[data-national-coverage] .marker-mobile-dot { display:block; r:4; fill:#42d99b; stroke:#165f45; stroke-width:1; }
+[data-national-coverage] .marker-mobile-hit { r:7; }
+[data-national-coverage] .city-marker.is-filtered-match .marker-mobile-dot { r:10; fill:#f8cc6b; }
+[data-national-coverage] .county-shape { fill:#215c4540; stroke:#7bba8955; }

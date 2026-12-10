@@ -156,6 +156,7 @@ const mapCityOverrides = [
 ];
 const counties = window.CIBERO_COUNTIES || [];
 const mapSvg = document.querySelector("#romania-map");
+const nationalCoverage = mapSvg?.hasAttribute("data-national-coverage");
 const mapFrame = document.querySelector(".map-frame");
 const mapTooltip = document.querySelector("#map-tooltip");
 const mapActiveCount = document.querySelector("#map-active-count");
@@ -167,12 +168,12 @@ const svgNs = "http://www.w3.org/2000/svg";
 const citiesForMap = mapData.cities
   .map(([rawName, county, lng, lat]) => {
     const active = activeCityByKey.get(normalizeCity(rawName));
-    return active ? { ...active, county, lng, lat } : null;
+    return active ? { ...active, county, lng, lat } : nationalCoverage ? { name: rawName, code: county, county, lng, lat } : null;
   })
   .filter(Boolean)
   .concat(mapCityOverrides);
 
-if (mapActiveCount) mapActiveCount.textContent = String(citiesForMap.length);
+if (mapActiveCount) mapActiveCount.textContent = nationalCoverage ? "România" : String(citiesForMap.length);
 
 function svgElement(tag, attributes = {}) {
   const element = document.createElementNS(svgNs, tag);
@@ -283,7 +284,7 @@ function renderActiveCitiesMap() {
       "aria-label": `${city.code}, ${city.name}: flota CibeRO este activă`
     });
 
-    const badge = svgElement("g", { class: "marker-badge", transform: `translate(${dx} ${dy})` });
+    const badge = svgElement("g", { class: "marker-badge", transform: nationalCoverage ? "translate(0 0)" : `translate(${dx} ${dy})` });
     badge.append(svgElement("circle", { class: "marker-mobile-hit", cx: "0", cy: "0", r: "34" }));
     badge.append(svgElement("circle", { class: "marker-mobile-dot", cx: "0", cy: "0", r: "17" }));
     const visual = svgElement("g", { class: "marker-visual" });
