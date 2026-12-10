@@ -150,6 +150,9 @@ if (process.env.TEST_MODE === "financial") {
   sql("update public.reach_ai_settings set total_budget_micros=0");
   assert.equal((await request("POST", administrator.cookie, brief)).status, 503);
 }
+const placeholder=await service.from("reach_ai_generations").insert({task_type:"content",status:"draft",input_summary:"Placeholder test only",model:"simulated",output:{content:""},usage:{}}).select("id").single();assert.ifError(placeholder.error);
+assert.equal((await request("PATCH",administrator.cookie,{id:placeholder.data.id,action:"delete"})).status,503);
+assert.equal((await request("PATCH",administrator.cookie,{id:placeholder.data.id,action:"duplicate"})).status,503);
 const manage=(cookie,action,title)=>request("PATCH",cookie,{id:post.id,action,...(title?{title}:{})});
 assert.equal((await manage("","archive")).status,401);
 assert.equal((await manage(regular.cookie,"archive")).status,403);
