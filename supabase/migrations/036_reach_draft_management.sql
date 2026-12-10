@@ -21,7 +21,7 @@ begin
   if p_action='rename' and (p_title is null or char_length(trim(p_title)) not between 2 and 200) then raise exception 'Titlu invalid' using errcode='22023'; end if;
   if p_action<>'rename' and p_title is not null then raise exception 'Parametri invalizi' using errcode='22023'; end if;
   perform pg_advisory_xact_lock(hashtext('reach_ai_budget'));
-  if not exists(select 1 from public.reach_ai_generations where id=p_id and status='draft' and jsonb_typeof(output->'content')='string') then raise exception 'Draft indisponibil' using errcode='P0002'; end if;
+  if not exists(select 1 from public.reach_ai_generations where id=p_id and status='draft' and jsonb_typeof(output->'content')='string' and length(trim(output->>'content'))>0) then raise exception 'Draft indisponibil' using errcode='P0002'; end if;
   if exists(select 1 from public.reach_ai_budget_reservations where generation_id=p_id and status in ('reserved','unknown_cost')) then raise exception 'Generare activă sau cost necunoscut' using errcode='P7501'; end if;
   select state into current_state from public.reach_draft_state where generation_id=p_id for update;
   if current_state='deleted' then raise exception 'Draft indisponibil' using errcode='P0002'; end if;
@@ -55,7 +55,7 @@ begin
  if public.is_cibero_admin() is distinct from true or auth.uid() is null then raise exception 'Acces interzis' using errcode='42501'; end if;
  if p_id is null then raise exception 'Parametru invalid' using errcode='22023'; end if;
  perform pg_advisory_xact_lock(hashtext('reach_ai_budget'));
- select * into src from public.reach_ai_generations where id=p_id and status='draft' and jsonb_typeof(output->'content')='string';
+ select * into src from public.reach_ai_generations where id=p_id and status='draft' and jsonb_typeof(output->'content')='string' and length(trim(output->>'content'))>0;
  if not found or exists(select 1 from public.reach_draft_state where generation_id=p_id and state='deleted') or exists(select 1 from public.reach_ai_budget_reservations where generation_id=p_id and status in ('reserved','unknown_cost')) then raise exception 'Draft indisponibil' using errcode='P0002'; end if;
  insert into public.reach_ai_generations(task_type,status,input_summary,model,usage,created_by,output)
  values(src.task_type,'draft',src.input_summary,'manual-copy','{}'::jsonb,auth.uid(),jsonb_build_object('content',src.output->'content','summary',src.output->'summary','selection',src.output->'selection','sessionId',src.output->'sessionId','provider','manual_copy','copiedFrom',p_id)) returning id into new_id;
