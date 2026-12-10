@@ -111,7 +111,7 @@ assert.equal((await editEditorial("restore")).status,200);
 const visualSelection={audience:"Toate categoriile",objective:"Informare",platforms:["Facebook"],materials:["Concepte vizuale"]};
 assert.equal((await request("POST",regular.cookie,{...brief,selection:visualSelection,approvedEditorialId:approved.id})).status,403);
 assert.equal((await request("POST",administrator.cookie,{...brief,selection:{...visualSelection,materials:["Texte"]},approvedEditorialId:approved.id})).status,400);
-const visualGenerated=await request("POST",administrator.cookie,{...brief,selection:visualSelection,approvedEditorialId:approved.id});assert.equal(visualGenerated.status,200,await visualGenerated.clone().text());const visualGeneration=(await visualGenerated.json()).generation;assert.equal(visualGeneration.output.approvedEditorialId,approved.id);assert.ok(visualGeneration.output.recommendations.length>=2);
+const visualGenerated=await request("POST",administrator.cookie,{...brief,selection:visualSelection,approvedEditorialId:approved.id,visualPresetCount:5});assert.equal(visualGenerated.status,200,await visualGenerated.clone().text());const visualGeneration=(await visualGenerated.json()).generation;assert.equal(visualGeneration.output.approvedEditorialId,approved.id);assert.equal(visualGeneration.output.recommendations.length,5);assert.equal(new Set(visualGeneration.output.recommendations).size,5);
 const visualUrl="http://127.0.0.1:3000/api/reach/visual/";
 const visualRequest=(method,cookie,body)=>fetch(visualUrl,{method,headers:{...(cookie?{Cookie:cookie}:{}),"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});
 assert.equal((await visualRequest("POST",regular.cookie,{generationId:visualGeneration.id,index:0})).status,403);
