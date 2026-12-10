@@ -44,6 +44,16 @@ assert.equal((await fetch(postImage,{headers:{Cookie:regular.cookie}})).status,4
 const postExported=await fetch(postImage,{headers:{Cookie:administrator.cookie}}); assert.equal(postExported.status,200); const exportedMeta=await sharp(Buffer.from(await postExported.arrayBuffer())).metadata(); assert.equal(exportedMeta.width/exportedMeta.height,1);
 for (const mode of ["contain","cover","original"]) { const res=await fetch(`${postImage}&mode=${mode}`,{headers:{Cookie:administrator.cookie}}); assert.equal(res.status,200); const meta=await sharp(Buffer.from(await res.arrayBuffer())).metadata(); assert.equal(meta.width/meta.height,mode==="original"?1:4/5); }
 
+const masterUrl="http://127.0.0.1:3000/api/reach/master/";
+const masterRequest=(method,cookie,body)=>fetch(masterUrl,{method,headers:{...(cookie?{Cookie:cookie}:{}),"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});
+assert.equal((await masterRequest("GET","")).status,401);
+assert.equal((await masterRequest("POST",regular.cookie,{title:"Master de test",content:"Text"})).status,403);
+const longMaster="Un text editorial amplu. ".repeat(450); assert.ok(longMaster.length>6000 && longMaster.length<20000);
+const masterSaved=await masterRequest("POST",administrator.cookie,{title:"Master de test",content:longMaster}); assert.equal(masterSaved.status,200,await masterSaved.clone().text());
+const master=(await masterSaved.json()).master; const reopenedMasters=(await (await masterRequest("GET",administrator.cookie)).json()).masters; assert.equal(reopenedMasters.find(item=>item.id===master.id).body,longMaster);
+assert.equal((await masterRequest("POST",administrator.cookie,{id:master.id,title:"Master actualizat",content:"Text actualizat."})).status,200);
+assert.equal((await masterRequest("POST",administrator.cookie,{id:postId,title:"Altă categorie",content:"Nu modifica"})).status,400);
+assert.equal((await masterRequest("POST",administrator.cookie,{title:"Prea lung",content:"a".repeat(20001)})).status,400);
 const memoryUrl = "http://127.0.0.1:3000/api/reach/memory/";
 async function memory(method, cookie, body) { return fetch(memoryUrl, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }
 assert.equal((await memory("GET", "")).status, 401);
