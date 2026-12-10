@@ -41,7 +41,7 @@ export function TopicDiscovery({mode, unavailable, busy, onChoose}:{mode:"simula
     catch(e){setError(e instanceof Error?e.message:"Salvarea a eșuat.");}finally{setWorking(false);}
   }
   return <details className="reach-choice-group"><summary>Descoperă teme editoriale</summary>
-    <div className="reach-form"><label>Categorie<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(x=><option key={x}>{x}</option>)}</select></label>
+    <div className="reach-form reach-workspace-form"><label>Categorie<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(x=><option key={x}>{x}</option>)}</select></label>
     <label>Public țintă<input value={audience} maxLength={200} onChange={e=>setAudience(e.target.value)}/></label>
     <label>Format sugerat<select value={format} onChange={e=>setFormat(e.target.value)}>{formats.map(x=><option key={x}>{x}</option>)}</select></label>
     <label>Echilibru editorial<select value={balance} onChange={e=>setBalance(e.target.value)}><option value="echilibrat">Echilibrat</option><option value="accent pe categoria aleasă">Accent pe categoria aleasă</option></select></label></div>
@@ -49,8 +49,8 @@ export function TopicDiscovery({mode, unavailable, busy, onChoose}:{mode:"simula
     <button type="button" disabled={unavailable||busy||working||cooldown>0||!audience.trim()} onClick={()=>void generate()}>{working?"Se lucrează…":cooldown?`Așteaptă ${cooldown} s`:suggestions.length?"Explorează alternative":"Sugerează teme"}</button>
     {error && <p role="status">{error}</p>}
     {suggestions.map((idea,index)=><div className="reach-choice-group" key={`${index}-${idea}`}><p>{idea}</p><button type="button" className="reach-secondary" onClick={()=>{setTitle(idea.slice(0,200));setBrief(idea);}}>Editează și selectează</button> <button type="button" className="reach-secondary" disabled={working||busy} onClick={()=>void save(idea,idea,"rejected")}>Respinge</button></div>)}
-    <label>Titlu sau idee proprie<input value={title} maxLength={200} onChange={e=>setTitle(e.target.value)}/></label>
-    <label>Unghi și brief<textarea value={brief} maxLength={3000} rows={3} onChange={e=>setBrief(e.target.value)}/></label>
+    <div className="reach-form reach-workspace-form"><label>Titlu sau idee proprie<input value={title} maxLength={200} onChange={e=>setTitle(e.target.value)}/></label>
+    <label>Unghi și brief<textarea value={brief} maxLength={3000} rows={3} onChange={e=>setBrief(e.target.value)}/></label></div>
     <div className="reach-workspace-actions"><button type="button" disabled={!title.trim()||!brief.trim()} onClick={()=>onChoose(title,brief)}>Continuă în Creative Playground</button><button type="button" className="reach-secondary" disabled={working||busy||title.trim().length<2||brief.trim().length<2} onClick={()=>void save(title,brief,"saved")}>Salvează ideea</button></div>
     {items.some(x=>x.category==="topic-saved-v1") && <details><summary>Idei salvate</summary>{items.filter(x=>x.category==="topic-saved-v1").map(item=><div key={item.id}><strong>{item.title}</strong> <button type="button" className="reach-secondary" onClick={()=>onChoose(item.title,item.body)}>Folosește</button></div>)}</details>}
   </details>;
