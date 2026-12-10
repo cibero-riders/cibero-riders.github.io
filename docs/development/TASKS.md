@@ -59,3 +59,5 @@ Păstrează maximum un task activ de implementare pe branch.
 - POST-READY-002: testare izolată și PR către feature/cibero-reach; integrarea este condiționată de CI și confirmarea Preview. PR #19 și MEDIA-001 rămân separate.
 
 - GEN-FIX-001 este integrat; rezultatul comercial real este confirmat, iar verificarea manuală a persistenței rămâne. POST-READY-002 este activ; MEDIA-001 rămâne în PR #19.
+
+- DRAFT-MANAGEMENT-001: în curs; CI izolat, duplicarea și drafturile aprobate rămân necesare înainte de integrare. Validarea comercială este amânată.

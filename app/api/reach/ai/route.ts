@@ -140,7 +140,21 @@ export async function GET() {
       financialBlock = status.error?.code === "PGRST202" && process.env.REACH_AI_LIVE_ENABLED !== "true" ? null : financialBlockMessage(status.error ? undefined : status.data);
     } catch { financialBlock = financialBlockMessage(undefined); }
   }
-  return NextResponse.json({ generations: data, financialBlock });
+  const stateResult = await access.supabase.from("reach_draft_state").select("generation_id,title,state");
+  const managementAvailable = !stateResult.error;
+  const states = new Map((stateResult.data ?? []).map(item => [item.generation_id,item]));
+  const generations = (data ?? []).map(item => ({...item, management: states.get(item.id) ?? {title:null,state:"active"}}));
+  return NextResponse.json({ generations, financialBlock, managementAvailable });
 }
 
 export async function PUT(request: Request) { const access = await getReachAdmin(); if (!access) return NextResponse.json({ error: "Autentificare necesară." }, { status: 401 }); if (access.kind === "forbidden") return NextResponse.json({ error: "Acces rezervat administratorilor Reach." }, { status: 403 }); try { const body = await request.json() as { id?: unknown; content?: unknown }; if (typeof body.id !== "string" || typeof body.content !== "string" || body.content.length > 6000) throw new ReachAiError("Datele draftului sunt invalide.", "invalid_input"); let { error } = await access.supabase.rpc("save_reach_ai_draft_content", { p_id: body.id, p_content: body.content }); if (error?.code === "PGRST202") { const current = await access.supabase.from("reach_ai_generations").select("output").eq("id", body.id).single(); const output = typeof current.data?.output === "object" && current.data.output ? { ...(current.data.output as Record<string, unknown>), content: body.content } : { content: body.content }; ({ error } = await access.supabase.from("reach_ai_generations").update({ output }).eq("id", body.id)); } if (error) throw new ReachAiError("Draftul nu a putut fi salvat.", "provider"); return NextResponse.json({ ok: true }); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Salvarea a eșuat." }, { status: 400 }); } }
+
+export async function PATCH(request: Request) {
+  const access = await getReachAdmin(); if (!access) return NextResponse.json({error:"Autentificare necesară."},{status:401}); if(access.kind !== "admin") return NextResponse.json({error:"Acces interzis."},{status:403});
+  try { const body: unknown=await request.json(); if (!body || typeof body !== "object" || Array.isArray(body)) throw Error();
+    const value=body as Record<string,unknown>; if(Object.keys(value).some(k=>!["id","action","title"].includes(k)) || typeof value.id!=="string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.id) || typeof value.action!=="string" || !["archive","restore","delete","rename"].includes(value.action) || (value.action === "rename" ? typeof value.title!=="string" || value.title.trim().length<2 || value.title.trim().length>200 : value.title!==undefined)) throw Error();
+    const {error}=await access.supabase.rpc("manage_reach_generation",{p_id:value.id,p_action:value.action,p_title:value.action === "rename" ? value.title : null});
+    if(error) return NextResponse.json({error:"Operațiunea nu este disponibilă sau draftul este în curs de procesare."},{status:503});
+    return NextResponse.json({ok:true});
+  } catch {return NextResponse.json({error:"Cerere invalidă."},{status:400});}
+}

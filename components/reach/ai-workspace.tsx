@@ -14,13 +14,14 @@ type Draft = {
   status?: string;
   input_summary?: string;
   created_at?: string;
+  management?: {title:string|null;state:"active"|"archived"|"deleted"};
   output: { content?: string; summary?: string; provider?: string; sessionId?: string | null; recommendations?: string[]; selection?: AiSelection | null };
 };
 type Editorial = { id:string; body:string; tags:string[]; title:string };
-type HistoryResponse = { generations?: Draft[]; financialBlock?: string | null; error?: string };
+type HistoryResponse = { managementAvailable?: boolean; generations?: Draft[]; financialBlock?: string | null; error?: string };
 
 function titleFor(draft: Draft) {
-  const title = draft.output.summary?.trim() || draft.input_summary?.trim() || draft.output.content?.trim().split("\n")[0] || "Draft fără titlu";
+  const title = draft.management?.title?.trim() || draft.output.summary?.trim() || draft.input_summary?.trim() || draft.output.content?.trim().split("\n")[0] || "Draft fără titlu";
   return title.length > 100 ? `${title.slice(0, 100)}…` : title;
 }
 
@@ -51,6 +52,7 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
   const [historyFailed, setHistoryFailed] = useState(false);
   const [financialBlock, setFinancialBlock] = useState<string | null>(null);
   const [history, setHistory] = useState<Draft[]>([]);
+  const [managementAvailable,setManagementAvailable]=useState(false); const [query,setQuery]=useState(""); const [historyFilter,setHistoryFilter]=useState("active");
   const combinedBrief = [`Obiectiv: ${objective}`, `Public: ${audience}`, angle.trim() && `Unghi editorial: ${angle.trim()}`, `Lungime dorită: ${length} cuvinte; țintă aproximativă.`, vibe !== "Auto" && `Direcție editorială: ${vibe === "Custom" ? customVibe.trim() : vibe}`, refineSource && `Rafinează textul de referință salvat. Țintă de lungime relativă: ${multiplier}. Instrucțiuni: ${refinement}`, brief.trim()].filter(Boolean).join("\n\n");
   const selection: AiSelection = { audience, objective, platforms: selectedPlatforms, materials: selectedMaterials };
   const invalidSelection = !selectedPlatforms.length || !selectedMaterials.length || selectedPlatforms.length * selectedMaterials.length > 8 || (length === "Long-form: 400–800" && selectedPlatforms.length !== 1);
@@ -63,7 +65,7 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
         const response = await fetch("/api/reach/ai");
         const body = await response.json() as HistoryResponse;
         if (!response.ok) throw new Error(body.error || "Istoricul nu este disponibil.");
-        if (active) { setHistory(body.generations || []); setFinancialBlock(body.financialBlock || null); }
+        if (active) { setHistory(body.generations || []); setFinancialBlock(body.financialBlock || null); setManagementAvailable(Boolean(body.managementAvailable)); }
       } catch { if (active) { setHistoryFailed(true); setMessage("Istoricul nu a putut fi încărcat. Reîncarcă pagina pentru a încerca din nou."); } }
       finally { if (active) setLoading(false); }
     }
@@ -127,6 +129,14 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
       setEditorials(items => [body.draft,...items]); setMessage("Draftul editorial a fost creat și salvat.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "Aprobarea nu a putut fi salvată."); } finally {setBusy(false);}
   }
+  async function manageDraft(item:Draft,action:"rename"|"archive"|"restore"|"delete") {
+    if(busy || !managementAvailable) return;
+    if(draft?.id===item.id && content !== (draft.output.content || "")){setMessage("Salvează modificările înainte de această operațiune.");return;}
+    if(action==="delete" && !window.confirm("Ștergi această variantă din istoric? Evidența financiară rămâne păstrată.")) return;
+    let title:string|undefined; if(action==="rename"){const value=window.prompt("Numele variantei",titleFor(item)); if(value===null)return; title=value.trim();if(title.length<2 || title.length>200){setMessage("Numele trebuie să aibă între 2 și 200 de caractere.");return;}}
+    setBusy(true);try {const response=await fetch("/api/reach/ai",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:item.id,action,...(title?{title}:{})})});const result=await response.json();if(!response.ok)throw Error(result.error||"Operațiunea a eșuat.");const refresh=await fetch("/api/reach/ai");const body=await refresh.json();if(!refresh.ok)throw Error("Istoricul nu a putut fi actualizat.");setHistory(body.generations||[]);if(action==="delete" && draft?.id===item.id){setDraft(null);setContent("");setStep(1);}setMessage("Modificarea a fost salvată.");}catch(error){setMessage(error instanceof Error?error.message:"Operațiunea a eșuat.");}finally{setBusy(false);}
+  }
+  const filteredHistory=history.filter(item => (historyFilter === "archived" ? item.management?.state === "archived" : item.management?.state !== "archived") && titleFor(item).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   function chooseVisual(direction: string) {
     const clean = direction.replace(/\s+/g, " ").trim();
     const base = content.replace(/\n?Direcție vizuală aleasă: [^\n]*/g, "").trimEnd();
@@ -163,7 +173,8 @@ export function AiWorkspace({ mode }: { mode: "simulated" | "live" | "blocked" }
     <EditorialMaster />
     <PostReady aiCaption={approved ? approved.body : ""} aiCaptions={approved ? draft?.output.selection?.platforms.flatMap(platform => { const range=platformTextRange(content,platform,draft.output.selection!.platforms,draft.output.selection!.materials); return range ? [{platform,text:content.slice(range.start,range.end)}] : []; }) ?? [] : []} />
     <section className="reach-draft-history" aria-labelledby="reach-history-title"><div className="reach-workspace-section-heading"><div><h2 id="reach-history-title">Drafturile tale</h2><p className="reach-guidance">Deschide un draft pentru a continua editarea.</p></div><span>{history.length} {history.length === 1 ? "draft" : "drafturi"}</span></div>
-      {loading ? <p>Se încarcă drafturile…</p> : historyFailed && history.length === 0 ? <div className="reach-draft-empty">Istoricul nu este disponibil momentan.</div> : history.length === 0 ? <div className="reach-draft-empty">Nu ai încă drafturi. <span className="reach-guidance">Primul va apărea aici după generare.</span></div> : <div className="reach-draft-list">{history.map((item) => <article className="reach-draft-card" key={item.id}><div className="reach-draft-card-header"><div><p className="reach-draft-meta">{item.task_type === "campaign" ? "Campanie" : item.task_type === "content" ? "Conținut" : "Draft"} · {item.created_at && !Number.isNaN(Date.parse(item.created_at)) ? new Date(item.created_at).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) : "Dată indisponibilă"}</p><h3>{titleFor(item)}</h3></div><StatusBadge status={item.status || "draft"} context="content" /></div><p className="reach-draft-preview">{item.output.content?.trim() || "Acest draft nu conține încă text."}</p><button type="button" className="reach-secondary" onClick={() => openDraft(item)} disabled={busy}>Deschide draftul</button></article>)}</div>}
+      <label>Caută variante<input value={query} onChange={event=>setQuery(event.target.value)} /></label><label>Filtru<select value={historyFilter} onChange={event=>setHistoryFilter(event.target.value)}><option value="active">Variante active</option><option value="archived">Arhivate</option></select></label>{!managementAvailable && <small>Gestionarea avansată este indisponibilă până la actualizarea bazei de date.</small>}
+      {loading ? <p>Se încarcă drafturile…</p> : historyFailed && history.length === 0 ? <div className="reach-draft-empty">Istoricul nu este disponibil momentan.</div> : history.length === 0 ? <div className="reach-draft-empty">Nu ai încă drafturi. <span className="reach-guidance">Primul va apărea aici după generare.</span></div> : <div className="reach-draft-list">{filteredHistory.map((item) => <article className="reach-draft-card" key={item.id}><div className="reach-draft-card-header"><div><p className="reach-draft-meta">{item.task_type === "campaign" ? "Campanie" : item.task_type === "content" ? "Conținut" : "Draft"} · {item.created_at && !Number.isNaN(Date.parse(item.created_at)) ? new Date(item.created_at).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) : "Dată indisponibilă"}</p><h3>{titleFor(item)}</h3></div><StatusBadge status={item.status || "draft"} context="content" /></div><p className="reach-draft-preview">{item.output.content?.trim() || "Acest draft nu conține încă text."}</p><button type="button" className="reach-secondary" onClick={() => openDraft(item)} disabled={busy}>Deschide draftul</button>{managementAvailable && <details><summary aria-label={`Acțiuni pentru ${titleFor(item)}`}>⋯</summary><button type="button" onClick={()=>void manageDraft(item,"rename")}>Redenumește</button>{item.management?.state === "archived" ? <button type="button" onClick={()=>void manageDraft(item,"restore")}>Restaurează</button> : <button type="button" onClick={()=>void manageDraft(item,"archive")}>Arhivează</button>}<button type="button" onClick={()=>void manageDraft(item,"delete")}>Șterge</button></details>}</article>)}</div>}
     </section>
   </div>;
 }

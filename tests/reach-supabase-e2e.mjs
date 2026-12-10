@@ -140,4 +140,16 @@ if (process.env.TEST_MODE === "financial") {
   sql("update public.reach_ai_settings set total_budget_micros=0");
   assert.equal((await request("POST", administrator.cookie, brief)).status, 503);
 }
+const manage=(cookie,action,title)=>request("PATCH",cookie,{id:post.id,action,...(title?{title}:{})});
+assert.equal((await manage("","archive")).status,401);
+assert.equal((await manage(regular.cookie,"archive")).status,403);
+assert.equal((await manage(administrator.cookie,"rename","Test editorial")).status,200);
+assert.equal((await manage(administrator.cookie,"archive")).status,200);
+const archived=(await (await request("GET",administrator.cookie)).json()).generations.find(item=>item.id===post.id);assert.equal(archived.management.state,"archived");assert.equal(archived.management.title,"Test editorial");
+assert.equal((await manage(administrator.cookie,"restore")).status,200);
+const ledgerBefore=await service.from("reach_ai_budget_reservations").select("id,status,actual_micros").eq("generation_id",post.id);assert.ifError(ledgerBefore.error);
+assert.equal((await manage(administrator.cookie,"delete")).status,200);
+assert.ok(!(await (await request("GET",administrator.cookie)).json()).generations.some(item=>item.id===post.id));
+const ledgerAfter=await service.from("reach_ai_budget_reservations").select("id,status,actual_micros").eq("generation_id",post.id);assert.ifError(ledgerAfter.error);assert.deepEqual(ledgerAfter.data,ledgerBefore.data);
+const audit=await service.from("reach_audit_logs").select("action").eq("entity_id",post.id);assert.ifError(audit.error);assert.ok(audit.data.some(row=>row.action==="delete"));
 console.log(`Reach Supabase HTTP integration passed (${process.env.TEST_MODE}).`);
