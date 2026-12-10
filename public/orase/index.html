@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="../smooth-typography.css?v=1" />
   <link rel="stylesheet" href="../site-theme.css?v=13" />
   <link rel="stylesheet" href="../site-footer.css?v=2" />
-<link rel="stylesheet" href="/national-coverage.css?v=3"></head>
+<link rel="stylesheet" href="/national-coverage.css?v=4"></head>
 <body>
   <header class="site-header global-header">
     <a class="brand brand-wordmark" href="../" aria-label="CibeRO, pagina principală"><img src="../assets/cibero-header-wordmark.png" alt="CibeRO" /></a>
@@ -59,7 +59,7 @@
         <h1 id="cities-title">CibeRO — acoperire națională</h1>
         <span>Harta prezintă exclusiv orașele în care poți colabora în prezent cu flota noastră.</span>
       </header>
-      <div class="map-shell">
+      <p class="winter-map-note"><span lang="ro">❄ Livrați cu atenție și sărbători cu bine!</span><span lang="en">❄ Deliver safely and enjoy the holidays!</span></p><div class="map-shell">
         <div class="map-controls">
           <div class="map-summary-block"><div class="map-summary"><strong id="map-active-count">România</strong><span>acoperire națională</span></div><p>CibeRO activează în întreaga Românie, pe Bolt Food, Glovo și Wolt. Activarea depinde de disponibilitatea platformei în localitatea ta.</p></div>
           <label class="city-search" for="city-search-input">
@@ -71,13 +71,13 @@
         <div class="map-frame">
           <svg id="romania-map" data-national-coverage class="romania-map" viewBox="0 0 1000 620" role="group" aria-labelledby="map-svg-title map-svg-description">
             <title id="map-svg-title">Harta orașelor active CibeRO din România</title>
-            <desc id="map-svg-description">Harta României este segmentată pe județe. Rețeaua CibeRO are acoperire națională. Punctele marchează orașe din România.</desc>
+            <desc id="map-svg-description">Harta României este segmentată pe județe. Rețeaua CibeRO are acoperire națională. Punctele marchează orașele listate de platforme. Selectează un oraș pentru platformele disponibile.</desc>
           </svg>
           <div class="map-tooltip" id="map-tooltip" role="status" aria-live="polite"></div>
         </div>
       </div>
     </section>
-  </main>
+<p class="coverage-sources"><span lang="ro">Verificat la 10 decembrie 2026. Disponibilitatea variază în funcție de adresă. Surse oficiale:</span><span lang="en">Checked on 10 December 2026. Availability varies by address. Official sources:</span> <a href="https://bolt.eu/ro-ro/food/courier/earn/romania/bucharest/" target="_blank" rel="noopener">Bolt Food</a><a href="https://glovoapp.com/ro/ro/map/cities" target="_blank" rel="noopener">Glovo</a><a href="https://wolt.com/ro/rou" target="_blank" rel="noopener">Wolt</a></p></main>
   <footer class="site-footer">
     <div class="footer-socials" aria-label="Urmărește CibeRO">
       <a href="https://www.facebook.com/cibero.riders" target="_blank" rel="noopener noreferrer" aria-label="CibeRO pe Facebook"><img src="../assets/social-facebook-cibero.png" alt="" /></a>
@@ -89,9 +89,9 @@
     <nav class="footer-legal-links" aria-label="Informații juridice"><a href="../termeni/">Termeni și Condiții</a><a href="../confidentialitate/">Confidențialitate &amp; GDPR</a><a href="../cookie-uri/">Politica de Cookie-uri</a><a href="mailto:cibero.riders@gmail.com">Contact</a></nav>
     <span class="footer-copyright">© Powered by Cibero - 2026 | All rights reserved</span>
   </footer>
-  <script src="../assets/romania-map-data.js?v=2"></script>
+  <script src="/assets/platform-coverage.js?v=1"></script><script src="../assets/romania-map-data.js?v=2"></script>
   <script src="../assets/romania-counties.js?v=1"></script>
-  <script src="../main-page.js?v=14"></script>
+  <script src="../main-page.js?v=15"></script>
   <script src="../site-theme.js?v=7"></script>
-<script defer src="/national-coverage.js?v=3"></script></body>
+<script defer src="/national-coverage.js?v=4"></script></body>
 </html>

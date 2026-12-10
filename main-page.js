@@ -150,9 +150,22 @@ const normalizeCity = value => value
   .replace(/^municipiul/, "");
 
 const activeCityByKey = new Map(activeCities.map(([name, code]) => [normalizeCity(name), { name, code }]));
+const coverage = window.CIBERO_PLATFORM_COVERAGE;
+const platformCities = new Map();
+Object.entries(coverage?.cities || {}).forEach(([platform, names]) => {
+  names.forEach(name => {
+    const key = normalizeCity(name);
+    if (!platformCities.has(key)) platformCities.set(key, { name, platforms: [] });
+    platformCities.get(key).platforms.push(platform);
+  });
+});
 const mapData = window.CIBERO_MAP_DATA || { boundary: [], cities: [] };
 const mapCityOverrides = [
-  { name: "Valea Prahovei", code: "VP", county: "PH", lng: 25.56, lat: 45.29 }
+  { name: "Valea Prahovei", code: "VP", county: "PH", lng: 25.56, lat: 45.29 },
+  ...(coverage ? [
+    { name: "Mamaia", code: "CT", county: "CT", lng: 28.622, lat: 44.245 },
+    { name: "Corbeanca", code: "IF", county: "IF", lng: 26.045, lat: 44.602 }
+  ] : [])
 ];
 const counties = window.CIBERO_COUNTIES || [];
 const mapSvg = document.querySelector("#romania-map");
@@ -168,10 +181,12 @@ const svgNs = "http://www.w3.org/2000/svg";
 const citiesForMap = mapData.cities
   .map(([rawName, county, lng, lat]) => {
     const active = activeCityByKey.get(normalizeCity(rawName));
-    return active ? { ...active, county, lng, lat } : nationalCoverage ? { name: rawName, code: county, county, lng, lat } : null;
+    const listed = platformCities.get(normalizeCity(rawName));
+    if (coverage) return listed ? { ...listed, code: active?.code || county, county, lng, lat } : null;
+    return active ? { ...active, county, lng, lat } : null;
   })
   .filter(Boolean)
-  .concat(mapCityOverrides);
+  .concat(mapCityOverrides.filter(city => !coverage || platformCities.has(normalizeCity(city.name))).map(city => ({ ...city, ...(platformCities.get(normalizeCity(city.name)) || {}) })));
 
 if (mapActiveCount) mapActiveCount.textContent = nationalCoverage ? "România" : String(citiesForMap.length);
 
@@ -222,7 +237,8 @@ function showMapTooltip(city, x, y) {
   if (!mapTooltip || !mapSvg || !mapFrame) return;
   const svgRect = mapSvg.getBoundingClientRect();
   const frameRect = mapFrame.getBoundingClientRect();
-  mapTooltip.innerHTML = `<strong>${city.code} · ${city.name}</strong><span>✓ Flota CibeRO este activă</span>`;
+  const english = document.documentElement.lang === 'en';
+  mapTooltip.innerHTML = `<strong>${city.name}</strong><span>${english ? 'Listed platforms' : 'Platforme disponibile'}</span><div class="map-platforms">${(city.platforms || []).map(platform => `<b class="platform-${platform === 'Bolt Food' ? 'bolt' : platform.toLowerCase()}">${platform}</b>`).join('')}</div>`;
   mapTooltip.classList.add("visible");
   const rawLeft = svgRect.left - frameRect.left + (x / 1000) * svgRect.width;
   const halfTooltip = mapTooltip.offsetWidth / 2;
@@ -287,6 +303,7 @@ function renderActiveCitiesMap() {
     const badge = svgElement("g", { class: "marker-badge", transform: nationalCoverage ? "translate(0 0)" : `translate(${dx} ${dy})` });
     badge.append(svgElement("circle", { class: "marker-mobile-hit", cx: "0", cy: "0", r: "34" }));
     badge.append(svgElement("circle", { class: "marker-mobile-dot", cx: "0", cy: "0", r: "17" }));
+    if (nationalCoverage) badge.append(svgElement("path", { class: "marker-snowcap", d: "M-4 -1 Q-3 -6 0 -5 Q4 -5 5 -1 Q2 -2 0 -1 Q-2 -2 -4 -1Z" }));
     const visual = svgElement("g", { class: "marker-visual" });
     visual.append(svgElement("rect", { x: "-27", y: "-15", width: "54", height: "30", rx: "11" }));
     visual.append(svgElement("circle", { class: "marker-status", cx: "-14", cy: "0", r: "7" }));
@@ -299,9 +316,11 @@ function renderActiveCitiesMap() {
     badge.append(visual);
     marker.append(badge);
 
-    marker.addEventListener("mouseenter", () => showMapTooltip(city, x, y));
-    marker.addEventListener("focus", () => showMapTooltip(city, x, y));
-    marker.addEventListener("click", () => showMapTooltip(city, x, y));
+    const tooltipX = nationalCoverage ? anchorX : x;
+    const tooltipY = nationalCoverage ? anchorY : y;
+    marker.addEventListener("mouseenter", () => showMapTooltip(city, tooltipX, tooltipY));
+    marker.addEventListener("focus", () => showMapTooltip(city, tooltipX, tooltipY));
+    marker.addEventListener("click", () => showMapTooltip(city, tooltipX, tooltipY));
     markerLayer.append(marker);
   });
   mapSvg.append(markerLayer);

@@ -57,5 +57,7 @@
   status.className = 'national-status';
   status.href = '/orase/';
   status.innerHTML = '<i aria-hidden="true"></i><span lang="ro">Activ în toată țara</span><span lang="en">Active nationwide</span>';
-  header.insertAdjacentElement('afterend', status);
+  const navigation = header.querySelector('nav');
+  if (navigation) navigation.prepend(status);
+  else header.append(status);
 })();
