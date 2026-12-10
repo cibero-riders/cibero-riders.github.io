@@ -1,0 +1,47 @@
+/* City-page enhancements: a readable map and touch-friendly city selection. */
+.winter-map-note { position:absolute; z-index:2; top:12px; left:16px; max-width:245px; display:flex; align-items:center; gap:9px; margin:0; padding:0; border:0; border-radius:0; background:none!important; color:#f6e8d0; text-align:left; font-size:17px; line-height:1.4; pointer-events:none; }
+.winter-brooch { flex:0 0 52px; width:52px; height:66px; filter:drop-shadow(0 3px 4px #0006); }
+.map-explorer-tools { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:0 0 14px; }
+.map-city-picker { display:grid; gap:6px; width:min(430px,100%); color:#f8e6ae; font-size:14px; font-weight:700; }
+.map-city-picker select { width:100%; min-height:46px; padding:10px 12px; border:1px solid #d5b76d80; border-radius:10px; color:#fff1cf; background:#25132e; font:600 16px 'DM Sans',sans-serif; }
+.map-zoom { display:flex; gap:6px; }
+.map-zoom button { min-width:46px; min-height:46px; padding:8px 13px; border:1px solid #e1c47b70; border-radius:10px; background:#361d41; color:#f8e6ae; font:700 14px 'DM Sans',sans-serif; cursor:pointer; }
+.map-zoom button:disabled { opacity:.4; cursor:default; }
+.map-zoom button:focus-visible,.map-city-picker select:focus-visible { outline:2px solid #ffe399; outline-offset:3px; }
+.map-viewport { overflow:auto; max-height:650px; border-radius:inherit; overscroll-behavior-x:contain; scrollbar-color:#bca16c #23152d; }
+.map-viewport .romania-map { width:var(--map-width,100%); max-width:none; min-width:100%; height:auto; }
+.map-explorer-hint { margin:9px 3px 14px; font-size:13px; color:#d5c6db; }
+.winter-map [data-national-coverage] .marker-mobile-hit { display:block; r:13; fill:transparent; pointer-events:all; }
+.winter-map [data-national-coverage] .marker-mobile-dot { r:5; stroke-width:1; }
+.winter-map [data-national-coverage] .city-marker { cursor:pointer; }
+.winter-map [data-national-coverage] .city-marker.is-selected .marker-mobile-dot,
+.winter-map [data-national-coverage] .city-marker.is-filtered-match .marker-mobile-dot { display:block; r:9; fill:#ffdc7f; stroke:#fff4c9; }
+.winter-map [data-national-coverage] .marker-visual { display:none!important; }
+.map-snow .header-snowflake:nth-child(n) { display:block; }
+.map-snow .header-snowflake:nth-child(3n) { width:5px; height:5px; }
+.map-snow .header-snowflake:nth-child(4n) { width:11px; height:11px; }
+.map-snow { z-index:1; }
+.winter-map .map-tooltip { z-index:4; }
+.map-selection { margin:12px 0 0; min-height:74px; padding:14px 18px; border:1px solid #6bd5aa65; border-radius:12px; background:#14362a70; color:#f3f5e9; }
+.map-selection strong { font-size:20px; }
+.map-selection .map-platforms { justify-content:flex-start; margin-top:9px; }
+.map-selection .map-platforms b { font-size:14px; padding:5px 12px; }
+.map-selection p { margin:0; font-size:14px; }
+html[data-theme=light] .winter-map-note { color:#5b2638; }
+html[data-theme=light] .map-city-picker,html[data-theme=light] .map-explorer-hint { color:#4b354e; }
+html[data-theme=light] .map-city-picker select,html[data-theme=light] .map-zoom button { background:#fff7e7; color:#42263e; }
+html[data-theme=light] .map-selection { background:#e9f4e8; color:#243c2b; }
+html[data-theme=night] .map-city-picker select,html[data-theme=night] .map-zoom button { background:#242622; color:#f1e4c5; }
+html[lang=ro] :is(.map-explorer-tools,.map-explorer-hint) [lang=en],html[lang=en] :is(.map-explorer-tools,.map-explorer-hint) [lang=ro] { display:none; }
+@media(max-width:760px) {
+  .winter-map-note { position:relative; top:auto; left:auto; max-width:none; margin:10px 12px 2px; font-size:17px; min-height:66px; }
+  .map-explorer-tools { flex-wrap:wrap; gap:10px; }
+  .map-city-picker { width:100%; }
+  .map-zoom { width:100%; }
+  .map-zoom button:last-child { flex:1; }
+  .map-viewport { max-height:440px; }
+  .map-explorer-hint { font-size:13px; line-height:1.5; }
+  .winter-map .map-tooltip { display:none!important; }
+  .map-selection { padding:13px; }
+  .map-selection strong { font-size:20px; }
+}

@@ -46,6 +46,13 @@
     mapSnow.className = 'map-snow';
     mapSnow.removeAttribute('style');
     mapSnow.hidden = false;
+    // A richer snowfall belongs to the map; the header stays subtle.
+    for (let index = 24; index < 64; index += 1) {
+      const flake = snow.children[index % 24].cloneNode(true);
+      flake.style.setProperty('--flake-x', `${(index * 29 + 7) % 100}%`);
+      flake.style.setProperty('--flake-delay', `${-index * .91}s`);
+      mapSnow.append(flake);
+    }
     mapFrame.append(mapSnow);
     function sizeMapSnow() {
       mapSnow.style.setProperty('--snow-travel', `${mapFrame.clientHeight + 10}px`);
