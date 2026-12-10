@@ -11,6 +11,8 @@
 .map-viewport { overflow:auto; max-height:650px; border-radius:inherit; overscroll-behavior-x:contain; scrollbar-color:#bca16c #23152d; }
 .map-viewport .romania-map { width:var(--map-width,100%); max-width:none; min-width:100%; height:auto; }
 .map-explorer-hint { margin:9px 3px 14px; font-size:13px; color:#d5c6db; }
+.map-city-count { margin:0 0 12px; color:#c0f1d9; font-size:14px; font-weight:700; line-height:1.5; }
+html[data-theme=light] .map-city-count { color:#236044; }
 .winter-map [data-national-coverage] .marker-mobile-hit { display:block; r:13; fill:transparent; pointer-events:all; }
 .winter-map [data-national-coverage] .marker-mobile-dot { r:5; stroke-width:1; }
 .winter-map [data-national-coverage] .city-marker { cursor:pointer; }

@@ -9,7 +9,11 @@
   const search = document.querySelector('#city-search-input');
   const english = () => document.documentElement.lang === 'en';
   let selected = null;
-  let zoom = matchMedia('(max-width:760px)').matches ? 2 : 1;
+  let zoom = 1;
+  const count = document.createElement('p');
+  count.className = 'map-city-count';
+  count.setAttribute('aria-live','polite');
+  document.querySelector('.map-explorer-tools').before(count);
   function showSelection(city) {
     selected = city;
     picker.value = normalizeCity(city.name);
@@ -26,6 +30,9 @@
   function updateOptions() {
     const query = normalizeCity(search.value);
     const matches = cities.filter(city => normalizeCity(city.name).includes(query));
+    count.textContent = english()
+      ? `${matches.length} of ${cities.length} locations shown · ${cities.filter(city => city.platforms.length === 3).length} with all 3 platforms`
+      : `${matches.length} din ${cities.length} de localități afișate · ${cities.filter(city => city.platforms.length === 3).length} cu toate cele 3 platforme`;
     picker.replaceChildren(new Option(english() ? 'Choose a city…' : 'Alege un oraș…',''));
     matches.forEach(city => picker.add(new Option(city.name,normalizeCity(city.name))));
     if (selected) picker.value = normalizeCity(selected.name);
@@ -68,7 +75,15 @@
   document.querySelector('#city-search-clear').addEventListener('click',updateOptions);
   document.querySelector('#map-zoom-in').addEventListener('click',() => { zoom = Math.min(3,zoom+.5); applyZoom(); });
   document.querySelector('#map-zoom-out').addEventListener('click',() => { zoom = Math.max(1,zoom-.5); applyZoom(); });
-  document.querySelector('#map-zoom-reset').addEventListener('click',() => { zoom = 1; applyZoom(); });
+  document.querySelector('#map-zoom-reset').addEventListener('click',() => {
+    search.value = '';
+    selected = null;
+    markers.forEach(marker => marker.classList.remove('is-selected'));
+    search.dispatchEvent(new Event('input',{bubbles:true}));
+    zoom = 1;
+    applyZoom();
+    viewport.scrollTop = 0;
+  });
   viewport.addEventListener('scroll',() => mapTooltip?.classList.remove('visible'),{passive:true});
   new MutationObserver(() => { updateOptions(); if (selected) showSelection(selected); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   updateOptions(); applyZoom();
