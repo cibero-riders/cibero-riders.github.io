@@ -13,3 +13,5 @@ Checkpoint CREATIVE-FLOW: navigare Idee/Explorare, selecție de lungime și vibe
 Checkpoint următor: aprobarea creează un snapshot distinct în reach_content, cu trasabilitate la generare; navigarea folosește istoricul local și rafinarea cere confirmare separată. Prima selecție produce numai text. Testele HTTP Supabase pentru autorizare și persistență sunt incluse în CI. Masterul separat, adaptările, suportul peste 6.000 caractere și validarea UI rămân nefinalizate; fără migrare remote.
 
 Checkpoint master: stocare separată în reach_content (maximum 20.000 caractere), cu acces administrativ, editare și redeschidere, fără migrare; acesta este momentan introdus manual. Generarea Extended și adaptările încă necesită conectare la circuitul financiar și teste; limita de 6.000 a generărilor existente nu a fost schimbată.
+
+Checkpoint sesiuni: variantele generate cu noul client primesc un identificator UUID al ideii salvat în rezultat; navigarea folosește doar variantele aceleiași sesiuni, iar istoricul vechi rămâne accesibil. Vibe personalizat este disponibil. Generarea masterului extins, rafinarea surselor ample și adaptările rămân neimplementate.

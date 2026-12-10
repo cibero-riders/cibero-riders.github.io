@@ -7,16 +7,18 @@ export type AiResult = { summary: string; audience: string[]; recommendations: s
 
 export class ReachAiError extends Error { constructor(message: string, readonly code: "invalid_input" | "disabled" | "timeout" | "refusal" | "provider" | "invalid_output") { super(message); } }
 
-export function validateAiInput(input: unknown): { task: AiTask; language: AiLanguage; brief: string; selection?: AiSelection } {
+export function validateAiInput(input: unknown): { task: AiTask; language: AiLanguage; brief: string; selection?: AiSelection; sessionId?: string } {
   if (!input || typeof input !== "object") throw new ReachAiError("Cerere AI invalidă.", "invalid_input");
   const value = input as Record<string, unknown>;
   if (value.task !== "campaign" && value.task !== "content") throw new ReachAiError("Tipul de generare nu este valid.", "invalid_input");
   if (value.language !== "ro" && value.language !== "en") throw new ReachAiError("Limba aleasă nu este validă.", "invalid_input");
   if (typeof value.brief !== "string") throw new ReachAiError("Brief-ul este obligatoriu.", "invalid_input");
   const brief = value.brief.trim(); if (brief.length < 20 || brief.length > 3000) throw new ReachAiError("Brief-ul trebuie să aibă între 20 și 3000 de caractere.", "invalid_input");
+  let sessionId: string | undefined;
+  if (value.sessionId !== undefined) { if (typeof value.sessionId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.sessionId)) throw new ReachAiError("Sesiunea creativă este invalidă.", "invalid_input"); sessionId = value.sessionId; }
   let selection: AiSelection | undefined;
   if (value.selection !== undefined) { try { selection = validateSelection(value.selection); } catch (error) { throw new ReachAiError(error instanceof Error ? error.message : "Selecție invalidă.", "invalid_input"); } }
-  return { task: value.task, language: value.language, brief, ...(selection ? { selection } : {}) };
+  return { task: value.task, language: value.language, brief, ...(selection ? { selection } : {}), ...(sessionId ? { sessionId } : {}) };
 }
 
 export function parseResponsesApiOutput(payload: unknown): AiResult {

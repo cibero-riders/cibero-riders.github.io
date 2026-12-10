@@ -65,7 +65,7 @@ export async function POST(request: Request) {
             if (error) throw new ReachAiError("Trasabilitatea cererii nu este disponibilă.", "provider");
           },
           save: async (id, input, response) => {
-            const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...response.result, language: input.language, provider: "openai", selection: input.selection ?? null, approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 1, input_tokens: response.inputTokens, output_tokens: response.outputTokens, cost_micros: response.costMicros } }).eq("id", id).select("id,output,status").single();
+            const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...response.result, language: input.language, provider: "openai", selection: input.selection ?? null, sessionId: input.sessionId ?? null, approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 1, input_tokens: response.inputTokens, output_tokens: response.outputTokens, cost_micros: response.costMicros } }).eq("id", id).select("id,output,status").single();
             if (error || !data) throw new ReachAiError("Draftul nu a putut fi salvat.", "provider");
             return data;
           },
@@ -85,7 +85,7 @@ export async function POST(request: Request) {
       const financial = financialDependencies<Input, AiResult, unknown>({
         ...draftBackend,
         save: async (id, input, result) => {
-          const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...result, language: input.language, provider: "simulated", selection: input.selection ?? null, approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 } }).eq("id", id).select("id,output,status").single();
+          const { data, error } = await backend.from("reach_ai_generations").update({ output: { ...result, language: input.language, provider: "simulated", selection: input.selection ?? null, sessionId: input.sessionId ?? null, approvedBrandKnowledge: knowledge ?? [] }, usage: { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 } }).eq("id", id).select("id,output,status").single();
           if (error || !data) throw new ReachAiError("Draftul nu a putut fi salvat.", "provider");
           return data;
         },
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
       generate: async (input) => simulateWithVisuals(input),
       reconcile: async () => {}, // Simulated provider has no billable usage.
       save: async (input, result) => {
-        const output = { ...result, language: input.language, provider: "simulated", selection: input.selection ?? null, approvedBrandKnowledge: knowledge ?? [] };
+        const output = { ...result, language: input.language, provider: "simulated", selection: input.selection ?? null, sessionId: input.sessionId ?? null, approvedBrandKnowledge: knowledge ?? [] };
         const usage = { requests: 0, input_tokens: 0, output_tokens: 0, estimated_usd: 0 };
         let { data: draft, error } = await access.supabase.rpc("create_reach_simulated_draft", { p_task_type: input.task, p_input_summary: input.brief, p_content: output });
         if (error?.code === "PGRST202") ({ data: draft, error } = await access.supabase.from("reach_ai_generations").insert({ task_type: input.task, status: "draft", input_summary: input.brief, output, model: "simulated", usage }).select("id,output,status").single());
