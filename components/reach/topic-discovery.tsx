@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { topicCategories, topicFormats } from "@/lib/reach/topics";
+import { topicCategories, topicFormats, topicFromSuggestion } from "@/lib/reach/topics";
 
 type Topic = { id: string; title: string; body: string; category: string; tags: string[] };
 const categories: readonly string[] = topicCategories;
@@ -48,7 +48,7 @@ export function TopicDiscovery({mode, unavailable, busy, onChoose}:{mode:"simula
     <p>Se folosesc exemplele marcate utilizate din memoria de conținut. Repetițiile și știrile necesită verificare umană.</p>
     <button type="button" disabled={unavailable||busy||working||cooldown>0||!audience.trim()} onClick={()=>void generate()}>{working?"Se lucrează…":cooldown?`Așteaptă ${cooldown} s`:suggestions.length?"Explorează alternative":"Sugerează teme"}</button>
     {error && <p role="status">{error}</p>}
-    {suggestions.map((idea,index)=><div className="reach-choice-group" key={`${index}-${idea}`}><p>{idea}</p><button type="button" className="reach-secondary" onClick={()=>{setTitle(idea.slice(0,200));setBrief(idea);}}>Editează și selectează</button> <button type="button" className="reach-secondary" disabled={working||busy} onClick={()=>void save(idea,idea,"rejected")}>Respinge</button></div>)}
+    {suggestions.map((idea,index)=><div className="reach-choice-group" key={`${index}-${idea}`}><p>{idea}</p><button type="button" className="reach-secondary" onClick={()=>{const selected=topicFromSuggestion(idea);setTitle(selected.title);setBrief(selected.brief);}}>Editează și selectează</button> <button type="button" className="reach-secondary" disabled={working||busy} onClick={()=>void save(idea,idea,"rejected")}>Respinge</button></div>)}
     <div className="reach-form reach-workspace-form"><label>Titlu sau idee proprie<input value={title} maxLength={200} onChange={e=>setTitle(e.target.value)}/></label>
     <label>Unghi și brief<textarea value={brief} maxLength={3000} rows={3} onChange={e=>setBrief(e.target.value)}/></label></div>
     <div className="reach-workspace-actions"><button type="button" disabled={!title.trim()||!brief.trim()} onClick={()=>onChoose(title,brief)}>Continuă în Creative Playground</button><button type="button" className="reach-secondary" disabled={working||busy||title.trim().length<2||brief.trim().length<2} onClick={()=>void save(title,brief,"saved")}>Salvează ideea</button></div>

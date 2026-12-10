@@ -100,3 +100,5 @@ Ultima actualizare: 2026-12-06.
 - GRAPHIC-MVP-001: în dezvoltare izolată. Editor local pentru text, logo, simbol și imaginea postării, cu formate și salvare separată; testarea CI și vizuală sunt în curs. Nu consumă credite multimedia.
 
 - 2026-12-10 — TOPIC-DISCOVERY-001: checkpoint de implementare în branch izolat; salvare separată în reach_content și generare prin circuitul AI existent. Validarea completă, CI și integrarea în portal rămân de efectuat. Memoria marcată utilizată nu dovedește publicarea.
+
+- 2026-12-10 — CI pentru checkpointul 09221d1: patru joburi reușite în rularea 48640975444; validarea browser și CI pentru modificările ulterioare rămân separate.
