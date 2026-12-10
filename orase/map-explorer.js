@@ -49,7 +49,14 @@
     if (mobile.matches) frame.append(selection);
     else frame.after(selection);
   }
-  mobile.addEventListener('change',placeSelection);
+  mobile.addEventListener('change',() => {
+    placeSelection();
+    if (!mobile.matches) {
+      zoom = 1;
+      viewport.scrollTo(0,0);
+      applyZoom();
+    }
+  });
   placeSelection();
   function showSelection(city) {
     selected = city;
@@ -65,6 +72,7 @@
     });
   }
   function centerCity(city) {
+    if (!mobile.matches) return;
     const marker = markers.get(normalizeCity(city.name));
     if (!marker) return;
     const rect = marker.getBoundingClientRect();
@@ -86,6 +94,7 @@
     if (query) status.textContent = english() ? `${matches.length} cities found` : `${matches.length} ${matches.length === 1 ? 'oraș găsit' : 'orașe găsite'}`;
   }
   function applyZoom() {
+    if (!mobile.matches) zoom = 1;
     viewport.style.setProperty('--map-width',`${zoom*100}%`);
     document.querySelector('#map-zoom-out').disabled = zoom === 1;
     document.querySelector('#map-zoom-in').disabled = zoom === 3;
