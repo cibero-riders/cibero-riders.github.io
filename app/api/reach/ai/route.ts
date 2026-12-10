@@ -14,6 +14,10 @@ function simulateWithVisuals(input: ReturnType<typeof validateAiInput>) {
   if (input.task === "content" && (!input.selection || input.selection.materials.includes("Concepte vizuale"))) result.recommendations = input.language === "ro"
     ? ["Curier în oraș, lumină naturală, accente mov-auriu.", "Hartă de livrare minimalistă, accent pe traseu.", "Birou de organizare a unei flote, detalii discrete aurii."]
     : ["Courier in a city, natural light and purple-gold accents.", "Minimal delivery map focused on the route.", "Fleet management desk with subtle gold details."];
+  if (input.visualPresetCount && input.selection?.materials.includes("Concepte vizuale")) {
+    const extras = input.language === "ro" ? ["Metaforă vizuală a autonomiei, compoziție editorială.","Portret documentar, accent pe colaborare și încredere."] : ["Visual metaphor for autonomy, editorial composition.","Documentary portrait focused on collaboration and trust."];
+    result.recommendations = [...result.recommendations,...extras].slice(0,input.visualPresetCount);
+  }
   return result;
 }
 export async function POST(request: Request) {
