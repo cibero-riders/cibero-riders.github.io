@@ -13,3 +13,6 @@ grant select,insert,update,delete on public.reach_content to authenticated;
 create policy "test admins manage content" on public.reach_content for all to authenticated using(public.is_cibero_admin()) with check(public.is_cibero_admin());
 insert into storage.buckets(id,name,public) values('reach-media','reach-media',false);
 create policy "test admins access media" on storage.objects for all to authenticated using(bucket_id='reach-media' and public.is_cibero_admin()) with check(bucket_id='reach-media' and public.is_cibero_admin());
+
+create table public.reach_audit_logs (id bigint generated always as identity primary key, actor_id uuid references auth.users(id), action text not null, entity_type text not null, entity_id uuid, details jsonb not null default '{}'::jsonb);
+grant select on public.reach_audit_logs to service_role;
