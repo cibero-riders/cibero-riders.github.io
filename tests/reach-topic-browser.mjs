@@ -43,8 +43,8 @@ try {
   await page.getByText("Idei salvate",{exact:true}).click();
   await page.getByText("Idee browser CI",{exact:true}).waitFor();
   await page.getByText("Idee browser CI",{exact:true}).locator("..").getByRole("button",{name:"Folosește"}).click();
-  assert.equal(await page.getByLabel("Unghi editorial",{exact:false}).inputValue(),"Idee browser CI");
-  assert.equal(await page.getByLabel("Brief opțional",{exact:false}).inputValue(),"Un brief editorial fictiv pentru testare.");
+  assert.equal(await page.getByPlaceholder("Perspectiva sau mesajul principal").inputValue(),"Idee browser CI");
+  assert.equal(await page.getByPlaceholder("Adaugă context și detalii, dacă dorești.").inputValue(),"Un brief editorial fictiv pentru testare.");
   await page.screenshot({path:`${process.env.RUNNER_TEMP}/topic-desktop.png`,fullPage:true});
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.getByText("Descoperă teme editoriale",{exact:true}).isVisible());
