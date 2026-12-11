@@ -24,6 +24,8 @@
     'Pe traseu. La birou. Sau ambele.': 'On the road. At the desk. Or both.',
     'Livrează independent sau dezvoltă-ți propria flotă de curieri.': 'Deliver independently or grow your own courier fleet.',
     'Tu alegi direcția. Noi îți oferim infrastructura.': 'You choose the direction. We provide the infrastructure.',
+    'Livrează independent sau Administrează o flotă.': 'Deliver independently or Manage a fleet.',
+    'Tu alegi direcția. Noi îți oferim infrastructura și suportul.': 'You choose the direction. We provide the infrastructure and support.',
     'CURIER': 'COURIER',
     'Livrează la Bolt Food/Glovo/Wolt': 'Deliver with Bolt Food/Glovo/Wolt',
     'SUB-FLOTĂ': 'SUB-FLEET',
@@ -620,4 +622,8 @@
   prepareCourier();
   const initialAudience = audienceFromHash();
   if (initialAudience) openAudienceFromNavigation(initialAudience);
+  else if (document.body.dataset.defaultAudience === 'subfleet') {
+    seenPrompts.add('subfleet');
+    activate('subfleet', false);
+  }
 })();

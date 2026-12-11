@@ -31,8 +31,8 @@
   <link rel="stylesheet" href="/site-footer.css?v=3" />
   <link rel="stylesheet" href="/homepage-showcase.css?v=4" />
   <link rel="stylesheet" href="/homepage-test/homepage-test.css?v=23" />
-<link rel="stylesheet" href="/national-coverage.css?v=9"><link rel="stylesheet" href="/ci-badge.css?v=9"><link rel="stylesheet" href="/mouse-snow.css?v=1"><script defer src="/mouse-snow.js?v=1"></script></head>
-<body class="testmode-page homepage-choice-page">
+<link rel="stylesheet" href="/national-coverage.css?v=9"><link rel="stylesheet" href="/ci-badge.css?v=9"><link rel="stylesheet" href="/mouse-snow.css?v=1"><script defer src="/mouse-snow.js?v=1"></script><link rel="stylesheet" href="/audience-switch.css?v=1"></head>
+<body class="testmode-page homepage-choice-page audience-switch-page" data-default-audience="subfleet">
   <header class="site-header global-header">
     <a class="brand brand-wordmark" href="/" aria-label="CibeRO, pagina principală"><picture><source media="(min-width: 761px)" srcset="/assets/cibero-header-gold.png"><img src="/assets/cibero-ci-badge.png" alt="CibeRO" /></picture></a>
     <div class="header-socials" aria-label="Urmărește CibeRO"><a href="https://www.facebook.com/cibero.riders" target="_blank" rel="noopener noreferrer" aria-label="CibeRO pe Facebook"><img src="/assets/social-facebook-cibero.png" alt="" width="38" height="38" /></a><a href="https://www.instagram.com/cibero_riders/" target="_blank" rel="noopener noreferrer" aria-label="CibeRO pe Instagram"><img src="/assets/social-instagram-cibero.png" alt="" width="38" height="38" /></a><a href="https://www.tiktok.com/@cibero.riders" target="_blank" rel="noopener noreferrer" aria-label="CibeRO pe TikTok"><img src="/assets/social-tiktok-cibero.png" alt="" width="38" height="38" /></a><a href="https://www.youtube.com/@CibeRORiders/" target="_blank" rel="noopener noreferrer" aria-label="CibeRO pe YouTube"><img src="/assets/social-youtube-cibero.png" alt="" width="38" height="38" /></a></div>
@@ -43,13 +43,12 @@
 
   <main id="acasa" class="homepage-choice-main">
     <section class="choice-gate" aria-label="Alege tipul de colaborare">
-      <h1 class="choice-heading">Pe traseu. La birou. Sau ambele.</h1>
-      <p class="choice-description">Livrează independent sau dezvoltă-ți propria flotă de curieri.</p>
-      <p class="choice-tagline">Tu alegi direcția. Noi îți oferim infrastructura.</p>
+      <h1 class="choice-heading">Livrează independent sau Administrează o flotă.</h1>
+      <p class="choice-tagline">Tu alegi direcția. Noi îți oferim infrastructura și suportul.</p>
       <div class="choice-toggle-row">
         <span class="choice-side-arrow" aria-hidden="true">→</span>
-        <div class="choice-toggle" role="tablist" aria-label="Alege tipul de colaborare" data-active="">
-          <button id="choice-tab-curier" type="button" role="tab" aria-selected="false" aria-controls="choice-panel-curier" tabindex="0" data-choice="courier">
+        <div class="choice-toggle" role="tablist" aria-label="Alege tipul de colaborare" data-active="subfleet">
+          <button id="choice-tab-curier" type="button" role="tab" aria-selected="false" aria-controls="choice-panel-curier" tabindex="-1" data-choice="courier">
             <svg class="choice-tab-icon choice-tab-icon-courier" aria-hidden="true" viewBox="0 0 120 120" fill="none">
               <defs>
                 <radialGradient id="courier-disc" cx="28%" cy="18%" r="90%"><stop stop-color="#9256b5" /><stop offset=".46" stop-color="#51246e" /><stop offset="1" stop-color="#241032" /></radialGradient>
@@ -69,7 +68,7 @@
             </svg>
             <span><strong>CURIER</strong><small>Livrează la Bolt Food/Glovo/Wolt</small></span>
           </button>
-          <button id="choice-tab-subflota" type="button" role="tab" aria-selected="false" aria-controls="choice-panel-subflota" tabindex="0" data-choice="subfleet">
+          <button id="choice-tab-subflota" type="button" role="tab" aria-selected="true" aria-controls="choice-panel-subflota" tabindex="0" data-choice="subfleet">
             <svg class="choice-tab-icon choice-tab-icon-business" aria-hidden="true" viewBox="0 0 120 120" fill="none">
               <defs>
                 <radialGradient id="business-disc" cx="28%" cy="18%" r="90%"><stop stop-color="#9256b5" /><stop offset=".46" stop-color="#51246e" /><stop offset="1" stop-color="#241032" /></radialGradient>
@@ -95,7 +94,7 @@
 
     <section id="choice-panel-curier" class="choice-panel" role="tabpanel" aria-labelledby="choice-tab-curier" data-choice-panel="courier" hidden><div class="choice-loading" data-courier-loading>Pregătim pagina pentru curieri…</div><div data-courier-content></div></section>
 
-    <section id="choice-panel-subflota" class="choice-panel" role="tabpanel" aria-labelledby="choice-tab-subflota" data-choice-panel="subfleet" hidden>
+    <section id="choice-panel-subflota" class="choice-panel" role="tabpanel" aria-labelledby="choice-tab-subflota" data-choice-panel="subfleet">
       <section class="test-showcase subfleet-showcase" aria-labelledby="subfleet-benefits-title">
         <div class="test-presentation">
           <h2 class="test-heading"><svg class="showcase-heading-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 3v17M5.5 13.5 12 20l6.5-6.5" /></svg><span>Introducere</span><svg class="showcase-heading-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 3v17M5.5 13.5 12 20l6.5-6.5" /></svg></h2>
@@ -148,6 +147,6 @@
     </div>
   </main>
   <footer class="site-footer"><div class="footer-socials" aria-label="Urmărește CibeRO"><a href="https://www.facebook.com/cibero.riders" target="_blank" rel="noopener noreferrer" aria-label="CibeRO pe Facebook"><img src="/assets/social-facebook-cibero.png" alt="" width="38" height="38" /></a><a href="https://www.instagram.com/cibero_riders/" target="_blank" rel="noopener noreferrer" aria-label="CibeRO pe Instagram"><img src="/assets/social-instagram-cibero.png" alt="" width="38" height="38" /></a><a href="https://www.tiktok.com/@cibero.riders" target="_blank" rel="noopener noreferrer" aria-label="CibeRO pe TikTok"><img src="/assets/social-tiktok-cibero.png" alt="" width="38" height="38" /></a><a href="https://www.youtube.com/@CibeRORiders/" target="_blank" rel="noopener noreferrer" aria-label="CibeRO pe YouTube"><img src="/assets/social-youtube-cibero.png" alt="" width="38" height="38" /></a></div><div class="footer-company-details"><span><b class="footer-company-name">CibeRO S.R.L.</b> <i aria-hidden="true">·</i> CUI RO53182698 <i aria-hidden="true">·</i> Constanța, România</span></div><nav class="footer-legal-links" aria-label="Informații juridice"><a href="/termeni/">Termeni și Condiții</a><a href="/confidentialitate/">Confidențialitate &amp; GDPR</a><a href="/cookie-uri/">Politica de Cookie-uri</a><a href="https://wa.me/40736364334" target="_blank" rel="noopener noreferrer" aria-label="Contactează administratorul CibeRO pe WhatsApp">Contact</a></nav><span class="footer-copyright">© Powered by CibeRO – 2026 | Toate drepturile rezervate</span></footer>
-  <script src="/main-page.js?v=13"></script><script src="/site-theme.js?v=8"></script><script src="/homepage-test/homepage-test.js?v=22"></script><script defer src="/site-analytics.js?v=1"></script>
+  <script src="/main-page.js?v=13"></script><script src="/site-theme.js?v=8"></script><script src="/homepage-test/homepage-test.js?v=23"></script><script defer src="/site-analytics.js?v=1"></script>
 <script defer src="/national-coverage.js?v=9"></script></body>
 </html>
