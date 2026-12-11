@@ -10,7 +10,9 @@ const browser = await chromium.launch({headless:true});
 try {
   const context = await browser.newContext({viewport:{width:1280,height:800}});
   const page = await context.newPage();
+  page.on("pageerror",error=>console.error("Browser error:",error.message));
   await page.goto(`${base}/reach/login/`);
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Email").fill("reach-admin@example.invalid");
   await page.getByLabel("Parolă").fill("CI-only-password-123!");
   await page.getByRole("button",{name:"Autentificare"}).click();
