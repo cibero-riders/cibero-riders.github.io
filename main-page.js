@@ -188,7 +188,7 @@ const citiesForMap = mapData.cities
   .filter(Boolean)
   .concat(mapCityOverrides.filter(city => !coverage || platformCities.has(normalizeCity(city.name))).map(city => ({ ...city, ...(platformCities.get(normalizeCity(city.name)) || {}) })));
 
-if (mapActiveCount) mapActiveCount.textContent = nationalCoverage ? "România" : String(citiesForMap.length);
+if (mapActiveCount) mapActiveCount.textContent = nationalCoverage ? (document.documentElement.lang === "en" ? "Romania — Nationwide Coverage" : "România — Acoperire Națională") : String(citiesForMap.length);
 
 function svgElement(tag, attributes = {}) {
   const element = document.createElementNS(svgNs, tag);
