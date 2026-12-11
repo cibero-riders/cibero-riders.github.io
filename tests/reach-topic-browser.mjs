@@ -12,6 +12,8 @@ try {
   const context = await browser.newContext({viewport:{width:1280,height:800}});
   const page = await context.newPage();
   page.on("pageerror",error=>console.error("Browser error:",error.message));
+  page.on("console",message=>{if(message.type()==="error")console.error("Browser console:",message.text());});
+  page.on("requestfailed",request=>{if(request.url().includes("127.0.0.1:3000"))console.error("Local resource failed:",new URL(request.url()).pathname,request.failure()?.errorText);});
   await page.goto(`${base}/reach/intelligence/`);
   await page.waitForURL(/\/reach\/login\/?$/);
   const jar = new Map();
@@ -28,7 +30,7 @@ try {
   await topics.locator("select").nth(1).selectOption("carousel");
   await topics.locator("input").first().fill("Curieri de test");
   await page.getByRole("button",{name:"Sugerează teme"}).click();
-  try { await page.getByText("Sugestii simulate, pentru testare.").waitFor({timeout:10000}); } catch (error) { console.error("Topic status:",await topics.innerText()); await page.screenshot({path:`${process.env.RUNNER_TEMP}/topic-generation-failure.png`,fullPage:true}); throw error; }
+  try { await page.getByText("Sugestii simulate, pentru testare.").waitFor({timeout:10000}); } catch (error) { console.error("Topic status:",await topics.innerText()); console.error("Script resources:",await page.evaluate(()=>performance.getEntriesByType("resource").filter(x=>x.name.includes("/_next/")).map(x=>({path:new URL(x.name).pathname,duration:x.duration})))); await page.screenshot({path:`${process.env.RUNNER_TEMP}/topic-generation-failure.png`,fullPage:true}); throw error; }
   assert.equal(await page.getByRole("button",{name:"Editează și selectează"}).count(),3);
   await page.getByRole("button",{name:"Respinge"}).first().click();
   await page.getByRole("button",{name:"Editează și selectează"}).first().click();
