@@ -111,7 +111,7 @@
       }
       const marks = document.createElement('span'); marks.className = 'marks'; marks.setAttribute('aria-hidden', 'true');
       for (const event of dayEvents) { const mark = document.createElement('span'); mark.className = `mark ${event.platform}`; mark.innerHTML = `${event.kind.startsWith('reset') ? '⟳' : '◆'}<span class="mark-label">${event.platform === 'bolt' ? 'B' : event.platform === 'glovo' ? 'G' : 'W'}</span>`; marks.append(mark); }
-      button.setAttribute('aria-label', `${longDate(value)}. ${dayEvents.map(event => `${event.platform === 'bolt' ? 'Bolt Food' : event.platform === 'glovo' ? 'Glovo' : 'Wolt'} ${event.kind.startsWith('reset') ? t.reset.toLowerCase() + ' ' + time(event.platform) : t.pay.toLowerCase()}`).join('; ')}`);
+      button.setAttribute('aria-label', `${longDate(value)}. ${dayEvents.map(event => `${event.platform === 'bolt' ? 'Bolt Food' : event.platform === 'glovo' ? 'Glovo' : 'Wolt'} ${event.kind.startsWith('reset') ? t.reset.toLowerCase() + ' ' + (event.kind === 'reset-sunday' ? '23:59' : time(event.platform)) : t.pay.toLowerCase()}`).join('; ')}`);
       button.setAttribute('aria-selected', String(same(value, selected)));
       button.append(number, tracks, marks);
       button.addEventListener('click', () => { selected = value; renderGrid(); renderDetail(); });
