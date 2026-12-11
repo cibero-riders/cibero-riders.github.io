@@ -100,7 +100,12 @@ jobs:
           export REACH_AI_LIVE_ENABLED=false REACH_AI_FINANCIAL_BACKEND=disabled
           unset OPENAI_API_KEY BRAVE_SEARCH_API_KEY
           if [ "$TEST_MODE" = financial ]; then export REACH_AI_FINANCIAL_BACKEND=enabled; fi
-          npm run dev > "$RUNNER_TEMP/reach-next.log" 2>&1 &
+          if [ "$TEST_MODE" = default ]; then
+            npm run build
+            npm run start > "$RUNNER_TEMP/reach-next.log" 2>&1 &
+          else
+            npm run dev > "$RUNNER_TEMP/reach-next.log" 2>&1 &
+          fi
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:3000/reach/login/ && break; sleep 2; done
