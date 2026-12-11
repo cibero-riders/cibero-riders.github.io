@@ -14,7 +14,7 @@ try {
   await page.getByLabel("Email").fill("reach-admin@example.invalid");
   await page.getByLabel("Parolă").fill("CI-only-password-123!");
   await page.getByRole("button",{name:"Autentificare"}).click();
-  await page.waitForURL(/\/reach\/?$/);
+  try { await page.waitForURL(/\/reach\/?$/, {timeout:15000}); } catch (error) { console.error("Login page URL:",page.url()); console.error("Login feedback:",await page.locator("output").textContent()); await page.screenshot({path:`${process.env.RUNNER_TEMP}/topic-login-failure.png`}); throw error; }
   await page.goto(`${base}/reach/intelligence/`);
   await page.getByText("Descoperă teme editoriale",{exact:true}).click();
   await page.getByLabel("Categorie",{exact:true}).selectOption("reflexiv");
