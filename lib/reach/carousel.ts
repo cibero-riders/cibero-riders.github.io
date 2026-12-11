@@ -36,7 +36,10 @@ export function storyboard(source:string,count:number,makeId:()=>string):Carouse
     if(remaining>1){const low=Math.max(1,Math.floor(target*.6)), high=Math.min(maxTake,Math.ceil(target*1.4));for(let candidate=low;candidate<=high;candidate++){if(/[.!?…]["”'»)]*$/u.test(words[cursor+candidate-1])){const distance=Math.abs(candidate-target);if(distance<best){take=candidate;best=distance}}}}
     const text=words.slice(cursor,cursor+take).join(" ");cursor+=take;
     if(text.length > 1000) throw Error("Textul nu încape. Alege mai multe slide-uri sau scurtează textul aprobat.");
-    result.push({id:makeId(),locked:false,imageDesignId:null,config:{...defaultGraphic,text,textX:[50,44,56,50,44][i%5],textY:[30,42,34,48,38][i%5],fontSize:[64,58,68,56,62][i%5],logoX:[50,18,82,50,18][i%5],symbol:i%3===0?"star":i%3===1?"line":"none"}});
+    // Use the text and position to vary composition without a fixed repeating template.
+    let hash=2166136261;for(const char of Array.from(text))hash=Math.imul(hash^char.codePointAt(0)!,16777619)>>>0;
+    const textX=43+((hash+i*7)%15),textY=30+(((hash>>>4)+i*5)%17),fontSize=56+((hash>>>10)%13),logoX=[18,50,82][((hash>>>15)+i)%3],symbol=(["star","line","none"] as const)[((hash>>>20)+i)%3];
+    result.push({id:makeId(),locked:false,imageDesignId:null,config:{...defaultGraphic,text,textX,textY,fontSize,logoX,symbol}});
   }
   return result;
 }
