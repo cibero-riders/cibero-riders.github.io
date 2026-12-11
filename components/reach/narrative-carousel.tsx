@@ -11,9 +11,11 @@ type Post={id:string;brief:string;hasImage:boolean};
 type Design={id:string;body:string;tags:string[]};
 function download(blob:Blob,name:string){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 function png(canvas:HTMLCanvasElement):Promise<Blob>{return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Exportul a eșuat.")),"image/png"));}
-export function NarrativeCarousel({source,mode}:{source:Source;mode:"simulated"|"live"|"blocked"}){
+export function NarrativeCarousel({source,mode,onDirtyChange}:{source:Source;mode:"simulated"|"live"|"blocked";onDirtyChange:(dirty:boolean)=>void}){
  const [count,setCount]=useState(5),[doc,setDoc]=useState<Carousel|null>(null),[selected,setSelected]=useState(0),[saved,setSaved]=useState<Saved[]>([]),[record,setRecord]=useState<Saved|null>(null),[dirty,setDirty]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[renderError,setRenderError]=useState(""),[rendering,setRendering]=useState(false);
  const [cooldown,setCooldown]=useState(0);const [posts,setPosts]=useState<Post[]>([]),[postId,setPostId]=useState(""),[designs,setDesigns]=useState<Design[]>([]); const canvas=useRef<HTMLCanvasElement>(null);const requestFlight=useRef(false);const lastRequest=useRef(0);
+ useEffect(()=>{onDirtyChange(dirty)},[dirty,onDirtyChange]);
+ useEffect(()=>()=>onDirtyChange(false),[onDirtyChange]);
  useEffect(()=>{if(!cooldown)return;const timer=setTimeout(()=>setCooldown(x=>Math.max(0,x-1)),1000);return()=>clearTimeout(timer)},[cooldown]);
  const slide=doc?.slides[selected],lockedInSaved=!!(record && slide && validateCarousel(JSON.parse(record.body)).slides.find(x=>x.id===slide.id)?.locked),editable=!!slide&&!slide.locked&&!lockedInSaved&&!busy;
  useEffect(()=>{let alive=true;setDoc(null);setRecord(null);setDirty(false);setSelected(0);fetch(`/api/reach/carousel?sourceId=${encodeURIComponent(source.id)}`).then(async r=>{if(!r.ok)throw Error();return r.json()}).then(v=>{if(alive)setSaved(v.carousels||[])}).catch(()=>{if(alive)setMessage("Carouselurile nu sunt disponibile.")});fetch("/api/reach/post-ready/").then(async r=>{if(!r.ok)throw Error();return r.json()}).then(v=>{if(alive)setPosts((v.posts||[]).filter((p:Post)=>p.hasImage))}).catch(()=>{if(alive)setMessage("Imaginile salvate nu sunt disponibile.")});return()=>{alive=false}},[source.id]);

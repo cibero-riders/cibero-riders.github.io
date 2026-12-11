@@ -35,6 +35,7 @@ try {
  await page.reload();await page.waitForLoadState("networkidle");
  const reopened=page.locator("article").filter({hasText:"CIBERO CAROUSEL CI."}).filter({has:page.getByRole("button",{name:"Deschide draftul"})}).first();await reopened.getByRole("button",{name:"Deschide draftul"}).click();
  const again=page.locator("section").filter({has:page.getByRole("heading",{name:"Carousel editorial"})});await again.getByText("Carouseluri salvate").click();await again.getByRole("button",{name:/Deschide/}).first().click();await again.getByText("Slide 1 din 3").waitFor();assert.ok((await again.getByLabel("Text slide").inputValue()).length>0);
+ await again.getByLabel("Text slide").fill("Modificare de carousel încă nesalvată.");await page.locator("#reach-draft-content").fill(content+" Text modificat.");await page.getByText("Carouselul nesalvat aparține versiunii editoriale anterioare.").waitFor();assert.equal(await again.getByLabel("Text slide").inputValue(),"Modificare de carousel încă nesalvată.");
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:`${process.env.RUNNER_TEMP}/carousel-mobile.png`,fullPage:true});
  await context.close();console.log("Authenticated carousel browser workflow passed.");
 } finally {await browser.close()}
