@@ -53,4 +53,4 @@ Ordine: verificări finale GEN-FIX, POST-READY-002, explorare textuală progresi
 
 Topic Discovery → Creative Playground → Content Production → Platform Adaptation → Final Review → Scheduler → Social Publisher → Performance Intelligence.
 
-Topic Discovery este în implementare; carousel urmează numai după validarea și integrarea primei etape. Scheduler și Publisher nu fac parte din sprint.
+Topic Discovery este integrat în branch-ul canonic. NARRATIVE-CAROUSEL-001 este urmărit în PR #27; verificările și starea integrării sunt raportate acolo. Scheduler și Publisher nu fac parte din sprint.

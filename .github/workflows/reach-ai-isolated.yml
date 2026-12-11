@@ -113,6 +113,7 @@ jobs:
           if [ "$TEST_MODE" = default ]; then
             export REACH_AI_LIVE_ENABLED=false REACH_AI_FINANCIAL_BACKEND=disabled
             node tests/reach-topic-browser.mjs
+            node tests/reach-carousel-browser.mjs
           fi
 
       - name: Save browser evidence
@@ -120,5 +121,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: topic-discovery-browser
-          path: ${{ runner.temp }}/topic-*.png
+          path: |
+            ${{ runner.temp }}/topic-*.png
+            ${{ runner.temp }}/carousel-*.png
           if-no-files-found: ignore

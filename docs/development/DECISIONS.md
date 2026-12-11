@@ -54,3 +54,5 @@ Deciziile sunt concise, publicabile și nu conțin secrete sau detalii comercial
 - **Decizie:** În materialele promoționale CibeRO se folosește exclusiv `cibero.delivery/`; nu se folosește calea `/inregistrare`.
 
 - TOPIC-DISCOVERY-001: ideile salvate și respinse folosesc categorii distincte în reach_content; istoricul ideilor salvate nu este interpretat drept dovadă a publicării. Generarea reutilizează limitele AI existente.
+
+- NARRATIVE-CAROUSEL-001: storyboardul inițial este împărțit local din textul editorial aprobat, fără apel AI; regenerarea individuală este explicită și folosește circuitul financiar AI existent. Imaginile referă compoziții private existente și exportul este local.

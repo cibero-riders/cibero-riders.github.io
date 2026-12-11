@@ -149,3 +149,5 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - 2026-12-10 — TOPIC-DISCOVERY-001: început selectorul de teme și persistența separată, cu teste pentru validare și acces în CI. Implementarea este în curs de validare.
 
 - TOPIC-DISCOVERY-001: test browser cu acces anonim blocat, sesiune administrator izolată, generare simulată, salvare, redeschidere și transfer în Creative Playground; testele live rămân dezactivate.
+
+- NARRATIVE-CAROUSEL-001: editor de carousel cu slide-uri editabile și blocabile, randare grafică partajată și export ZIP local; rezultatele testelor și integrarea sunt urmărite în PR #27.
