@@ -150,4 +150,4 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 
 - TOPIC-DISCOVERY-001: test browser cu acces anonim blocat, sesiune administrator izolată, generare simulată, salvare, redeschidere și transfer în Creative Playground; testele live rămân dezactivate.
 
-- NARRATIVE-CAROUSEL-001: editor de carousel în curs, cu slide-uri editabile și blocabile, randare grafică partajată și export ZIP local; testarea și integrarea sunt în curs.
+- NARRATIVE-CAROUSEL-001: editor de carousel cu slide-uri editabile și blocabile, randare grafică partajată și export ZIP local; rezultatele testelor și integrarea sunt urmărite în PR #27.

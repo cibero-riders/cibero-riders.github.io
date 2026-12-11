@@ -68,4 +68,4 @@ Păstrează maximum un task activ de implementare pe branch.
 
 - TOPIC-DISCOVERY-001: în lucru; finalizare validare funcțională și CI înainte de integrare. NARRATIVE-CAROUSEL-001 urmează ulterior. Fără migrare remote sau apeluri plătite.
 
-- NARRATIVE-CAROUSEL-001: în lucru; rulează testele autorizate și validează funcționalitatea înainte de integrare. Fără migrări remote, apeluri plătite sau modulele Scheduler, Publisher și Runway.
+- NARRATIVE-CAROUSEL-001: implementare și validări urmărite în PR #27; integrează numai după testele independente reușite. Fără migrări remote, apeluri plătite sau modulele Scheduler, Publisher și Runway.
