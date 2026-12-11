@@ -39,7 +39,7 @@ try {
   await page.getByText("Descoperă teme editoriale",{exact:true}).click();
   await page.getByText("Idei salvate",{exact:true}).click();
   await page.getByText("Idee browser CI",{exact:true}).waitFor();
-  await page.getByRole("button",{name:"Folosește"}).click();
+  await page.getByText("Idee browser CI",{exact:true}).locator("..").getByRole("button",{name:"Folosește"}).click();
   assert.equal(await page.getByLabel("Unghi editorial",{exact:false}).inputValue(),"Idee browser CI");
   assert.equal(await page.getByLabel("Brief opțional",{exact:false}).inputValue(),"Un brief editorial fictiv pentru testare.");
   await page.screenshot({path:`${process.env.RUNNER_TEMP}/topic-desktop.png`,fullPage:true});
