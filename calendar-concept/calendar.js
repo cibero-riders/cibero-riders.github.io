@@ -82,7 +82,7 @@
   };
   const eventKind = event => event.kind.startsWith('reset') ? 'reset' : 'payment';
   const resetCopy = (platform,event) => {
-    const day = fmt(selected,{weekday:'long'});
+    const day = fmt(selected,{day:'numeric',month:'long'});
     if(platform === 'glovo' && event.kind === 'reset') return language === 'en'
       ? 'Glovo has a second reset on Tuesday. Keep your balance at zero where possible until 14:00 and deposit frequently.'
       : 'Glovo efectuează un al doilea reset marți. Menține balanța la 0 pe cât posibil până la ora 14:00 și depune frecvent.';
@@ -90,6 +90,24 @@
       ? 'Make sure your balance is 0 when '+day+' ends, at 23:59. Any amount not deposited is considered overdue.'
       : 'Asigură-te că balanța este 0 când se încheie ziua de '+day+', la ora 23:59. Orice sumă nedepusă se consideră restantă.';
   };
+  const mobileDayDialog = document.createElement('dialog');
+  mobileDayDialog.className = 'calendar-day-dialog';
+  document.body.append(mobileDayDialog);
+  function openDayPrompt() {
+    if (!matchMedia('(max-width:860px)').matches) return;
+    const title = elements['selected-heading'].textContent;
+    const close = language === 'en' ? 'Back to calendar' : 'Înapoi la calendar';
+    const markup = '<header><h2 id="mobile-day-title">'+title+'</h2><button type="button" class="calendar-day-close">'+close+' ×</button></header>'+elements['day-details'].innerHTML;
+    if (parent !== window) {
+      parent.postMessage({type:'calendar-day-open',markup},location.origin);
+      return;
+    }
+    mobileDayDialog.innerHTML = markup;
+    mobileDayDialog.setAttribute('aria-labelledby','mobile-day-title');
+    mobileDayDialog.querySelector('button').addEventListener('click',()=>mobileDayDialog.close());
+    mobileDayDialog.showModal();
+  }
+  mobileDayDialog.addEventListener('click',event=>{if(event.target === mobileDayDialog) { const r=mobileDayDialog.getBoundingClientRect(); if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) mobileDayDialog.close(); }});
   function renderMonths() {
     const t = translations[language];
     elements.months.replaceChildren();
@@ -133,7 +151,7 @@
       button.setAttribute('aria-label', `${longDate(value)}. ${dayEvents.map(event => `${event.platform === 'bolt' ? 'Bolt Food' : event.platform === 'glovo' ? 'Glovo' : 'Wolt'} ${event.kind.startsWith('reset') ? t.reset.toLowerCase() + ' ' + (event.kind === 'reset-sunday' ? '23:59' : time(event.platform)) : t.pay.toLowerCase()}`).join('; ')}`);
       button.setAttribute('aria-selected', String(same(value, selected)));
       button.append(number, tracks, marks);
-      button.addEventListener('click', () => { selected = value; renderGrid(); renderDetail(); });
+      button.addEventListener('click', () => { selected = value; renderGrid(); renderDetail(); openDayPrompt(); });
       elements['day-grid'].append(button);
     }
   }
