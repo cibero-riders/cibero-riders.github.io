@@ -1,0 +1,38 @@
+/* Insignia based on the approved CibeRO concept. */
+.global-header .brand-wordmark {
+  position:relative;
+  flex:0 0 64px;
+  width:64px;
+  height:64px;
+  overflow:visible;
+  border:3px double #dcb45c;
+  border-radius:50%;
+  background:radial-gradient(circle,#39203d,#0c0710);
+  box-shadow:0 5px 13px #0008;
+}
+.global-header .brand-wordmark::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:-5px;
+  left:50%;
+  width:9px;
+  height:9px;
+  transform:translateX(-50%);
+  border:1px solid #f1d082;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff5b4,#b68022 65%,#4a2d0c);
+}
+.global-header .brand-wordmark img {
+  width:76%;
+  height:76%;
+  object-fit:contain;
+  mix-blend-mode:screen;
+}
+@media(min-width:761px) {
+  .global-header .header-socials { margin-right:0; }
+  .global-header .brand-wordmark { margin-inline:0; }
+}
+@media(max-width:760px) {
+  .global-header .brand-wordmark { top:4px; left:50%; width:58px; height:58px; }
+}
