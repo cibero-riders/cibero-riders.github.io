@@ -51,7 +51,7 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/032_reach_openai_request_trace.sql
       - run: psql -v ON_ERROR_STOP=1 -f tests/reach-ai-request-trace.sql
   supabase-e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       matrix:
