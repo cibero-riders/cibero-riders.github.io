@@ -65,3 +65,10 @@ html[data-theme] .global-header .brand-wordmark img {
 @media(max-width:760px) {
   html[data-theme] .global-header .brand-wordmark img { filter:blur(.3px) drop-shadow(0 1px 2px #e6b85118); }
 }
+
+/* Pre-resampled original artwork: native density, no extra glow or blur. */
+@media(min-width:761px) {
+  html[data-theme] .global-header .brand-wordmark img {
+    object-fit:contain; mix-blend-mode:normal; filter:none; image-rendering:auto;
+  }
+}
