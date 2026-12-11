@@ -32,3 +32,18 @@
   .site-header.global-header .brand-wordmark { position:static; top:auto; left:auto; transform:none; flex:0 0 58px; width:58px; height:58px; margin-inline:auto; }
   .site-header.global-header > .mobile-header-account { margin-left:0; }
 }
+@media(max-width:760px) {
+  .site-header.global-header.winter-header:not([data-hub-mobile-simple="true"]) { display:grid; grid-template-columns:30px 44px minmax(0,1fr) auto; gap:8px; align-items:center; min-height:76px; height:76px; padding:0 10px; }
+  .site-header.global-header:not([data-hub-mobile-simple="true"]) .menu-toggle { grid-column:1; grid-row:1; width:30px; min-width:0; padding:3px; flex:none; }
+  .site-header.global-header:not([data-hub-mobile-simple="true"]) .brand-wordmark { grid-column:2; grid-row:1; width:44px; height:52px; margin:0; }
+  .site-header.global-header:not([data-hub-mobile-simple="true"]) > .national-status { position:static; grid-column:3; grid-row:1; transform:none; margin:0; width:100%; min-width:0; gap:5px; padding:6px 5px; font-size:10px; white-space:nowrap; box-sizing:border-box; }
+  .site-header.global-header:not([data-hub-mobile-simple="true"]) > .national-status i { width:6px; height:6px; flex-shrink:0; }
+  .site-header.global-header:not([data-hub-mobile-simple="true"]) > .mobile-header-account { grid-column:4; grid-row:1; min-width:0; margin:0; padding:9px 8px; font-size:12px; }
+  .site-header.global-header:not([data-hub-mobile-simple="true"]) > .mobile-header-account::after { margin-left:3px; font-size:16px; }
+}
+@media(max-width:380px) {
+  .site-header.global-header.winter-header:not([data-hub-mobile-simple="true"]) { grid-template-columns:28px 38px minmax(0,1fr) auto; gap:6px; padding-inline:8px; }
+  .site-header.global-header:not([data-hub-mobile-simple="true"]) .brand-wordmark { width:38px; height:48px; }
+  .site-header.global-header:not([data-hub-mobile-simple="true"]) > .national-status { font-size:9px; gap:4px; padding-inline:4px; }
+  .site-header.global-header:not([data-hub-mobile-simple="true"]) > .mobile-header-account { font-size:11px; padding-inline:6px; }
+}
