@@ -6,14 +6,14 @@
   snow.className = 'header-snow';
   snow.setAttribute('aria-hidden', 'true');
   const fragment = document.createDocumentFragment();
-  for (let index = 0; index < 80; index += 1) {
+  for (let index = 0; index < 24; index += 1) {
     const flake = document.createElement('i');
     flake.className = 'header-snowflake';
     flake.style.setProperty('--flake-x', `${(index * 37 + 11) % 100}%`);
-    flake.style.setProperty('--flake-size', `${2 + index % 4}px`);
+    flake.style.setProperty('--flake-size', `${2 + index % 3}px`);
     flake.style.setProperty('--flake-drift', `${index % 2 ? 18 : -16}px`);
     flake.style.setProperty('--flake-duration', `${4.8 + (index % 5) * 0.6}s`);
-    flake.style.setProperty('--flake-delay', `${-index * 0.73}s`);
+    flake.style.setProperty('--flake-delay', `${-index * 0.63}s`);
     fragment.append(flake);
   }
   snow.append(fragment);
@@ -42,15 +42,19 @@
   const mapFrame = map?.closest('.map-frame');
   if (mapFrame) {
     mapFrame.classList.add('winter-map');
-    const mapSnow = snow.cloneNode(true);
+    const mapSnow = document.createElement('div');
     mapSnow.className = 'map-snow';
-    mapSnow.removeAttribute('style');
-    mapSnow.hidden = false;
-    // Keep the map snowfall rich without duplicating all header particles.
-    for (let index = 80; index < 96; index += 1) {
-      const flake = snow.children[index % 80].cloneNode(true);
-      flake.style.setProperty('--flake-x', `${(index * 29 + 7) % 100}%`);
-      flake.style.setProperty('--flake-delay', `${-index * .91}s`);
+    mapSnow.setAttribute('aria-hidden', 'true');
+    // Map particles keep their existing density, size, timing and brightness.
+    for (let index = 0; index < 96; index += 1) {
+      const seed = index % 80;
+      const flake = document.createElement('i');
+      flake.className = 'header-snowflake';
+      flake.style.setProperty('--flake-x', ((index < 80 ? seed * 37 + 11 : index * 29 + 7) % 100) + '%');
+      flake.style.setProperty('--flake-size', (2 + seed % 4) + 'px');
+      flake.style.setProperty('--flake-drift', (seed % 2 ? 18 : -16) + 'px');
+      flake.style.setProperty('--flake-duration', (4.8 + (seed % 5) * .6) + 's');
+      flake.style.setProperty('--flake-delay', (-index * (index < 80 ? .73 : .91)) + 's');
       mapSnow.append(flake);
     }
     mapFrame.append(mapSnow);

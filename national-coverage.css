@@ -46,17 +46,13 @@ html[data-theme=light] .national-status { background:#e5f7ea; color:#175535; }
 html[data-theme=light] .header-snowflake { background: #829ab0; box-shadow: 0 0 3px #a5b9c480; }
 @keyframes header-snowfall {
   0% { transform: translate3d(0, -4px, 0); opacity: 0; }
-  16% { opacity: .95; }
-  65% { opacity: .75; }
+  16% { opacity: .7; }
+  65% { opacity: .5; }
   100% { transform: translate3d(var(--flake-drift), var(--snow-travel), 0); opacity: 0; }
 }
-.header-snow > .header-snowflake:nth-child(5n) { width:7px; height:7px; border-radius:0; background:linear-gradient(#e8f4ff,#e8f4ff) center / 1px 100% no-repeat,linear-gradient(#e8f4ff,#e8f4ff) center / 100% 1px no-repeat; box-shadow:none; }
-html[data-theme=light] .header-snow > .header-snowflake:nth-child(5n) { background:linear-gradient(#728ca2,#728ca2) center / 1px 100% no-repeat,linear-gradient(#728ca2,#728ca2) center / 100% 1px no-repeat; }
 @media (max-width: 760px) {
   .header-snow { mask-image:linear-gradient(to bottom, transparent, #000 8px, #000 calc(100% - 60px), transparent); }
-  .header-snow > .header-snowflake:nth-child(n+65) { display:none; }
-  .header-snow > .header-snowflake { box-shadow:0 0 4px #e8f4ff90; }
-  .header-snow > .header-snowflake:nth-child(5n) { box-shadow:none; }
+  .header-snow > .header-snowflake:nth-child(n+17) { display:none; }
 }
 @media (prefers-reduced-motion: reduce) { .header-snow { display: none; } }
 [data-national-coverage] .marker-visual { display:none; }
@@ -98,3 +94,11 @@ html[data-theme=light] .winter-map .country-outline { stroke: #537c98; }
 html[data-theme=light] .map-snow .header-snowflake { opacity: .45; }
 html[data-theme=night] .winter-map { box-shadow: inset 0 2px 0 #e7f5ff50, inset 0 0 28px #b3cee712; }
 @media (prefers-reduced-motion: reduce) { .map-snow { display: none; } }
+
+.map-snow .header-snowflake { animation-name:map-snowfall; }
+@keyframes map-snowfall {
+  0% { transform:translate3d(0,-4px,0); opacity:0; }
+  16% { opacity:.95; }
+  65% { opacity:.75; }
+  100% { transform:translate3d(var(--flake-drift),var(--snow-travel),0); opacity:0; }
+}

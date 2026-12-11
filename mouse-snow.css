@@ -1,0 +1,7 @@
+.mouse-snow { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:9998; }
+.mouse-snow i { position:absolute; top:0; left:0; width:7px; height:7px; opacity:0; }
+.mouse-snow i::before, .mouse-snow i::after { content:""; position:absolute; background:#e8f4ff; border-radius:1px; box-shadow:0 0 3px #d5eeff55; }
+.mouse-snow i::before { width:1px; height:7px; left:3px; }
+.mouse-snow i::after { height:1px; width:7px; top:3px; }
+html[data-theme=light] .mouse-snow i::before, html[data-theme=light] .mouse-snow i::after { background:#7b96ac; }
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { .mouse-snow { display:none; } }
