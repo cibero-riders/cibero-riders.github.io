@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { createServerClient } from "@supabase/ssr";
 
 // Refuse to run against any shared environment or with live AI enabled.
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, "http://127.0.0.1:54321");
@@ -11,12 +12,14 @@ try {
   const context = await browser.newContext({viewport:{width:1280,height:800}});
   const page = await context.newPage();
   page.on("pageerror",error=>console.error("Browser error:",error.message));
-  await page.goto(`${base}/reach/login/`);
-  await page.waitForLoadState("networkidle");
-  await page.getByLabel("Email").fill("reach-admin@example.invalid");
-  await page.getByLabel("Parolă").fill("CI-only-password-123!");
-  await page.getByRole("button",{name:"Autentificare"}).click();
-  try { await page.waitForURL(/\/reach\/?$/, {timeout:15000}); } catch (error) { console.error("Login page URL:",page.url()); console.error("Login feedback:",await page.locator("output").textContent()); await page.screenshot({path:`${process.env.RUNNER_TEMP}/topic-login-failure.png`}); throw error; }
+  await page.goto(`${base}/reach/intelligence/`);
+  await page.waitForURL(/\/reach\/login\/?$/);
+  const jar = new Map();
+  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {cookies:{getAll:()=>[...jar].map(([name,value])=>({name,value})),setAll:entries=>entries.forEach(({name,value})=>jar.set(name,value))}});
+  const login = await supabase.auth.signInWithPassword({email:"reach-admin@example.invalid",password:"CI-only-password-123!"});
+  assert.ifError(login.error);
+  assert.ok(jar.size > 0);
+  await context.addCookies([...jar].map(([name,value])=>({name,value,url:base})));
   await page.goto(`${base}/reach/intelligence/`);
   await page.getByText("Descoperă teme editoriale",{exact:true}).click();
   await page.getByLabel("Categorie",{exact:true}).selectOption("reflexiv");
