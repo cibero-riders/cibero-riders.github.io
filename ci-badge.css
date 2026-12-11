@@ -20,6 +20,14 @@
   .global-header .header-socials { margin-right:0; }
   .global-header .brand-wordmark { margin-inline:0; }
 }
+@media(min-width:1600px) {
+  .site-header.global-header:has(.national-status) .brand-wordmark {
+    position:absolute;
+    left:var(--ci-header-center, 300px);
+    top:50%;
+    transform:translate(-50%,-50%);
+  }
+}
 @media(max-width:760px) {
   .site-header.global-header .brand-wordmark { top:4px; left:50%; flex-basis:58px; width:58px; height:58px; }
 }

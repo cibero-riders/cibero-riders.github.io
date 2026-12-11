@@ -72,4 +72,31 @@
   }
   mobileHeader.addEventListener('change', placeStatus);
   placeStatus();
+  // Keep the Ci centered in the actual gap between YouTube and the status pill.
+  const brand = header.querySelector('.brand-wordmark');
+  const socials = header.querySelector('.header-socials');
+  if (brand && socials && navigation) {
+    let pending = false;
+    const alignBrand = () => {
+      pending = false;
+      if (window.innerWidth < 1600 || getComputedStyle(socials).display === 'none') return;
+      const headerBox = header.getBoundingClientRect();
+      const socialBox = socials.getBoundingClientRect();
+      const statusBox = status.getBoundingClientRect();
+      if (statusBox.left > socialBox.right) {
+        header.style.setProperty('--ci-header-center', `${(socialBox.right + statusBox.left) / 2 - headerBox.left}px`);
+      }
+    };
+    const scheduleAlign = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(alignBrand);
+    };
+    new ResizeObserver(scheduleAlign).observe(header);
+    new ResizeObserver(scheduleAlign).observe(socials);
+    new ResizeObserver(scheduleAlign).observe(status);
+    window.addEventListener('resize', scheduleAlign, { passive:true });
+    new MutationObserver(scheduleAlign).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+    scheduleAlign();
+  }
 })();
