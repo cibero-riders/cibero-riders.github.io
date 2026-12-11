@@ -6,14 +6,14 @@
   snow.className = 'header-snow';
   snow.setAttribute('aria-hidden', 'true');
   const fragment = document.createDocumentFragment();
-  for (let index = 0; index < 24; index += 1) {
+  for (let index = 0; index < 80; index += 1) {
     const flake = document.createElement('i');
     flake.className = 'header-snowflake';
     flake.style.setProperty('--flake-x', `${(index * 37 + 11) % 100}%`);
-    flake.style.setProperty('--flake-size', `${2 + index % 3}px`);
+    flake.style.setProperty('--flake-size', `${2 + index % 4}px`);
     flake.style.setProperty('--flake-drift', `${index % 2 ? 18 : -16}px`);
     flake.style.setProperty('--flake-duration', `${4.8 + (index % 5) * 0.6}s`);
-    flake.style.setProperty('--flake-delay', `${-index * 0.63}s`);
+    flake.style.setProperty('--flake-delay', `${-index * 0.73}s`);
     fragment.append(flake);
   }
   snow.append(fragment);
@@ -46,9 +46,9 @@
     mapSnow.className = 'map-snow';
     mapSnow.removeAttribute('style');
     mapSnow.hidden = false;
-    // A richer snowfall belongs to the map; the header stays subtle.
-    for (let index = 24; index < 64; index += 1) {
-      const flake = snow.children[index % 24].cloneNode(true);
+    // Keep the map snowfall rich without duplicating all header particles.
+    for (let index = 80; index < 96; index += 1) {
+      const flake = snow.children[index % 80].cloneNode(true);
       flake.style.setProperty('--flake-x', `${(index * 29 + 7) % 100}%`);
       flake.style.setProperty('--flake-delay', `${-index * .91}s`);
       mapSnow.append(flake);
