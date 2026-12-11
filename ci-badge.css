@@ -34,5 +34,5 @@
   .global-header .brand-wordmark { margin-inline:0; }
 }
 @media(max-width:760px) {
-  .site-header.global-header .brand-wordmark { top:4px; left:50%; width:58px; height:58px; }
+  .site-header.global-header .brand-wordmark { top:4px; left:50%; flex-basis:58px; width:58px; height:58px; }
 }
