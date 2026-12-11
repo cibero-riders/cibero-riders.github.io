@@ -14,7 +14,7 @@ function png(canvas:HTMLCanvasElement):Promise<Blob>{return new Promise((resolve
 export function NarrativeCarousel({source,mode,onDirtyChange}:{source:Source;mode:"simulated"|"live"|"blocked";onDirtyChange:(dirty:boolean)=>void}){
  const [count,setCount]=useState(5),[doc,setDoc]=useState<Carousel|null>(null),[selected,setSelected]=useState(0),[saved,setSaved]=useState<Saved[]>([]),[record,setRecord]=useState<Saved|null>(null),[dirty,setDirty]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[renderError,setRenderError]=useState(""),[rendering,setRendering]=useState(false);
  const [cooldown,setCooldown]=useState(0);const [posts,setPosts]=useState<Post[]>([]),[postId,setPostId]=useState(""),[designs,setDesigns]=useState<Design[]>([]); const canvas=useRef<HTMLCanvasElement>(null);const requestFlight=useRef(false);const lastRequest=useRef(0);
- useEffect(()=>{onDirtyChange(dirty)},[dirty,onDirtyChange]);
+ useEffect(()=>{onDirtyChange(dirty||busy)},[dirty,busy,onDirtyChange]);
  useEffect(()=>()=>onDirtyChange(false),[onDirtyChange]);
  useEffect(()=>{if(!cooldown)return;const timer=setTimeout(()=>setCooldown(x=>Math.max(0,x-1)),1000);return()=>clearTimeout(timer)},[cooldown]);
  const slide=doc?.slides[selected],lockedInSaved=!!(record && slide && validateCarousel(JSON.parse(record.body)).slides.find(x=>x.id===slide.id)?.locked),editable=!!slide&&!slide.locked&&!lockedInSaved&&!busy;
