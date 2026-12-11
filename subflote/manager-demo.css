@@ -57,7 +57,7 @@ html[data-theme=light] .md-status[data-tone=green] { color:#216749; }
 .md-detail p { margin:0; font-size:12px; line-height:1.65; }
 .md-footnote { margin:0; padding:13px 24px; border-top:1px solid var(--sf-line); font-size:11px; line-height:1.6; color:var(--sf-muted); }
 .manager-demo :is(button,select):focus-visible { outline:2px solid var(--sf-gold); outline-offset:2px; }
-.md-panel-content { animation:md-reveal .25s ease both; }
+.md-panel-content.md-enter { animation:md-reveal .25s ease both; }
 @keyframes md-reveal { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
 @media(max-width:760px) {
   .sf-manager-intro { display:block; }
@@ -79,4 +79,7 @@ html[data-theme=light] .md-status[data-tone=green] { color:#216749; }
   .md-person { gap:7px; }
   .md-footnote { padding:13px 16px; }
 }
-@media(prefers-reduced-motion:reduce) { .md-panel-content { animation:none; } .md-tabs button { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .md-panel-content.md-enter { animation:none; } .md-tabs button { transition:none; } }
+
+.md-mobile-platform { display:none; }
+@media(max-width:760px) { .md-mobile-platform { display:inline; } .md-details-button { min-width:40px; min-height:40px; } }

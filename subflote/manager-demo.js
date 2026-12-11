@@ -69,7 +69,7 @@
   let view = 'couriers';
   let selected = null;
   const copy = () => words[document.documentElement.lang === 'en' ? 'en' : 'ro'];
-  function render() {
+  function render(animate = false) {
     const t = copy();
     demo.querySelectorAll('[data-demo-copy]').forEach(node => { node.textContent=t[node.dataset.demoCopy]; });
     document.querySelectorAll('[data-manager-copy]').forEach(node => { node.textContent=t[node.dataset.managerCopy]; });
@@ -80,13 +80,13 @@
     tabs.forEach(tab=>{const active=tab.dataset.demoView===view;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;});
     panel.setAttribute('aria-labelledby',`md-tab-${view}`);
     const rows = records[view].filter(row=>(filter.value==='all'||filter.value===row.platform)&&normalise(`${t[row.name]} ${row.id} ${row.city} ${row.platform} ${t[row.status]}`).includes(normalise(search.value)));
-    panel.innerHTML=`<div class="md-panel-content"><table class="md-table"><thead><tr><th scope="col">${t.record}</th><th scope="col">${t.platform}</th><th scope="col">${t.status}</th><th scope="col"><span class="md-sr-only">${t.details}</span></th></tr></thead><tbody>${rows.length ? rows.map(row=>`<tr><td><div class="md-person"><span class="md-avatar" aria-hidden="true">${row.id}</span><div><strong>${t[row.name]} ${view==='couriers'||view==='recruitment'?row.id:''}</strong><small>${row.city||row.platform}</small></div></div></td><td><span class="md-platform" style="--platform-color:${colours[row.platform]}">${row.platform}</span></td><td><span class="md-status" data-tone="${row.tone||''}">${t[row.status]}</span></td><td><button class="md-details-button" type="button" data-demo-record="${row.id}" aria-expanded="${selected===row.id}" aria-controls="md-detail" aria-label="${t.details}: ${t[row.name]} ${row.id}">↗</button></td></tr>`).join(''):`<tr><td colspan="4">${t.empty}</td></tr>`}</tbody></table></div>`;
+    panel.innerHTML=`<div class="md-panel-content${animate === true ? ' md-enter' : ''}"><table class="md-table"><thead><tr><th scope="col">${t.record}</th><th scope="col">${t.platform}</th><th scope="col">${t.status}</th><th scope="col"><span class="md-sr-only">${t.details}</span></th></tr></thead><tbody>${rows.length ? rows.map(row=>`<tr><td><div class="md-person"><span class="md-avatar" aria-hidden="true">${row.id}</span><div><strong>${t[row.name]} ${view==='couriers'||view==='recruitment'?row.id:''}</strong><small>${row.city||row.platform}${row.city?'<span class="md-mobile-platform"> · '+row.platform+'</span>':''}</small></div></div></td><td><span class="md-platform" style="--platform-color:${colours[row.platform]}">${row.platform}</span></td><td><span class="md-status" data-tone="${row.tone||''}">${t[row.status]}</span></td><td><button class="md-details-button" type="button" data-demo-record="${row.id}" aria-expanded="${selected===row.id}" aria-controls="md-detail" aria-label="${t.details}: ${t[row.name]} ${row.id}">↗</button></td></tr>`).join(''):`<tr><td colspan="4">${t.empty}</td></tr>`}</tbody></table></div>`;
     const row=rows.find(item=>item.id===selected);
     demo.querySelector('[data-demo-detail-title]').textContent=row?`${t[row.name]} ${row.id} · ${row.platform}`:t.tipTitle;
     demo.querySelector('[data-demo-detail-body]').textContent=row?t[view==='couriers'?'courierDetail':view+'Detail']:t.tip;
   }
   tabs.forEach((tab,index)=>{
-    tab.addEventListener('click',()=>{view=tab.dataset.demoView;selected=null;search.value='';filter.value='all';render();});
+    tab.addEventListener('click',()=>{view=tab.dataset.demoView;selected=null;search.value='';filter.value='all';render(true);});
     tab.addEventListener('keydown',event=>{
       if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key))return;
       event.preventDefault();
