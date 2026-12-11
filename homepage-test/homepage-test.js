@@ -175,9 +175,9 @@
           [
             'Acces la Bolt Food, Glovo și Wolt, prin flota CIBERO.',
             'Ajutor la început: te ghidăm la crearea contului, la acte și la primele livrări.',
-            'Suport când apare o problemă cu contul, vehiculul, orașul sau plățile. Ne scrii sau ne suni și rezolvăm cât putem de repede.',
-            'Plăți și rapoarte clare: vezi ce ai câștigat, ce ți s-a reținut și de ce.',
-            'Program flexibil: lucrezi când vrei, cât vrei.'
+            'Suport când apare o problemă cu contul, vehiculul, orașul sau plățile. Faci un ticket prin Cibero Manager și rezolvăm cât putem de repede.',
+            'Plăți și rapoarte clare: în fiecare miercuri-joi primești raport cu veniturile încasate în perioadele de lucru anterioare.',
+            'Program flexibil: lucrezi când vrei, cât vrei (condiționat de programul platformelor și al formei de colaborare).'
           ],
           [
             'Să ai minimum 18 ani.',
@@ -185,7 +185,7 @@
             'Un smartphone cu internet.',
             'Un vehicul potrivit (bicicletă, trotinetă, scuter, mașină), conform cerințelor fiecărei platforme. Pentru scuter sau mașină: permis și acte la zi.',
             'Seriozitate: respecți regulile platformei, ești politicos cu clienții și restaurantele și ai grijă de comenzi.',
-            'Cash corect: dacă accepți comenzi plătite cash, predai banii la timp. Neregulile duc la blocarea accesului la comenzile cash.'
+            'Cash responsabil: dacă alegi să ai comenzi cash active, depunerea integrală a balanței cash e necesară în zilele de reset. Neregulile duc la blocarea accesului la comenzile cash sau la cont.'
           ],
           [
             'Câștigul depinde de tine: de câte ore lucrezi, de oraș, de zi și de vreme. Nu promitem o sumă fixă.',
@@ -247,9 +247,9 @@
           [
             'Access to Bolt Food, Glovo and Wolt through the CIBERO fleet.',
             'Getting-started help: we guide you through account creation, documents and your first deliveries.',
-            'Support when an issue arises with your account, vehicle, city or payments. Message or call us and we will resolve it as quickly as possible.',
-            'Clear payments and reports: see what you earned, what was withheld and why.',
-            'Flexible schedule: work when you want, for as long as you want.'
+            'Support when an issue arises with your account, vehicle, city or payments. Submit a ticket through Cibero Manager and we will resolve it as quickly as possible.',
+            'Clear payments and reports: every Wednesday–Thursday you receive a report of income earned during previous work periods.',
+            'Flexible schedule: work when you want, for as long as you want (subject to platform schedules and your collaboration arrangement).'
           ],
           [
             'You must be at least 18 years old.',
@@ -257,7 +257,7 @@
             'A smartphone with internet access.',
             'A suitable vehicle (bicycle, e-scooter, scooter or car), according to each platform’s requirements. For a scooter or car: valid licence and documents.',
             'Reliability: follow platform rules, be polite to customers and restaurants, and take care of orders.',
-            'Correct cash handling: if you accept cash orders, deposit the money on time. Irregularities lead to cash-order access being blocked.'
+            'Responsible cash handling: if you choose to enable cash orders, you must deposit the full cash balance on reset days. Irregularities lead to cash-order or account access being blocked.'
           ],
           [
             'Your earnings depend on you: hours worked, city, day and weather. We do not promise a fixed amount.',
