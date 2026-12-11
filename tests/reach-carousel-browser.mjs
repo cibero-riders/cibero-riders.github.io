@@ -24,6 +24,9 @@ try {
  const carousel=page.locator("section").filter({has:page.getByRole("heading",{name:"Carousel editorial"})});
  await carousel.getByLabel("Număr slide-uri").selectOption("3");await carousel.getByRole("button",{name:"Creează storyboard"}).click();
  await carousel.getByText("Slide 1 din 3").waitFor();
+ const postSelect=carousel.locator("label").filter({hasText:"Postare cu imagine"}).locator("select");await postSelect.selectOption({label:"Postare pentru parteneri"});
+ const imageSelect=carousel.locator("label").filter({hasText:"Imagine din compoziție salvată"}).locator("select");await imageSelect.locator("option").nth(1).waitFor({state:"attached"});await imageSelect.selectOption({index:1});
+ const imagePosition=carousel.getByLabel("Poziție imagine orizontal");await imagePosition.press("ArrowRight");const positionAfterEdit=await imagePosition.inputValue();assert.notEqual(positionAfterEdit,"50");
  await carousel.getByRole("button",{name:"2",exact:true}).click();const unchangedSlide=await carousel.getByLabel("Text slide").inputValue();await carousel.getByRole("button",{name:"1",exact:true}).click();
  await carousel.getByRole("button",{name:"Regenerează textul slide-ului"}).click();await carousel.getByText("Text simulat; verifică înainte de utilizare.").waitFor();
  await carousel.getByRole("button",{name:"2",exact:true}).click();assert.equal(await carousel.getByLabel("Text slide").inputValue(),unchangedSlide);await carousel.getByRole("button",{name:"1",exact:true}).click();
@@ -34,7 +37,7 @@ try {
  for(const theme of ["Day mode","Midday mode","Night mode"]){await page.getByRole("button",{name:theme,exact:true}).click();await page.screenshot({path:`${process.env.RUNNER_TEMP}/carousel-${theme.replace(" ","-")}.png`,fullPage:true});}
  await page.reload();await page.waitForLoadState("networkidle");
  const reopened=page.locator("article").filter({hasText:"CIBERO CAROUSEL CI."}).filter({has:page.getByRole("button",{name:"Deschide draftul"})}).first();await reopened.getByRole("button",{name:"Deschide draftul"}).click();
- const again=page.locator("section").filter({has:page.getByRole("heading",{name:"Carousel editorial"})});await again.getByText("Carouseluri salvate").click();await again.getByRole("button",{name:/Deschide/}).first().click();await again.getByText("Slide 1 din 3").waitFor();assert.ok((await again.getByLabel("Text slide").inputValue()).length>0);
+ const again=page.locator("section").filter({has:page.getByRole("heading",{name:"Carousel editorial"})});await again.getByText("Carouseluri salvate").click();await again.getByRole("button",{name:/Deschide/}).first().click();await again.getByText("Slide 1 din 3").waitFor();assert.ok((await again.getByLabel("Text slide").inputValue()).length>0);assert.equal(await again.getByLabel("Poziție imagine orizontal").inputValue(),positionAfterEdit);
  await again.getByLabel("Text slide").fill("Modificare de carousel încă nesalvată.");await page.locator("#reach-draft-content").fill(content+" Text modificat.");await page.getByText("Carouselul nesalvat aparține versiunii editoriale anterioare.").waitFor();assert.equal(await again.getByLabel("Text slide").inputValue(),"Modificare de carousel încă nesalvată.");
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:`${process.env.RUNNER_TEMP}/carousel-mobile.png`,fullPage:true});
  await context.close();console.log("Authenticated carousel browser workflow passed.");
