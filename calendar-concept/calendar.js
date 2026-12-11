@@ -71,6 +71,25 @@
   const name = value => fmt(value, { month: 'long' });
   const label = value => `${name(value)} ${value.getUTCFullYear()}`;
   const windowFor = platform => period(platform, selected);
+  const icon = kind => {
+    const paths = {
+      start:'<path d="M5 4v16M5 5h13l-4 4 4 4H5"/>',
+      end:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/>',
+      reset:'<path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 6M18 16a7 7 0 0 1-12 2l-2-6"/>',
+      payment:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-6 5h3"/>'
+    };
+    return '<svg class="event-icon" viewBox="0 0 24 24" aria-hidden="true">'+paths[kind]+'</svg>';
+  };
+  const eventKind = event => event.kind.startsWith('reset') ? 'reset' : 'payment';
+  const resetCopy = (platform,event) => {
+    const day = fmt(selected,{weekday:'long'});
+    if(platform === 'glovo' && event.kind === 'reset') return language === 'en'
+      ? 'Glovo has a second reset on Tuesday. Keep your balance at zero where possible until 14:00 and deposit frequently.'
+      : 'Glovo efectuează un al doilea reset marți. Menține balanța la 0 pe cât posibil până la ora 14:00 și depune frecvent.';
+    return language === 'en'
+      ? 'Make sure your balance is 0 when '+day+' ends, at 23:59. Any amount not deposited is considered overdue.'
+      : 'Asigură-te că balanța este 0 când se încheie ziua de '+day+', la ora 23:59. Orice sumă nedepusă se consideră restantă.';
+  };
   function renderMonths() {
     const t = translations[language];
     elements.months.replaceChildren();
@@ -107,10 +126,10 @@
       for (const platform of ['bolt', 'glovo', 'wolt']) {
         if (!filters[platform].checked || !filters.period.checked) continue;
         const window = period(platform, value);
-        const track = document.createElement('span'); track.className = `track ${platform}${same(value, window.start) ? ' start' : ''}${same(value, window.end) ? ' end' : ''}`; if (same(value, window.start)) { track.classList.add('boundary'); track.textContent = '▶'; } if (same(value, window.end)) { track.classList.add('boundary'); track.textContent = '■'; } tracks.append(track);
+        const track = document.createElement('span'); track.className = `track ${platform}${same(value, window.start) ? ' start' : ''}${same(value, window.end) ? ' end' : ''}`; if (same(value, window.start)) { track.classList.add('boundary'); track.innerHTML = icon('start'); } if (same(value, window.end)) { track.classList.add('boundary'); track.innerHTML = icon('end'); } tracks.append(track);
       }
       const marks = document.createElement('span'); marks.className = 'marks'; marks.setAttribute('aria-hidden', 'true');
-      for (const event of dayEvents) { const mark = document.createElement('span'); mark.className = `mark ${event.platform}`; mark.innerHTML = `${event.kind.startsWith('reset') ? '⟳' : '◆'}<span class="mark-label">${event.platform === 'bolt' ? 'B' : event.platform === 'glovo' ? 'G' : 'W'}</span>`; marks.append(mark); }
+      for (const event of dayEvents) { const mark = document.createElement('span'); mark.className = `mark ${event.platform}`; mark.innerHTML = `${icon(eventKind(event))}<span class="mark-label">${event.platform === 'bolt' ? 'B' : event.platform === 'glovo' ? 'G' : 'W'}</span>`; marks.append(mark); }
       button.setAttribute('aria-label', `${longDate(value)}. ${dayEvents.map(event => `${event.platform === 'bolt' ? 'Bolt Food' : event.platform === 'glovo' ? 'Glovo' : 'Wolt'} ${event.kind.startsWith('reset') ? t.reset.toLowerCase() + ' ' + (event.kind === 'reset-sunday' ? '23:59' : time(event.platform)) : t.pay.toLowerCase()}`).join('; ')}`);
       button.setAttribute('aria-selected', String(same(value, selected)));
       button.append(number, tracks, marks);
@@ -122,7 +141,7 @@
     const t = translations[language];
     elements['selected-heading'].textContent = fmt(selected, { weekday: 'long', day: 'numeric', month: 'long' });
     const dayEvents = events(selected).filter(enabled);
-    elements['selected-caption'].textContent = dayEvents.length ? dayEvents.map(event => `${event.kind === 'reset' ? '●' : '◆'} ${event.platform === 'bolt' ? 'Bolt Food' : event.platform === 'glovo' ? 'Glovo' : 'Wolt'}`).join(' · ') : t.noEvents;
+    elements['selected-caption'].textContent = dayEvents.length ? (language === 'en' ? 'Events for the selected day' : 'Evenimentele zilei selectate') : t.noEvents;
     elements['day-details'].replaceChildren();
     for (const platform of ['bolt', 'glovo', 'wolt']) {
       if (!filters[platform].checked) continue;
@@ -132,7 +151,7 @@
       const range = document.createElement('p'); range.textContent = `${t.period} (${language === 'en' ? 'selected day' : 'ziua selectată'}): ${shortDate(window.start)} – ${shortDate(window.end)}`; const special = dayEvents.filter(event => event.platform === platform);
       if (filters.period.checked && !special.some(event => event.kind === 'payment')) card.append(range);
       for (const event of special) {
-        const line = document.createElement('p'); const bold = document.createElement('b'); bold.textContent = event.kind.startsWith('reset') ? `⟳ ${t.reset} ${event.kind === 'reset-sunday' ? '23:59' : time(platform)}` : `◆ ${t.pay}: ${longDate(selected)}`; line.append(bold); card.append(line); if (event.kind === 'payment') { const payable=document.createElement('p'); payable.textContent = `${language === 'en' ? 'Payment for period' : 'Plată pentru perioada'}: ${shortDate(event.window.start)} – ${shortDate(event.window.end)}`; card.append(payable); } if(event.kind.startsWith('reset')) { const info=document.createElement('p'); info.textContent = language === 'en' ? (platform === 'glovo' && event.kind === 'reset' ? 'Second reset: keep your balance at zero where possible until Tuesday at 14:00; deposit frequently.' : 'Keep your balance at zero by the end of the reset day and deposit any outstanding amount.') : (platform === 'glovo' && event.kind === 'reset' ? 'Al doilea reset: marți până la 14:00 menține balanța 0 pe cât posibil; depune frecvent.' : 'Menține balanța la 0 până la încheierea zilei de reset și depune sumele restante.'); card.append(info); }
+        const line = document.createElement('p'); const bold = document.createElement('b'); bold.innerHTML = icon(eventKind(event)); bold.append(document.createTextNode(event.kind.startsWith('reset') ? ' '+t.reset+' '+(event.kind === 'reset-sunday' ? '23:59' : time(platform)) : ' '+t.pay+': '+longDate(selected))); line.append(bold); card.append(line); if (event.kind === 'payment') { const payable=document.createElement('p'); payable.textContent = `${language === 'en' ? 'Payment for period' : 'Plată pentru perioada'}: ${shortDate(event.window.start)} – ${shortDate(event.window.end)}`; card.append(payable); } if(event.kind.startsWith('reset')) { const info=document.createElement('p'); info.textContent = resetCopy(platform,event); card.append(info); }
         if (platform === 'wolt' && event.kind === 'payment' && [4, 5].includes(event.window.end.getUTCDay())) { const note = document.createElement('p'); note.textContent = t.possible; card.append(note); }
       }
       elements['day-details'].append(card);
@@ -140,7 +159,12 @@
   }
   function render() {
     const t = translations[language]; document.documentElement.lang = language;
-    elements['back-link'].textContent = t.back; elements.eyebrow.textContent = t.eyebrow; elements['page-title'].textContent = t.title; elements.intro.textContent = t.intro; elements['range-label'].textContent = t.range; elements['calendar-title'].textContent = t.calendar; elements['legend-note'].textContent = t.legend; elements.legend.setAttribute('aria-label', language === 'en' ? 'Calendar legend' : 'Legendă calendar'); elements['day-kicker'].textContent = t.selected; elements.disclaimer.textContent = t.disclaimer;
+    elements['back-link'].textContent = t.back; elements.eyebrow.textContent = t.eyebrow; elements['page-title'].textContent = t.title; elements.intro.textContent = t.intro; elements['range-label'].textContent = t.range; elements['calendar-title'].textContent = t.calendar; elements['legend-note'].innerHTML = [
+      ['start',language === 'en' ? 'New fiscal period' : 'Început de perioadă fiscală'],
+      ['end',language === 'en' ? 'Fiscal period closes' : 'Încheiere de perioadă fiscală'],
+      ['reset',language === 'en' ? 'Cash balance reset' : 'Reset al balanței cash'],
+      ['payment',language === 'en' ? 'Payment day' : 'Zi de plată']
+    ].map(([kind,label])=>'<span class="legend-event">'+icon(kind)+'<span>'+label+'</span></span>').join(''); elements.legend.setAttribute('aria-label', language === 'en' ? 'Calendar legend' : 'Legendă calendar'); elements['day-kicker'].textContent = t.selected; elements.disclaimer.textContent = t.disclaimer;
     renderMonths(); renderGrid(); renderDetail();
     controls.forEach(button => { const active = button.dataset.language === language; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
   }
