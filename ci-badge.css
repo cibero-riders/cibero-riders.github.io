@@ -16,9 +16,16 @@
   object-fit:contain;
   mix-blend-mode:screen;
 }
+.global-header .brand-wordmark picture { display:block; width:100%; height:100%; }
 @media(min-width:761px) {
+  .site-header.global-header .brand-wordmark { width:190px; height:72px; flex-basis:190px; overflow:hidden; }
+  .global-header .brand-wordmark img { object-fit:cover; }
   .global-header .header-socials { margin-right:0; }
   .global-header .brand-wordmark { margin-inline:0; }
+}
+@media(min-width:761px) and (max-width:1120px) {
+  .site-header.global-header .brand-wordmark { width:120px; height:58px; flex-basis:120px; }
+  .global-header .brand-wordmark img { object-fit:contain; }
 }
 @media(min-width:1600px) {
   .site-header.global-header:has(.national-status) .brand-wordmark {
