@@ -70,7 +70,7 @@ jobs:
         if: matrix.mode == 'default'
         run: |
           npm install --no-save --ignore-scripts playwright@1.50.1
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Start isolated local Supabase
         run: |
           mkdir -p "$RUNNER_TEMP/reach-supabase"
