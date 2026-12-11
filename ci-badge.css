@@ -29,5 +29,6 @@
   }
 }
 @media(max-width:760px) {
-  .site-header.global-header .brand-wordmark { top:4px; left:50%; flex-basis:58px; width:58px; height:58px; }
+  .site-header.global-header .brand-wordmark { position:static; top:auto; left:auto; transform:none; flex:0 0 58px; width:58px; height:58px; margin-inline:auto; }
+  .site-header.global-header > .mobile-header-account { margin-left:0; }
 }
