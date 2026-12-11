@@ -1,0 +1,5 @@
+.preview-notice { margin:0 0 12px; color:#d5b874; font-size:12px; font-weight:700; text-align:center; }
+.preview-old-content { display:none!important; }
+.preview-calendar { display:block; width:100%; min-height:800px; border:0; border-radius:18px; background:transparent; }
+body:has(.preview-calendar) .hub-payment-panel,body:has(.preview-calendar) .hub-payment-content { max-height:none!important; overflow:visible!important; }
+@media(max-width:760px) { .preview-calendar { min-height:1200px; } }

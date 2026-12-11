@@ -1,5 +1,7 @@
 /* City-page enhancements: a readable map and touch-friendly city selection. */
 @media(min-width:761px) { .map-controls { align-items:flex-start; } }
+@media(min-width:761px) { .city-search { width:min(440px,100%); } .city-search input { height:58px; } }
+.city-search-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .map-summary-block { max-width:440px; width:fit-content; }
 .map-summary-block p { text-align:center; }
 .map-summary { align-items:center; gap:12px; }
