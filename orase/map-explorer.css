@@ -1,4 +1,13 @@
 /* City-page enhancements: a readable map and touch-friendly city selection. */
+.map-city-picker[hidden] { display:none!important; }
+.city-search { position:relative; }
+.city-search-results { position:absolute; z-index:20; top:100%; margin-top:5px; width:100%; max-height:260px; overflow:auto; overscroll-behavior:contain; border:1px solid #ad8b51; border-radius:12px; background:#23152c; color:#fff1d2; box-shadow:0 12px 30px #0007; text-align:left; }
+.city-search-results[hidden] { display:none; }
+.city-search-results [role=option] { padding:13px 15px; min-height:46px; cursor:pointer; font-size:15px; border-bottom:1px solid #c9ab4e20; }
+.city-search-results [role=option]:hover,.city-search-results [aria-selected=true] { background:#76552966; color:#ffe49e; }
+.city-search-results p { margin:0; padding:14px; }
+html[data-theme=light] .city-search-results { background:#fffaf0; color:#3e2943; }
+html[data-theme=night] .city-search-results { background:#202420; color:#eee9d9; }
 @media(min-width:761px) { .map-controls { align-items:flex-start; } }
 @media(min-width:761px) { .city-search { width:min(440px,100%); } .city-search input { height:58px; } }
 .city-search-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

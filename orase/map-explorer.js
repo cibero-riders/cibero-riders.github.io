@@ -40,6 +40,53 @@
   nodes.forEach(a => nodes.filter(b => b !== a).sort((b,c) => distance(a,b)-distance(a,c)).slice(0,2).forEach(b => connect(a,b)));
   svg.insertBefore(network,svg.querySelector('.city-layer'));
   const search = document.querySelector('#city-search-input');
+  picker.closest('.map-city-picker').hidden = true;
+  const searchBox = search.closest('.city-search');
+  const results = document.createElement('div');
+  results.id = 'city-search-results';
+  results.className = 'city-search-results';
+  results.setAttribute('role','listbox');
+  results.hidden = true;
+  searchBox.append(results);
+  search.setAttribute('role','combobox');
+  search.setAttribute('aria-autocomplete','list');
+  search.setAttribute('aria-controls',results.id);
+  search.setAttribute('aria-expanded','false');
+  let highlighted = -1;
+  let matchingCities = [];
+  const closeResults = () => { results.hidden = true; search.setAttribute('aria-expanded','false'); search.removeAttribute('aria-activedescendant'); highlighted = -1; };
+  const chooseCity = city => {
+    search.value = city.name;
+    search.dispatchEvent(new Event('input',{bubbles:true}));
+    showSelection(city);
+    centerCity(city);
+    closeResults();
+    search.blur();
+  };
+  function renderResults(matches) {
+    matchingCities = matches;
+    highlighted = -1;
+    search.removeAttribute('aria-activedescendant');
+    results.replaceChildren();
+    matches.forEach((city,index) => {
+      const option = document.createElement('div');
+      option.id = `city-result-${index}`;
+      option.setAttribute('role','option');
+      option.setAttribute('aria-selected','false');
+      option.textContent = city.name;
+      option.addEventListener('pointerdown',event=>event.preventDefault());
+      option.addEventListener('click',()=>chooseCity(city));
+      results.append(option);
+    });
+    if (!matches.length) {
+      const empty = document.createElement('p');
+      empty.textContent = english() ? 'No cities found' : 'Niciun oraș găsit';
+      results.append(empty);
+    }
+    const open = document.activeElement === search;
+    results.hidden = !open;
+    search.setAttribute('aria-expanded',String(open));
+  }
   const english = () => document.documentElement.lang === 'en';
   let selected = null;
   let zoom = 1;
@@ -85,6 +132,7 @@
       line.style.display = !query || (line.dataset.from.includes(query) && line.dataset.to.includes(query)) ? '' : 'none';
     });
     const matches = cities.filter(city => normalizeCity(city.name).includes(query));
+    renderResults(matches);
     picker.replaceChildren(new Option(english() ? 'Choose a city…' : 'Alege un oraș…',''));
     matches.forEach(city => picker.add(new Option(city.name,normalizeCity(city.name))));
     if (selected) picker.value = normalizeCity(selected.name);
@@ -121,9 +169,21 @@
     showSelection(city); centerCity(city);
   });
   search.addEventListener('input',updateOptions);
+  search.addEventListener('focus',updateOptions);
+  document.addEventListener('pointerdown',event=>{ if(!searchBox.contains(event.target)) closeResults(); });
+  searchBox.addEventListener('focusout',event=>{ if(!searchBox.contains(event.relatedTarget)) closeResults(); });
   search.addEventListener('keydown',event => {
-    if (event.key === 'Escape') updateOptions();
-    if (event.key === 'Enter' && picker.options.length === 2) { picker.selectedIndex = 1; picker.dispatchEvent(new Event('change')); }
+    if (event.key === 'Escape') { closeResults(); return; }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      if(results.hidden) updateOptions();
+      if(!matchingCities.length) return;
+      highlighted = (highlighted + (event.key === 'ArrowDown' ? 1 : -1) + matchingCities.length) % matchingCities.length;
+      [...results.children].forEach((option,index)=>option.setAttribute('aria-selected',String(index === highlighted)));
+      search.setAttribute('aria-activedescendant',`city-result-${highlighted}`);
+      results.children[highlighted].scrollIntoView({block:'nearest'});
+    }
+    if (event.key === 'Enter' && matchingCities.length) { event.preventDefault(); chooseCity(matchingCities[Math.max(0,highlighted)]); }
   });
   document.querySelector('#city-search-clear').addEventListener('click',updateOptions);
   document.querySelector('#map-zoom-in').addEventListener('click',() => { zoom = Math.min(3,zoom+.5); applyZoom(); });
