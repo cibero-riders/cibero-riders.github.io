@@ -21,6 +21,7 @@ try {
   assert.ok(jar.size > 0);
   await context.addCookies([...jar].map(([name,value])=>({name,value,url:base})));
   await page.goto(`${base}/reach/intelligence/`);
+  await page.waitForLoadState("networkidle");
   await page.getByText("Descoperă teme editoriale",{exact:true}).click();
   await page.getByLabel("Categorie",{exact:true}).selectOption("reflexiv");
   await page.getByLabel("Format sugerat").selectOption("carousel");
@@ -36,6 +37,7 @@ try {
   await page.getByRole("button",{name:"Salvează ideea"}).click();
   await page.getByText("Idei salvate",{exact:true}).waitFor();
   await page.reload();
+  await page.waitForLoadState("networkidle");
   await page.getByText("Descoperă teme editoriale",{exact:true}).click();
   await page.getByText("Idei salvate",{exact:true}).click();
   await page.getByText("Idee browser CI",{exact:true}).waitFor();
