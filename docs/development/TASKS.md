@@ -67,3 +67,5 @@ Păstrează maximum un task activ de implementare pe branch.
 - GRAPHIC-MVP-001: în curs; validarea exportului, persistenței, autorizării și a interfeței este necesară înainte de integrare.
 
 - TOPIC-DISCOVERY-001: în lucru; finalizare validare funcțională și CI înainte de integrare. NARRATIVE-CAROUSEL-001 urmează ulterior. Fără migrare remote sau apeluri plătite.
+
+- NARRATIVE-CAROUSEL-001: în lucru; rulează testele autorizate și validează funcționalitatea înainte de integrare. Fără migrări remote, apeluri plătite sau modulele Scheduler, Publisher și Runway.

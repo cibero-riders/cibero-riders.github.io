@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import { chromium } from "playwright";
+import {createServerClient} from "@supabase/ssr";
+import {unzipSync} from "fflate";
+assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL,"http://127.0.0.1:54321");
+assert.equal(process.env.REACH_AI_LIVE_ENABLED,"false");
+assert.equal(process.env.REACH_AI_FINANCIAL_BACKEND,"disabled");
+const base="http://127.0.0.1:3000", jar=new Map();
+const client=createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,{cookies:{getAll:()=>[...jar].map(([name,value])=>({name,value})),setAll:entries=>entries.forEach(({name,value})=>jar.set(name,value))}});
+assert.ifError((await client.auth.signInWithPassword({email:"reach-admin@example.invalid",password:"CI-only-password-123!"})).error);
+const browser=await chromium.launch({headless:true});
+try {
+ const context=await browser.newContext({viewport:{width:1280,height:800},acceptDownloads:true});await context.addCookies([...jar].map(([name,value])=>({name,value,url:base})));
+ const api=context.request;
+ const generated=await api.post(`${base}/api/reach/ai/`,{data:{task:"content",language:"ro",brief:"CIBERO CAROUSEL CI: un text editorial fictiv pentru curieri."}});assert.equal(generated.status(),200,await generated.text());const generation=(await generated.json()).generation;
+ const content="CIBERO CAROUSEL CI. Curieratul poate fi un drum de învățare. Fiecare zi aduce experiențe noi, oportunități de dezvoltare și alegeri asumate. Progresul vine din pași mici, atenție și consecvență.";
+ assert.equal((await api.put(`${base}/api/reach/ai/`,{data:{id:generation.id,content}})).status(),200);
+ const approval=await api.post(`${base}/api/reach/editorial/`,{data:{generationId:generation.id}});assert.equal(approval.status(),200,await approval.text());
+ const page=await context.newPage();page.on("dialog",dialog=>dialog.accept());
+ await page.goto(`${base}/reach/intelligence/`);await page.waitForLoadState("networkidle");
+ const draft=page.locator("article").filter({hasText:"CIBERO CAROUSEL CI."}).filter({has:page.getByRole("button",{name:"Deschide draftul"})}).first();await draft.getByRole("button",{name:"Deschide draftul"}).click();
+ await page.getByRole("heading",{name:"Carousel editorial"}).waitFor();
+ const carousel=page.locator("section").filter({has:page.getByRole("heading",{name:"Carousel editorial"})});
+ await carousel.getByLabel("Număr slide-uri").selectOption("3");await carousel.getByRole("button",{name:"Creează storyboard"}).click();
+ await carousel.getByText("Slide 1 din 3").waitFor();
+ await carousel.getByRole("button",{name:"2",exact:true}).click();const unchangedSlide=await carousel.getByLabel("Text slide").inputValue();await carousel.getByRole("button",{name:"1",exact:true}).click();
+ await carousel.getByRole("button",{name:"Regenerează textul slide-ului"}).click();await carousel.getByText("Text simulat; verifică înainte de utilizare.").waitFor();
+ await carousel.getByRole("button",{name:"2",exact:true}).click();assert.equal(await carousel.getByLabel("Text slide").inputValue(),unchangedSlide);await carousel.getByRole("button",{name:"1",exact:true}).click();
+ await carousel.getByLabel("Text slide").fill("Slide editat pentru testul de browser.");
+ await carousel.getByRole("button",{name:"Duplică slide"}).click();await carousel.getByText("Slide 2 din 4").waitFor();await carousel.getByRole("button",{name:"Mută la dreapta"}).click();await carousel.getByRole("button",{name:"Șterge slide"}).click();
+ await carousel.getByRole("button",{name:"Blochează slide"}).click();await carousel.getByRole("button",{name:"Salvează carousel"}).click();await carousel.getByText("Carousel salvat privat.").waitFor();assert.equal(await carousel.getByLabel("Text slide").isDisabled(),true);
+ const [zip]=await Promise.all([page.waitForEvent("download"),carousel.getByRole("button",{name:"Descarcă toate ZIP"}).click()]);const data=new Uint8Array(await readFile(await zip.path()));const files=unzipSync(data);assert.equal(Object.keys(files).length,3);for(const file of Object.values(files))assert.deepEqual([...file.slice(0,4)],[137,80,78,71]);
+ for(const theme of ["Day mode","Midday mode","Night mode"]){await page.getByRole("button",{name:theme}).click();await page.screenshot({path:`${process.env.RUNNER_TEMP}/carousel-${theme.replace(" ","-")}.png`,fullPage:true});}
+ await page.reload();await page.waitForLoadState("networkidle");
+ const reopened=page.locator("article").filter({hasText:"CIBERO CAROUSEL CI."}).filter({has:page.getByRole("button",{name:"Deschide draftul"})}).first();await reopened.getByRole("button",{name:"Deschide draftul"}).click();
+ const again=page.locator("section").filter({has:page.getByRole("heading",{name:"Carousel editorial"})});await again.getByText("Carouseluri salvate").click();await again.getByRole("button",{name:/Deschide/}).first().click();await again.getByText("Slide 1 din 3").waitFor();assert.ok((await again.getByLabel("Text slide").inputValue()).length>0);
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:`${process.env.RUNNER_TEMP}/carousel-mobile.png`,fullPage:true});
+ await context.close();console.log("Authenticated carousel browser workflow passed.");
+} finally {await browser.close()}

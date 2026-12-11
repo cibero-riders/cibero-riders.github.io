@@ -104,3 +104,5 @@ Ultima actualizare: 2026-12-06.
 - 2026-12-10 — CI pentru checkpointul 09221d1: patru joburi reușite în rularea 48640975444; validarea browser și CI pentru modificările ulterioare rămân separate.
 
 - 2026-12-11 — TOPIC-DISCOVERY-001: validare de browser autentificată adăugată în CI cu Supabase temporar și credențiale fictive. Integrarea rămâne condiționată de succesul rulării la commitul final. Nicio validare comercială live efectuată.
+
+- 2026-12-11 — NARRATIVE-CAROUSEL-001: implementare în branch izolat, cu storyboard determinist, editare individuală, randare Graphic MVP, persistență privată și export local. Testele CI și verificarea browserului sunt în curs; nu este integrat.
