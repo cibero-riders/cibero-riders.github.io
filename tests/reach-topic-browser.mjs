@@ -28,7 +28,7 @@ try {
   await topics.locator("select").nth(1).selectOption("carousel");
   await topics.locator("input").first().fill("Curieri de test");
   await page.getByRole("button",{name:"Sugerează teme"}).click();
-  await page.getByText("Sugestii simulate, pentru testare.").waitFor();
+  try { await page.getByText("Sugestii simulate, pentru testare.").waitFor({timeout:10000}); } catch (error) { console.error("Topic status:",await topics.innerText()); await page.screenshot({path:`${process.env.RUNNER_TEMP}/topic-generation-failure.png`,fullPage:true}); throw error; }
   assert.equal(await page.getByRole("button",{name:"Editează și selectează"}).count(),3);
   await page.getByRole("button",{name:"Respinge"}).first().click();
   await page.getByRole("button",{name:"Editează și selectează"}).first().click();
