@@ -52,7 +52,12 @@ html[data-theme=light] .header-snowflake { background: #829ab0; box-shadow: 0 0 
 }
 .header-snow > .header-snowflake:nth-child(5n) { width:7px; height:7px; border-radius:0; background:linear-gradient(#e8f4ff,#e8f4ff) center / 1px 100% no-repeat,linear-gradient(#e8f4ff,#e8f4ff) center / 100% 1px no-repeat; box-shadow:none; }
 html[data-theme=light] .header-snow > .header-snowflake:nth-child(5n) { background:linear-gradient(#728ca2,#728ca2) center / 1px 100% no-repeat,linear-gradient(#728ca2,#728ca2) center / 100% 1px no-repeat; }
-@media (max-width: 700px) { .header-snow > .header-snowflake:nth-child(n+49) { display: none; } }
+@media (max-width: 760px) {
+  .header-snow { mask-image:linear-gradient(to bottom, transparent, #000 8px, #000 calc(100% - 60px), transparent); }
+  .header-snow > .header-snowflake:nth-child(n+65) { display:none; }
+  .header-snow > .header-snowflake { box-shadow:0 0 4px #e8f4ff90; }
+  .header-snow > .header-snowflake:nth-child(5n) { box-shadow:none; }
+}
 @media (prefers-reduced-motion: reduce) { .header-snow { display: none; } }
 [data-national-coverage] .marker-visual { display:none; }
 [data-national-coverage] .marker-mobile-dot { display:block; r:4; fill:#42d99b; stroke:#165f45; stroke-width:1; }

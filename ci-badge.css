@@ -54,3 +54,9 @@
   .site-header.global-header:not([data-hub-mobile-simple="true"]) > .national-status { font-size:9px; gap:4px; padding-inline:4px; }
   .site-header.global-header:not([data-hub-mobile-simple="true"]) > .mobile-header-account { font-size:11px; padding-inline:6px; }
 }
+
+/* Soften fine gold edges at header size without changing brand colors. */
+html[data-theme] .global-header .brand-wordmark img {
+  image-rendering:auto;
+  filter:blur(.22px) drop-shadow(0 1px 2px #e6b85120);
+}
