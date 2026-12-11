@@ -7,7 +7,7 @@ create function public.is_cibero_admin() returns boolean language sql stable sec
 $$;
 
 -- Minimal existing 026 content/bucket fixture, with the same admin-only boundary.
-create table public.reach_content (id uuid primary key default gen_random_uuid(),title text not null,content_type text not null,body text,storage_path text unique,tags text[] not null default '{}',category text,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table public.reach_content (id uuid primary key default gen_random_uuid(),title text not null,content_type text not null,body text,storage_path text unique,tags text[] not null default '{}',category text,created_by uuid references auth.users(id) on delete set null,updated_by uuid references auth.users(id) on delete set null,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
 alter table public.reach_content enable row level security;
 grant select,insert,update,delete on public.reach_content to authenticated;
 create policy "test admins manage content" on public.reach_content for all to authenticated using(public.is_cibero_admin()) with check(public.is_cibero_admin());

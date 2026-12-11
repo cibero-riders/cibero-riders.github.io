@@ -74,6 +74,17 @@ assert.equal(savedMemory.status, 200, await savedMemory.clone().text());
 const memoryKey = (await savedMemory.json()).key;
 assert.equal((await memory("PUT", administrator.cookie, { key: memoryKey, text: "Exemplu editat", used: true })).status, 200);
 assert.ok((await (await memory("GET", administrator.cookie)).json()).items.some((item) => item.key === memoryKey && item.value.text === "Exemplu editat"));
+const topicUrl="http://127.0.0.1:3000/api/reach/topics/";
+const topicRequest=(method,cookie,body)=>fetch(topicUrl,{method,headers:{...(cookie?{Cookie:cookie}:{}),"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});
+const idea={title:"Idee de test",brief:"Un unghi editorial fictiv pentru curieri.",state:"saved",topicCategory:"educațional",format:"carousel"};
+assert.equal((await topicRequest("GET","")).status,401);
+assert.equal((await topicRequest("POST",regular.cookie,idea)).status,403);
+assert.equal((await topicRequest("POST",administrator.cookie,{...idea,cost:0})).status,400);
+const savedTopic=await topicRequest("POST",administrator.cookie,idea); assert.equal(savedTopic.status,200,await savedTopic.clone().text());
+const topic=(await savedTopic.json()).item;
+assert.equal(topic.category,"topic-saved-v1");
+assert.ok((await (await topicRequest("GET",administrator.cookie)).json()).items.some(x=>x.id===topic.id && x.body===idea.brief));
+const rejectedTopic=await topicRequest("POST",administrator.cookie,{...idea,title:"Altă idee",state:"rejected"});assert.equal(rejectedTopic.status,200);assert.equal((await rejectedTopic.json()).item.category,"topic-rejected-v1");
 const base = "http://127.0.0.1:3000/api/reach/ai/";
 async function request(method, cookie, body) { return fetch(base, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }
 const brief = { task: "content", language: "ro", brief: "Un mesaj informativ pentru curieri și parteneri locali." };
@@ -136,6 +147,8 @@ const duplicate=await editEditorial("duplicate");assert.equal(duplicate.status,2
 assert.equal((await editorialRequest("PATCH",administrator.cookie,{id:copy,action:"delete"})).status,200);
 assert.ok(!(await (await editorialRequest("GET",administrator.cookie)).json()).drafts.some(item=>item.id===copy));
 
+const topicGeneration=await request("POST",administrator.cookie,{...brief,task:"campaign",topicDiscovery:true});assert.equal(topicGeneration.status,200,await topicGeneration.clone().text());assert.ok((await topicGeneration.json()).generation.output.recommendations.every(value=>value.includes("Titlu:") && value.includes("Unghi:") && value.includes("Brief:")));
+assert.equal((await request("POST",administrator.cookie,{...brief,topicDiscovery:true})).status,400);
 const campaignResponse = await request("POST", administrator.cookie, { ...brief, task: "campaign" });
 assert.equal(campaignResponse.status, 200, await campaignResponse.clone().text());
 const campaign = (await campaignResponse.json()).generation;

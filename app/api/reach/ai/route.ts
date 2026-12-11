@@ -11,6 +11,7 @@ import { reconciledCreativeResponse, financialBlockMessage, reservationErrorMess
 export const dynamic = "force-dynamic";
 function simulateWithVisuals(input: ReturnType<typeof validateAiInput>) {
   const result = simulateReachAi(input);
+  if (input.topicDiscovery) { result.summary = "SIMULARE — teme editoriale"; result.recommendations = ["Titlu: O zi, mai multe direcții. Unghi: cum transformi rutina într-un pas de învățare. Brief: discută experiența zilnică a curierilor fără promisiuni.", "Titlu: Întrebările de la început. Unghi: claritatea înaintea unei decizii. Brief: oferă repere generale de organizare pentru publicul ales.", "Titlu: Ritmul propriu. Unghi: echilibru între timp și responsabilitate. Brief: explorează opțiuni fără a inventa beneficii sau venituri."]; return result; }
   if (input.task === "content" && (!input.selection || input.selection.materials.includes("Concepte vizuale"))) result.recommendations = input.language === "ro"
     ? ["Curier în oraș, lumină naturală, accente mov-auriu.", "Hartă de livrare minimalistă, accent pe traseu.", "Birou de organizare a unei flote, detalii discrete aurii."]
     : ["Courier in a city, natural light and purple-gold accents.", "Minimal delivery map focused on the route.", "Fleet management desk with subtle gold details."];

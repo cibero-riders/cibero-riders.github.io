@@ -65,3 +65,5 @@ Păstrează maximum un task activ de implementare pe branch.
 - VISUAL-FLOW-001: în curs; verificarea izolată a sursei, conceptelor și permisiunilor este necesară înainte de integrare. GRAPHIC-MVP-001 rămâne ulterior.
 
 - GRAPHIC-MVP-001: în curs; validarea exportului, persistenței, autorizării și a interfeței este necesară înainte de integrare.
+
+- TOPIC-DISCOVERY-001: în lucru; finalizare validare funcțională și CI înainte de integrare. NARRATIVE-CAROUSEL-001 urmează ulterior. Fără migrare remote sau apeluri plătite.

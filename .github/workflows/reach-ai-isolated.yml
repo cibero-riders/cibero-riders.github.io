@@ -51,7 +51,7 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/032_reach_openai_request_trace.sql
       - run: psql -v ON_ERROR_STOP=1 -f tests/reach-ai-request-trace.sql
   supabase-e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       matrix:
@@ -66,6 +66,11 @@ jobs:
         with:
           version: 3.5.0
       - run: npm ci
+      - name: Install browser test dependencies
+        if: matrix.mode == 'default'
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.50.1
+          npx playwright install chromium
       - name: Start isolated local Supabase
         run: |
           mkdir -p "$RUNNER_TEMP/reach-supabase"
@@ -92,9 +97,28 @@ jobs:
         run: |
           source "$RUNNER_TEMP/reach-env"
           export NEXT_PUBLIC_SUPABASE_URL="$API_URL" NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"
+          export REACH_AI_LIVE_ENABLED=false REACH_AI_FINANCIAL_BACKEND=disabled
+          unset OPENAI_API_KEY BRAVE_SEARCH_API_KEY
           if [ "$TEST_MODE" = financial ]; then export REACH_AI_FINANCIAL_BACKEND=enabled; fi
-          npm run dev > "$RUNNER_TEMP/reach-next.log" 2>&1 &
+          if [ "$TEST_MODE" = default ]; then
+            npm run build
+            npm run start > "$RUNNER_TEMP/reach-next.log" 2>&1 &
+          else
+            npm run dev > "$RUNNER_TEMP/reach-next.log" 2>&1 &
+          fi
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:3000/reach/login/ && break; sleep 2; done
           node tests/reach-supabase-e2e.mjs
+          if [ "$TEST_MODE" = default ]; then
+            export REACH_AI_LIVE_ENABLED=false REACH_AI_FINANCIAL_BACKEND=disabled
+            node tests/reach-topic-browser.mjs
+          fi
+
+      - name: Save browser evidence
+        if: always() && matrix.mode == 'default'
+        uses: actions/upload-artifact@v4
+        with:
+          name: topic-discovery-browser
+          path: ${{ runner.temp }}/topic-*.png
+          if-no-files-found: ignore
