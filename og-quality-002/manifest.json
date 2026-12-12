@@ -27,6 +27,15 @@
       "height": 600,
       "bytes": 395172,
       "sha256": "ddf18f20ca6f2f93b7ba45e591c3db7d096ee9c6bfb6353ac8aa44e356af9672"
+    },
+    {
+      "id": "d",
+      "image": "https://cibero.delivery/og-quality-002/d-20261213-v1.png",
+      "page": "https://cibero.delivery/og-quality-002/d/",
+      "width": 600,
+      "height": 600,
+      "bytes": 276492,
+      "sha256": "b5c41f4a9417f59da85ab2abfabe82f549cd78d2afffa11f7d3e7fbaa0db54a8"
     }
   ]
 }
