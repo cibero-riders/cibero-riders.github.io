@@ -6,7 +6,7 @@
   const labels = { light: "Day mode", midday: "Midday mode", night: "Night mode" };
 
   function defaultTheme() {
-    return "night";
+    return "midday";
   }
 
   function storedTheme() {

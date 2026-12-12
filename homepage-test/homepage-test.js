@@ -142,6 +142,7 @@
     if (courierAboutParagraph) courierAboutParagraph.textContent = language === 'en' ? pageTranslations['Susținem ideea că, atunci când oamenii au libertate la a alege ei cum își gestionează viața, timpul, banii, și nu mai sunt condiționați de o rutină strictă și norme rigide, sunt mult mai predispuși să se dezvolte și să devină mai buni administratori ai resurselor lor.'] : 'Susținem ideea că, atunci când oamenii au libertate la a alege ei cum își gestionează viața, timpul, banii, și nu mai sunt condiționați de o rutină strictă și norme rigide, sunt mult mai predispuși să se dezvolte și să devină mai buni administratori ai resurselor lor.';
     const courierAboutLinkText = courierContent?.querySelector('[data-testmode-i18n="first-step"]');
     if (courierAboutLinkText) courierAboutLinkText.textContent = language === 'en' ? 'take the first step' : 'fă primul pas';
+    updateAudienceHeading(tablist.dataset.active || 'subfleet', language);
     gate?.setAttribute('aria-label', language === 'en' ? 'Choose how you want to collaborate' : 'Alege tipul de colaborare');
     const contactLink = document.querySelector('.footer-legal-links a:last-child');
     contactLink?.setAttribute('aria-label', language === 'en' ? 'Contact the CibeRO administrator on WhatsApp' : 'Contactează administratorul CibeRO pe WhatsApp');
@@ -307,7 +308,7 @@
     if (languageReady) return;
     languageReady = true;
     const script = document.createElement('script');
-    script.src = '/site-language.js?v=19';
+    script.src = '/site-language.js?v=21';
     document.body.append(script);
   }
 
@@ -397,6 +398,21 @@
     }).join('');
   }
 
+  function updateAudienceHeading(value = activeChoice || 'subfleet', language = currentLanguage()) {
+    const main = gate?.querySelector('[data-audience-heading-main]');
+    const detail = gate?.querySelector('[data-audience-heading-detail]');
+    if (!main || !detail) return;
+    const copy = language === 'en'
+      ? value === 'courier'
+        ? ['Deliver independently', 'we connect you with the platforms; you maintain the relationship going forward.']
+        : ['Manage a fleet', 'We provide the infrastructure; you grow and coordinate your team.']
+      : value === 'courier'
+        ? ['Livrează independent', 'noi îți facem legătura cu platformele, tu o menții mai departe.']
+        : ['Administrează o flotă', 'Noi îți oferim infrastructura, tu îți dezvolți și coordonezi echipa.'];
+    main.textContent = copy[0];
+    detail.textContent = copy[1];
+  }
+
   function syncChoiceTabs(value) {
     tabs.forEach(tab => {
       const selected = tab.dataset.choice === value;
@@ -404,6 +420,7 @@
       tab.tabIndex = selected || !value ? 0 : -1;
     });
     tablist.dataset.active = value || '';
+    updateAudienceHeading(value || 'subfleet');
   }
 
   function openAudiencePrompt(audience, returnFocus) {
