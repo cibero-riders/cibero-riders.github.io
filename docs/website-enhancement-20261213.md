@@ -13,7 +13,13 @@ Compact calendar and timeline infographic implemented only in calendar-concept a
 Implemented isolated /taxe-si-venituri-preview/; published 70f0040; browser desktop/mobile, RO/EN, three themes and numeric UI checks passed. Fixed the inherited range background in day/night mode during visual QA. Hours 0..168; gross 30..80 LEI/h, partnership x.815, PFA x.9, employment x.9 -450; preserve negative results; PFA negotiation strictly above 2500. No automatic negotiated rates or fiscal-net claims. Unit tests passed at 0/40/168h, fractional LEI, negative amounts, 2500 threshold and no rate change.
 
 ## Task 05
-Next: architecture proposal only; no global redesign.
+Completed proposal in docs/website-evolution-20261213.md: Quick Wins, High Impact Features and Long-Term Evolution with scope, audiences, visitor/business value, complexity and priority. No global redesign implemented.
 
 ## Preview validation notes
 Calculator input 0/40/168h and slider ArrowLeft 168→167 verified in UI; at 31h no negotiation notice, at 32h upper-scenario-only notice. No horizontal overflow at 390px, including maximum amounts. New registration CTA points to the already verified /inscriere route. Unit tests in tests/earnings-preview.test.cjs and tests/calendar-preview-model.test.cjs passed.
+
+## Final browser QA
+Public deployment 3c1876f verified: day-theme slider retains gold progress gradient; responsive calendar final width 332px inside 390px viewport, no horizontal overflow, day cells 46px high. Mobile event modal closes via button and Escape. Calculator all three themes visually checked; RO/EN labels and amounts verified. No console errors captured for calculator.
+
+## Remaining manual decision
+WhatsApp/Facebook/X actual card appearance remains unverified in their clients. Test /og-quality-002/a/, /b/, /c/ in the same client and select a winner before any official OG switch. Calendar and earnings explorer are preview-only and require approval before promotion to official navigation or hub calendars. All requested code work and proposal complete; no backend systems modified.
