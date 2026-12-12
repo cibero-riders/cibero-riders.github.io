@@ -85,6 +85,13 @@ const topic=(await savedTopic.json()).item;
 assert.equal(topic.category,"topic-saved-v1");
 assert.ok((await (await topicRequest("GET",administrator.cookie)).json()).items.some(x=>x.id===topic.id && x.body===idea.brief));
 const rejectedTopic=await topicRequest("POST",administrator.cookie,{...idea,title:"Altă idee",state:"rejected"});assert.equal(rejectedTopic.status,200);assert.equal((await rejectedTopic.json()).item.category,"topic-rejected-v1");
+const platformSettingsUrl="http://127.0.0.1:3000/api/reach/platform-settings/";
+const prefs=(method,cookie,body)=>fetch(platformSettingsUrl,{method,headers:{...(cookie?{Cookie:cookie}:{}),"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});
+const globalControl={length:"Scurt: 40–100",vibe:"Auto",customVibe:"",instructions:""};
+const platformSettings={global:globalControl,overrides:{Facebook:{...globalControl,length:"Long-form: 400–800"},TikTok:{...globalControl,length:"Micro: 10–40",vibe:"Custom",customVibe:"clar"}}};
+assert.equal((await prefs("GET","")).status,401);assert.equal((await prefs("PUT",regular.cookie,platformSettings)).status,403);
+assert.equal((await prefs("PUT",administrator.cookie,{...platformSettings,unknown:true})).status,400);
+const savedPrefs=await prefs("PUT",administrator.cookie,platformSettings);assert.equal(savedPrefs.status,200,await savedPrefs.clone().text());assert.deepEqual((await (await prefs("GET",administrator.cookie)).json()).settings,platformSettings);
 const base = "http://127.0.0.1:3000/api/reach/ai/";
 async function request(method, cookie, body) { return fetch(base, { method, headers: { ...(cookie ? { Cookie: cookie } : {}), "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }); }
 const brief = { task: "content", language: "ro", brief: "Un mesaj informativ pentru curieri și parteneri locali." };
@@ -99,6 +106,9 @@ const selection = { audience: "Toate categoriile", objective: "Informare", platf
 assert.equal((await request("POST", administrator.cookie, { ...brief, selection: { ...selection, platforms: [] } })).status, 400);
 const sessionId="00000000-0000-4000-8000-000000000428";
 assert.equal((await request("POST",administrator.cookie,{...brief,selection,sessionId:"invalid"})).status,400);
+const platformSelection={audience:"Toate categoriile",objective:"Informare",platforms:["Facebook","TikTok"],materials:["Texte"]};
+const mixed=await request("POST",administrator.cookie,{...brief,selection:platformSelection,platformSettings});assert.equal(mixed.status,200,await mixed.clone().text());const mixedDraft=(await mixed.json()).generation;assert.deepEqual(mixedDraft.output.platformSettings,platformSettings);assert.match(mixedDraft.output.content,/Facebook\n\nTexte:/);assert.match(mixedDraft.output.content,/TikTok\n\nTexte:/);
+const tooLarge={global:{...globalControl,length:"Long-form: 400–800"},overrides:{}};assert.equal((await request("POST",administrator.cookie,{...brief,selection:platformSelection,platformSettings:tooLarge})).status,400);
 const scoped = await request("POST", administrator.cookie, { ...brief, selection, sessionId });
 assert.equal(scoped.status, 200);
 const scopedDraft = (await scoped.json()).generation;

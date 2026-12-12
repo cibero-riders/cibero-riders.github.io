@@ -15,3 +15,12 @@ export function platformTextRange(content:string, platform:string, platforms:rea
   const offset=blocks.slice(0,index).reduce((sum,part)=>sum+part.length+divider.length,0);
   return {start:offset+start,end:offset+end};
 }
+
+/** Replace one platform text only; other platform bytes remain unchanged. */
+export function replacePlatformText(content:string,platform:string,platforms:readonly string[],materials:readonly string[],replacement:string):string {
+ const range=platformTextRange(content,platform,platforms,materials);
+ if(!range||!replacement.trim())throw Error("Textul platformei nu poate fi identificat în siguranță.");
+ const result=content.slice(0,range.start)+replacement+content.slice(range.end);
+ if(result.length>6000)throw Error("Rezultatul depășește limita cumulată de 6.000 de caractere; textul existent a fost păstrat.");
+ return result;
+}

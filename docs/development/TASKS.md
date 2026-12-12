@@ -69,3 +69,7 @@ Păstrează maximum un task activ de implementare pe branch.
 - TOPIC-DISCOVERY-001: în lucru; finalizare validare funcțională și CI înainte de integrare. NARRATIVE-CAROUSEL-001 urmează ulterior. Fără migrare remote sau apeluri plătite.
 
 - NARRATIVE-CAROUSEL-001: implementare și validări urmărite în PR #27; integrează numai după testele independente reușite. Fără migrări remote, apeluri plătite sau modulele Scheduler, Publisher și Runway.
+
+- PLATFORM-CONTROLS-001: finalizează protejarea textelor aprobate, verificările browser/CI și integrarea înainte de SMART-EXPORT-001.
+
+- Securitate, task separat: analizează vulnerabilitățile preexistente raportate pentru Next.js și source-map-js; nu actualiza dependențele fără validarea compatibilității.
