@@ -4,6 +4,8 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Activ
 
+- PLATFORM-CONTROLS-001: migrările 036/037 au fost aplicate autorizat exclusiv în Preview; 033–035 rămân excluse. PR-ul este pregătit pentru integrare după verificările finale. SMART-EXPORT-001 are doar nucleul experimental pe branch dependent; nu este integrat sau finalizat.
+
 - Corecție contrast Reach: pregătită pentru revizuire în PR dedicat; integrarea necesită aprobarea utilizatorului.
 
 - REACH-MVP-003: validarea structurată și corecțiile vizuale sunt pregătite pentru revizuire, fără generări reale.
@@ -69,3 +71,9 @@ Păstrează maximum un task activ de implementare pe branch.
 - TOPIC-DISCOVERY-001: în lucru; finalizare validare funcțională și CI înainte de integrare. NARRATIVE-CAROUSEL-001 urmează ulterior. Fără migrare remote sau apeluri plătite.
 
 - NARRATIVE-CAROUSEL-001: implementare și validări urmărite în PR #27; integrează numai după testele independente reușite. Fără migrări remote, apeluri plătite sau modulele Scheduler, Publisher și Runway.
+
+- PLATFORM-CONTROLS-001: finalizează protejarea textelor aprobate, verificările browser/CI și integrarea înainte de SMART-EXPORT-001.
+
+- Securitate, task separat: analizează vulnerabilitățile preexistente raportate pentru Next.js și source-map-js; nu actualiza dependențele fără validarea compatibilității.
+
+- PLATFORM-CONTROLS-001: validează migrarea 037 numai în baze temporare și păstrează blocarea indisponibilă când aceasta lipsește. Aplicarea remote este interzisă în sprintul curent.

@@ -43,7 +43,9 @@ grant execute on function public.reach_draft_is_visible(uuid) to authenticated;
 create policy "Hide deleted generations" on public.reach_ai_generations as restrictive for select to authenticated using (public.reach_draft_is_visible(id));
 create function public.reach_guard_deleted_generation() returns trigger language plpgsql security definer set search_path=pg_catalog,public as $$
 begin
- perform pg_advisory_xact_lock(hashtext('reach_ai_budget'));
+ if not pg_try_advisory_xact_lock(hashtext('reach_ai_budget')) then
+   raise exception 'Draftul este folosit de o altă operație. Încearcă din nou.' using errcode='40001';
+ end if;
  if exists(select 1 from public.reach_draft_state where generation_id=old.id and state='deleted') then raise exception 'Draft indisponibil' using errcode='P0002'; end if;
  return new;
 end $$;

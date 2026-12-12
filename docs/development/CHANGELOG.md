@@ -1,5 +1,7 @@
 # CibeRO Development Changelog
 
+- 2026-12-12: test de concurență Platform Controls, eliminarea deadlockului și protecție pentru metadatele de blocare; după dry-run, restaurare izolată și aprobare explicită, 036 și 037 aplicate atomic exclusiv în Preview. 033–035 nu au fost aplicate.
+
 - 2026-12-09: Corectat contrastul placeholder-elor și al mesajelor de validare în Reach; documentată regula permanentă de contrast pentru toate temele.
 
 - 2026-12-09: Pregătită validarea pe structuri pentru materialele Reach și afișarea separată a motivului creativ și a limitelor următoare.
@@ -151,3 +153,5 @@ Acesta este jurnalul tehnic public al lucrului de dezvoltare; nu este un jurnal 
 - TOPIC-DISCOVERY-001: test browser cu acces anonim blocat, sesiune administrator izolată, generare simulată, salvare, redeschidere și transfer în Creative Playground; testele live rămân dezactivate.
 
 - NARRATIVE-CAROUSEL-001: editor de carousel cu slide-uri editabile și blocabile, randare grafică partajată și export ZIP local; rezultatele testelor și integrarea sunt urmărite în PR #27.
+
+- PLATFORM-CONTROLS-001: implementare în curs a preferințelor și regenerării individuale; funcția nu este încă validată sau integrată.

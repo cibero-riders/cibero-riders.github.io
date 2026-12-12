@@ -10,6 +10,8 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
+- 2026-12-12 — Gate Platform Controls: după aprobare explicită, migrările 036 și 037 au fost aplicate atomic exclusiv în Preview și înregistrate în istoric; 033–035 nu au fost aplicate. Dry-run-ul le-a identificat exclusiv pe 036/037. RLS, RPC-ul, protecțiile și agregatele existente au fost verificate read-only după aplicare. Copie logică privată, verificată prin hash, restaurată într-o bază Supabase locală izolată; valorile agregate corespund, iar tranzacția exactă a trecut local cu rollback. Restaurarea a folosit `--no-owner`; permisiunile au fost restaurate separat, cu verificarea celor critice. Conținutul binar Storage și schemele gestionate neincluse în dump nu sunt acoperite. Neconcordanța istorică preexistentă la 025 rămâne nerezolvată. Un deadlock la salvare concurentă a fost corectat și testat local și în CI.
+
 - 2026-12-09 — Corecție pregătită pentru contrastul placeholder-elor Reach și al erorilor în temele întunecate; verificare locală cu date fictive, fără generări reale.
 
 - 2026-12-09 — REACH-MVP-003: pregătită validarea structurată a materialelor și afișarea distinctă a erorilor, împreună cu compactarea interfeței. Testarea folosește exclusiv servicii simulate; controlul financiar rămâne suspendat, iar verificarea comercială live necesită aprobare separată.
@@ -106,3 +108,7 @@ Ultima actualizare: 2026-12-06.
 - 2026-12-11 — TOPIC-DISCOVERY-001: validare de browser autentificată adăugată în CI cu Supabase temporar și credențiale fictive. Integrarea rămâne condiționată de succesul rulării la commitul final. Nicio validare comercială live efectuată.
 
 - 2026-12-11 — NARRATIVE-CAROUSEL-001: implementare în branch izolat, cu storyboard determinist, editare individuală, randare Graphic MVP, persistență privată și export local. Testele locale cu Supabase izolat și browser autentificat au trecut; rulările independente și integrarea sunt urmărite în PR #27.
+
+- 2026-12-12 — PLATFORM-CONTROLS-001: implementare izolată în curs pentru preferințe, limite și regenerare pe platformă. Blocarea persistentă și validarea end-to-end rămân de finalizat. Nu este integrat.
+
+- 2026-12-12 — PLATFORM-CONTROLS-001: pregătită migrarea locală 037 pentru blocări atomice în datele existente; nu este aplicată remote. Fără aceasta interfața refuză activarea blocării. Validarea SQL și browser este în curs.
