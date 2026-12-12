@@ -72,3 +72,27 @@ html[data-theme] .global-header .brand-wordmark img {
     object-fit:contain; mix-blend-mode:normal; filter:none; image-rendering:auto;
   }
 }
+
+/* Equal spacing between social icons, original logo and nationwide status. */
+.header-brand-cluster { display:contents; }
+@media(min-width:1200px) {
+  .site-header.global-header:has(.header-brand-cluster) {
+    grid-template-columns:max-content minmax(0,1fr) calc(var(--header-action-width) + var(--header-action-gap) + var(--header-theme-width) + var(--header-language-space) + 20px);
+  }
+  .site-header.global-header .header-brand-cluster {
+    display:flex; grid-column:1; grid-row:1; gap:16px; align-items:center;
+    margin:0; padding:0 20px 0 0;
+  }
+  .site-header.global-header .header-brand-cluster .header-socials {
+    position:static; display:flex; transform:none; margin:0;
+  }
+  .site-header.global-header:has(.header-brand-cluster) .brand-wordmark {
+    position:static; top:auto; left:auto; transform:none; margin:0;
+  }
+  .site-header.global-header .header-brand-cluster .national-status {
+    flex:none; margin:0; padding:6px 10px; font-size:11px; white-space:nowrap;
+  }
+}
+@media(min-width:1200px) and (max-width:1399px) {
+  .site-header.global-header .header-brand-cluster { gap:12px; padding-right:14px; }
+}

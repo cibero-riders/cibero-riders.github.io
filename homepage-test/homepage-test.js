@@ -405,10 +405,10 @@
     const copy = language === 'en'
       ? value === 'courier'
         ? ['Deliver independently', 'we connect you with the platforms; you maintain the relationship going forward.']
-        : ['Manage a fleet', 'We provide the infrastructure; you grow and coordinate your team.']
+        : ['Manage a fleet', 'we provide the infrastructure; you grow and coordinate your team.']
       : value === 'courier'
         ? ['Livrează independent', 'noi îți facem legătura cu platformele, tu o menții mai departe.']
-        : ['Administrează o flotă', 'Noi îți oferim infrastructura, tu îți dezvolți și coordonezi echipa.'];
+        : ['Administrează o flotă', 'noi îți oferim infrastructura, tu îți dezvolți și coordonezi echipa.'];
     main.textContent = copy[0];
     detail.textContent = copy[1];
   }
