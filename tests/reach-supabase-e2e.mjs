@@ -116,6 +116,7 @@ const lockedMixed=(await (await request("GET",administrator.cookie)).json()).gen
 const originalMixed=lockedMixed.output.content;const facebookChanged=originalMixed.replace("exemplu pentru Facebook","schimbare Facebook");const tiktokChanged=originalMixed.replace("exemplu pentru TikTok","schimbare TikTok");
 assert.notEqual(facebookChanged,originalMixed);assert.equal((await request("PUT",administrator.cookie,{id:mixedDraft.id,content:facebookChanged})).status,400);
 const directBlocked=await administrator.client.rpc("save_reach_ai_draft_content",{p_id:mixedDraft.id,p_content:facebookChanged});assert.ok(directBlocked.error,"direct RPC cannot bypass approved lock");
+const stripped={...lockedMixed.output};delete stripped.platformLocks;const backendBypass=await service.from("reach_ai_generations").update({output:stripped}).eq("id",mixedDraft.id);assert.ok(backendBypass.error,"backend update cannot silently remove locks");
 assert.equal((await setPlatformLock(administrator.cookie,"TikTok",false)).status,200);assert.equal((await request("PUT",administrator.cookie,{id:mixedDraft.id,content:tiktokChanged})).status,200);
 assert.equal((await request("PUT",administrator.cookie,{id:mixedDraft.id,content:facebookChanged})).status,400);assert.equal((await setPlatformLock(administrator.cookie,"Facebook",false)).status,200);
 const tooLarge={global:{...globalControl,length:"Long-form: 400–800"},overrides:{}};assert.equal((await request("POST",administrator.cookie,{...brief,selection:platformSelection,platformSettings:tooLarge})).status,400);

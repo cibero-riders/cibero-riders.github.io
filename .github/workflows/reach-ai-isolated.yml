@@ -112,6 +112,9 @@ jobs:
           for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:3000/reach/login/ && break; sleep 2; done
           node tests/reach-supabase-e2e.mjs
           if [ "$TEST_MODE" = default ]; then
+            PGHOST=127.0.0.1 PGPORT=54322 PGUSER=postgres PGPASSWORD=postgres PGDATABASE=postgres bash tests/reach-platform-lock-concurrency.sh
+          fi
+          if [ "$TEST_MODE" = default ]; then
             export REACH_AI_LIVE_ENABLED=false REACH_AI_FINANCIAL_BACKEND=disabled
             node tests/reach-topic-browser.mjs
             node tests/reach-carousel-browser.mjs

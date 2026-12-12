@@ -20,6 +20,7 @@ returns trigger language plpgsql security definer set search_path=pg_catalog,pub
 declare locks jsonb; platform text;
 begin
  locks=old.output->'platformLocks';
+ if locks is distinct from new.output->'platformLocks' and current_setting('reach.platform_lock_operation',true) is distinct from 'authorized' then raise exception 'Blocările pot fi modificate doar prin operația autorizată' using errcode='42501'; end if;
  if locks is null then return new; end if;
  if jsonb_typeof(locks) is distinct from 'array' or jsonb_array_length(locks)>4 then raise exception 'Blocări invalide' using errcode='22023'; end if;
  if jsonb_array_length(locks)=0 then return new; end if;
@@ -47,7 +48,9 @@ begin
  if jsonb_typeof(locks) is distinct from 'array' or jsonb_array_length(locks)>4 or exists(select 1 from jsonb_array_elements(locks) x where jsonb_typeof(x)<>'string' or x#>>'{}' not in ('Facebook','Instagram','TikTok','YouTube')) then raise exception 'Blocări invalide' using errcode='22023'; end if;
  if p_locked then if locks ? p_platform then return locks; end if;updated_locks=locks||to_jsonb(p_platform);
  else select coalesce(jsonb_agg(v),'[]'::jsonb) into updated_locks from jsonb_array_elements(locks) v where v#>>'{}'<>p_platform; end if;
+ perform set_config('reach.platform_lock_operation','authorized',true);
  update public.reach_ai_generations set output=jsonb_set(output,'{platformLocks}',updated_locks,true) where id=p_id;
+ perform set_config('reach.platform_lock_operation','',true);
  return updated_locks;
 end $$;
 revoke all on function public.set_reach_platform_lock(uuid,text,boolean) from public,anon;
