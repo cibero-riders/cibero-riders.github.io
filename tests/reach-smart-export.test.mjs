@@ -1,0 +1,10 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {containComposition,defaultExportProfiles,placementForGraphic,buildExportArchive} from "../lib/reach/smart-export.ts";
+import {defaultGraphic} from "../lib/reach/graphic.ts";
+import {unzipSync,strFromU8} from "fflate";
+test("platform profiles fit the complete master without distortion inside safe zones",()=>{
+ const master=structuredClone(defaultGraphic);for(const profile of Object.values(defaultExportProfiles)){const p={...profile,safeTop:.1,safeRight:.05,safeBottom:.1,safeLeft:.05};const result=placementForGraphic(master,p);assert.ok(result.x>=p.width*p.safeLeft-1e-8);assert.ok(result.y>=p.height*p.safeTop-1e-8);assert.ok(result.x+result.width<=p.width*(1-p.safeRight)+1e-8);assert.ok(result.y+result.height<=p.height*(1-p.safeBottom)+1e-8);assert.equal(result.width/result.height,1080/1350)}assert.deepEqual(master,defaultGraphic);
+});
+test("invalid dimensions and safe zones fail closed",()=>{const p={width:1080,height:1350,safeTop:0,safeRight:0,safeBottom:0,safeLeft:0};assert.throws(()=>containComposition(0,100,p));assert.throws(()=>containComposition(100,100,{...p,safeLeft:.5}));assert.throws(()=>containComposition(100,100,{...p,width:NaN}));});
+test("ZIP preserves ordering, platform folders and Romanian characters",()=>{const archive=buildExportArchive([{platform:"TikTok Photo",slides:[new Uint8Array([1]),new Uint8Array([2])],title:"Încredere",caption:"O treaptă în dezvoltare",hashtags:"#evoluție"},{platform:"Facebook",slides:[new Uint8Array([3])],title:"Titlu",caption:"Text",hashtags:""}]);const files=unzipSync(archive);assert.deepEqual([...files["TikTok-Photo/slide-01.png"]],[1]);assert.deepEqual([...files["TikTok-Photo/slide-02.png"]],[2]);assert.match(strFromU8(files["TikTok-Photo/continut.txt"]),/Încredere[\s\S]*treaptă[\s\S]*evoluție/);assert.ok(files["Facebook/slide-01.png"]);assert.throws(()=>buildExportArchive([{platform:"../invalid",slides:[new Uint8Array([1])],title:"",caption:"",hashtags:""}]))});
