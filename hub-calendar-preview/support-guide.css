@@ -34,6 +34,7 @@
 .support-guide-actions button { min-height: 44px; padding: 9px 16px; border: 1px solid #e8c77a; border-radius: 8px; background: linear-gradient(125deg,#f8e29e,#d5a74d); color: #281b20; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 .support-guide-actions button:disabled { background: var(--guide-card); color: var(--guide-muted); border-color: var(--guide-border); cursor: default; }
 .support-guide :focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 3px; }
+.support-guide h1:focus-visible { outline: none; }
 html[data-theme="light"] .support-guide { --guide-bg: #fdf8ed; --guide-card: #f5eee4; --guide-text: #30233b; --guide-muted: #514257; --guide-accent: #79500d; --guide-border: #b79b78; }
 html[data-theme="night"] .support-guide { --guide-bg: #1c1b20; --guide-card: #26252c; --guide-border: #766b58; }
 @media (max-width: 520px) {
