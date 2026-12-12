@@ -1,0 +1,32 @@
+{
+  "officialImageUnchanged": true,
+  "variants": [
+    {
+      "id": "a",
+      "image": "https://cibero.delivery/og-quality-002/a-20261213-v1.png",
+      "page": "https://cibero.delivery/og-quality-002/a/",
+      "width": 1200,
+      "height": 630,
+      "bytes": 299213,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32"
+    },
+    {
+      "id": "b",
+      "image": "https://cibero.delivery/og-quality-002/b-20261213-v1.png",
+      "page": "https://cibero.delivery/og-quality-002/b/",
+      "width": 600,
+      "height": 600,
+      "bytes": 268725,
+      "sha256": "ed221e03ff503eb18d09b9ade132a5f34c3d1ed2bd8965a1bb3f6b384ec64d91"
+    },
+    {
+      "id": "c",
+      "image": "https://cibero.delivery/og-quality-002/c-20261213-v1.png",
+      "page": "https://cibero.delivery/og-quality-002/c/",
+      "width": 600,
+      "height": 600,
+      "bytes": 395172,
+      "sha256": "ddf18f20ca6f2f93b7ba45e591c3db7d096ee9c6bfb6353ac8aa44e356af9672"
+    }
+  ]
+}
