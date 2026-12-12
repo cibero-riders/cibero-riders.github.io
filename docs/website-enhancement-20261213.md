@@ -7,7 +7,7 @@ Published: /og-quality-002/ with isolated A/B/C page and image URLs. Official OG
 Published commit 410ee10. Active references moved to ciberomanager.com, exact suffixes preserved. Old host remains only in explicitly inactive routes. Four destination URLs return 200 without redirects; registration, support with and without RLDE, and vehicle form checked in browser. Main, hub and subfleethub live links checked. Typecheck and build passed. No backend/auth changes.
 
 ## Task 03
-Compact calendar and timeline infographic implemented only in calendar-concept and hub-calendar-preview. Pure payment-model.js extracted; original calculations compared over all 1,461 days in 2025–2028: identical. Preview browser checks pending at this checkpoint. Official hubs retain their existing calendar.
+Compact calendar and timeline infographic implemented only in calendar-concept and hub-calendar-preview. Pure payment-model.js extracted; original calculations compared over all 1,461 days in 2025–2028: identical. Published as adabeff; browser desktop/mobile: November/December/January navigation, December 11 Wolt 1–7 period, January 7 date-specific reset prompt, close/reopen and platform filter passed. Mobile cells 46px high. Added narrower surrounding mobile padding after visual review. Official hubs retain their existing calendar.
 
 ## Task 04
 Next: isolated /taxe-si-venituri-preview/, hours 0..168; gross 30..80 LEI/h, partnership x.815, PFA x.9, employment x.9 -450; preserve negative results; PFA negotiation strictly above 2500. No automatic negotiated rates or fiscal-net claims.
