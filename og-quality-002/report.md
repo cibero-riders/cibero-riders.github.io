@@ -51,3 +51,11 @@ Lipește separat linkurile A/B/C în aceeași conversație WhatsApp, cu același
 Varianta oficială se schimbă numai după alegerea utilizatorului.
 
 Referință: [Meta — WhatsApp link previews](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/) recomandă imagine sub 600 KB, cel puțin 300 px lățime și raport cel mult 4:1; nu garantează formatul final al cardului.
+
+## Rezultatul verificării live — 13 decembrie 2026
+
+Au trecut 6 verificări ale paginii oficiale și 9 verificări ale variantelor (WhatsApp/Facebook/X): HTTP 200, fără redirectări pentru paginile A/B/C sau imagini, Content-Type corect și SHA-256 identic cu fișierele publicate. Inclusiv cererile care acceptă AVIF/WebP primesc PNG-ul original. Metadatele provin din HTML-ul inițial. HTTP simplu al site-ului redirecționează 301 la HTTPS, comportament normal.
+
+Controlul TikTok declară o imagine PNG pătrată de 928 × 928 px, 7.303 bytes. Este un exemplu de resursă mult mai simplă/mai mică, nu dovada că propriul său pipeline este identic cu al nostru.
+
+Galeria a fost verificată vizual în browser la desktop și 390 px: miniaturi de exact 90 × 90 CSS px, imagini încărcate, fără overflow orizontal. Testarea efectivă a cardurilor în aplicațiile WhatsApp/Facebook/X rămâne manuală.

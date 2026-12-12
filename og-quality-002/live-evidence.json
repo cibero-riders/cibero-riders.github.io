@@ -1,0 +1,1512 @@
+{
+  "capturedAt": "2026-12-12T23:25:18.029Z",
+  "note": "HTTP requests with crawler User-Agent values; not actual platform scrape sessions or chat screenshots.",
+  "official": [
+    {
+      "agent": "browser",
+      "userAgent": "Mozilla/5.0",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "pageHeaders": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "5803",
+        "content-encoding": "gzip",
+        "cache-control": "max-age=600",
+        "etag": "W/\"6b1dd7d1-5d6b\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "MISS"
+      },
+      "head": {
+        "bytes": 2751,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1.0, viewport-fit=cover"
+          ],
+          "description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:url": [
+            "https://cibero.delivery/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:width": [
+            "1200"
+          ],
+          "og:image:height": [
+            "630"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "twitter:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/\" />"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "299213",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-490cd\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "MISS"
+      },
+      "bytes": 299213,
+      "width": 1200,
+      "height": 630,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32",
+      "matchesLocal": true
+    },
+    {
+      "agent": "whatsappAndroid",
+      "userAgent": "WhatsApp/2.22.20.72 A",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "pageHeaders": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "5803",
+        "content-encoding": "gzip",
+        "cache-control": "max-age=600",
+        "etag": "W/\"6b1dd7d1-5d6b\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "head": {
+        "bytes": 2751,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1.0, viewport-fit=cover"
+          ],
+          "description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:url": [
+            "https://cibero.delivery/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:width": [
+            "1200"
+          ],
+          "og:image:height": [
+            "630"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "twitter:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/\" />"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "299213",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-490cd\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 299213,
+      "width": 1200,
+      "height": 630,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32",
+      "matchesLocal": true
+    },
+    {
+      "agent": "whatsappIOS",
+      "userAgent": "WhatsApp/2.22.19.78 I",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "pageHeaders": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "5803",
+        "content-encoding": "gzip",
+        "cache-control": "max-age=600",
+        "etag": "W/\"6b1dd7d1-5d6b\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "head": {
+        "bytes": 2751,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1.0, viewport-fit=cover"
+          ],
+          "description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:url": [
+            "https://cibero.delivery/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:width": [
+            "1200"
+          ],
+          "og:image:height": [
+            "630"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "twitter:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/\" />"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "299213",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-490cd\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 299213,
+      "width": 1200,
+      "height": 630,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32",
+      "matchesLocal": true
+    },
+    {
+      "agent": "whatsappWeb",
+      "userAgent": "WhatsApp/2.2236.3 N",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "pageHeaders": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "5803",
+        "content-encoding": "gzip",
+        "cache-control": "max-age=600",
+        "etag": "W/\"6b1dd7d1-5d6b\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "head": {
+        "bytes": 2751,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1.0, viewport-fit=cover"
+          ],
+          "description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:url": [
+            "https://cibero.delivery/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:width": [
+            "1200"
+          ],
+          "og:image:height": [
+            "630"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "twitter:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/\" />"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "299213",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-490cd\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 299213,
+      "width": 1200,
+      "height": 630,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32",
+      "matchesLocal": true
+    },
+    {
+      "agent": "facebook",
+      "userAgent": "facebookexternalhit/1.1",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "pageHeaders": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "5803",
+        "content-encoding": "gzip",
+        "cache-control": "max-age=600",
+        "etag": "W/\"6b1dd7d1-5d6b\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "head": {
+        "bytes": 2751,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1.0, viewport-fit=cover"
+          ],
+          "description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:url": [
+            "https://cibero.delivery/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:width": [
+            "1200"
+          ],
+          "og:image:height": [
+            "630"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "twitter:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/\" />"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "299213",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-490cd\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 299213,
+      "width": 1200,
+      "height": 630,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32",
+      "matchesLocal": true
+    },
+    {
+      "agent": "x",
+      "userAgent": "Twitterbot/1.0",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "pageHeaders": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "5803",
+        "content-encoding": "gzip",
+        "cache-control": "max-age=600",
+        "etag": "W/\"6b1dd7d1-5d6b\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "head": {
+        "bytes": 2751,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1.0, viewport-fit=cover"
+          ],
+          "description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:url": [
+            "https://cibero.delivery/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:width": [
+            "1200"
+          ],
+          "og:image:height": [
+            "630"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png"
+          ],
+          "twitter:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/\" />"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/assets/cibero-social-preview-og-quality-001-20261213.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "299213",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-490cd\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 299213,
+      "width": 1200,
+      "height": 630,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32",
+      "matchesLocal": true
+    }
+  ],
+  "variants": [
+    {
+      "variant": "a",
+      "agent": "whatsappWeb",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/a/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 1581,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "robots": [
+            "noindex, nofollow"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:url": [
+            "https://cibero.delivery/og-quality-002/a/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/og-quality-002/a-20261213-v1.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/og-quality-002/a-20261213-v1.png"
+          ],
+          "og:image:width": [
+            "1200"
+          ],
+          "og:image:height": [
+            "630"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "twitter:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/og-quality-002/a-20261213-v1.png"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/og-quality-002/a/\">"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/a-20261213-v1.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "299213",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-490cd\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "MISS"
+      },
+      "bytes": 299213,
+      "width": 1200,
+      "height": 630,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32",
+      "passed": true
+    },
+    {
+      "variant": "a",
+      "agent": "facebook",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/a/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 1581,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "robots": [
+            "noindex, nofollow"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:url": [
+            "https://cibero.delivery/og-quality-002/a/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/og-quality-002/a-20261213-v1.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/og-quality-002/a-20261213-v1.png"
+          ],
+          "og:image:width": [
+            "1200"
+          ],
+          "og:image:height": [
+            "630"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "twitter:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/og-quality-002/a-20261213-v1.png"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/og-quality-002/a/\">"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/a-20261213-v1.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "299213",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-490cd\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 299213,
+      "width": 1200,
+      "height": 630,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32",
+      "passed": true
+    },
+    {
+      "variant": "a",
+      "agent": "x",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/a/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 1581,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "robots": [
+            "noindex, nofollow"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:url": [
+            "https://cibero.delivery/og-quality-002/a/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/og-quality-002/a-20261213-v1.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/og-quality-002/a-20261213-v1.png"
+          ],
+          "og:image:width": [
+            "1200"
+          ],
+          "og:image:height": [
+            "630"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "twitter:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/og-quality-002/a-20261213-v1.png"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/og-quality-002/a/\">"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/a-20261213-v1.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "299213",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-490cd\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 299213,
+      "width": 1200,
+      "height": 630,
+      "sha256": "c0fc5ca1b8114904e3e65f55ac90e155834a872546eb84eb1bd8e880cd4d9f32",
+      "passed": true
+    },
+    {
+      "variant": "b",
+      "agent": "whatsappWeb",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/b/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 1592,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "robots": [
+            "noindex, nofollow"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:url": [
+            "https://cibero.delivery/og-quality-002/b/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/og-quality-002/b-20261213-v1.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/og-quality-002/b-20261213-v1.png"
+          ],
+          "og:image:width": [
+            "600"
+          ],
+          "og:image:height": [
+            "600"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "twitter:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/og-quality-002/b-20261213-v1.png"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/og-quality-002/b/\">"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/b-20261213-v1.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "268725",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-419b5\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "MISS"
+      },
+      "bytes": 268725,
+      "width": 600,
+      "height": 600,
+      "sha256": "ed221e03ff503eb18d09b9ade132a5f34c3d1ed2bd8965a1bb3f6b384ec64d91",
+      "passed": true
+    },
+    {
+      "variant": "b",
+      "agent": "facebook",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/b/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 1592,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "robots": [
+            "noindex, nofollow"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:url": [
+            "https://cibero.delivery/og-quality-002/b/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/og-quality-002/b-20261213-v1.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/og-quality-002/b-20261213-v1.png"
+          ],
+          "og:image:width": [
+            "600"
+          ],
+          "og:image:height": [
+            "600"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "twitter:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/og-quality-002/b-20261213-v1.png"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/og-quality-002/b/\">"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/b-20261213-v1.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "268725",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-419b5\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 268725,
+      "width": 600,
+      "height": 600,
+      "sha256": "ed221e03ff503eb18d09b9ade132a5f34c3d1ed2bd8965a1bb3f6b384ec64d91",
+      "passed": true
+    },
+    {
+      "variant": "b",
+      "agent": "x",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/b/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 1592,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "robots": [
+            "noindex, nofollow"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:url": [
+            "https://cibero.delivery/og-quality-002/b/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/og-quality-002/b-20261213-v1.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/og-quality-002/b-20261213-v1.png"
+          ],
+          "og:image:width": [
+            "600"
+          ],
+          "og:image:height": [
+            "600"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "twitter:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/og-quality-002/b-20261213-v1.png"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/og-quality-002/b/\">"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/b-20261213-v1.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "268725",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-419b5\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 268725,
+      "width": 600,
+      "height": 600,
+      "sha256": "ed221e03ff503eb18d09b9ade132a5f34c3d1ed2bd8965a1bb3f6b384ec64d91",
+      "passed": true
+    },
+    {
+      "variant": "c",
+      "agent": "whatsappWeb",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/c/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 1596,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "robots": [
+            "noindex, nofollow"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:url": [
+            "https://cibero.delivery/og-quality-002/c/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/og-quality-002/c-20261213-v1.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/og-quality-002/c-20261213-v1.png"
+          ],
+          "og:image:width": [
+            "600"
+          ],
+          "og:image:height": [
+            "600"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "twitter:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/og-quality-002/c-20261213-v1.png"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/og-quality-002/c/\">"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/c-20261213-v1.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "395172",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-607a4\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "MISS"
+      },
+      "bytes": 395172,
+      "width": 600,
+      "height": 600,
+      "sha256": "ddf18f20ca6f2f93b7ba45e591c3db7d096ee9c6bfb6353ac8aa44e356af9672",
+      "passed": true
+    },
+    {
+      "variant": "c",
+      "agent": "facebook",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/c/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 1596,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "robots": [
+            "noindex, nofollow"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:url": [
+            "https://cibero.delivery/og-quality-002/c/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/og-quality-002/c-20261213-v1.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/og-quality-002/c-20261213-v1.png"
+          ],
+          "og:image:width": [
+            "600"
+          ],
+          "og:image:height": [
+            "600"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "twitter:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/og-quality-002/c-20261213-v1.png"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/og-quality-002/c/\">"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/c-20261213-v1.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "395172",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-607a4\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 395172,
+      "width": 600,
+      "height": 600,
+      "sha256": "ddf18f20ca6f2f93b7ba45e591c3db7d096ee9c6bfb6353ac8aa44e356af9672",
+      "passed": true
+    },
+    {
+      "variant": "c",
+      "agent": "x",
+      "pageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/c/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 1596,
+        "meta": {
+          "viewport": [
+            "width=device-width, initial-scale=1"
+          ],
+          "robots": [
+            "noindex, nofollow"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "og:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "og:url": [
+            "https://cibero.delivery/og-quality-002/c/"
+          ],
+          "og:image": [
+            "https://cibero.delivery/og-quality-002/c-20261213-v1.png"
+          ],
+          "og:image:secure_url": [
+            "https://cibero.delivery/og-quality-002/c-20261213-v1.png"
+          ],
+          "og:image:width": [
+            "600"
+          ],
+          "og:image:height": [
+            "600"
+          ],
+          "og:image:type": [
+            "image/png"
+          ],
+          "og:image:alt": [
+            "CibeRO — curieri și sub-flote partenere"
+          ],
+          "twitter:card": [
+            "summary_large_image"
+          ],
+          "twitter:title": [
+            "CibeRO | Curieri și sub-flote partenere"
+          ],
+          "twitter:description": [
+            "CibeRO — livrări prin Bolt Food, Glovo și Wolt pentru curieri și infrastructură pentru sub-flote."
+          ],
+          "twitter:image": [
+            "https://cibero.delivery/og-quality-002/c-20261213-v1.png"
+          ]
+        },
+        "canonical": "<link rel=\"canonical\" href=\"https://cibero.delivery/og-quality-002/c/\">"
+      },
+      "imageChain": [
+        {
+          "url": "https://cibero.delivery/og-quality-002/c-20261213-v1.png",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "imageHeaders": {
+        "content-type": "image/png",
+        "content-length": "395172",
+        "content-encoding": null,
+        "cache-control": "max-age=600",
+        "etag": "\"6b1dd7d1-607a4\"",
+        "vary": "Accept-Encoding",
+        "server": "GitHub.com",
+        "via": "1.1 varnish",
+        "x-cache": "HIT"
+      },
+      "bytes": 395172,
+      "width": 600,
+      "height": 600,
+      "sha256": "ddf18f20ca6f2f93b7ba45e591c3db7d096ee9c6bfb6353ac8aa44e356af9672",
+      "passed": true
+    }
+  ],
+  "controls": [
+    {
+      "site": "TikTok homepage (not a user-supplied video URL)",
+      "chain": [
+        {
+          "url": "https://www.tiktok.com/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "head": {
+        "bytes": 2269,
+        "meta": {
+          "og:locale": [
+            "en_US"
+          ],
+          "lark:url:enable": [
+            "true"
+          ],
+          "lark:url:video_brand_name": [
+            "TikTok"
+          ],
+          "lark:url:video_icon_url": [
+            "https://lf16-tiktok-common.ibytedtos.com/obj/tiktok-web-common-sg/mtact/static/images/tiktok-logo/logo.png"
+          ],
+          "lark:url:video_title": [
+            "TikTok - Make Your Day"
+          ],
+          "lark:url:video_cover_image_url": [
+            "https://lf16-tiktok-common.ibytedtos.com/obj/tiktok-web-common-sg/mtact/static/images/tiktok-logo/poster-square.png"
+          ],
+          "fb:app_id": [
+            "597615686992125"
+          ],
+          "al:ios:app_store_id": [
+            "835599320"
+          ],
+          "al:ios:app_name": [
+            "musical.ly"
+          ],
+          "al:android:app_name": [
+            "musical.ly"
+          ],
+          "al:android:package": [
+            "com.zhiliaoapp.musically"
+          ],
+          "al:android:url": [
+            "snssdk1233://feed?ug_medium=card&amp;refer=facebook"
+          ],
+          "al:ios:url": [
+            "snssdk1233://feed?ug_medium=card&amp;refer=facebook"
+          ],
+          "og:type": [
+            "website"
+          ],
+          "og:site_name": [
+            "TikTok"
+          ],
+          "og:url": [
+            "https://www.tiktok.com/"
+          ],
+          "og:image": [
+            "https://lf16-tiktok-common.ibytedtos.com/obj/tiktok-web-common-sg/mtact/static/images/tiktok-logo/poster-square.png"
+          ],
+          "twitter:card": [
+            "summary"
+          ],
+          "twitter:image": [
+            "https://lf16-tiktok-common.ibytedtos.com/obj/tiktok-web-common-sg/mtact/static/images/tiktok-logo/poster-square.png"
+          ],
+          "og:title": [
+            "TikTok - Make Your Day"
+          ],
+          "og:description": [
+            "TikTok - trends start here. On a device or on the web, viewers can watch and discover millions of personalized short videos. Download the app to get started."
+          ],
+          "twitter:title": [
+            "TikTok - Make Your Day"
+          ],
+          "twitter:description": [
+            "TikTok - trends start here. On a device or on the web, viewers can watch and discover millions of personalized short videos. Download the app to get started."
+          ]
+        }
+      },
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "817",
+        "content-encoding": "br",
+        "cache-control": "max-age=0, no-cache, no-store",
+        "etag": null,
+        "vary": null,
+        "server": "nginx",
+        "via": null,
+        "x-cache": "TCP_MISS from a86-124-128-150.deploy.akamaitechnologies.com (AkamaiGHost/22.7.1-d04eda59fc1d0839d0412c36284b9f37) (-)"
+      },
+      "image": {
+        "chain": [
+          {
+            "url": "https://lf16-tiktok-common.ibytedtos.com/obj/tiktok-web-common-sg/mtact/static/images/tiktok-logo/poster-square.png",
+            "status": 200,
+            "location": null
+          }
+        ],
+        "headers": {
+          "content-type": "image/png",
+          "content-length": "7303",
+          "content-encoding": null,
+          "cache-control": "max-age=1644806",
+          "etag": "\"1705a3f4adb05e8b8e6e8814feb18bf0\"",
+          "vary": null,
+          "server": "TLB",
+          "via": null,
+          "x-cache": "TCP_MEM_HIT from a82-77-255-31.deploy.akamaitechnologies.com (AkamaiGHost/22.7.2.1-8ad3ebbc3f5673f8a71ddf9697c02feb) (-)"
+        },
+        "bytes": 7303,
+        "width": 928,
+        "height": 928,
+        "format": "png"
+      }
+    },
+    {
+      "site": "CibeRO HTTP to HTTPS",
+      "chain": [
+        {
+          "url": "http://cibero.delivery/",
+          "status": 301,
+          "location": "https://cibero.delivery/"
+        },
+        {
+          "url": "https://cibero.delivery/",
+          "status": 200,
+          "location": null
+        }
+      ]
+    }
+  ]
+}
