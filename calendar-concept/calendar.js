@@ -1,65 +1,16 @@
 (() => {
   'use strict';
-  const DAY = 86400000;
-  const date = (year, month, day) => new Date(Date.UTC(year, month - 1, day, 12));
-  const add = (value, days) => new Date(value.getTime() + days * DAY);
-  const parts = value => ({ year: value.getUTCFullYear(), month: value.getUTCMonth() + 1, day: value.getUTCDate() });
-  const same = (a, b) => a.getTime() === b.getTime();
-  const lastDay = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
-  const fiscal = value => {
-    const { year, month, day } = parts(value);
-    const first = day <= 7 ? 1 : day <= 15 ? 8 : day <= 22 ? 16 : 23;
-    const end = first === 1 ? 7 : first === 8 ? 15 : first === 16 ? 22 : lastDay(year, month);
-    return { start: date(year, month, first), end: date(year, month, end) };
-  };
-  const weekly = value => {
-    const start = add(value, -((value.getUTCDay() + 6) % 7));
-    return { start, end: add(start, 6) };
-  };
-  const woltFriday = end => {
-    let distance = (5 - end.getUTCDay() + 7) % 7;
-    if (!distance) distance = 7;
-    return add(end, distance);
-  };
-  const period = (platform, value) => platform === 'wolt' ? fiscal(value) : weekly(value);
-  const payment = (platform, window) => platform === 'wolt' ? woltFriday(window.end) : add(window.start, 11);
-  const reset = (platform, window) => platform === 'glovo' ? add(window.end, 2) : window.end;
-  const time = platform => platform === 'glovo' ? '14:00' : '23:59';
-  const todayBucharest = () => {
-    const list = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bucharest', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-    const get = type => Number(list.find(item => item.type === type).value);
-    return date(get('year'), get('month'), get('day'));
-  };
-  const events = value => {
-    const result = [];
-    for (const platform of ['bolt', 'glovo', 'wolt']) {
-      // Check periods around this day: a payment can follow its earning period by up to 12 days.
-      const candidates = [value, add(value, -7), add(value, -14), add(value, -21)];
-      const windows = candidates.map(candidate => period(platform, candidate));
-      const seen = new Set();
-      for (const window of windows) {
-        const key = window.start.getTime();
-        if (seen.has(key)) continue;
-        seen.add(key);
-        if (same(reset(platform, window), value)) result.push({ platform, kind: 'reset', window });
-        if (same(payment(platform, window), value)) result.push({ platform, kind: 'payment', window });
-      }
-    }
-    if (value.getUTCDay() === 0) result.push({platform:'glovo',kind:'reset-sunday',window:weekly(value)});
-    return result;
-  };
-  if (typeof document === 'undefined') {
-    module.exports = { date, add, parts, lastDay, fiscal, weekly, woltFriday, period, payment, reset, events };
-    return;
-  }
+  const model = typeof document === 'undefined' ? require('./payment-model.js') : window.CiberoPaymentModel;
+  if (typeof document === 'undefined') { module.exports = model; return; }
+  const { date, add, parts, same, lastDay, period, payment, time, todayBucharest, dayEvents } = model;
   const translations = {
-    ro: { back:'← Înapoi la Hub', eyebrow:'CONCEPT · CALENDAR DINAMIC', title:'Trei platforme. Un calendar clar.', intro:'Perioade fiscale, reseturi de numerar și zile de plată programate, într-o singură privire.', range:'PRIVIRE PE TREI LUNI', calendar:'Calendar de plată', select:'Selectează luna', legend:'▶ început perioadă   ■ sfârșit perioadă   ⟳ reset   ◆ plată', selected:'ZI SELECTATĂ', current:'Luna curentă', previous:'Luna anterioară', next:'Luna următoare', period:'Perioada fiscală', pay:'Plată programată', reset:'Depunere integrală până la', noEvents:'Fără reset sau plată programată în această zi.', possible:'Posibilă decalare a plății pentru procesarea rapoartelor.', disclaimer:'Concept demonstrativ: regulile și datele calculate necesită verificare înainte de publicare. Zilele de plată sunt programate, nu confirmări ale unor transferuri efectuate. Wolt poate avea decalări când perioada fiscală se încheie joi sau vineri.', days:['Lu','Ma','Mi','Jo','Vi','Sâ','Du'] },
-    en: { back:'← Back to Hub', eyebrow:'CONCEPT · DYNAMIC CALENDAR', title:'Three platforms. One clear calendar.', intro:'Fiscal periods, cash resets and scheduled payment days at a glance.', range:'THREE-MONTH VIEW', calendar:'Payment calendar', select:'Select month', legend:'▶ period start   ■ period end   ⟳ reset   ◆ payment', selected:'SELECTED DAY', current:'Current month', previous:'Previous month', next:'Next month', period:'Fiscal period', pay:'Scheduled payment', reset:'Deposit full balance by', noEvents:'No reset or scheduled payment on this day.', possible:'Payment may be delayed while reports are processed.', disclaimer:'Demonstration only: calculated dates and rules must be verified before publication. Payment days are scheduled dates, not confirmation of completed transfers. Wolt payments may be delayed when a fiscal period ends on Thursday or Friday.', days:['Mo','Tu','We','Th','Fr','Sa','Su'] }
+    ro: { back:'← Înapoi la Hub', eyebrow:'CONCEPT · CALENDAR DINAMIC', title:'Calendarul tău de plată.', intro:'Selectează o zi. Vezi perioada, resetul și plata aferentă.', range:'PRIVIRE PE TREI LUNI', calendar:'Calendar de plată', select:'Selectează luna', legend:'▶ început perioadă   ■ sfârșit perioadă   ⟳ reset   ◆ plată', selected:'ZI SELECTATĂ', current:'Luna curentă', previous:'Luna anterioară', next:'Luna următoare', period:'Perioada fiscală', pay:'Plată programată', reset:'Depunere integrală până la', noEvents:'Fără reset sau plată programată în această zi.', possible:'Posibilă decalare a plății pentru procesarea rapoartelor.', disclaimer:'Concept demonstrativ: regulile și datele calculate necesită verificare înainte de publicare. Zilele de plată sunt programate, nu confirmări ale unor transferuri efectuate. Wolt poate avea decalări când perioada fiscală se încheie joi sau vineri.', days:['Lu','Ma','Mi','Jo','Vi','Sâ','Du'] },
+    en: { back:'← Back to Hub', eyebrow:'CONCEPT · DYNAMIC CALENDAR', title:'Your payment calendar.', intro:'Select a day to explore its reporting period, reset and payment.', range:'THREE-MONTH VIEW', calendar:'Payment calendar', select:'Select month', legend:'▶ period start   ■ period end   ⟳ reset   ◆ payment', selected:'SELECTED DAY', current:'Current month', previous:'Previous month', next:'Next month', period:'Fiscal period', pay:'Scheduled payment', reset:'Deposit full balance by', noEvents:'No reset or scheduled payment on this day.', possible:'Payment may be delayed while reports are processed.', disclaimer:'Demonstration only: calculated dates and rules must be verified before publication. Payment days are scheduled dates, not confirmation of completed transfers. Wolt payments may be delayed when a fiscal period ends on Thursday or Friday.', days:['Mo','Tu','We','Th','Fr','Sa','Su'] }
   };
   const elements = Object.fromEntries(['back-link','eyebrow','page-title','intro','range-label','calendar-title','months','legend','legend-note','weekdays','day-grid','day-kicker','selected-heading','selected-caption','day-details','disclaimer'].map(id => [id, document.getElementById(id)]));
   const controls = [...document.querySelectorAll('[data-language]')];
   const filters = Object.fromEntries([...document.querySelectorAll('[data-filter]')].map(input => [input.dataset.filter,input]));
-  const enabled = event => filters[event.platform].checked && filters[event.kind.startsWith('reset') ? 'reset' : event.kind].checked;
+  const enabled = event => filters[event.platform].checked && filters[event.kind.startsWith('reset') ? 'reset' : ['start','end'].includes(event.kind) ? 'period' : event.kind].checked;
   let language = 'ro';
   let current = todayBucharest();
   let anchor = parts(current);
@@ -80,7 +31,7 @@
     };
     return '<svg class="event-icon" viewBox="0 0 24 24" aria-hidden="true">'+paths[kind]+'</svg>';
   };
-  const eventKind = event => event.kind.startsWith('reset') ? 'reset' : 'payment';
+  const eventKind = event => event.kind.startsWith('reset') ? 'reset' : event.kind;
   const resetCopy = (platform,event) => {
     const day = fmt(selected,{day:'numeric',month:'long'});
     if(platform === 'glovo' && event.kind === 'reset') return language === 'en'
@@ -135,45 +86,83 @@
     for (let index = 0; index < leading; index++) { const blank = document.createElement('div'); blank.className = 'day-spacer'; blank.setAttribute('aria-hidden', 'true'); elements['day-grid'].append(blank); }
     for (let day = 1; day <= lastDay(view.year, view.month); day++) {
       const value = date(view.year, view.month, day);
-      const dayEvents = events(value).filter(enabled);
+      const dayItems = dayEvents(value).filter(enabled);
       const button = document.createElement('button'); button.type = 'button'; button.className = 'day'; button.setAttribute('role', 'gridcell');
       if (same(value, selected)) button.classList.add('selected');
       if (same(value, current)) button.classList.add('today');
       const number = document.createElement('span'); number.className = 'day-number'; number.textContent = day;
-      const tracks = document.createElement('span'); tracks.className = 'tracks'; tracks.setAttribute('aria-hidden', 'true');
-      for (const platform of ['bolt', 'glovo', 'wolt']) {
-        if (!filters[platform].checked || !filters.period.checked) continue;
-        const window = period(platform, value);
-        const track = document.createElement('span'); track.className = `track ${platform}${same(value, window.start) ? ' start' : ''}${same(value, window.end) ? ' end' : ''}`; if (same(value, window.start)) { track.classList.add('boundary'); track.innerHTML = icon('start'); } if (same(value, window.end)) { track.classList.add('boundary'); track.innerHTML = icon('end'); } tracks.append(track);
-      }
       const marks = document.createElement('span'); marks.className = 'marks'; marks.setAttribute('aria-hidden', 'true');
-      for (const event of dayEvents) { const mark = document.createElement('span'); mark.className = `mark ${event.platform}`; mark.innerHTML = `${icon(eventKind(event))}<span class="mark-label">${event.platform === 'bolt' ? 'B' : event.platform === 'glovo' ? 'G' : 'W'}</span>`; marks.append(mark); }
-      button.setAttribute('aria-label', `${longDate(value)}. ${dayEvents.map(event => `${event.platform === 'bolt' ? 'Bolt Food' : event.platform === 'glovo' ? 'Glovo' : 'Wolt'} ${event.kind.startsWith('reset') ? t.reset.toLowerCase() + ' ' + (event.kind === 'reset-sunday' ? '23:59' : time(event.platform)) : t.pay.toLowerCase()}`).join('; ')}`);
+      for (const platform of ['bolt', 'glovo', 'wolt']) {
+        const relevant = dayItems.filter(e => e.platform === platform);
+        if (!relevant.length) continue;
+        const mark = document.createElement('span');
+        mark.className = 'day-mark ' + platform + (relevant.some(e=>e.kind==='payment') ? ' payment' : relevant.some(e=>e.kind.startsWith('reset')) ? ' reset' : relevant.some(e=>e.kind==='start') ? ' start' : ' end');
+        marks.append(mark);
+      }
+      const labels = language === 'en' ? {start:'period starts',end:'period ends',reset:'cash reset',payment:'payment'} : {start:'început perioadă',end:'încheiere perioadă',reset:'reset cash',payment:'plată'};
+      const fullLabel = longDate(value) + '. ' + dayItems.map(e => platformName(e.platform)+' '+labels[eventKind(e)]).join('; ');
+      button.setAttribute('aria-label', fullLabel); button.title = fullLabel;
       button.setAttribute('aria-selected', String(same(value, selected)));
-      button.append(number, tracks, marks);
+      button.append(number, marks);
       button.addEventListener('click', () => { selected = value; renderGrid(); renderDetail(); openDayPrompt(); });
       elements['day-grid'].append(button);
     }
   }
+  const platformName = p => ({bolt:'Bolt Food',glovo:'Glovo',wolt:'Wolt'})[p];
+  const kindName = kind => (language === 'en' ? {start:'Period starts',end:'Period closes',reset:'Cash reset',payment:'Payment day'} : {start:'Început perioadă',end:'Încheiere perioadă',reset:'Reset cash',payment:'Zi de plată'})[kind];
+  function cycle(platform, window, items) {
+    const payDate = payment(platform, window);
+    const day = document.createElement('div'); day.className = 'payment-cycle';
+    const stages = [['start',window.start],['end',window.end],['payment',payDate]];
+    const timeline = document.createElement('ol'); timeline.className = 'cycle-timeline';
+    for (const [kind,value] of stages) {
+      const li = document.createElement('li');
+      li.className = same(value,selected) ? 'is-selected' : '';
+      li.innerHTML = icon(kind)+'<small>'+kindName(kind)+'</small><b>'+shortDate(value)+'</b>';
+      timeline.append(li);
+    }
+    day.append(timeline);
+    const duration = Math.round((window.end-window.start)/86400000)+1;
+    const elapsed = Math.max(0, Math.min(duration,Math.round((selected-window.start)/86400000)+1));
+    if (selected>=window.start && selected<=window.end) {
+      const progress = document.createElement('div'); progress.className='cycle-progress';
+      progress.setAttribute('role','progressbar'); progress.setAttribute('aria-label',language==='en'?'Reporting period':'Perioada de raportare');
+      progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(duration));progress.setAttribute('aria-valuenow',String(elapsed));
+      progress.innerHTML='<span style="width:'+elapsed/duration*100+'%"></span>';
+      day.append(progress);
+    }
+    for (const event of items) {
+      if (event.kind.startsWith('reset')) {
+        const note=document.createElement('p');note.className='reset-note';note.textContent=resetCopy(platform,event);day.append(note);
+      }
+      if (platform==='wolt' && event.kind==='payment' && [4,5].includes(window.end.getUTCDay())) {
+        const note=document.createElement('p');note.className='delay-note';note.textContent=translations[language].possible;day.append(note);
+      }
+    }
+    return day;
+  }
   function renderDetail() {
     const t = translations[language];
-    elements['selected-heading'].textContent = fmt(selected, { weekday: 'long', day: 'numeric', month: 'long' });
-    const dayEvents = events(selected).filter(enabled);
-    elements['selected-caption'].textContent = dayEvents.length ? (language === 'en' ? 'Events for the selected day' : 'Evenimentele zilei selectate') : t.noEvents;
+    elements['selected-heading'].textContent = fmt(selected, { weekday:'long',day:'numeric',month:'long' });
+    const selectedEvents=dayEvents(selected).filter(enabled);
+    elements['selected-caption'].textContent=selectedEvents.length ? (language==='en'?'Events & reporting cycles':'Evenimente și cicluri de raportare') : (language==='en'?'Reporting periods in progress':'Perioade de raportare în curs');
     elements['day-details'].replaceChildren();
-    for (const platform of ['bolt', 'glovo', 'wolt']) {
-      if (!filters[platform].checked) continue;
-      const window = windowFor(platform);
-      const card = document.createElement('section'); card.className = `detail-card ${platform}`;
-      const heading = document.createElement('strong'); heading.textContent = platform === 'bolt' ? 'Bolt Food' : platform === 'glovo' ? 'Glovo' : 'Wolt'; card.append(heading);
-      const range = document.createElement('p'); range.textContent = `${t.period} (${language === 'en' ? 'selected day' : 'ziua selectată'}): ${shortDate(window.start)} – ${shortDate(window.end)}`; const special = dayEvents.filter(event => event.platform === platform);
-      if (filters.period.checked && !special.some(event => event.kind === 'payment')) card.append(range);
-      for (const event of special) {
-        const line = document.createElement('p'); const bold = document.createElement('b'); bold.innerHTML = icon(eventKind(event)); bold.append(document.createTextNode(event.kind.startsWith('reset') ? ' '+t.reset+' '+(event.kind === 'reset-sunday' ? '23:59' : time(platform)) : ' '+t.pay+': '+longDate(selected))); line.append(bold); card.append(line); if (event.kind === 'payment') { const payable=document.createElement('p'); payable.textContent = `${language === 'en' ? 'Payment for period' : 'Plată pentru perioada'}: ${shortDate(event.window.start)} – ${shortDate(event.window.end)}`; card.append(payable); } if(event.kind.startsWith('reset')) { const info=document.createElement('p'); info.textContent = resetCopy(platform,event); card.append(info); }
-        if (platform === 'wolt' && event.kind === 'payment' && [4, 5].includes(event.window.end.getUTCDay())) { const note = document.createElement('p'); note.textContent = t.possible; card.append(note); }
-      }
+    for(const platform of ['bolt','glovo','wolt']) {
+      if(!filters[platform].checked)continue;
+      const items=selectedEvents.filter(e=>e.platform===platform);
+      if(!items.length&&!filters.period.checked)continue;
+      const card=document.createElement('section');card.className='detail-card '+platform;
+      const heading=document.createElement('header');const brand=document.createElement('strong');brand.textContent=platformName(platform);heading.append(brand);
+      const badges=document.createElement('span');badges.className='event-badges';
+      for(const kind of [...new Set(items.map(eventKind))]){const badge=document.createElement('span');badge.className='event-badge';badge.innerHTML=icon(kind)+kindName(kind);badges.append(badge);}
+      if(!items.length){const badge=document.createElement('span');badge.className='event-badge';badge.textContent=language==='en'?'In progress':'În curs';badges.append(badge);}
+      heading.append(badges);card.append(heading);
+      const groups=new Map();for(const e of items){const key=e.window.start.getTime();if(!groups.has(key))groups.set(key,{window:e.window,items:[]});groups.get(key).items.push(e);}
+      if(!groups.size)groups.set(0,{window:period(platform,selected),items:[]});
+      for(const group of groups.values())card.append(cycle(platform,group.window,group.items));
       elements['day-details'].append(card);
     }
+    if(!elements['day-details'].childElementCount){const note=document.createElement('p');note.textContent=language==='en'?'No events match these filters.':'Niciun eveniment pentru filtrele selectate.';elements['day-details'].append(note);}
   }
   function render() {
     const t = translations[language]; document.documentElement.lang = language;
@@ -182,13 +171,23 @@
       ['end',language === 'en' ? 'Fiscal period closes' : 'Încheiere de perioadă fiscală'],
       ['reset',language === 'en' ? 'Cash balance reset' : 'Reset al balanței cash'],
       ['payment',language === 'en' ? 'Payment day' : 'Zi de plată']
-    ].map(([kind,label])=>'<span class="legend-event">'+icon(kind)+'<span>'+label+'</span></span>').join(''); elements.legend.setAttribute('aria-label', language === 'en' ? 'Calendar legend' : 'Legendă calendar'); elements['day-kicker'].textContent = t.selected; elements.disclaimer.textContent = t.disclaimer;
+    ].map(([kind,label])=>'<span class="legend-event">'+icon(kind)+'<span>'+label+'</span></span>').join(''); document.querySelector('[data-filter=payment]').parentElement.lastChild.textContent = language === 'en' ? ' Payments' : ' Plăți'; document.querySelector('[data-filter=period]').parentElement.lastChild.textContent = language === 'en' ? ' Periods' : ' Perioade'; document.querySelector('.filters legend').textContent = language === 'en' ? 'Show in calendar' : 'Afișează în calendar'; elements.legend.setAttribute('aria-label', language === 'en' ? 'Calendar legend' : 'Legendă calendar'); elements['day-kicker'].textContent = t.selected; elements.disclaimer.textContent = t.disclaimer;
     renderMonths(); renderGrid(); renderDetail();
     controls.forEach(button => { const active = button.dataset.language === language; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
   }
+  elements['day-grid'].addEventListener('keydown',event=>{
+    const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
+    if(!delta)return;event.preventDefault();
+    const currentDay=Number(event.target.querySelector('.day-number')?.textContent);
+    if(!currentDay)return;const next=Math.max(1,Math.min(lastDay(view.year,view.month),currentDay+delta));
+    selected=date(view.year,view.month,next);renderGrid();renderDetail();
+    elements['day-grid'].querySelectorAll('button')[next-1].focus();
+  });
   Object.values(filters).forEach(input => input.addEventListener('change',render));
   controls.forEach(button => button.addEventListener('click', () => { language = button.dataset.language; try { localStorage.setItem('cibero-language', language); } catch {} render(); }));
   try { language = localStorage.getItem('cibero-language') === 'en' ? 'en' : 'ro'; } catch {}
+  window.addEventListener('storage',event=>{if(event.key==='cibero-language'){language=event.newValue==='en'?'en':'ro';render();}});
+  window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='calendar-settings')return;language=event.data.language==='en'?'en':'ro';render();});
   const refresh = () => { const next = todayBucharest(); if (same(next, current)) return; const priorAnchor = anchor; current = next; anchor = parts(current); if (view.year === priorAnchor.year && view.month === priorAnchor.month) view = { ...anchor }; if (same(selected, add(next, -1))) selected = next; render(); };
   setInterval(refresh, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

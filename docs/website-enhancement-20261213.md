@@ -1,0 +1,16 @@
+# Website enhancement checkpoint — 13 December 2026
+
+## Task 01 / OG-QUALITY-002
+Published: /og-quality-002/ with isolated A/B/C page and image URLs. Official OG unchanged. Commits 75fde80, e70e05c. Six official crawler-user-agent checks and nine variant checks passed. Browser desktop/mobile gallery checked. Actual WhatsApp/Facebook/X card rendering remains manual. Evidence: og-quality-002/live-evidence.json; detailed report: og-quality-002/report.md.
+
+## Task 02
+Published commit 410ee10. Active references moved to ciberomanager.com, exact suffixes preserved. Old host remains only in explicitly inactive routes. Four destination URLs return 200 without redirects; registration, support with and without RLDE, and vehicle form checked in browser. Main, hub and subfleethub live links checked. Typecheck and build passed. No backend/auth changes.
+
+## Task 03
+Compact calendar and timeline infographic implemented only in calendar-concept and hub-calendar-preview. Pure payment-model.js extracted; original calculations compared over all 1,461 days in 2025–2028: identical. Preview browser checks pending at this checkpoint. Official hubs retain their existing calendar.
+
+## Task 04
+Next: isolated /taxe-si-venituri-preview/, hours 0..168; gross 30..80 LEI/h, partnership x.815, PFA x.9, employment x.9 -450; preserve negative results; PFA negotiation strictly above 2500. No automatic negotiated rates or fiscal-net claims.
+
+## Task 05
+Next: architecture proposal only; no global redesign.

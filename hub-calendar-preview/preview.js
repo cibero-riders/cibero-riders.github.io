@@ -15,3 +15,7 @@ window.addEventListener('message', event => {
   if(!dayDialog.open) dayDialog.showModal();
 });
 dayDialog.addEventListener('click',event=>{if(event.target===dayDialog){const r=dayDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dayDialog.close();}});
+
+const syncCalendarLanguage=()=>{const frame=document.querySelector('.preview-calendar');frame?.contentWindow?.postMessage({type:'calendar-settings',language:document.documentElement.lang},location.origin);};
+document.querySelector('.preview-calendar')?.addEventListener('load',syncCalendarLanguage);
+new MutationObserver(syncCalendarLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
