@@ -48,7 +48,7 @@ for (const [name, ua] of Object.entries(agents)) {
   const image = await request(url, ua, 'image/avif,image/webp,image/png,image/*;q=0.8,*/*;q=0.5');
   const bytes = Buffer.from(await image.response.arrayBuffer());
   const m = await sharp(bytes).metadata();
-  const expected = await fs.readFile(new URL('../assets/cibero-social-preview-og-quality-001-20261213.png', dir));
+  const expected = await fs.readFile(new URL('../assets/cibero-social-preview-d-v1.png', dir));
   if (!bytes.equals(expected)) throw new Error('Official image bytes changed by delivery');
   evidence.official.push({ agent: name, userAgent: ua, pageChain: page.chain, pageHeaders: headers(page.response), head: parsed, imageChain: image.chain, imageHeaders: headers(image.response), bytes: bytes.length, width: m.width, height: m.height, sha256: sha256(bytes), matchesLocal: true });
 }
