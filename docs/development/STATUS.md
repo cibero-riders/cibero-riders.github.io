@@ -108,3 +108,5 @@ Ultima actualizare: 2026-12-06.
 - 2026-12-11 — NARRATIVE-CAROUSEL-001: implementare în branch izolat, cu storyboard determinist, editare individuală, randare Graphic MVP, persistență privată și export local. Testele locale cu Supabase izolat și browser autentificat au trecut; rulările independente și integrarea sunt urmărite în PR #27.
 
 - 2026-12-12 — PLATFORM-CONTROLS-001: implementare izolată în curs pentru preferințe, limite și regenerare pe platformă. Blocarea persistentă și validarea end-to-end rămân de finalizat. Nu este integrat.
+
+- 2026-12-12 — PLATFORM-CONTROLS-001: pregătită migrarea locală 037 pentru blocări atomice în datele existente; nu este aplicată remote. Fără aceasta interfața refuză activarea blocării. Validarea SQL și browser este în curs.

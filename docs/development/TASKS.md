@@ -73,3 +73,5 @@ Păstrează maximum un task activ de implementare pe branch.
 - PLATFORM-CONTROLS-001: finalizează protejarea textelor aprobate, verificările browser/CI și integrarea înainte de SMART-EXPORT-001.
 
 - Securitate, task separat: analizează vulnerabilitățile preexistente raportate pentru Next.js și source-map-js; nu actualiza dependențele fără validarea compatibilității.
+
+- PLATFORM-CONTROLS-001: validează migrarea 037 numai în baze temporare și păstrează blocarea indisponibilă când aceasta lipsește. Aplicarea remote este interzisă în sprintul curent.
