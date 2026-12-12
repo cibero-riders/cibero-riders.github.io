@@ -14,7 +14,7 @@ export function HomeAbout() {
         </p>
         <p className="home-about-question">Tu ce alegi să faci din această oportunitate?</p>
       </div>
-      <a className="home-about-cta" href="https://cibero-manager-tool.bolt.host/inscriere">
+      <a className="home-about-cta" href="https://ciberomanager.com/inscriere">
         Fă primul pas <span aria-hidden="true">→</span>
       </a>
     </section>

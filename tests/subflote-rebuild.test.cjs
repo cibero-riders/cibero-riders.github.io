@@ -7,7 +7,7 @@ const html = fs.readFileSync(path.join(root, 'subflote', 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'subflote', 'subflote.css'), 'utf8');
 const js = fs.readFileSync(path.join(root, 'subflote', 'subflote.js'), 'utf8');
 
-const formUrl = 'https://cibero-manager-tool.bolt.host/inscriere';
+const formUrl = 'https://ciberomanager.com/inscriere';
 assert.ok((html.match(new RegExp(formUrl, 'g')) || []).length >= 2, 'Both primary CTAs use the registration form');
 assert.match(html, /selectează opțiunea „SRL”/i, 'The hero explains that applicants must select SRL');
 assert.match(html, /CIBERO Manager/);

@@ -21,7 +21,7 @@ const questions = [
   },
   {
     question: "Cum pot deveni sub-flotă la CibeRO?",
-    content: <p>Mergi la <a href="https://cibero-manager-tool.bolt.host/inscriere">Înregistrare</a> și selectează S.R.L., apoi lasă o notă la cerere în care menționezi intenția. Echipa CibeRO te va contacta în curând.</p>,
+    content: <p>Mergi la <a href="https://ciberomanager.com/inscriere">Înregistrare</a> și selectează S.R.L., apoi lasă o notă la cerere în care menționezi intenția. Echipa CibeRO te va contacta în curând.</p>,
   },
   {
     question: "Avem activitate în orașul tău?",
