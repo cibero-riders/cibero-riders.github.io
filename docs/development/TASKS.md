@@ -4,7 +4,7 @@ Păstrează maximum un task activ de implementare pe branch.
 
 ## Activ
 
-- PLATFORM-CONTROLS-001: gate-ul pentru 036/037 este pregătit; aplicarea Preview necesită aprobare explicită separată. 033–035 rămân excluse. SMART-EXPORT-001 are doar nucleul experimental pe branch dependent; nu este integrat sau finalizat.
+- PLATFORM-CONTROLS-001: migrările 036/037 au fost aplicate autorizat exclusiv în Preview; 033–035 rămân excluse. PR-ul este pregătit pentru integrare după verificările finale. SMART-EXPORT-001 are doar nucleul experimental pe branch dependent; nu este integrat sau finalizat.
 
 - Corecție contrast Reach: pregătită pentru revizuire în PR dedicat; integrarea necesită aprobarea utilizatorului.
 
