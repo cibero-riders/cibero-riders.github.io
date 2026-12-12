@@ -10,7 +10,7 @@ Ultima actualizare: 2026-12-06.
 
 ## Stare curentă
 
-- 2026-12-12 — Gate Platform Controls: verificarea read-only a Preview indică istoricul până la 032; 036 și 037 lipsesc, iar 033–035 nu trebuie aplicate. Dependențele de bază există; compatibilitatea integrală și dry-run-ul CLI rămân de confirmat. Backupul nou și restaurarea izolată nu sunt încă efectuate. Un deadlock la salvare concurentă a fost reprodus local și corectat în migrarea neaplicată; verificarea CI a corecției este necesară. Nu se aplică migrări remote fără aprobare separată.
+- 2026-12-12 — Gate Platform Controls: Preview are istoric până la 032; dry-run-ul CLI indică exclusiv 036 și 037, fără 033–035. Dependențele de bază există. Copie logică privată, verificată prin hash, restaurată într-o bază Supabase locală izolată; valorile agregate corespund, iar 036 și 037 au trecut într-o tranzacție locală anulată. Restaurarea a folosit `--no-owner`; permisiunile din arhivă au fost restaurate separat, cu verificarea celor critice. Conținutul binar Storage și schemele gestionate neincluse în dump nu sunt acoperite. Neconcordanța istorică preexistentă la 025 rămâne nerezolvată. Un deadlock la salvare concurentă a fost corectat în migrarea neaplicată și testat local și în CI. Nu se aplică migrări remote fără aprobare separată.
 
 - 2026-12-09 — Corecție pregătită pentru contrastul placeholder-elor Reach și al erorilor în temele întunecate; verificare locală cu date fictive, fără generări reale.
 

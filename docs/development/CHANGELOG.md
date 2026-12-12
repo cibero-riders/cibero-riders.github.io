@@ -1,5 +1,7 @@
 # CibeRO Development Changelog
 
+- 2026-12-12: test de concurență Platform Controls, eliminarea deadlockului și protecție pentru metadatele de blocare; dry-run Preview 036/037 și restaurare locală izolată a copiei logice. Nicio migrare remote aplicată.
+
 - 2026-12-09: Corectat contrastul placeholder-elor și al mesajelor de validare în Reach; documentată regula permanentă de contrast pentru toate temele.
 
 - 2026-12-09: Pregătită validarea pe structuri pentru materialele Reach și afișarea separată a motivului creativ și a limitelor următoare.
