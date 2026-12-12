@@ -5,3 +5,4 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html[data-theme] #hours{background:linear-gradient(to right,var(--gold) var(--progress),color-mix(in srgb,var(--muted) 24%,transparent) var(--progress))!important}

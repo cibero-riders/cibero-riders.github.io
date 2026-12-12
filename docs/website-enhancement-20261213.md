@@ -10,7 +10,10 @@ Published commit 410ee10. Active references moved to ciberomanager.com, exact su
 Compact calendar and timeline infographic implemented only in calendar-concept and hub-calendar-preview. Pure payment-model.js extracted; original calculations compared over all 1,461 days in 2025–2028: identical. Published as adabeff; browser desktop/mobile: November/December/January navigation, December 11 Wolt 1–7 period, January 7 date-specific reset prompt, close/reopen and platform filter passed. Mobile cells 46px high. Added narrower surrounding mobile padding after visual review. Official hubs retain their existing calendar.
 
 ## Task 04
-Implemented isolated /taxe-si-venituri-preview/; browser preview checks pending. Hours 0..168; gross 30..80 LEI/h, partnership x.815, PFA x.9, employment x.9 -450; preserve negative results; PFA negotiation strictly above 2500. No automatic negotiated rates or fiscal-net claims. Unit tests passed at 0/40/168h, fractional LEI, negative amounts, 2500 threshold and no rate change.
+Implemented isolated /taxe-si-venituri-preview/; published 70f0040; browser desktop/mobile, RO/EN, three themes and numeric UI checks passed. Fixed the inherited range background in day/night mode during visual QA. Hours 0..168; gross 30..80 LEI/h, partnership x.815, PFA x.9, employment x.9 -450; preserve negative results; PFA negotiation strictly above 2500. No automatic negotiated rates or fiscal-net claims. Unit tests passed at 0/40/168h, fractional LEI, negative amounts, 2500 threshold and no rate change.
 
 ## Task 05
 Next: architecture proposal only; no global redesign.
+
+## Preview validation notes
+Calculator input 0/40/168h and slider ArrowLeft 168→167 verified in UI; at 31h no negotiation notice, at 32h upper-scenario-only notice. No horizontal overflow at 390px, including maximum amounts. New registration CTA points to the already verified /inscriere route. Unit tests in tests/earnings-preview.test.cjs and tests/calendar-preview-model.test.cjs passed.
