@@ -114,6 +114,7 @@ jobs:
             export REACH_AI_LIVE_ENABLED=false REACH_AI_FINANCIAL_BACKEND=disabled
             node tests/reach-topic-browser.mjs
             node tests/reach-carousel-browser.mjs
+            node tests/reach-platform-browser.mjs
           fi
 
       - name: Save browser evidence
@@ -124,4 +125,5 @@ jobs:
           path: |
             ${{ runner.temp }}/topic-*.png
             ${{ runner.temp }}/carousel-*.png
+            ${{ runner.temp }}/platform-controls-*.png
           if-no-files-found: ignore
