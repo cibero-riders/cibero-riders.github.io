@@ -90,7 +90,7 @@ html[data-theme] .global-header .brand-wordmark img {
     position:static; top:auto; left:auto; transform:none; margin:0;
   }
   .site-header.global-header .header-brand-cluster .national-status {
-    flex:none; margin:0; padding:6px 10px; font-size:11px; white-space:nowrap;
+    flex:none; align-self:flex-end; margin:0 0 6px; padding:6px 10px; font-size:11px; white-space:nowrap;
   }
 }
 @media(min-width:1200px) and (max-width:1399px) {
