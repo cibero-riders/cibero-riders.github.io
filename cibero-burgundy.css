@@ -71,3 +71,13 @@ html[data-theme="midday"] body.subfleet-body {
   --sf-surface: var(--cibero-card);
   --sf-surface-strong: var(--cibero-card-deep);
 }
+
+/* All comparison cards use the same surface as About; logos carry platform identity. */
+html[data-theme="midday"] body .platform-comparison :is(thead th:not(:first-child),tbody td) {
+  background:var(--cibero-card-gradient);
+  color:#fff3df;
+  border-color:#a6895b80;
+  box-shadow:inset 0 1px 0 #fff2,0 8px 18px #09020f25;
+}
+html[data-theme="midday"] body .platform-comparison .platform-name { color:#fff3df; }
+html[data-theme="midday"] body :is(.hub-pay-row,.hub-pay-period,.hub-pay-reset,.hub-rule,.hub-app-card,.manager-demo,.sf-benefit-nav a) { background:var(--cibero-card-gradient); }
