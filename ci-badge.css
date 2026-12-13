@@ -102,18 +102,38 @@ html[data-theme] .global-header .brand-wordmark img {
 
 @media (min-width: 1200px) {
   .site-header.global-header.homepage-header:has(.header-brand-cluster) .brand-wordmark {
-    width: 170px;
-    height: 56px;
-    flex-basis: 170px;
+    width: 205px;
+    height: 70px;
+    flex-basis: 205px;
   }
 }
 
-@media (min-width: 1200px) and (max-width: 1279px) {
+@media (min-width: 1200px) and (max-width: 1359px) {
+  .site-header.global-header.homepage-header {
+    --header-action-gap: 12px;
+  }
+
+  .site-header.global-header.homepage-header .header-brand-cluster {
+    gap: 8px;
+    padding-right: 6px;
+  }
+
   .site-header.global-header.homepage-header nav {
     column-gap: 8px;
   }
 
   .site-header.global-header.homepage-header nav > a:not(.nav-account) {
     font-size: 13px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+  html[data-theme] .site-header.global-header.homepage-header:not([data-hub-mobile-simple=true]) {
+    grid-template-columns: 30px 146px 1fr auto auto !important;
+  }
+
+  html[data-theme] .site-header.global-header.homepage-header .brand-wordmark {
+    width: 146px !important;
+    height: 56px !important;
   }
 }
