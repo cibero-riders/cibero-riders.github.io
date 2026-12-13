@@ -111,7 +111,7 @@
       }
     }
 
-    header.querySelectorAll(".brand-wordmark picture source").forEach(source => { source.media = "(min-width: 1200px)"; });
+    header.querySelectorAll(".brand-wordmark picture source").forEach(source => { source.media = "(min-width: 761px)"; });
     arrangeNavigation();
     mobile.addEventListener("change", arrangeNavigation);
   }
