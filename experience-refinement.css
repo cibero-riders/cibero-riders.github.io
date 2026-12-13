@@ -34,3 +34,5 @@ html[data-theme] .site-header.global-header nav{display:none;position:absolute;l
 html[data-theme] .site-header.global-header nav.open{display:flex}
 html[data-theme] .site-header.global-header nav>a{margin:0;padding:12px;font-size:16px}
 }
+
+.nav-account img.collaboration-icon{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 1px #43233435);margin-left:9px}

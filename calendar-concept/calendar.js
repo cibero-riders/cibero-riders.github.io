@@ -4,10 +4,10 @@
   if (typeof document === 'undefined') { module.exports = model; return; }
   const { date, add, parts, same, lastDay, period, payment, time, todayBucharest, dayEvents } = model;
   const translations = {
-    ro: { back:'← Înapoi la Hub', eyebrow:'CONCEPT · CALENDAR DINAMIC', title:'Calendarul tău de plată.', intro:'Selectează o zi. Vezi perioada, resetul și plata aferentă.', range:'PRIVIRE PE TREI LUNI', calendar:'Calendar de plată', select:'Selectează luna', legend:'▶ început perioadă   ■ sfârșit perioadă   ⟳ reset   ◆ plată', selected:'ZI SELECTATĂ', current:'Luna curentă', previous:'Luna anterioară', next:'Luna următoare', period:'Perioada fiscală', pay:'Plată programată', reset:'Depunere integrală până la', noEvents:'Fără reset sau plată programată în această zi.', possible:'Posibilă decalare a plății pentru procesarea rapoartelor.', disclaimer:'Concept demonstrativ: regulile și datele calculate necesită verificare înainte de publicare. Zilele de plată sunt programate, nu confirmări ale unor transferuri efectuate. Wolt poate avea decalări când perioada fiscală se încheie joi sau vineri.', days:['Lu','Ma','Mi','Jo','Vi','Sâ','Du'] },
-    en: { back:'← Back to Hub', eyebrow:'CONCEPT · DYNAMIC CALENDAR', title:'Your payment calendar.', intro:'Select a day to explore its reporting period, reset and payment.', range:'THREE-MONTH VIEW', calendar:'Payment calendar', select:'Select month', legend:'▶ period start   ■ period end   ⟳ reset   ◆ payment', selected:'SELECTED DAY', current:'Current month', previous:'Previous month', next:'Next month', period:'Fiscal period', pay:'Scheduled payment', reset:'Deposit full balance by', noEvents:'No reset or scheduled payment on this day.', possible:'Payment may be delayed while reports are processed.', disclaimer:'Demonstration only: calculated dates and rules must be verified before publication. Payment days are scheduled dates, not confirmation of completed transfers. Wolt payments may be delayed when a fiscal period ends on Thursday or Friday.', days:['Mo','Tu','We','Th','Fr','Sa','Su'] }
+    ro: { back:'← Înapoi la Hub', eyebrow:'CALENDAR DINAMIC', title:'Calendarul tău de plată.', intro:'Selectează o zi. Vezi perioada, resetul și plata aferentă.', range:'PRIVIRE PE TREI LUNI', calendar:'Calendar de plată', select:'Selectează luna', legend:'▶ început perioadă   ■ sfârșit perioadă   ⟳ reset   ◆ plată', selected:'ZI SELECTATĂ', current:'Luna curentă', previous:'Luna anterioară', next:'Luna următoare', period:'Perioada fiscală', pay:'Plată programată', reset:'Depunere integrală până la', noEvents:'Fără reset sau plată programată în această zi.', possible:'Posibilă decalare a plății pentru procesarea rapoartelor.', days:['Lu','Ma','Mi','Jo','Vi','Sâ','Du'] },
+    en: { back:'← Back to Hub', eyebrow:'DYNAMIC CALENDAR', title:'Your payment calendar.', intro:'Select a day to explore its reporting period, reset and payment.', range:'THREE-MONTH VIEW', calendar:'Payment calendar', select:'Select month', legend:'▶ period start   ■ period end   ⟳ reset   ◆ payment', selected:'SELECTED DAY', current:'Current month', previous:'Previous month', next:'Next month', period:'Fiscal period', pay:'Scheduled payment', reset:'Deposit full balance by', noEvents:'No reset or scheduled payment on this day.', possible:'Payment may be delayed while reports are processed.', days:['Mo','Tu','We','Th','Fr','Sa','Su'] }
   };
-  const elements = Object.fromEntries(['back-link','eyebrow','page-title','intro','range-label','calendar-title','months','legend','legend-note','weekdays','day-grid','day-kicker','selected-heading','selected-caption','day-details','disclaimer'].map(id => [id, document.getElementById(id)]));
+  const elements = Object.fromEntries(['back-link','eyebrow','page-title','intro','range-label','calendar-title','months','legend','legend-note','weekdays','day-grid','day-kicker','selected-heading','selected-caption','day-details'].map(id => [id, document.getElementById(id)]));
   const controls = [...document.querySelectorAll('[data-language]')];
   const filters = Object.fromEntries([...document.querySelectorAll('[data-filter]')].map(input => [input.dataset.filter,input]));
   const enabled = event => filters[event.platform].checked && filters[event.kind.startsWith('reset') ? 'reset' : ['start','end'].includes(event.kind) ? 'period' : event.kind].checked;
@@ -172,8 +172,7 @@
         summary.append(row);
       }
       card.append(summary);
-      const details = document.createElement('details');details.className='cycle-details';
-      const expand = document.createElement('summary');expand.textContent = language==='en'?'Reporting cycle & instructions':'Ciclul de raportare și instrucțiuni';details.append(expand);
+      const details = document.createElement('div');details.className='cycle-details';
       for(const group of groups.values())details.append(cycle(platform,group.window,group.items));
       card.append(details);
       elements['day-details'].append(card);
@@ -187,7 +186,7 @@
       ['end',language === 'en' ? 'Fiscal period closes' : 'Încheiere de perioadă fiscală'],
       ['reset',language === 'en' ? 'Cash balance reset' : 'Reset al balanței cash'],
       ['payment',language === 'en' ? 'Payment day' : 'Zi de plată']
-    ].map(([kind,label])=>'<span class="legend-event">'+icon(kind)+'<span>'+label+'</span></span>').join(''); document.querySelector('[data-filter=payment]').parentElement.lastChild.textContent = language === 'en' ? ' Payments' : ' Plăți'; document.querySelector('[data-filter=period]').parentElement.lastChild.textContent = language === 'en' ? ' Periods' : ' Perioade'; document.querySelector('.filters legend').textContent = language === 'en' ? 'Show in calendar' : 'Afișează în calendar'; elements.legend.setAttribute('aria-label', language === 'en' ? 'Calendar legend' : 'Legendă calendar'); elements['day-kicker'].textContent = t.selected; elements.disclaimer.textContent = t.disclaimer;
+    ].map(([kind,label])=>'<span class="legend-event">'+icon(kind)+'<span>'+label+'</span></span>').join(''); document.querySelector('[data-filter=payment]').parentElement.lastChild.textContent = language === 'en' ? ' Payments' : ' Plăți'; document.querySelector('[data-filter=period]').parentElement.lastChild.textContent = language === 'en' ? ' Periods' : ' Perioade'; document.querySelector('.filters legend').textContent = language === 'en' ? 'Show in calendar' : 'Afișează în calendar'; elements.legend.setAttribute('aria-label', language === 'en' ? 'Calendar legend' : 'Legendă calendar'); elements['day-kicker'].textContent = t.selected; document.querySelector('.calendar-video-link span').textContent = language === 'en' ? 'Payment Calendar Explained' : 'Calendarul de Plată Explicat';
     document.querySelectorAll('[data-density]').forEach(button=>{button.textContent=button.dataset.density==='brief'?(language==='en'?'In brief':'Pe scurt'):(language==='en'?'In detail':'În detaliu');button.setAttribute('aria-pressed',String(button.dataset.density===density));});
     renderMonths(); renderGrid(); renderDetail();
     controls.forEach(button => { const active = button.dataset.language === language; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
@@ -196,7 +195,10 @@
   densityControl.innerHTML='<button type="button" data-density="brief">Pe scurt</button><button type="button" data-density="detailed">În detaliu</button>';
   document.querySelector('.day-panel').prepend(densityControl);
   densityControl.querySelectorAll('button').forEach(button=>button.onclick=()=>{density=button.dataset.density;render();});
-  const board=document.querySelector('.calendar-board');board.append(document.querySelector('.filters'),elements.legend);
+  const board=document.querySelector('.calendar-board');
+  const videoLink=document.createElement('a');videoLink.className='calendar-video-link';videoLink.href='https://youtu.be/iBThwch_Tn0';videoLink.target='_blank';videoLink.rel='noopener noreferrer';
+  videoLink.innerHTML='<img src="/assets/social-youtube.svg" width="24" height="24" alt=""><span>Calendarul de Plată Explicat</span><b aria-hidden="true">↗</b>';
+  board.append(document.querySelector('.filters'),videoLink,elements.legend);
   elements['day-grid'].addEventListener('keydown',event=>{
     const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
     if(!delta)return;event.preventDefault();
