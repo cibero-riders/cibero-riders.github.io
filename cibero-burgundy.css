@@ -38,9 +38,9 @@ html[data-theme="midday"] .subfleet-body {
 html[data-theme="midday"] body {
   --test-surface: #38232e;
   background:
-    radial-gradient(ellipse at 12% 12%, #71473b38, transparent 56%),
-    radial-gradient(ellipse at 87% 48%, #69324730, transparent 63%),
-    linear-gradient(145deg, #291a23, #1b131b 55%, #302029);
+    radial-gradient(ellipse at 15% 0%, #30305c50, transparent 56%),
+    radial-gradient(ellipse at 87% 85%, #69324724, transparent 63%),
+    linear-gradient(165deg, #121325, #171223 52%, #2b1d29);
 }
 html[data-theme="midday"] body :is(.map-shell, .platform-comparison tbody th, .test-benefit.showcase-benefit) {
   background:
@@ -65,3 +65,5 @@ html[data-theme="midday"] body #city-search-input,
 html[data-theme="midday"] body .map-city-picker select {
   background: linear-gradient(130deg, #472e35, #241a24);
 }
+
+html[data-theme="midday"] .testmode-page .test-showcase-glow,html[data-theme="midday"] .testmode-page .showcase-glow{opacity:.13}

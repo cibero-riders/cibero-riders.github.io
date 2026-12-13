@@ -160,7 +160,7 @@
   const audienceCopy = {
     ro: {
       common: {
-        general: 'Per general',
+        general: 'Pe scurt',
         detailed: 'În detaliu',
         detailLevel: 'Nivelul detaliilor',
         close: 'Închide fereastra informativă',
@@ -232,7 +232,7 @@
     },
     en: {
       common: {
-        general: 'General Info',
+        general: 'In brief',
         detailed: 'Detailed Info',
         detailLevel: 'Level of detail',
         close: 'Close information window',
@@ -319,6 +319,23 @@
       const poster = frame.querySelector('.video-poster');
       const thumbnail = poster?.querySelector('img[data-thumbnail-fallback]');
       thumbnail?.addEventListener('error', () => { if (thumbnail.dataset.thumbnailFallback) thumbnail.src = thumbnail.dataset.thumbnailFallback; }, { once: true });
+      if (document.body.dataset.tiktokPreview && root === courierContent) {
+        const fallback = document.createElement('a');
+        fallback.href = 'https://www.tiktok.com/@cibero.riders/video/7691410032071626006';
+        fallback.target = '_blank'; fallback.rel = 'noopener noreferrer';
+        fallback.textContent = currentLanguage() === 'en' ? 'Open on TikTok ↗' : 'Deschide pe TikTok ↗';
+        fallback.className = 'tiktok-fallback'; frame.after(fallback);
+        const notice = document.createElement('small');
+        notice.textContent = currentLanguage() === 'en' ? 'TikTok loads only when you press play; its cookies and policies apply.' : 'TikTok se încarcă doar la apăsare; se aplică politica și cookie-urile TikTok.';
+        fallback.after(notice);
+        poster?.addEventListener('click', () => {
+          const player = document.createElement('iframe');
+          player.src = 'https://www.tiktok.com/player/v1/7691410032071626006?autoplay=0&description=0&music_info=0&rel=0';
+          player.title = 'CibeRO — TikTok'; player.allow = 'fullscreen'; player.allowFullscreen = true;
+          frame.replaceChildren(player);
+        }, {once:true});
+        return;
+      }
       poster?.addEventListener('click', () => {
         const iframe = document.createElement('iframe');
         iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(frame.dataset.youtubeId)}?autoplay=1&playsinline=1&rel=0`;
@@ -634,12 +651,20 @@
     if (value) openAudienceFromNavigation(value);
   });
 
+  document.addEventListener('cibero:welcome-choice', event => {
+    if (!['courier','subfleet'].includes(event.detail)) return;
+    seenPrompts.add(event.detail);
+    activate(event.detail, false);
+    if (event.detail === 'courier') prepareCourier();
+  });
   initAccordions(document);
   initVideos(document);
   prepareCourier();
   const initialAudience = audienceFromHash();
   if (initialAudience) openAudienceFromNavigation(initialAudience);
-  else if (document.body.dataset.defaultAudience === 'subfleet') {
+  else if (document.body.dataset.tiktokPreview) {
+    seenPrompts.add('courier'); activate('courier', false);
+  } else if (document.body.dataset.defaultAudience === 'subfleet') {
     seenPrompts.add('subfleet');
     activate('subfleet', false);
   }

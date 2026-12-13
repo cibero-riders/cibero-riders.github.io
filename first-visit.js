@@ -1,0 +1,27 @@
+(() => {
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  const key = 'cibero-welcome-v1';
+  try { if (localStorage.getItem(key)) return; } catch {}
+  // A direct audience link already expresses the visitor's intent.
+  if (['#curieri', '#sub-flote'].includes(location.hash)) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'welcome-guide';
+  dialog.setAttribute('aria-labelledby', 'welcome-title');
+  const english = document.documentElement.lang === 'en';
+  dialog.innerHTML = `<button type="button" class="welcome-close" aria-label="${english ? 'Close' : 'Închide'}">×</button><h2 id="welcome-title">${english ? 'Where would you like to go?' : 'În ce direcție pornim?'}</h2><div class="welcome-options"><button data-welcome="courier"><span aria-hidden="true">↗</span>${english ? 'I want to deliver independently' : 'M-ar interesa să livrez independent'}</button><button data-welcome="subfleet"><span aria-hidden="true">⌘</span>${english ? 'I want to partner as a sub-fleet' : 'M-ar interesa să colaborez ca sub-flotă'}</button><button data-welcome="explore"><span aria-hidden="true">◎</span>${english ? 'Just passing by…' : 'Eram prin trecere...'}</button></div>`;
+  document.body.append(dialog);
+  const remember = () => { try { localStorage.setItem(key, 'seen'); } catch {} };
+  dialog.addEventListener('close', remember);
+  dialog.querySelector('.welcome-close').onclick = () => dialog.close();
+  dialog.querySelectorAll('[data-welcome]').forEach(button => button.onclick = () => {
+    remember(); dialog.close();
+    if (button.dataset.welcome !== 'explore') {
+      document.dispatchEvent(new CustomEvent('cibero:welcome-choice', { detail: button.dataset.welcome }));
+    } else {
+      const toast = document.createElement('p'); toast.className = 'welcome-toast'; toast.setAttribute('role','status');
+      toast.textContent = english ? 'Feel free to explore.' : 'Simte-te liber/ă să explorezi.';
+      document.body.append(toast); setTimeout(() => toast.remove(), 4000);
+    }
+  });
+  dialog.showModal();
+})();
