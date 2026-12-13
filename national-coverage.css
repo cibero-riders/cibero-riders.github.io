@@ -24,8 +24,8 @@ html[data-theme=light] .national-status { background:#e5f7ea; color:#175535; }
 
 .standard-public-header .coverage-signal {
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
 .coverage-signal path {
@@ -47,11 +47,18 @@ html[data-theme="light"] .coverage-signal circle { fill: #157a4b; filter: none; 
 @media (min-width: 1200px) {
   .site-header.global-header.standard-public-header .header-brand-cluster > .national-status {
     align-self: flex-end;
-    margin: 0 0 6px;
-    padding: 3px 8px;
-    gap: 5px;
-    font-size: 10px;
+    /* Bring the badge closer to the visible artwork inside the wordmark box. */
+    margin: 0 0 6px -12px;
+    padding: 4px 9px;
+    gap: 6px;
+    font-size: 11px;
     line-height: 1.2;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1359px) {
+  .site-header.global-header.standard-public-header .header-brand-cluster > .national-status {
+    margin-left: -10px;
   }
 }
 
