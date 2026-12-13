@@ -9,7 +9,7 @@
     'Curieri': 'Couriers', 'Sub-flote': 'Sub-fleets',
     'Prezentare': 'Overview', 'Orașe': 'Cities', 'Campanii': 'Campaigns', 'Înregistrare': 'Sign up',
     'Bolt Food, Glovo sau Wolt?': 'Bolt Food, Glovo, or Wolt?', 'sau': 'or', 'Termeni și Condiții': 'Terms and Conditions',
-    'Confidențialitate & GDPR': 'Privacy & GDPR', 'Politica de Cookie-uri': 'Cookie Policy', 'Contact': 'Contact',
+    'Confidențialitate & GDPR': 'Privacy & GDPR', 'Politica de Cookie-uri': 'Cookie Policy', 'Contact': 'Contact', 'Contact (administrator)': 'Contact (administrator)',
     'Constanța, România': 'Constanța, Romania', 'Alege limba': 'Choose language', 'Deschide meniul': 'Open menu',
     'Alege platforma care ți se potrivește': 'Choose the platform that suits you',
     'Compară aplicația, taxele, cash-ul și flexibilitatea înainte să alegi. Informațiile pot diferi în funcție de oraș.': 'Compare the app, fees, cash handling and flexibility before choosing. Details can vary by city.',
