@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const text = {
-    ro: { 'official-fees':'Acestea sunt formele de colaborare disponibile în prezent la CibeRO. Nu promitem un comision de 7% însoțit de taxe sau rețineri comunicate ulterior. Costurile afișate sunt cele folosite în simulare.', back:'Înapoi la site ↗', preview:'PREVIEW · EXPLORATOR DE VENITURI', title:'Taxe și Venituri', rate:'LEI / oră · interval estimativ', hours:'Ore lucrate / săptămână', 'hour-unit':'ore',limit:'168 h este limita matematică, nu o recomandare de program.',gross:'BRUT ESTIMAT / SĂPTĂMÂNĂ',low:'Scenariul minim · 30 LEI/h',high:'Scenariul maxim · 80 LEI/h',compare:'Compară ce rămâne.',weekly:'Aceleași ore · trei modalități · pe săptămână',negative:'Valoarea negativă rezultă din costul fix de 450 LEI din formulă; nu reprezintă o datorie contractuală certă.',disclaimer:'Estimări orientative, după deducerile afișate, înaintea altor taxe și cheltuieli aplicabile.',transparency:'Colaborare cu cifrele la vedere.',proof1:'Comisioane explicite',proof2:'Rapoarte de venituri',proof3:'Calendar de plată',proof4:'Suport în CibeRO Manager',cta:'Alege colaborarea',terms:'Termeni și Condiții',privacy:'Confidențialitate',partnership:'Parteneriat',pfa:'PFA',employment:'Carte de muncă',remaining:'Rămas după deducerile afișate',deduction:'Deduceri / săptămână',commission:'comision din venituri',fleet:'comision flotă',fixed:'LEI / săptămână + 10%',scale:'Scară comună · LEI',negotiable:'PFA: comision negociabil la venituri constante peste 2.500 LEI/săptămână.',partial:'Pragul este depășit doar în partea superioară a intervalului.',minimum:'Minim',maximum:'Maxim',commissionLabel:'Comision',fixedLabel:'Cost fix', formula:'Formula', period:'săptămână' },
-    en: { 'official-fees':'These are the collaboration options currently available at CibeRO. We do not advertise a 7% commission with fees or deductions disclosed later. The calculator uses the costs shown on this page.', back:'Back to website ↗', preview:'PREVIEW · EARNINGS EXPLORER',title:'Fees & Earnings',rate:'LEI / hour · estimated range',hours:'Hours worked / week','hour-unit':'hours',limit:'168 h is the mathematical limit, not a recommended schedule.',gross:'ESTIMATED GROSS / WEEK',low:'Low scenario · 30 LEI/h',high:'High scenario · 80 LEI/h',compare:'Compare what remains.',weekly:'Same hours · three arrangements · per week',negative:'The negative amount follows from the fixed 450 LEI cost in this formula; it is not a confirmed contractual debt.',disclaimer:'Indicative estimates after the displayed deductions, before other applicable taxes and expenses.',transparency:'Collaboration with the figures in view.',proof1:'Explicit commissions',proof2:'Earnings reports',proof3:'Payment calendar',proof4:'CibeRO Manager support',cta:'Choose your arrangement',terms:'Terms & Conditions',privacy:'Privacy',partnership:'Partnership',pfa:'Sole trader · PFA',employment:'Employment contract',remaining:'Remaining after displayed deductions',deduction:'Deductions / week',commission:'commission on earnings',fleet:'fleet commission',fixed:'LEI / week + 10%',scale:'Shared scale · LEI',negotiable:'PFA: commission negotiable for consistent earnings above 2,500 LEI/week.',partial:'Only the upper part of this estimated range exceeds the threshold.',minimum:'Minimum',maximum:'Maximum',commissionLabel:'Commission',fixedLabel:'Fixed cost',formula:'Formula',period:'week' },
+    ro: { general:'Per general', detailed:'În detaliu', introTitle:'Formele de colaborare CibeRO', understood:'Am înțeles', 'official-fees':'Acestea sunt formele de colaborare disponibile în prezent la CibeRO. Nu promitem un comision de 7% însoțit de taxe sau rețineri descoperite abia ulterior. Costurile afișate sunt cele folosite în simulare.', back:'Înapoi la site ↗', preview:'PREVIEW · EXPLORATOR DE VENITURI', title:'Taxe și Venituri', rate:'LEI / oră · interval estimativ', hours:'Ore lucrate / săptămână', 'hour-unit':'ore',limit:'168 h este limita matematică, nu o recomandare de program.',gross:'BRUT ESTIMAT / SĂPTĂMÂNĂ',low:'Scenariul minim · 30 LEI/h',high:'Scenariul maxim · 80 LEI/h',compare:'Compară ce rămâne.',weekly:'Aceleași ore · trei modalități · pe săptămână',negative:'Valoarea negativă rezultă din costul fix de 450 LEI din formulă; nu reprezintă o datorie contractuală certă.',disclaimer:'Estimări orientative, după deducerile afișate, înaintea altor taxe și cheltuieli aplicabile.',transparency:'Colaborare cu cifrele la vedere.',proof1:'Comisioane explicite',proof2:'Rapoarte de venituri',proof3:'Calendar de plată',proof4:'Suport în CibeRO Manager',cta:'Alege colaborarea',terms:'Termeni și Condiții',privacy:'Confidențialitate',partnership:'Parteneriat',pfa:'PFA',employment:'Carte de muncă',remaining:'Rămas după deducerile afișate',deduction:'Deduceri / săptămână',commission:'comision din venituri',fleet:'comision flotă',fixed:'LEI / săptămână + 10%',scale:'Scară comună · LEI',negotiable:'PFA: comision negociabil la venituri constante peste 2.500 LEI/săptămână.',partial:'Pragul este depășit doar în partea superioară a intervalului.',minimum:'Minim',maximum:'Maxim',commissionLabel:'Comision',fixedLabel:'Cost fix', formula:'Formula', period:'săptămână' },
+    en: { general:'General Info', detailed:'Detailed Info', introTitle:'CibeRO collaboration options', understood:'I understand', 'official-fees':'These are the collaboration options currently available at CibeRO. We do not advertise a 7% commission with fees or deductions disclosed later. The calculator uses the costs shown on this page.', back:'Back to website ↗', preview:'PREVIEW · EARNINGS EXPLORER',title:'Fees & Earnings',rate:'LEI / hour · estimated range',hours:'Hours worked / week','hour-unit':'hours',limit:'168 h is the mathematical limit, not a recommended schedule.',gross:'ESTIMATED GROSS / WEEK',low:'Low scenario · 30 LEI/h',high:'High scenario · 80 LEI/h',compare:'Compare what remains.',weekly:'Same hours · three arrangements · per week',negative:'The negative amount follows from the fixed 450 LEI cost in this formula; it is not a confirmed contractual debt.',disclaimer:'Indicative estimates after the displayed deductions, before other applicable taxes and expenses.',transparency:'Collaboration with the figures in view.',proof1:'Explicit commissions',proof2:'Earnings reports',proof3:'Payment calendar',proof4:'CibeRO Manager support',cta:'Choose your arrangement',terms:'Terms & Conditions',privacy:'Privacy',partnership:'Partnership',pfa:'Sole trader · PFA',employment:'Employment contract',remaining:'Remaining after displayed deductions',deduction:'Deductions / week',commission:'commission on earnings',fleet:'fleet commission',fixed:'LEI / week + 10%',scale:'Shared scale · LEI',negotiable:'PFA: commission negotiable for consistent earnings above 2,500 LEI/week.',partial:'Only the upper part of this estimated range exceeds the threshold.',minimum:'Minimum',maximum:'Maximum',commissionLabel:'Commission',fixedLabel:'Fixed cost',formula:'Formula',period:'week' },
   };
   const range = document.getElementById('hours');
   const number = document.getElementById('hours-number');
@@ -31,23 +31,57 @@
       const rateLabel=id==='partnership'?t.commission:id==='pfa'?t.fleet:t.fixed;
       const formula=id==='partnership'?'× 0,815':id==='pfa'?'× 0,90':'× 0,90 − 450';
       const negative=lo.remaining<0;
-      return `<article class="result-card ${id}${negative?' has-negative':''}"><header><span class="mode-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${symbol(id)}</svg></span><h3>${t[id]}</h3><span class="mode-index">0${['partnership','pfa','employment'].indexOf(id)+1}</span></header><div class="fee"><strong>${language==='en'?rate.replace(',','.'):rate}</strong><span>${rateLabel}</span></div><div class="result-total"><span>${t.remaining}</span><p><output>${span(lo.remaining,hi.remaining)}</output><small>LEI</small></p></div><div class="interval-chart" role="img" aria-label="${t.minimum} ${fmt(lo.remaining)} LEI; ${t.maximum} ${fmt(hi.remaining)} LEI"><div class="axis"><span class="zero" style="left:${pos(0)}%"></span><span class="interval" style="left:${pos(lo.remaining)}%;width:${Math.max(0,pos(hi.remaining)-pos(lo.remaining))}%"></span><i class="point low" style="left:${pos(lo.remaining)}%"></i><i class="point high" style="left:${pos(hi.remaining)}%"></i></div><div class="axis-labels"><span>−450</span><span style="left:${pos(0)}%">0</span><span>${fmt(maxAxis)}</span></div><small>${t.scale}</small></div><dl class="deductions"><div><dt>${t.deduction}</dt><dd>${span(lo.deduction,hi.deduction)} <small>LEI</small></dd></div>${id==='employment'?`<div><dt>${t.commissionLabel}</dt><dd>10%</dd></div><div><dt>${t.fixedLabel}</dt><dd>450 LEI / ${t.period}</dd></div>`:''}</dl><details class="formula"><summary>${t.formula}</summary><p>${language==='en'?'Gross':'Brut'} ${language==='en'?formula.replaceAll(',','.'):formula}</p></details>${id==='pfa'&&data.max.negotiable?`<p class="negotiation">${t.negotiable}${!data.min.negotiable?'<br><small>'+t.partial+'</small>':''}</p>`:''}</article>`;
+      return `<article class="result-card ${id}${negative?' has-negative':''}"><header><span class="mode-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${symbol(id)}</svg></span><h3>${t[id]}</h3></header><div class="fee"><strong>${language==='en'?rate.replace(',','.'):rate}</strong><span>${rateLabel}</span></div><div class="result-total"><span>${t.remaining}</span><p><output>${span(lo.remaining,hi.remaining)}</output><small>LEI</small></p></div><div class="interval-chart" role="img" aria-label="${t.minimum} ${fmt(lo.remaining)} LEI; ${t.maximum} ${fmt(hi.remaining)} LEI"><div class="axis"><span class="zero" style="left:${pos(0)}%"></span><span class="interval" style="left:${pos(lo.remaining)}%;width:${Math.max(0,pos(hi.remaining)-pos(lo.remaining))}%"></span><i class="point low" style="left:${pos(lo.remaining)}%"></i><i class="point high" style="left:${pos(hi.remaining)}%"></i></div><div class="axis-labels"><span>−450</span><span style="left:${pos(0)}%">0</span><span>${fmt(maxAxis)}</span></div><small>${t.scale}</small></div><dl class="deductions"><div><dt>${t.deduction}</dt><dd>${span(lo.deduction,hi.deduction)} <small>LEI</small></dd></div>${id==='employment'?`<div><dt>${t.commissionLabel}</dt><dd>10%</dd></div><div><dt>${t.fixedLabel}</dt><dd>450 LEI / ${t.period}</dd></div>`:''}</dl><details class="formula"><summary>${t.formula}</summary><p>${language==='en'?'Gross':'Brut'} ${language==='en'?formula.replaceAll(',','.'):formula}</p></details>${id==='pfa'&&data.max.negotiable?`<p class="negotiation">${t.negotiable}${!data.min.negotiable?'<br><small>'+t.partial+'</small>':''}</p>`:''}</article>`;
     }).join('');
     document.getElementById('announced-results').textContent = hours+' '+t['hour-unit']+'. '+['partnership','pfa','employment'].map(id=>t[id]+': '+fmt(data.min[id].remaining)+' — '+fmt(data.max[id].remaining)+' LEI').join('. ');
     document.getElementById('negative-note').hidden=data.min.employment.remaining>=0;
   }
   function translate() {
     document.documentElement.lang=language;
-    document.title=`${text[language].title} · CibeRO Preview`;
+    document.title=`${text[language].title} · CibeRO`;
     document.querySelectorAll('[data-copy]').forEach(e=>{e.textContent=text[language][e.dataset.copy];});
-    document.querySelectorAll('[data-language]').forEach(b=>{const on=b.dataset.language===language;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+    document.querySelector('[data-view-label]').setAttribute('aria-label', language === 'en' ? 'Level of detail' : 'Nivel de detaliu');
     render();
   }
   range.addEventListener('input',()=>{hours=range.value;render();});
   number.addEventListener('input',()=>{hours=number.value;render(false);});
   number.addEventListener('change',()=>render());
   document.querySelectorAll('[data-hours]').forEach(b=>b.addEventListener('click',()=>{hours=b.dataset.hours;render();}));
-  document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{language=b.dataset.language;try{localStorage.setItem('cibero-language',language);}catch{}translate();}));
+  document.addEventListener('cibero:language-change', event => {
+    language = event.detail.language === 'en' ? 'en' : 'ro';
+    translate();
+  });
+  const viewButtons = [...document.querySelectorAll('[data-view-choice]')];
+  const content = document.getElementById('earnings-content');
+  viewButtons.forEach(button => button.addEventListener('click', () => {
+    content.dataset.view = button.dataset.viewChoice;
+    viewButtons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+  }));
+
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navigation = document.getElementById('main-nav');
+  menuToggle.addEventListener('click', () => {
+    menuToggle.setAttribute('aria-expanded', String(navigation.classList.toggle('open')));
+  });
+  navigation.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !navigation.classList.contains('open')) return;
+    navigation.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.focus();
+  });
   window.addEventListener('storage',e=>{if(e.key==='cibero-language'){language=e.newValue==='en'?'en':'ro';translate();}});
   translate();
+
+  const intro = document.getElementById('earnings-intro');
+  intro.addEventListener('cancel', event => event.preventDefault());
+  intro.addEventListener('keydown', event => {
+    if (event.key === 'Escape') event.preventDefault();
+  });
+  intro.querySelector('button').addEventListener('click', () => {
+    intro.close();
+    content.inert = false;
+    document.getElementById('earnings-title').focus({ preventScroll: true });
+  });
+  content.inert = true;
+  intro.showModal();
 })();

@@ -44,3 +44,4 @@ html[data-theme="night"] .support-guide { --guide-bg: #1c1b20; --guide-card: #26
   .support-guide ul { font-size: 13px; }
   .support-guide-actions { padding: 10px 14px; }
 }
+.support-guide h1 { text-align: center; }

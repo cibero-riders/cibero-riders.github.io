@@ -1,0 +1,35 @@
+html[data-theme] body :is(.site-header.global-header, header.subfleet-header) {
+  position: relative;
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.nav-earnings [lang="en"], html[lang="en"] .nav-earnings [lang="ro"] {
+  display: none;
+}
+html[lang="en"] .nav-earnings [lang="en"] { display: inline; }
+.nav-earnings { white-space: nowrap; }
+
+html[data-theme="midday"] body {
+  background: radial-gradient(ellipse at 50% 0, #301723, transparent 70%), #180f19;
+  --test-surface: #301f2c;
+  --test-border: #7d6070;
+  --test-shadow: #0c060b55;
+}
+html[data-theme="midday"] body:not(.onboarding-page)::before { opacity: .31; }
+html[data-theme="midday"] .testmode-page .test-showcase-glow,
+html[data-theme="midday"] .testmode-page .showcase-glow { opacity: .4; }
+html[data-theme="midday"] body .hub-category-accordion,
+html[data-theme="midday"] body .hub-category-accordion > summary,
+html[data-theme="midday"] body .hub-action,
+html[data-theme="midday"] body .hub-category-dialog-shell,
+html[data-theme="midday"] body .city-banner {
+  background: linear-gradient(140deg, #33212f, #241720);
+}
+html[data-theme="midday"] .subfleet-body {
+  --sf-card: #35212e;
+  --sf-surface: #2b1b27;
+  --sf-surface-strong: #21151e;
+}
