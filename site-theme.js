@@ -96,11 +96,11 @@
           if (language) header.append(language);
           controls.remove();
         } else {
-          header.insertBefore(account, navigation);
-          account.classList.add("mobile-header-account");
-          if (language) controls.append(language);
-          if (theme) controls.append(theme);
-          navigation.append(controls);
+          accountSlot.after(account);
+          account.classList.remove("mobile-header-account");
+          if (language) header.append(language);
+          if (theme) header.append(theme);
+          controls.remove();
         }
       } else {
         accountSlot.after(account);
