@@ -12,58 +12,56 @@ html[data-theme] body :is(.site-header.global-header, header.subfleet-header) {
 html[lang="en"] .nav-earnings [lang="en"] { display: inline; }
 .nav-earnings { white-space: nowrap; }
 
+/* Midday palette sampled from the earnings calculator workbench. */
 html[data-theme="midday"] body {
-  background: radial-gradient(ellipse at 50% 0, #301723, transparent 70%), #180f19;
-  --test-surface: #301f2c;
-  --test-border: #7d6070;
-  --test-shadow: #0c060b55;
+  --cibero-card: #24172f;
+  --cibero-card-raised: #30203c;
+  --cibero-card-deep: #1b1124;
+  --cibero-card-gradient: linear-gradient(125deg, var(--cibero-card-raised), var(--cibero-card));
+  --test-surface: var(--cibero-card);
+  --test-border: #66516f;
+  --test-shadow: #0c061b55;
+  --sf-card: var(--cibero-card-raised);
+  --sf-surface: var(--cibero-card);
+  --sf-surface-strong: var(--cibero-card-deep);
+  --hb-panel: var(--cibero-card);
+  --hb-panel-2: var(--cibero-card-raised);
+  --surface: var(--cibero-card);
+  --surface2: var(--cibero-card-raised);
+  --panel: var(--cibero-card);
+  background:
+    radial-gradient(ellipse at 75% 0%, #45295733, transparent 55%),
+    linear-gradient(170deg, #120d1b, #160e20 60%, #201326);
 }
-html[data-theme="midday"] body:not(.onboarding-page)::before { opacity: .31; }
-html[data-theme="midday"] .testmode-page .test-showcase-glow,
-html[data-theme="midday"] .testmode-page .showcase-glow { opacity: .4; }
-html[data-theme="midday"] body .hub-category-accordion,
-html[data-theme="midday"] body .hub-category-accordion > summary,
-html[data-theme="midday"] body .hub-action,
-html[data-theme="midday"] body .hub-category-dialog-shell,
-html[data-theme="midday"] body .city-banner {
-  background: linear-gradient(140deg, #33212f, #241720);
-}
-html[data-theme="midday"] .subfleet-body {
-  --sf-card: #35212e;
-  --sf-surface: #2b1b27;
-  --sf-surface-strong: #21151e;
-}
+html[data-theme="midday"] body:not(.onboarding-page)::before { opacity: .25; }
+html[data-theme="midday"] .testmode-page :is(.test-showcase-glow, .showcase-glow) { opacity: .1; }
 
-/* Warm satin gradients on the remaining neutral surfaces. */
-html[data-theme="midday"] body {
-  --test-surface: #38232e;
+/* Shared neutral cards. Platform colours and gold action controls keep their own treatments. */
+html[data-theme="midday"] body :is(
+  .test-benefit.showcase-benefit, .home-about, .audience-prompt-dialog, .audience-info-card,
+  .map-shell, .platform-comparison tbody th,
+  .sf-feature-card, .sf-operation-card, .sf-manager-preview, .sf-final-cta,
+  .hub-category-accordion, .hub-category-accordion > summary, .hub-category-dialog-shell,
+  .city-banner, .result-card, .workbench
+) { background: var(--cibero-card-gradient); }
+html[data-theme="midday"] body .choice-toggle { background: var(--cibero-card-gradient); }
+html[data-theme="midday"] body .home-faq {
   background:
-    radial-gradient(ellipse at 15% 0%, #30305c50, transparent 56%),
-    radial-gradient(ellipse at 87% 85%, #69324724, transparent 63%),
-    linear-gradient(165deg, #121325, #171223 52%, #2b1d29);
+    linear-gradient(90deg, #d7b34d 0 48px, transparent 48px calc(100% - 48px), #d7b34d calc(100% - 48px)) top 25px center / 100% 1px no-repeat,
+    var(--cibero-card-gradient);
 }
-html[data-theme="midday"] body :is(.map-shell, .platform-comparison tbody th, .test-benefit.showcase-benefit) {
-  background:
-    radial-gradient(ellipse at 0% 0%, #d2a15f22, transparent 70%),
-    linear-gradient(125deg, #56353e 0%, #38232e 48%, #21171f 100%);
+html[data-theme="midday"] body :is(.map-summary, .city-search, .city-search-results, .map-zoom button, #city-search-input, .map-city-picker select) {
+  background: var(--cibero-card-gradient);
 }
 html[data-theme="midday"] body .map-frame {
-  background:
-    radial-gradient(ellipse at 18% 0%, #92644020, transparent 65%),
-    radial-gradient(ellipse at 95% 80%, #71403528, transparent 65%),
-    linear-gradient(140deg, #30202a, #1a141e 60%, #2b2023);
+  background: radial-gradient(ellipse at 20% 0%, #45304b22, transparent 65%),
+    linear-gradient(140deg, var(--cibero-card), var(--cibero-card-deep));
 }
-html[data-theme="midday"] body :is(.map-summary, .city-search, .city-search-results, .map-zoom button) {
-  background: linear-gradient(130deg, #472e35, #241a24);
-}
-html[data-theme="midday"] body :is(.hub-category-accordion, .hub-category-accordion > summary, .hub-action, .hub-category-dialog-shell, .city-banner) {
-  background:
-    radial-gradient(ellipse at top left, #c99e5520, transparent 70%),
-    linear-gradient(125deg, #4a2d38, #30202a 60%, #241b22);
-}
-html[data-theme="midday"] body #city-search-input,
-html[data-theme="midday"] body .map-city-picker select {
-  background: linear-gradient(130deg, #472e35, #241a24);
+html[data-theme="midday"] body[data-i18n="network"] article { background: var(--cibero-card-gradient); }
+html[data-theme="midday"] .welcome-guide {
+  background: var(--cibero-card-gradient, linear-gradient(125deg,#30203c,#24172f));
 }
 
-html[data-theme="midday"] .testmode-page .test-showcase-glow,html[data-theme="midday"] .testmode-page .showcase-glow{opacity:.13}
+html[data-theme="midday"] .support-guide { --guide-bg: var(--cibero-card-deep); --guide-card: var(--cibero-card-raised); }
+html[data-theme="midday"] .earnings-intro { background: var(--cibero-card-gradient); }
+html[data-theme="midday"] .welcome-options button { background: var(--cibero-card-gradient); }
