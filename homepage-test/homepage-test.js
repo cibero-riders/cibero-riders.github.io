@@ -136,6 +136,10 @@
     });
     const benefitTitle = courierContent?.querySelector('#showcase-title > span');
     if (benefitTitle) benefitTitle.textContent = language === 'en' ? 'What you get as a courier' : 'Ce primești ca și curier';
+    courierContent?.querySelectorAll('.tiktok-fallback').forEach(link => {
+      link.textContent = language === 'en' ? 'Open on TikTok ↗' : 'Deschide pe TikTok ↗';
+      link.nextElementSibling.textContent = language === 'en' ? 'TikTok loads only when you press play; its cookies and policies apply.' : 'TikTok se încarcă doar la apăsare; se aplică politica și cookie-urile TikTok.';
+    });
     const courierVideoAction = courierContent?.querySelector('.test-showcase .video-action');
     if (courierVideoAction) courierVideoAction.textContent = language === 'en' ? 'WATCH A SHORT PRESENTATION' : 'VEZI O SCURTĂ PREZENTARE';
     const courierAboutParagraph = courierContent?.querySelector('[data-testmode-i18n="about-values"]');
@@ -319,7 +323,7 @@
       const poster = frame.querySelector('.video-poster');
       const thumbnail = poster?.querySelector('img[data-thumbnail-fallback]');
       thumbnail?.addEventListener('error', () => { if (thumbnail.dataset.thumbnailFallback) thumbnail.src = thumbnail.dataset.thumbnailFallback; }, { once: true });
-      if (document.body.dataset.tiktokPreview && root === courierContent && frame.closest(".test-showcase")) {
+      if ((document.body.dataset.courierVideo === "tiktok" || document.body.dataset.tiktokPreview) && root === courierContent && frame.closest(".test-showcase")) {
         const fallback = document.createElement('a');
         fallback.href = 'https://www.tiktok.com/@cibero.riders/video/7691410032071626006';
         fallback.target = '_blank'; fallback.rel = 'noopener noreferrer';
@@ -634,7 +638,6 @@
   }
 
   function openAudienceFromNavigation(value) {
-    seenPrompts.add(value);
     prompt.hidden = true;
     document.body.classList.remove('audience-prompt-open');
     revealAudience(value);
@@ -653,7 +656,6 @@
 
   document.addEventListener('cibero:welcome-choice', event => {
     if (!['courier','subfleet'].includes(event.detail)) return;
-    seenPrompts.add(event.detail);
     activate(event.detail, false);
     if (event.detail === 'courier') prepareCourier();
   });
@@ -663,9 +665,8 @@
   const initialAudience = audienceFromHash();
   if (initialAudience) openAudienceFromNavigation(initialAudience);
   else if (document.body.dataset.tiktokPreview) {
-    seenPrompts.add('courier'); activate('courier', false);
+    activate('courier', false);
   } else if (document.body.dataset.defaultAudience === 'subfleet') {
-    seenPrompts.add('subfleet');
     activate('subfleet', false);
   }
 })();
