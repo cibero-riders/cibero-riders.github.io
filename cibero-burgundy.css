@@ -33,3 +33,31 @@ html[data-theme="midday"] .subfleet-body {
   --sf-surface: #2b1b27;
   --sf-surface-strong: #21151e;
 }
+
+/* Warm satin gradients on the remaining neutral surfaces. */
+html[data-theme="midday"] body {
+  --test-surface: #38232e;
+  background:
+    radial-gradient(ellipse at 12% 12%, #71473b38, transparent 56%),
+    radial-gradient(ellipse at 87% 48%, #69324730, transparent 63%),
+    linear-gradient(145deg, #291a23, #1b131b 55%, #302029);
+}
+html[data-theme="midday"] body :is(.map-shell, .platform-comparison tbody th, .test-benefit.showcase-benefit) {
+  background:
+    radial-gradient(ellipse at 0% 0%, #d2a15f22, transparent 70%),
+    linear-gradient(125deg, #56353e 0%, #38232e 48%, #21171f 100%);
+}
+html[data-theme="midday"] body .map-frame {
+  background:
+    radial-gradient(ellipse at 18% 0%, #92644020, transparent 65%),
+    radial-gradient(ellipse at 95% 80%, #71403528, transparent 65%),
+    linear-gradient(140deg, #30202a, #1a141e 60%, #2b2023);
+}
+html[data-theme="midday"] body :is(.map-summary, .city-search, .city-search-results, .map-zoom button) {
+  background: linear-gradient(130deg, #472e35, #241a24);
+}
+html[data-theme="midday"] body :is(.hub-category-accordion, .hub-category-accordion > summary, .hub-action, .hub-category-dialog-shell, .city-banner) {
+  background:
+    radial-gradient(ellipse at top left, #c99e5520, transparent 70%),
+    linear-gradient(125deg, #4a2d38, #30202a 60%, #241b22);
+}

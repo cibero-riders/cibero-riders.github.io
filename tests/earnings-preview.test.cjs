@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { calculate, fromGross } = require('../taxe-si-venituri-preview/earnings-model.js');
+const { calculate, fromGross } = require('../taxe-si-venituri/earnings-model.js');
 const cases = [
   [0, [0,0], [0,0], [0,0], [-450,-450]],
   [40, [1200,3200], [978,2608], [1080,2880], [630,2430]],
