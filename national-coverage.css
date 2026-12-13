@@ -21,6 +21,40 @@ html[data-theme=light] .winter-map-note { color: #224e60; background: #edf9fc; }
 html[lang=ro] :is(.winter-map-note,.coverage-sources) [lang=en], html[lang=en] :is(.winter-map-note,.coverage-sources) [lang=ro] { display: none; }
 html[lang=ro] .national-status [lang=en],html[lang=en] .national-status [lang=ro] { display:none; }
 html[data-theme=light] .national-status { background:#e5f7ea; color:#175535; }
+
+.standard-public-header .coverage-signal {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.coverage-signal path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  opacity: .8;
+}
+
+.coverage-signal circle {
+  fill: #63f1a0;
+  filter: drop-shadow(0 0 2px #4dde97b3);
+}
+
+html[data-theme="light"] .coverage-signal circle { fill: #157a4b; filter: none; }
+.standard-public-header .national-status:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (min-width: 1200px) {
+  .site-header.global-header.standard-public-header .header-brand-cluster > .national-status {
+    align-self: flex-end;
+    margin: 0 0 6px;
+    padding: 3px 8px;
+    gap: 5px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+}
+
 .winter-header { box-shadow: inset 0 2px 0 #e7f2ff35; }
 .header-snow {
   position: fixed;

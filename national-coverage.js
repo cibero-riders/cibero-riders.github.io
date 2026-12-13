@@ -67,7 +67,16 @@
   const status = document.createElement('a');
   status.className = 'national-status';
   status.href = '/orase/';
-  status.innerHTML = '<i aria-hidden="true"></i><span lang="ro">Activ în toată țara</span><span lang="en">Active nationwide</span>';
+  if (header.classList.contains('standard-public-header')) {
+    status.innerHTML = `
+      <svg class="coverage-signal" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M3.3 12.7a6.65 6.65 0 0 1 0-9.4m9.4 0a6.65 6.65 0 0 1 0 9.4M5.2 10.8a3.95 3.95 0 0 1 0-5.6m5.6 0a3.95 3.95 0 0 1 0 5.6" />
+        <circle cx="8" cy="8" r="1.7" />
+      </svg>
+      <span lang="ro">Național</span><span lang="en">Nationwide</span>`;
+  } else {
+    status.innerHTML = '<i aria-hidden="true"></i><span lang="ro">Activ în toată țara</span><span lang="en">Active nationwide</span>';
+  }
   if (location.pathname === status.pathname) status.setAttribute('aria-current', 'page');
   const navigation = header.querySelector('nav');
   const brand = header.querySelector('.brand-wordmark');
