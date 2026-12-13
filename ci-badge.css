@@ -96,3 +96,6 @@ html[data-theme] .global-header .brand-wordmark img {
 @media(min-width:1200px) and (max-width:1399px) {
   .site-header.global-header .header-brand-cluster { gap:12px; padding-right:14px; }
 }
+
+/* Align the desktop wordmark with the social medallions and balance the status gap. */
+@media(min-width:1200px){.site-header.global-header .header-brand-cluster{gap:12px;padding-right:10px}.site-header.global-header:has(.header-brand-cluster) .brand-wordmark{width:160px;height:58px;flex-basis:160px}.site-header.global-header .header-brand-cluster .national-status{align-self:center;margin:0;padding:6px 10px}}
