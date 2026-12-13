@@ -14,10 +14,10 @@ html[lang="en"] .nav-earnings [lang="en"] { display: inline; }
 
 /* Shared plum surface: soft light at the top centre, dark edges and base. */
 html[data-theme="midday"] body {
-  --cibero-card: #21102b;
-  --cibero-card-raised: #392034;
-  --cibero-card-deep: #150a1d;
-  --cibero-card-gradient: radial-gradient(ellipse 70% 100% at 50% 0%, #69405057 0%, #3b203b24 45%, transparent 78%), linear-gradient(180deg, #21102b, #150a1d);
+  --cibero-card: #261231;
+  --cibero-card-raised: #42253c;
+  --cibero-card-deep: #180c21;
+  --cibero-card-gradient: radial-gradient(ellipse 70% 100% at 50% 0%, #794a5c57 0%, #44254424 45%, transparent 78%), linear-gradient(180deg, #261231, #180c21);
   --test-surface: var(--cibero-card);
   --test-border: #66516f;
   --test-shadow: #0c061b55;
@@ -83,8 +83,11 @@ html[data-theme="midday"] body .platform-comparison .platform-name { color:#fff3
 html[data-theme="midday"] body :is(.hub-pay-row,.hub-pay-period,.hub-pay-reset,.hub-rule,.hub-app-card,.manager-demo,.sf-benefit-nav a) { background:var(--cibero-card-gradient); }
 
 html[data-theme] body :is(.site-header.global-header,header.subfleet-header)::after {
-  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
-  background:linear-gradient(90deg,transparent 0%,#d9b46914 14%,#e7c87970 50%,#d9b46914 86%,transparent 100%);
+  content:""; position:absolute; left:0; right:0; bottom:-5px; height:9px;
+  background:
+    radial-gradient(ellipse 4px 1px at 50% 50%,#fff5cecc,transparent),
+    radial-gradient(ellipse 1px 4px at 50% 50%,#fff5ceb3,transparent),
+    linear-gradient(90deg,transparent 0%,#d9b46930 5%,#d9b46955 25%,#e7c87985 50%,#d9b46955 75%,#d9b46930 95%,transparent 100%) center/100% 1px no-repeat;
   filter:drop-shadow(0 1px 3px #d6ad5833); opacity:.72; pointer-events:none;
 }
 html[data-theme="midday"] body :is(.hub-essential,.hub-payments,.hub-payment-panel,.hub-resource,.support-guide-section) { background:var(--cibero-card-gradient); }
