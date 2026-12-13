@@ -12,6 +12,7 @@
   const filters = Object.fromEntries([...document.querySelectorAll('[data-filter]')].map(input => [input.dataset.filter,input]));
   const enabled = event => filters[event.platform].checked && filters[event.kind.startsWith('reset') ? 'reset' : ['start','end'].includes(event.kind) ? 'period' : event.kind].checked;
   let language = 'ro';
+  let density = 'brief';
   let current = todayBucharest();
   let anchor = parts(current);
   let view = { ...anchor };
@@ -88,6 +89,7 @@
       const value = date(view.year, view.month, day);
       const dayItems = dayEvents(value).filter(enabled);
       const button = document.createElement('button'); button.type = 'button'; button.className = 'day'; button.setAttribute('role', 'gridcell');
+      if (dayItems.length) button.classList.add('has-events');
       if (same(value, selected)) button.classList.add('selected');
       if (same(value, current)) button.classList.add('today');
       const number = document.createElement('span'); number.className = 'day-number'; number.textContent = day;
@@ -151,7 +153,7 @@
       if(!filters[platform].checked)continue;
       const items=selectedEvents.filter(e=>e.platform===platform);
       if(!items.length&&!filters.period.checked)continue;
-      const card=document.createElement('section');card.className='detail-card '+platform;
+      const card=document.createElement('section');card.className='detail-card '+platform+' density-'+density;
       const heading=document.createElement('header');const brand=document.createElement('strong');brand.textContent=platformName(platform);heading.append(brand);
       const badges=document.createElement('span');badges.className='event-badges';
       for(const kind of [...new Set(items.map(eventKind))]){const badge=document.createElement('span');badge.className='event-badge';badge.innerHTML=icon(kind)+kindName(kind);badges.append(badge);}
@@ -159,7 +161,21 @@
       heading.append(badges);card.append(heading);
       const groups=new Map();for(const e of items){const key=e.window.start.getTime();if(!groups.has(key))groups.set(key,{window:e.window,items:[]});groups.get(key).items.push(e);}
       if(!groups.size)groups.set(0,{window:period(platform,selected),items:[]});
-      for(const group of groups.values())card.append(cycle(platform,group.window,group.items));
+      const summary = document.createElement('div'); summary.className = 'day-infographic';
+      const kinds = [...new Set(items.map(eventKind).filter(kind=>kind!=='end'||!items.some(e=>eventKind(e)==='reset')))];
+      if (!kinds.length) {
+        summary.innerHTML = icon('start')+'<span><b>'+shortDate(period(platform,selected).start)+' — '+shortDate(period(platform,selected).end)+'</b><small>'+(language==='en'?'Reporting in progress':'Raportare în curs')+'</small></span>';
+      } else for (const kind of kinds) {
+        const row = document.createElement('div'); row.className='day-event-summary';
+        const title = kind === 'reset' ? (language==='en'?'Cash balance deposit day':'Zi de depunere a balanței cash') : kindName(kind);
+        row.innerHTML = icon(kind)+'<span><b>'+shortDate(selected)+'</b><small>'+title+'</small></span>';
+        summary.append(row);
+      }
+      card.append(summary);
+      const details = document.createElement('details');details.className='cycle-details';
+      const expand = document.createElement('summary');expand.textContent = language==='en'?'Reporting cycle & instructions':'Ciclul de raportare și instrucțiuni';details.append(expand);
+      for(const group of groups.values())details.append(cycle(platform,group.window,group.items));
+      card.append(details);
       elements['day-details'].append(card);
     }
     if(!elements['day-details'].childElementCount){const note=document.createElement('p');note.textContent=language==='en'?'No events match these filters.':'Niciun eveniment pentru filtrele selectate.';elements['day-details'].append(note);}
@@ -172,9 +188,15 @@
       ['reset',language === 'en' ? 'Cash balance reset' : 'Reset al balanței cash'],
       ['payment',language === 'en' ? 'Payment day' : 'Zi de plată']
     ].map(([kind,label])=>'<span class="legend-event">'+icon(kind)+'<span>'+label+'</span></span>').join(''); document.querySelector('[data-filter=payment]').parentElement.lastChild.textContent = language === 'en' ? ' Payments' : ' Plăți'; document.querySelector('[data-filter=period]').parentElement.lastChild.textContent = language === 'en' ? ' Periods' : ' Perioade'; document.querySelector('.filters legend').textContent = language === 'en' ? 'Show in calendar' : 'Afișează în calendar'; elements.legend.setAttribute('aria-label', language === 'en' ? 'Calendar legend' : 'Legendă calendar'); elements['day-kicker'].textContent = t.selected; elements.disclaimer.textContent = t.disclaimer;
+    document.querySelectorAll('[data-density]').forEach(button=>{button.textContent=button.dataset.density==='brief'?(language==='en'?'In brief':'Pe scurt'):(language==='en'?'In detail':'În detaliu');button.setAttribute('aria-pressed',String(button.dataset.density===density));});
     renderMonths(); renderGrid(); renderDetail();
     controls.forEach(button => { const active = button.dataset.language === language; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
   }
+  const densityControl = document.createElement('div'); densityControl.className='calendar-density';densityControl.setAttribute('role','group');densityControl.setAttribute('aria-label','Information density');
+  densityControl.innerHTML='<button type="button" data-density="brief">Pe scurt</button><button type="button" data-density="detailed">În detaliu</button>';
+  document.querySelector('.day-panel').prepend(densityControl);
+  densityControl.querySelectorAll('button').forEach(button=>button.onclick=()=>{density=button.dataset.density;render();});
+  const board=document.querySelector('.calendar-board');board.append(document.querySelector('.filters'),elements.legend);
   elements['day-grid'].addEventListener('keydown',event=>{
     const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
     if(!delta)return;event.preventDefault();
