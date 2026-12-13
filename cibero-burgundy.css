@@ -87,7 +87,7 @@ html[data-theme] body :is(.site-header.global-header,header.subfleet-header)::af
   background:linear-gradient(90deg,transparent 0%,#d9b46914 14%,#e7c87970 50%,#d9b46914 86%,transparent 100%);
   filter:drop-shadow(0 1px 3px #d6ad5833); opacity:.72; pointer-events:none;
 }
-html[data-theme="midday"] body :is(.hub-essential,.support-guide-section) { background:var(--cibero-card-gradient); }
+html[data-theme="midday"] body :is(.hub-essential,.hub-payments,.hub-payment-panel,.hub-resource,.support-guide-section) { background:var(--cibero-card-gradient); }
 /* Preserve the engraved rivets while sharing the same illuminated surface. */
 html[data-theme="midday"] body .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) {
   background:
