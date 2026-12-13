@@ -79,6 +79,9 @@ html[data-theme] .global-header .brand-wordmark img {
   .site-header.global-header:has(.header-brand-cluster) {
     grid-template-columns:max-content minmax(0,1fr) calc(var(--header-action-width) + var(--header-action-gap) + var(--header-theme-width) + var(--header-language-space) + 20px);
   }
+  .site-header.global-header:has(.header-brand-cluster) nav {
+    justify-content: space-evenly;
+  }
   .site-header.global-header .header-brand-cluster {
     display:flex; grid-column:1; grid-row:1; gap:16px; align-items:center;
     margin:0; padding:0 20px 0 0;

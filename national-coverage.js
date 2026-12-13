@@ -68,10 +68,10 @@
   status.className = 'national-status';
   status.href = '/orase/';
   status.innerHTML = '<i aria-hidden="true"></i><span lang="ro">Activ în toată țara</span><span lang="en">Active nationwide</span>';
+  if (location.pathname === status.pathname) status.setAttribute('aria-current', 'page');
   const navigation = header.querySelector('nav');
   const brand = header.querySelector('.brand-wordmark');
   const socials = header.querySelector('.header-socials');
-  const mobileHeader = window.matchMedia('(max-width: 760px)');
   const wideHeader = window.matchMedia('(min-width: 1200px)');
   let cluster = null;
   if (brand && socials && navigation) {
@@ -82,10 +82,9 @@
   }
   function placeStatus() {
     if (cluster && wideHeader.matches) cluster.append(status);
-    else if (navigation && !mobileHeader.matches) navigation.prepend(status);
+    else if (navigation) navigation.prepend(status);
     else header.append(status);
   }
-  mobileHeader.addEventListener('change', placeStatus);
   wideHeader.addEventListener('change', placeStatus);
   placeStatus();
 })();
