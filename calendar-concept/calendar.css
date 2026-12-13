@@ -18,5 +18,5 @@ html[data-theme=light]{color-scheme:light;--bg:#faf6ee;--surface:#fffdf6;--surfa
 .calendar-board::before,.calendar-board::after{content:'';position:absolute;top:-11px;width:11px;height:23px;border:1.5px solid color-mix(in srgb,var(--gold) 72%,var(--surface));border-radius:8px;background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%);box-shadow:inset 1px 0 0 #fff2,1px 2px 3px #0002;pointer-events:none}
 .calendar-board::before{left:24%}.calendar-board::after{right:24%}
 .calendar-board .weekdays{border-bottom:1px solid color-mix(in srgb,var(--gold) 22%,transparent);margin-bottom:10px;padding-bottom:2px}.calendar-board .weekdays>span{letter-spacing:.06em}
-html[data-theme=midday] .calendar-board{background:linear-gradient(125deg,#30203c,#24172f)}
+html[data-theme=midday] .calendar-board{background:radial-gradient(ellipse 70% 100% at 50% 0%, #69405057 0%, #3b203b24 45%, transparent 78%), linear-gradient(180deg, #21102b, #150a1d)}
 @media(max-width:620px){.calendar-board{padding:21px 9px 12px;border-radius:16px}.calendar-board::before,.calendar-board::after{height:20px;width:9px;top:-10px}.calendar-layout{gap:10px}}

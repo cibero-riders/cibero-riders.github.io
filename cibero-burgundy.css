@@ -12,12 +12,12 @@ html[data-theme] body :is(.site-header.global-header, header.subfleet-header) {
 html[lang="en"] .nav-earnings [lang="en"] { display: inline; }
 .nav-earnings { white-space: nowrap; }
 
-/* Midday palette sampled from the earnings calculator workbench. */
+/* Shared plum surface: soft light at the top centre, dark edges and base. */
 html[data-theme="midday"] body {
-  --cibero-card: #24172f;
-  --cibero-card-raised: #30203c;
-  --cibero-card-deep: #1b1124;
-  --cibero-card-gradient: linear-gradient(125deg, var(--cibero-card-raised), var(--cibero-card));
+  --cibero-card: #21102b;
+  --cibero-card-raised: #392034;
+  --cibero-card-deep: #150a1d;
+  --cibero-card-gradient: radial-gradient(ellipse 70% 100% at 50% 0%, #69405057 0%, #3b203b24 45%, transparent 78%), linear-gradient(180deg, #21102b, #150a1d);
   --test-surface: var(--cibero-card);
   --test-border: #66516f;
   --test-shadow: #0c061b55;
@@ -81,3 +81,20 @@ html[data-theme="midday"] body .platform-comparison :is(thead th:not(:first-chil
 }
 html[data-theme="midday"] body .platform-comparison .platform-name { color:#fff3df; }
 html[data-theme="midday"] body :is(.hub-pay-row,.hub-pay-period,.hub-pay-reset,.hub-rule,.hub-app-card,.manager-demo,.sf-benefit-nav a) { background:var(--cibero-card-gradient); }
+
+html[data-theme] body :is(.site-header.global-header,header.subfleet-header)::after {
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  background:linear-gradient(90deg,transparent 0%,#d9b46914 14%,#e7c87970 50%,#d9b46914 86%,transparent 100%);
+  filter:drop-shadow(0 1px 3px #d6ad5833); opacity:.72; pointer-events:none;
+}
+html[data-theme="midday"] body :is(.hub-essential,.support-guide-section) { background:var(--cibero-card-gradient); }
+/* Preserve the engraved rivets while sharing the same illuminated surface. */
+html[data-theme="midday"] body .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) {
+  background:
+    radial-gradient(circle at 17px 17px,#fff6cc 0 2px,var(--hb-gold) 3px,transparent 5px),
+    radial-gradient(circle at calc(100% - 17px) 17px,#fff6cc 0 2px,var(--hb-gold) 3px,transparent 5px),
+    radial-gradient(circle at 17px calc(100% - 17px),#fff6cc 0 2px,var(--hb-gold) 3px,transparent 5px),
+    radial-gradient(circle at calc(100% - 17px) calc(100% - 17px),#fff6cc 0 2px,var(--hb-gold) 3px,transparent 5px),
+    var(--cibero-card-gradient);
+}
+html[data-theme="midday"] body .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > summary { background:transparent; }
