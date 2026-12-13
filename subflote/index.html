@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="../site-language.css?v=3" />
   <link rel="stylesheet" href="../site-footer.css?v=3" />
   <link rel="stylesheet" href="subflote.css?v=18" />
-<link rel="stylesheet" href="/national-coverage.css?v=10"><link rel="stylesheet" href="/ci-badge.css?v=20"><link rel="stylesheet" href="manager-demo.css?v=2"><link rel="stylesheet" href="/cibero-burgundy.css?v=10"><link rel="stylesheet" href="/experience-refinement.css?v=7"><script defer src="/courier-navigation.js?v=1"></script>
+<link rel="stylesheet" href="/national-coverage.css?v=10"><link rel="stylesheet" href="/ci-badge.css?v=20"><link rel="stylesheet" href="manager-demo.css?v=3"><link rel="stylesheet" href="/cibero-burgundy.css?v=10"><link rel="stylesheet" href="/experience-refinement.css?v=7"><script defer src="/courier-navigation.js?v=1"></script>
 <link rel="stylesheet" href="/collaboration-cta.css?v=1"></head>
 <body class="subfleet-body">
   <header class="site-header global-header standard-public-header">
@@ -82,31 +82,30 @@
         </aside>
       </div>
 
-      <div class="sf-hero-cta">
-        <div class="sf-hero-actions">
-          <a class="sf-button collaboration-cta" data-apply-link href="https://ciberomanager.com/inscriere"><span data-i18n="applyButton">Aplică drept sub-flotă</span><img class="collaboration-icon" src="/assets/cibero-collaboration-medallion.svg?v=1" width="34" height="34" alt="" aria-hidden="true"></a>
-          <a class="sf-button sf-button-secondary" href="#beneficii"><span data-i18n="discoverButton">Vezi ce primești</span><span aria-hidden="true">↓</span></a>
-        </div>
-        <a class="sf-manager-link" href="#panou"><span lang="ro">Explorează panoul interactiv</span><span lang="en">Explore the interactive dashboard</span> <span aria-hidden="true">↗</span></a>
-        <p class="sf-apply-note"><span aria-hidden="true">i</span><span data-i18n="formNote">În formularul de înregistrare, selectează opțiunea „SRL” pentru a aplica drept sub-flotă.</span></p>
+      <div id="beneficii" class="sf-hero-cta">
+        <a class="sf-button sf-manager-link" href="#panou">
+          <span lang="ro">Explorează panoul interactiv</span><span lang="en">Explore the interactive dashboard</span>
+          <span aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
 
-    <section id="beneficii" class="sf-section sf-intro" aria-labelledby="sf-benefits-title">
-      <header class="sf-section-head">
-        <p class="sf-overline"><span></span><span data-i18n="benefitsOverline">CE PRIMEȘTI CA PARTENER</span><span></span></p>
-        <h2 id="sf-benefits-title" data-i18n="benefitsTitle">Infrastructura pentru o sub-flotă bine organizată.</h2>
-        <p data-i18n="benefitsIntro">Opt componente conectate într-un singur sistem: administrare, operațiuni, recrutare și suport financiar.</p>
-      </header>
-      <nav class="sf-jump-grid" aria-label="Beneficiile parteneriatului">
-        <a href="#panou"><span>01</span><strong data-i18n="jump1">Panou propriu</strong><i aria-hidden="true">↘</i></a>
-        <a href="#bolt"><span>02</span><strong data-i18n="jump2">Administrare Bolt</strong><i aria-hidden="true">↘</i></a>
-        <a href="#recrutare"><span>03</span><strong data-i18n="jump3">Recrutare și leaduri</strong><i aria-hidden="true">↘</i></a>
-        <a href="#suport"><span>04</span><strong data-i18n="jump4">Suport și financiar</strong><i aria-hidden="true">↘</i></a>
-      </nav>
-    </section>
+    <template id="sf-benefits-overview">
+      <section class="sf-section sf-intro" aria-labelledby="sf-benefits-title">
+        <header class="sf-section-head">
+          <h2 id="sf-benefits-title" data-i18n="benefitsTitle">Infrastructura pentru o sub-flotă bine organizată.</h2>
+          <p data-i18n="benefitsIntro">Opt componente conectate într-un singur sistem: administrare, operațiuni, recrutare și suport financiar.</p>
+        </header>
+        <nav class="sf-jump-grid" aria-label="Beneficiile parteneriatului">
+          <a href="#panou"><span>01</span><strong data-i18n="jump1">Panou propriu</strong><i aria-hidden="true">↘</i></a>
+          <a href="#bolt"><span>02</span><strong data-i18n="jump2">Administrare Bolt</strong><i aria-hidden="true">↘</i></a>
+          <a href="#recrutare"><span>03</span><strong data-i18n="jump3">Recrutare și leaduri</strong><i aria-hidden="true">↘</i></a>
+          <a href="#suport"><span>04</span><strong data-i18n="jump4">Suport și financiar</strong><i aria-hidden="true">↘</i></a>
+        </nav>
+      </section>
+    </template>
 
-    <section id="panou" class="sf-section sf-manager-story" aria-labelledby="sf-panel-title">
+    <section id="panou" class="sf-section sf-manager-story" aria-labelledby="sf-panel-title" tabindex="-1">
       <header class="sf-manager-intro"><div><p class="sf-overline sf-overline-left" data-manager-copy="eyebrow">CONTROL ÎNTR-UN SINGUR LOC</p><h2 id="sf-panel-title" data-manager-copy="title">Încearcă perspectiva de administrator.</h2></div><p data-manager-copy="intro">Explorează curieri, recrutare, solicitări și rapoarte într-o demonstrație interactivă a fluxurilor CIBERO Manager.</p></header>
       <div class="manager-demo" data-manager-demo>
         <header class="md-topbar"><div class="md-brand"><span class="md-monogram" aria-hidden="true">C</span><div><strong>CIBERO Manager</strong><small data-demo-copy="workspace">Sub-flota ta</small></div></div><span class="md-demo-tag" data-demo-copy="demo">Demo interactiv</span></header>
