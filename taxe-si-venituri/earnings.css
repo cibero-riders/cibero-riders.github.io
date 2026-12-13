@@ -95,6 +95,12 @@ html[data-theme="night"] .earnings-page {
   --surface2: #28252c;
   --line: #554b57;
 }
+
+html[data-theme="night"] .earnings-page .workbench,
+html[data-theme="night"] .earnings-page .site-header.global-header nav :is(.nav-manage, .courier-nav > summary) {
+  background: linear-gradient(125deg, var(--surface2), var(--surface));
+}
+
 @media (max-width: 680px) {
   .earnings-view { margin-top: 9px; }
   [data-view="general"] .transparency { grid-template-columns: 1fr; }
