@@ -24,3 +24,5 @@ html[data-theme] body.hub-body .site-header.global-header[data-hub-mobile-simple
 html[data-theme=midday] body .hub-category-reimbursement>summary{background:linear-gradient(125deg,#fff1ad,#e8c567 50%,#c8973e)!important;color:#291c20!important}
 html[data-theme=midday] body .hub-category-reimbursement>summary :is(h2,small,i,.hub-category-symbol){color:#291c20!important}
 .tiktok-fallback{display:block;margin:10px 0;color:#e5c777}.tiktok-fallback+small{display:block;max-width:350px;color:#c5b8ca;font-size:12px;line-height:1.5}
+
+@media(max-width:760px){html[data-theme] body.hub-body:not([data-hub-variant=subfleet]) header.site-header.global-header[data-hub-mobile-simple=true] a.brand.brand-wordmark{display:block!important;margin-right:auto!important}}

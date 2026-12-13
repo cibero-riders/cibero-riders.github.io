@@ -319,7 +319,7 @@
       const poster = frame.querySelector('.video-poster');
       const thumbnail = poster?.querySelector('img[data-thumbnail-fallback]');
       thumbnail?.addEventListener('error', () => { if (thumbnail.dataset.thumbnailFallback) thumbnail.src = thumbnail.dataset.thumbnailFallback; }, { once: true });
-      if (document.body.dataset.tiktokPreview && root === courierContent) {
+      if (document.body.dataset.tiktokPreview && root === courierContent && frame.closest(".test-showcase")) {
         const fallback = document.createElement('a');
         fallback.href = 'https://www.tiktok.com/@cibero.riders/video/7691410032071626006';
         fallback.target = '_blank'; fallback.rel = 'noopener noreferrer';
