@@ -45,30 +45,34 @@ html[data-theme] #hours{background:linear-gradient(to right,var(--gold) var(--pr
   max-height: calc(100dvh - 28px);
   margin: auto;
   padding: clamp(20px, 5vw, 32px);
-  border: 1px solid #aa7944;
+  border: 1px solid #b69a647a;
   border-radius: 18px;
-  color: #382015;
+  color: #fff1dc;
   background:
-    radial-gradient(ellipse at 42% 34%, #fff1d2 12%, transparent 76%),
-    linear-gradient(135deg, #edd2a4, #eac892 62%, #d7ad73);
-  box-shadow: inset 0 0 24px #75401825, 0 18px 56px #12080f70;
+    radial-gradient(ellipse at 15% 0%, #b395c41a, transparent 70%),
+    linear-gradient(135deg, #38283f, #291e32 62%, #221a2b);
+  box-shadow: inset 0 1px 0 #f7e5bd16, 0 18px 50px #10091460;
 }
 .earnings-intro::backdrop { background: #100a13c7; backdrop-filter: blur(4px); }
-.earnings-page .earnings-intro :is(h2, p, button) {
-  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive !important;
+.earnings-page .earnings-intro :is(h2, button) {
+  font-family: "DM Sans", Arial, sans-serif !important;
+}
+.earnings-page .earnings-intro p {
+  font-family: "Marck Script", "Segoe Print", cursive !important;
 }
 .earnings-intro h2 {
-  font-size: clamp(29px, 7vw, 37px);
-  line-height: 1.08;
+  text-align: center;
+  font-size: clamp(23px, 5.5vw, 28px);
+  line-height: 1.2;
   font-weight: 700;
   letter-spacing: 0;
 }
 .earnings-intro p {
   margin: 15px 0 22px;
-  color: #43291a;
-  font-size: clamp(23px, 5.7vw, 28px);
-  font-weight: 500;
-  line-height: 1.13;
+  color: #eee1ef;
+  font-size: clamp(23px, 5.8vw, 27px);
+  font-weight: 400;
+  line-height: 1.4;
 }
 .earnings-intro button {
   width: 100%;
@@ -78,9 +82,14 @@ html[data-theme] #hours{background:linear-gradient(to right,var(--gold) var(--pr
   border-radius: 8px;
   background: linear-gradient(125deg,#f8e29e,#d5a74d);
   color: #281b20;
-  font-size: 24px;
+  font-size: 15px;
   font-weight: 700;
 }
+html[data-theme="light"] .earnings-intro {
+  color: #392642;
+  background: linear-gradient(135deg, #f3ebf5, #e5d7eb);
+}
+html[data-theme="light"] .earnings-intro p { color: #49334f; }
 .earnings-page #earnings-title:focus { outline: none; }
 html[data-theme="light"] .earnings-page {
   --surface: #fffaf3;
