@@ -98,4 +98,4 @@ html[data-theme] .global-header .brand-wordmark img {
 }
 
 /* Align the desktop wordmark with the social medallions and balance the status gap. */
-@media(min-width:1200px){.site-header.global-header .header-brand-cluster{gap:12px;padding-right:10px}.site-header.global-header:has(.header-brand-cluster) .brand-wordmark{width:160px;height:58px;flex-basis:160px}.site-header.global-header .header-brand-cluster .national-status{align-self:center;margin:0;padding:6px 10px}}
+@media(min-width:1200px){.site-header.global-header .header-brand-cluster{gap:12px;padding-right:10px}.site-header.global-header:has(.header-brand-cluster) .brand-wordmark{width:145px;height:48px;flex-basis:145px}.site-header.global-header .header-brand-cluster .national-status{align-self:center;margin:0;padding:6px 10px}}
