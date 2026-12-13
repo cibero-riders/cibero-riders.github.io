@@ -61,3 +61,7 @@ html[data-theme="midday"] body :is(.hub-category-accordion, .hub-category-accord
     radial-gradient(ellipse at top left, #c99e5520, transparent 70%),
     linear-gradient(125deg, #4a2d38, #30202a 60%, #241b22);
 }
+html[data-theme="midday"] body #city-search-input,
+html[data-theme="midday"] body .map-city-picker select {
+  background: linear-gradient(130deg, #472e35, #241a24);
+}
