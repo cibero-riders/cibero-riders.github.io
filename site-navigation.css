@@ -630,6 +630,8 @@ html[data-theme="night"] .courier-nav-panel { background: #171815; }
     column-gap: clamp(24px, 2.0625vw, 33px);
   }
 
+  .global-header nav > .courier-nav { order: 1; }
+
   .courier-nav-panel {
     position: absolute;
     z-index: 1;
