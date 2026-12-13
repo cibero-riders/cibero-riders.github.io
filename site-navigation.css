@@ -581,6 +581,82 @@ html[data-theme="night"] .site-header.global-header nav > a:not(.nav-account) { 
   .site-header.global-header nav > a:not(.nav-account) { padding-block: 7px; }
 }
 .hub-audience-links { display: none; }
+
+.global-header .courier-nav {
+  position: relative;
+  color: #f5d57a;
+}
+
+.courier-nav [lang="en"], html[lang="en"] .courier-nav [lang="ro"] { display: none; }
+html[lang="en"] .courier-nav [lang="en"] { display: inline; }
+
+.courier-nav > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font: 700 var(--header-nav-size, 16px)/1.3 "DM Sans", sans-serif;
+  list-style: none;
+}
+
+.courier-nav > summary::-webkit-details-marker { display: none; }
+.courier-nav > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-bottom: 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.courier-nav[open] > summary::after { margin-bottom: 0; transform: rotate(225deg); }
+.courier-nav > summary:hover, .courier-nav[open] > summary { background: #d3a75822; }
+.courier-nav:has([aria-current="page"]) > summary { box-shadow: inset 0 -2px currentColor; }
+.courier-nav > summary:focus-visible, .courier-nav-panel > a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.courier-nav-panel {
+  padding: 6px;
+  border: 1px solid #aa8b5880;
+  border-radius: 11px;
+  background: #21182b;
+}
+
+.site-header.global-header nav .courier-nav-panel > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  color: inherit;
+  font: 600 14px/1.35 "DM Sans", sans-serif;
+}
+
+.site-header.global-header nav .courier-nav-panel > a::after { display: none; }
+.courier-nav-panel > a:is(:hover, [aria-current="page"]) { background: #d3a75822; }
+html[data-theme="light"] .global-header .courier-nav { color: #574015; }
+html[data-theme="light"] .courier-nav-panel { background: #fffdf8; }
+html[data-theme="night"] .courier-nav-panel { background: #171815; }
+
+@media (min-width: 1200px) {
+  .courier-nav-panel {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 6px);
+    left: 50%;
+    width: max-content;
+    min-width: 235px;
+    transform: translateX(-50%);
+    box-shadow: 0 12px 30px #08071066;
+  }
+}
+
 /* A dedicated entrance to the sub-fleet partnership, distinct from page links. */
 html[data-theme] .site-header.global-header :is(nav > a, .hub-audience-links a).nav-manage {
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
