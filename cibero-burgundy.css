@@ -65,3 +65,9 @@ html[data-theme="midday"] .welcome-guide {
 html[data-theme="midday"] .support-guide { --guide-bg: var(--cibero-card-deep); --guide-card: var(--cibero-card-raised); }
 html[data-theme="midday"] .earnings-intro { background: var(--cibero-card-gradient); }
 html[data-theme="midday"] .welcome-options button { background: var(--cibero-card-gradient); }
+
+html[data-theme="midday"] body.subfleet-body {
+  --sf-card: var(--cibero-card-raised);
+  --sf-surface: var(--cibero-card);
+  --sf-surface-strong: var(--cibero-card-deep);
+}
