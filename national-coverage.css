@@ -22,7 +22,7 @@ html[lang=ro] :is(.winter-map-note,.coverage-sources) [lang=en], html[lang=en] :
 html[lang=ro] .national-status [lang=en],html[lang=en] .national-status [lang=ro] { display:none; }
 html[data-theme=light] .national-status { background:#e5f7ea; color:#175535; }
 
-.standard-public-header .coverage-signal {
+.national-status > .coverage-signal {
   flex: none;
   width: 16px;
   height: 16px;
@@ -42,7 +42,7 @@ html[data-theme=light] .national-status { background:#e5f7ea; color:#175535; }
 }
 
 html[data-theme="light"] .coverage-signal circle { fill: #157a4b; filter: none; }
-.standard-public-header .national-status:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.national-status:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 @media (min-width: 1200px) {
   .site-header.global-header.standard-public-header .header-brand-cluster > .national-status {

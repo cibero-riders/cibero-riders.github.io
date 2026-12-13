@@ -25,6 +25,30 @@ body.hub-body[data-hub-variant="subfleet"] {
   margin: 0;
 }
 
+.subfleet-header[data-compact-coverage] > .national-status {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 640px) {
+  .subfleet-header[data-compact-coverage] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    row-gap: 8px;
+  }
+
+  .subfleet-header[data-compact-coverage] > .public-theme-switch { grid-column: 2; }
+  .subfleet-header[data-compact-coverage] > .public-language-switch { grid-column: 3; }
+
+  .subfleet-header[data-compact-coverage] > .national-status {
+    position: static;
+    grid-column: 1 / -1;
+    justify-self: center;
+    transform: none;
+  }
+}
+
 .subfleet-footer {
   padding: 0 20px 35px;
   color: var(--hb-muted);
