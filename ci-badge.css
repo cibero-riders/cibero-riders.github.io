@@ -107,3 +107,13 @@ html[data-theme] .global-header .brand-wordmark img {
     flex-basis: 170px;
   }
 }
+
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .site-header.global-header.homepage-header nav {
+    column-gap: 8px;
+  }
+
+  .site-header.global-header.homepage-header nav > a:not(.nav-account) {
+    font-size: 13px;
+  }
+}
