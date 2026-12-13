@@ -1,4 +1,4 @@
-/* The five platform menu entries use broad, inset plaques instead of small icons. */
+/* The platform menu entries use broad, inset plaques instead of small icons. */
 .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) {
   border: 1px solid color-mix(in srgb, var(--hb-gold), transparent 34%);
   border-radius: 19px;
@@ -13,7 +13,7 @@
     inset 0 -5px 12px #00000019, 0 12px 26px #00000029;
 }
 
-.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > summary {
+.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > :is(summary, a:where(.hub-category-link)) {
   grid-template-columns: minmax(0, 1fr) 40px;
   gap: 0;
   min-height: 100px;
@@ -21,7 +21,7 @@
   background: transparent;
 }
 
-.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > summary:hover {
+.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > :is(summary, a:where(.hub-category-link)):hover {
   background: linear-gradient(90deg, color-mix(in srgb, var(--hb-gold), transparent 86%), transparent 65%);
 }
 
@@ -29,24 +29,53 @@
   display: none;
 }
 
-.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > summary > .hub-category-title {
+.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > :is(summary, a:where(.hub-category-link)) > .hub-category-title {
   grid-column: 1;
   padding-left: 40px;
   color: var(--hb-text);
   text-shadow: 0 1px 0 #00000030;
 }
 
-html[data-theme="light"] .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > summary > .hub-category-title {
+html[data-theme="light"] .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > :is(summary, a:where(.hub-category-link)) > .hub-category-title {
   text-shadow: none;
 }
 
-.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > summary > i {
+.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > :is(summary, a:where(.hub-category-link)) > i {
   grid-column: 2;
   border-color: color-mix(in srgb, var(--hb-gold), transparent 27%);
   border-radius: 12px;
   background: linear-gradient(145deg, color-mix(in srgb, var(--hb-gold), var(--hb-panel) 75%), var(--hb-panel-2));
   color: var(--hb-text);
   box-shadow: inset 0 1px color-mix(in srgb, var(--hb-text), transparent 75%), 0 3px 8px #0003;
+}
+
+.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > .hub-category-link {
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  text-decoration: none;
+}
+
+html[data-theme="midday"] .hub-essential-list > .hub-category-accordion > .hub-category-link:hover {
+  background: transparent;
+}
+
+.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > .hub-category-link > .hub-category-title {
+  grid-column: 2;
+  padding-left: 0;
+}
+
+.hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > .hub-category-link > i {
+  grid-column: 3;
+}
+
+.hub-category-link-icon {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > .hub-category-link {
+    grid-template-columns: 34px minmax(0, 1fr) 40px;
+  }
 }
 
 /* Smaller colored plaques for platform and device selectors inside dialogs. */
@@ -113,7 +142,7 @@ html[data-theme="light"] .hub-category-dialog :is(.hub-app-selector, .hub-platfo
 }
 
 @media (max-width: 760px) {
-  .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > summary {
+  .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > :is(summary, a:where(.hub-category-link)) {
     min-height: 88px;
     padding: 18px 20px;
   }

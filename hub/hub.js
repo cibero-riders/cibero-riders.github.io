@@ -218,6 +218,8 @@
     const reimbursement=byId('decontare');
     const whatsapp=byId('comunicare-whatsapp');
     const videos=byId('ghiduri-video');
+    const videosInPlatforms=videos?.classList.contains('hub-category-accordion');
+    if(videosInPlatforms)platformNodes.push(videos);
     const platformHeading=createGroupHeading('platformsGroupTitle','PLATFORME','BOLT FOOD | GLOVO | WOLT');
     const benefitsHeading=createGroupHeading('benefitsGroupTitle','BENEFICII');
     let benefitsList=list.querySelector('.hub-essential-actions');
@@ -240,7 +242,7 @@
     list.replaceChildren(
       platformHeading,...platformNodes,
       benefitsHeading,benefitsList,
-      divider,...(whatsapp?[whatsapp]:[]),...(videos?[videos]:[])
+      divider,...(whatsapp?[whatsapp]:[]),...(videos&&!videosInPlatforms?[videos]:[])
     );
   }
   organizeHub();
