@@ -104,7 +104,7 @@ html[data-theme] .global-header .brand-wordmark img {
 @media(min-width:1200px){.site-header.global-header .header-brand-cluster{gap:12px;padding-right:10px}.site-header.global-header:has(.header-brand-cluster) .brand-wordmark{width:145px;height:48px;flex-basis:145px}.site-header.global-header .header-brand-cluster .national-status{align-self:center;margin:0;padding:6px 10px}}
 
 @media (min-width: 1200px) {
-  .site-header.global-header.homepage-header:has(.header-brand-cluster) .brand-wordmark {
+  .site-header.global-header.standard-public-header:has(.header-brand-cluster) .brand-wordmark {
     width: 205px;
     height: 70px;
     flex-basis: 205px;
@@ -112,30 +112,30 @@ html[data-theme] .global-header .brand-wordmark img {
 }
 
 @media (min-width: 1200px) and (max-width: 1359px) {
-  .site-header.global-header.homepage-header {
+  .site-header.global-header.standard-public-header {
     --header-action-gap: 12px;
   }
 
-  .site-header.global-header.homepage-header .header-brand-cluster {
+  .site-header.global-header.standard-public-header .header-brand-cluster {
     gap: 8px;
     padding-right: 6px;
   }
 
-  .site-header.global-header.homepage-header nav {
+  .site-header.global-header.standard-public-header nav {
     column-gap: 8px;
   }
 
-  .site-header.global-header.homepage-header nav > a:not(.nav-account) {
+  .site-header.global-header.standard-public-header nav > a:not(.nav-account) {
     font-size: 13px;
   }
 }
 
 @media (min-width: 761px) and (max-width: 1199px) {
-  html[data-theme] .site-header.global-header.homepage-header:not([data-hub-mobile-simple=true]) {
+  html[data-theme] .site-header.global-header.standard-public-header:not([data-hub-mobile-simple=true]) {
     grid-template-columns: 30px 146px 1fr auto auto !important;
   }
 
-  html[data-theme] .site-header.global-header.homepage-header .brand-wordmark {
+  html[data-theme] .site-header.global-header.standard-public-header .brand-wordmark {
     width: 146px !important;
     height: 56px !important;
   }

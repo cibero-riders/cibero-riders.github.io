@@ -121,3 +121,19 @@ html[data-theme="night"] .earnings-page {
 .earnings-page .result-card{position:relative}.earnings-page .result-card.pfa{--accent:var(--gold);border:2px solid var(--gold);box-shadow:inset 0 1px 0 #fff2,0 8px 20px #0001}.earnings-page .recommended-label{position:absolute;top:-15px;right:16px;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid #e8c66c;border-radius:99px;background:linear-gradient(120deg,#f9e3a1,#d4ad52);color:#2c1e23;font-size:12px;line-height:1.4;font-weight:800}.recommended-label svg{width:15px;height:15px;fill:currentColor;flex:none}.earnings-page .recommendation-note{font-size:14px;line-height:1.45;color:var(--gold);margin:10px 0 0}.earnings-page .collaborations{margin-top:22px}
 
 .earnings-page .page-heading{display:block;text-align:center}.earnings-page .gross-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.earnings-page .gross-header .eyebrow{margin-top:7px}.earnings-page .gross-header .rate-range{flex:none;text-align:right}.earnings-page .result-total p>small{display:none}.earnings-page .result-total output{align-items:baseline}.earnings-page .amount-end{display:inline-flex;align-items:baseline;white-space:nowrap;gap:.12em}.earnings-page .amount-end small{font-size:.5em;font-weight:400;line-height:1;margin:0;align-self:baseline}.earnings-page .result-total output .dash{font-size:.62em;font-weight:400}@media(max-width:680px){.earnings-page .gross-header .rate-range{max-width:145px}.earnings-page .gross-header .rate-range strong{font-size:23px}.earnings-page .gross-header .rate-range span{font-size:11px}.earnings-page .amount-end small{font-size:.48em}}
+
+.earnings-page .transparency h2 {
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(16px, 5.3vw, 25px);
+}
+
+html[lang="en"] .earnings-page .transparency h2 {
+  font-size: clamp(14px, 4.4vw, 25px);
+}
+
+@media (min-width: 901px) {
+  .earnings-page [data-view="detailed"] .transparency {
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+  }
+}
