@@ -30,8 +30,9 @@ html[data-theme="midday"] body {
   --surface2: var(--cibero-card-raised);
   --panel: var(--cibero-card);
   background:
-    radial-gradient(ellipse at 75% 0%, #45295733, transparent 55%),
-    linear-gradient(170deg, #120d1b, #160e20 60%, #201326);
+    radial-gradient(ellipse 75% 85svh at 12% 0, #71473b38, transparent 90%),
+    radial-gradient(ellipse 70% 80svh at 92% 38svh, #69324720, transparent 90%),
+    linear-gradient(180deg, #291a23, #221621 min(48svh, 52%), #160e20 min(110svh, 87%), #201326);
 }
 html[data-theme="midday"] body:not(.onboarding-page)::before { opacity: .25; }
 html[data-theme="midday"] .testmode-page :is(.test-showcase-glow, .showcase-glow) { opacity: .1; }
