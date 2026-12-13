@@ -12,15 +12,15 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../site-theme.css?v=13" />
   <link rel="stylesheet" href="calendar.css?v=15" />
-  <link rel="stylesheet" href="day-detail.css?v=6" />
+  <link rel="stylesheet" href="day-detail.css?v=7" />
+  <link rel="stylesheet" href="/hub-calendar-preview/calendar-layout.css?v=1" />
   <script defer src="../site-theme.js?v=9"></script>
   <script defer src="payment-model.js?v=1"></script>
-  <script defer src="calendar.js?v=11"></script>
+  <script defer src="calendar.js?v=12"></script>
 <style>.demo-header,.page>.eyebrow,.page>h1,.page>.intro{display:none}.page{max-width:none;padding:0}.calendar-shell{box-shadow:none}body{min-width:0;background:transparent}@media(max-width:620px){.page{padding:0}}</style><script defer src="/hub-calendar-preview/embedded.js?v=3"></script><script defer src="/calendar-concept/card-motion.js?v=1"></script></head>
-<body>
+<body class="calendar-preview">
   <header class="subfleet-header demo-header">
     <a class="back-link" href="../hub/" id="back-link">← Înapoi la Hub</a>
-     DEMO</span>
     <div class="language-switch public-language-switch" role="group" aria-label="Alege limba"><button class="active" type="button" data-language="ro" aria-pressed="true">RO</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
   </header>
   <main class="page">
@@ -32,13 +32,28 @@
         <div><span class="section-kicker" id="range-label">PRIVIRE PE TREI LUNI</span><h2 id="calendar-title">Calendar de plată</h2></div>
         <div class="months" id="months" role="group" aria-label="Selectează luna"></div>
       </div>
-      <div class="legend" id="legend" aria-label="Legendă calendar">
-        <span><i class="swatch bolt"></i>Bolt Food</span><span><i class="swatch glovo"></i>Glovo</span><span><i class="swatch wolt"></i>Wolt</span>
-        <span class="legend-note" id="legend-note">● reset &nbsp; ◆ plată programată</span>
+      <div class="calendar-toolbar">
+        <fieldset class="filters">
+          <legend>Filtre / Filters</legend>
+          <label><input type="checkbox" data-filter="bolt" checked> Bolt Food</label>
+          <label><input type="checkbox" data-filter="glovo" checked> Glovo</label>
+          <label><input type="checkbox" data-filter="wolt" checked> Wolt</label>
+          <label><input type="checkbox" data-filter="reset" checked> Reset</label>
+          <label><input type="checkbox" data-filter="payment" checked> Plăți / Payments</label>
+          <label><input type="checkbox" data-filter="period" checked> Perioade / Periods</label>
+        </fieldset>
+        <div class="legend" id="legend" aria-label="Legendă calendar">
+          <span class="legend-note" id="legend-note"></span>
+        </div>
       </div>
-      <fieldset class="filters"><legend>Filtre / Filters</legend><label><input type="checkbox" data-filter="bolt" checked> Bolt Food</label><label><input type="checkbox" data-filter="glovo" checked> Glovo</label><label><input type="checkbox" data-filter="wolt" checked> Wolt</label><label><input type="checkbox" data-filter="reset" checked> Reset</label><label><input type="checkbox" data-filter="payment" checked> Plăți / Payments</label><label><input type="checkbox" data-filter="period" checked> Perioade / Periods</label></fieldset><div class="calendar-layout">
+      <div class="calendar-layout">
         <div class="calendar-board"><div class="weekdays" id="weekdays"></div><div class="day-grid" id="day-grid" role="grid" aria-labelledby="calendar-title"></div></div>
-        <aside class="day-panel" aria-live="polite"><h3 id="selected-heading"></h3><p id="selected-caption"></p><div id="day-details"></div></aside>
+        <aside class="day-panel" aria-labelledby="selected-heading">
+          <div class="day-panel-header">
+            <div aria-live="polite"><h3 id="selected-heading"></h3><p id="selected-caption"></p></div>
+          </div>
+          <div id="day-details"></div>
+        </aside>
       </div>
     </section>
   </main>

@@ -8,6 +8,8 @@
     en: { back:'← Back to Hub', eyebrow:'DYNAMIC CALENDAR', title:'Your payment calendar.', intro:'Select a day to explore its reporting period, reset and payment.', range:'THREE-MONTH VIEW', calendar:'Payment calendar', select:'Select month', legend:'▶ period start   ■ period end   ⟳ reset   ◆ payment', selected:'SELECTED DAY', current:'Current month', previous:'Previous month', next:'Next month', period:'Fiscal period', pay:'Scheduled payment', reset:'Deposit full balance by', noEvents:'No reset or scheduled payment on this day.', possible:'Payment may be delayed while reports are processed.', days:['Mo','Tu','We','Th','Fr','Sa','Su'] }
   };
   const elements = Object.fromEntries(['back-link','eyebrow','page-title','intro','range-label','calendar-title','months','legend','legend-note','weekdays','day-grid','selected-heading','selected-caption','day-details'].map(id => [id, document.getElementById(id)]));
+  const toolbar = document.querySelector('.calendar-toolbar');
+  const detailHeader = document.querySelector('.day-panel-header');
   const controls = [...document.querySelectorAll('[data-language]')];
   const filters = Object.fromEntries([...document.querySelectorAll('[data-filter]')].map(input => [input.dataset.filter,input]));
   const enabled = event => filters[event.platform].checked && filters[event.kind.startsWith('reset') ? 'reset' : ['start','end'].includes(event.kind) ? 'period' : event.kind].checked;
@@ -72,9 +74,21 @@
       if (view.year === year && view.month === month) button.classList.add('active');
       button.setAttribute('aria-pressed', String(button.classList.contains('active')));
       const strong = document.createElement('strong'); strong.textContent = name(monthDate);
-      const small = document.createElement('small'); small.textContent = `${year} · ${t[offset === 0 ? 'current' : offset < 0 ? 'previous' : 'next']}`;
+      const small = document.createElement('small'); small.textContent = year;
+      const caption = document.createElement('span'); caption.className = 'month-caption';
+      caption.textContent = ` · ${t[offset === 0 ? 'current' : offset < 0 ? 'previous' : 'next']}`;
+      small.append(caption);
       button.append(strong, small);
-      button.addEventListener('click', () => { view = { year, month }; selected = year === anchor.year && month === anchor.month ? current : date(year, month, 1); render(); });
+      button.addEventListener('click', () => {
+        view = { year, month };
+        selected = year === anchor.year && month === anchor.month ? current : date(year, month, 1);
+        for (const tab of elements.months.children) {
+          tab.classList.toggle('active', tab === button);
+          tab.setAttribute('aria-pressed', String(tab === button));
+        }
+        renderGrid();
+        renderDetail();
+      });
       elements.months.append(button);
     }
   }
@@ -91,22 +105,50 @@
       const button = document.createElement('button'); button.type = 'button'; button.className = 'day'; button.setAttribute('role', 'gridcell');
       if (dayItems.length) button.classList.add('has-events');
       if (same(value, selected)) button.classList.add('selected');
-      if (same(value, current)) button.classList.add('today');
+      const isToday = same(value, current);
+      if (isToday) {
+        button.classList.add('today');
+        button.setAttribute('aria-current', 'date');
+      }
       const number = document.createElement('span'); number.className = 'day-number'; number.textContent = day;
+      const top = toolbar ? document.createElement('span') : number;
+      if (toolbar) {
+        top.className = 'day-top';
+        top.append(number);
+        if (isToday) {
+          const badge = document.createElement('span');
+          badge.className = 'today-badge';
+          badge.textContent = language === 'en' ? 'NOW' : 'AZI';
+          badge.setAttribute('aria-hidden', 'true');
+          top.append(badge);
+        }
+      }
       const marks = document.createElement('span'); marks.className = 'marks'; marks.setAttribute('aria-hidden', 'true');
       for (const platform of ['bolt', 'glovo', 'wolt']) {
         const relevant = dayItems.filter(e => e.platform === platform);
         if (!relevant.length) continue;
         const mark = document.createElement('span');
-        mark.className = 'day-mark ' + platform + (relevant.some(e=>e.kind==='payment') ? ' payment' : relevant.some(e=>e.kind.startsWith('reset')) ? ' reset' : relevant.some(e=>e.kind==='start') ? ' start' : ' end');
+        const kinds = relevant.map(eventKind);
+        const kind = ['payment', 'reset', 'start', 'end'].find(item => kinds.includes(item));
+        mark.className = `day-mark ${platform} ${kind}`;
+        if (toolbar) mark.innerHTML = icon(kind);
         marks.append(mark);
       }
       const labels = language === 'en' ? {start:'period starts',end:'period ends',reset:'cash reset',payment:'payment'} : {start:'început perioadă',end:'încheiere perioadă',reset:'reset cash',payment:'plată'};
       const fullLabel = longDate(value) + '. ' + dayItems.map(e => platformName(e.platform)+' '+labels[eventKind(e)]).join('; ');
       button.setAttribute('aria-label', fullLabel); button.title = fullLabel;
       button.setAttribute('aria-selected', String(same(value, selected)));
-      button.append(number, marks);
-      button.addEventListener('click', () => { selected = value; renderGrid(); renderDetail(); openDayPrompt(); });
+      button.append(top, marks);
+      button.addEventListener('click', () => {
+        selected = value;
+        const previousButton = elements['day-grid'].querySelector('.selected');
+        previousButton?.classList.remove('selected');
+        previousButton?.setAttribute('aria-selected', 'false');
+        button.classList.add('selected');
+        button.setAttribute('aria-selected', 'true');
+        renderDetail();
+        openDayPrompt();
+      });
       elements['day-grid'].append(button);
     }
   }
@@ -188,17 +230,19 @@
       ['payment',language === 'en' ? 'Payment day' : 'Zi de plată']
     ].map(([kind,label])=>'<span class="legend-event">'+icon(kind)+'<span>'+label+'</span></span>').join(''); document.querySelector('[data-filter=payment]').parentElement.lastChild.textContent = language === 'en' ? ' Payments' : ' Plăți'; document.querySelector('[data-filter=period]').parentElement.lastChild.textContent = language === 'en' ? ' Periods' : ' Perioade'; document.querySelector('.filters legend').textContent = language === 'en' ? 'Show in calendar' : 'Afișează în calendar'; elements.legend.setAttribute('aria-label', language === 'en' ? 'Calendar legend' : 'Legendă calendar'); document.querySelector('.calendar-video-link span').textContent = language === 'en' ? 'Payment Calendar Explained' : 'Calendarul de Plată Explicat';
     document.querySelectorAll('[data-density]').forEach(button=>{button.textContent=button.dataset.density==='brief'?(language==='en'?'In brief':'Pe scurt'):(language==='en'?'In detail':'În detaliu');button.setAttribute('aria-pressed',String(button.dataset.density===density));});
+    densityControl.setAttribute('aria-label', language === 'en' ? 'Level of detail' : 'Nivel de detaliu');
     renderMonths(); renderGrid(); renderDetail();
     controls.forEach(button => { const active = button.dataset.language === language; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
   }
   const densityControl = document.createElement('div'); densityControl.className='calendar-density';densityControl.setAttribute('role','group');densityControl.setAttribute('aria-label','Information density');
   densityControl.innerHTML='<button type="button" data-density="brief">Pe scurt</button><button type="button" data-density="detailed">În detaliu</button>';
-  document.querySelector('.day-panel').prepend(densityControl);
+  if (detailHeader) detailHeader.append(densityControl);
+  else document.querySelector('.day-panel').prepend(densityControl);
   densityControl.querySelectorAll('button').forEach(button=>button.onclick=()=>{density=button.dataset.density;render();});
   const board=document.querySelector('.calendar-board');
   const videoLink=document.createElement('a');videoLink.className='calendar-video-link';videoLink.href='https://youtu.be/iBThwch_Tn0';videoLink.target='_blank';videoLink.rel='noopener noreferrer';
   videoLink.innerHTML='<img src="/assets/social-youtube.svg" width="24" height="24" alt=""><span>Calendarul de Plată Explicat</span><b aria-hidden="true">↗</b>';
-  board.append(document.querySelector('.filters'),videoLink,elements.legend);
+  (toolbar || board).append(document.querySelector('.filters'),videoLink,elements.legend);
   elements['day-grid'].addEventListener('keydown',event=>{
     const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
     if(!delta)return;event.preventDefault();
