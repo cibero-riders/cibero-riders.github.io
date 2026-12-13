@@ -25,30 +25,6 @@ body.hub-body[data-hub-variant="subfleet"] {
   margin: 0;
 }
 
-.subfleet-header[data-compact-coverage] > .national-status {
-  position: absolute;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-}
-
-@media (max-width: 640px) {
-  .subfleet-header[data-compact-coverage] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    row-gap: 8px;
-  }
-
-  .subfleet-header[data-compact-coverage] > .public-theme-switch { grid-column: 2; }
-  .subfleet-header[data-compact-coverage] > .public-language-switch { grid-column: 3; }
-
-  .subfleet-header[data-compact-coverage] > .national-status {
-    position: static;
-    grid-column: 1 / -1;
-    justify-self: center;
-    transform: none;
-  }
-}
-
 .subfleet-footer {
   padding: 0 20px 35px;
   color: var(--hb-muted);
@@ -141,6 +117,11 @@ body.hub-body[data-hub-variant="subfleet"] {
 }
 
 @media (max-width: 390px) {
+  .subfleet-header[data-compact-coverage] {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
   body.hub-body:not([data-hub-variant="subfleet"]) .site-header.global-header[data-hub-mobile-simple="true"] {
     gap: 6px;
     padding-inline: 9px;
