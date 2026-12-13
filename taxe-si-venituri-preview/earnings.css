@@ -45,13 +45,31 @@ html[data-theme] #hours{background:linear-gradient(to right,var(--gold) var(--pr
   max-height: calc(100dvh - 28px);
   margin: auto;
   padding: clamp(20px, 5vw, 32px);
-  border: 1px solid var(--line);
+  border: 1px solid #aa7944;
   border-radius: 18px;
-  color: var(--text);
-  background: var(--surface);
+  color: #382015;
+  background:
+    radial-gradient(ellipse at 42% 34%, #fff1d2 12%, transparent 76%),
+    linear-gradient(135deg, #edd2a4, #eac892 62%, #d7ad73);
+  box-shadow: inset 0 0 24px #75401825, 0 18px 56px #12080f70;
 }
 .earnings-intro::backdrop { background: #100a13c7; backdrop-filter: blur(4px); }
-.earnings-intro p { margin: 15px 0 22px; color: var(--muted); line-height: 1.65; }
+.earnings-page .earnings-intro :is(h2, p, button) {
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive !important;
+}
+.earnings-intro h2 {
+  font-size: clamp(29px, 7vw, 37px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.earnings-intro p {
+  margin: 15px 0 22px;
+  color: #43291a;
+  font-size: clamp(23px, 5.7vw, 28px);
+  font-weight: 500;
+  line-height: 1.13;
+}
 .earnings-intro button {
   width: 100%;
   min-height: 44px;
@@ -60,7 +78,8 @@ html[data-theme] #hours{background:linear-gradient(to right,var(--gold) var(--pr
   border-radius: 8px;
   background: linear-gradient(125deg,#f8e29e,#d5a74d);
   color: #281b20;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: 700;
 }
 .earnings-page #earnings-title:focus { outline: none; }
 html[data-theme="light"] .earnings-page {
