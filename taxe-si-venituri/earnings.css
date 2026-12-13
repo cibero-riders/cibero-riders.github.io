@@ -37,6 +37,16 @@ html[data-theme] #hours{background:linear-gradient(to right,var(--gold) var(--pr
   border-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 13%, var(--surface));
 }
+
+.earnings-page .earnings-period {
+  margin-top: 16px;
+}
+
+.earnings-page .earnings-view.earnings-period button {
+  padding-inline: clamp(8px, 2.4vw, 14px);
+  font-size: clamp(11px, 3vw, 14px);
+  text-transform: uppercase;
+}
 [data-view="general"] :is(.gross-caps, .interval-chart, .deductions, .formula, .proofs) { display: none; }
 [data-view="general"] .transparency { grid-template-columns: 1fr auto; }
 [data-view="general"] .result-total { margin-bottom: 5px; }
