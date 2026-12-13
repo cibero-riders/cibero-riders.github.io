@@ -83,7 +83,7 @@
     theme?.before(themeSlot);
     const controls = document.createElement("div");
     controls.className = "mobile-menu-controls";
-    const mobile = window.matchMedia("(max-width: 760px)");
+    const mobile = window.matchMedia("(max-width: 1199px)");
     const simplifiedHubMobile = header.dataset.hubMobileSimple === "true";
 
     function arrangeNavigation() {
@@ -111,6 +111,7 @@
       }
     }
 
+    header.querySelectorAll(".brand-wordmark picture source").forEach(source => { source.media = "(min-width: 1200px)"; });
     arrangeNavigation();
     mobile.addEventListener("change", arrangeNavigation);
   }
