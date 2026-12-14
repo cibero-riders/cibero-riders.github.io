@@ -360,3 +360,8 @@ body.audience-prompt-open { overflow: hidden; }
 }
 
 .demo-thumbnail-frame .video-poster picture { display: contents; }
+
+@media (max-width: 760px) {
+  .testmode-page [data-choice-panel="courier"] #showcase-title { flex-direction: column; gap: 8px; }
+  .testmode-page [data-choice-panel="courier"] #showcase-title > .showcase-heading-arrow:first-child { display: none; }
+}
