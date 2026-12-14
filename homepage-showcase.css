@@ -362,6 +362,10 @@ html[data-theme="night"] .testmode-page .home-about-cta:focus-visible {
 @media (max-width: 600px) {
   .testmode-page .home-about { margin-top: 42px; }
 }
+@media (max-width: 360px) {
+  .testmode-page .test-benefit .showcase-benefit-toggle { padding-inline: 10px; }
+  .testmode-page .test-benefit .showcase-benefit-toggle > span:nth-child(2) { overflow-wrap: anywhere; }
+}
 @media (prefers-reduced-motion: reduce) {
   .testmode-page .test-benefit.showcase-benefit,
   .testmode-page .test-benefit.showcase-benefit > h2,
