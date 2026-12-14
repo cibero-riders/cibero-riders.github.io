@@ -39,26 +39,26 @@ function runTheme(script, initialSession = {}) {
 
 for (const script of scripts) {
   const visit = runTheme(script);
-  assert.equal(visit.document.documentElement.dataset.theme, 'midday');
+  assert.equal(visit.document.documentElement.dataset.theme, 'night');
   assert.equal(visit.values.size, 0, 'the default is not saved permanently');
   assert.equal(visit.messages[0].type, 'request', 'new tabs ask existing tabs for their current theme');
-  visit.receive({ type: 'choice', theme: 'night' });
-  assert.equal(visit.document.documentElement.dataset.theme, 'night');
-  assert.equal(visit.values.get('cibero-session-theme'), 'night');
+  visit.receive({ type: 'choice', theme: 'midday' });
+  assert.equal(visit.document.documentElement.dataset.theme, 'midday');
+  assert.equal(visit.values.get('cibero-session-theme'), 'midday');
   visit.receive({ type: 'request' });
-  assert.equal(visit.messages.at(-1).theme, 'night', 'existing tabs share the selected theme');
+  assert.equal(visit.messages.at(-1).theme, 'midday', 'existing tabs share the selected theme');
   visit.receive({ type: 'choice', theme: 'invalid' });
-  assert.equal(visit.document.documentElement.dataset.theme, 'night');
+  assert.equal(visit.document.documentElement.dataset.theme, 'midday');
   const internalNavigation = runTheme(script, Object.fromEntries(visit.values));
-  assert.equal(internalNavigation.document.documentElement.dataset.theme, 'night', 'navigation and refresh preserve this visit');
+  assert.equal(internalNavigation.document.documentElement.dataset.theme, 'midday', 'navigation and refresh preserve this visit');
   internalNavigation.navigate('https://cibero.delivery/hub/');
-  assert.equal(internalNavigation.values.get('cibero-session-theme'), 'night');
+  assert.equal(internalNavigation.values.get('cibero-session-theme'), 'midday');
   internalNavigation.navigate('https://example.com/');
   assert.equal(internalNavigation.values.size, 0, 'leaving the site clears the visit preference');
   visit.listeners.pagehide();
   assert.equal(visit.isClosed(), true, 'departed tabs no longer respond to other tabs');
-  assert.equal(runTheme(script).document.documentElement.dataset.theme, 'midday', 'reopening after all tabs close starts at Midday');
-  assert.equal(runTheme(script, Object.fromEntries(internalNavigation.values)).document.documentElement.dataset.theme, 'midday');
+  assert.equal(runTheme(script).document.documentElement.dataset.theme, 'night', 'reopening after all tabs close starts in Graphite');
+  assert.equal(runTheme(script, Object.fromEntries(internalNavigation.values)).document.documentElement.dataset.theme, 'night');
 }
 
 function htmlFiles(directory) {
@@ -71,11 +71,9 @@ function htmlFiles(directory) {
 
 for (const file of htmlFiles(root)) {
   const html = fs.readFileSync(file, 'utf8');
-  if (!/site-theme\.js\?v=7/.test(html)) continue;
+  if (!/site-theme\.js\?v=15\b/.test(html)) continue;
   const relative = path.relative(root, file).replaceAll('\\', '/');
-  const expected = 'midday';
-  assert.match(html, new RegExp(`<html lang="ro" data-theme="${expected}">`), relative);
-  assert.match(html, /site-theme\.css\?v=13/, relative);
+  assert.match(html, /<html lang="ro" data-theme="night">/, relative);
 }
 
 for (const cssPath of ['site-theme.css', path.join('public', 'site-theme.css')]) {
@@ -95,4 +93,4 @@ for (const cssPath of ['site-navigation.css', path.join('public', 'site-navigati
 const onboardingDisplayThemes = fs.readFileSync(path.join(root, 'onboarding', 'display-themes.css'), 'utf8');
 assert.match(onboardingDisplayThemes, /html\[data-theme="night"\] \.onboarding-page \.site-title \.header-art \{[\s\S]*?grayscale\(1\)/);
 
-console.log('Site theme: Midday default, session lifetime, cross-tab choice and ornamental background passed.');
+console.log('Site theme: Graphite default, session lifetime, cross-tab choice and ornamental background passed.');

@@ -387,6 +387,12 @@
       });
     }
     shell.append(back,heading,...(caveat?[caveat]:[]),content);
+    if (category.id==='plati' && content.querySelector('.preview-calendar')) {
+      const themeSlot=document.createElement('div');
+      themeSlot.className='hub-calendar-theme';
+      themeSlot.dataset.themeSwitch='';
+      heading.after(themeSlot);
+    }
     dialog.append(shell);
     category.after(dialog);
     categoryDialogs.set(category.id,{section:category.id,category,summary,dialog,back,shell});

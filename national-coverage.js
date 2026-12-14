@@ -87,7 +87,8 @@
     cluster.append(socials, brand);
   }
   function placeStatus() {
-    if (cluster && wideHeader.matches) cluster.append(status);
+    if (header.matches('.standard-public-header') && header.querySelector('.public-language-switch')) header.append(status);
+    else if (cluster && wideHeader.matches) cluster.append(status);
     else if (navigation) navigation.prepend(status);
     else header.append(status);
   }

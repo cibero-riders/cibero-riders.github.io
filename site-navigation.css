@@ -714,3 +714,15 @@ html[lang][data-theme="light"] .site-header.global-header nav > .courier-nav > s
     --header-language-width: 94px;
   }
 }
+
+/* The page entrances retain distinct CibeRO finishes across themes. */
+html[lang][data-theme] body .site-header.global-header nav > .nav-manage {
+  background: linear-gradient(130deg, #fff1bd, #e6bf65 56%, #c99337);
+  color: #372510;
+  border-color: #e6bc62;
+}
+html[lang][data-theme] body .site-header.global-header nav > .courier-nav > summary {
+  background: linear-gradient(135deg, #4a234f, #241029);
+  color: #f5d57a;
+  border-color: #d9ad4b8c;
+}

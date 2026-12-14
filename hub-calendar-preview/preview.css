@@ -4,9 +4,6 @@
 .hub-payment-panel:has(.preview-calendar) {
   max-height: none;
   overflow: clip;
-}
-
-.hub-payment-panel:has(.preview-calendar:not([hidden])) {
   border-color: transparent;
 }
 
@@ -21,4 +18,24 @@
     width: min(1280px, calc(100% - 24px));
     max-width: none;
   }
+}
+
+.preview-old-content[hidden], .preview-calendar-loading[hidden] { display: none !important; }
+.preview-calendar-loading {
+  margin: 0;
+  padding: 38px 12px;
+  text-align: center;
+  color: var(--hb-muted);
+}
+.hub-calendar-theme {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+}
+.hub-calendar-theme .public-theme-switch { margin: 0; }
+@media (max-width: 760px) {
+  .hub-calendar-theme { grid-column: 1; }
+  .hub-calendar-theme .public-theme-switch { grid-template-columns: repeat(3, 26px); }
+  .hub-calendar-theme .public-theme-switch button { width: 26px; }
 }

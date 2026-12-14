@@ -4,9 +4,10 @@
   const THEMES = ["light", "midday", "night"];
   const icons = { light: "☀", midday: "◐", night: "☾" };
   const labels = { light: "Day mode", midday: "Midday mode", night: "Night mode" };
+  const initialTheme = document.documentElement.dataset.theme;
 
   function defaultTheme() {
-    return "midday";
+    return initialTheme === "midday" ? "midday" : "night";
   }
 
   function storedTheme() {
@@ -119,6 +120,10 @@
   function installHeaderControls() {
     installSwitch();
     installMobileNavigation();
+    document.querySelectorAll("[data-theme-switch]").forEach((slot) => {
+      if (!slot.firstElementChild) slot.append(buildSwitch());
+    });
+    applyTheme(storedTheme());
   }
 
   applyTheme(storedTheme());

@@ -152,3 +152,61 @@ html[data-theme=night] .winter-map { box-shadow: inset 0 2px 0 #e7f5ff50, inset 
   65% { opacity:.75; }
   100% { transform:translate3d(var(--flake-drift),var(--snow-travel),0); opacity:0; }
 }
+
+/* Public header: brand, centered destinations, then theme · language · coverage. */
+html[data-theme] .standard-public-header > .national-status {
+  min-width: 0;
+  white-space: nowrap;
+}
+@media (min-width: 1200px) {
+  html[data-theme] .site-header.global-header.standard-public-header:has(> .national-status) {
+    --header-coverage-space: 124px;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  }
+  html[data-theme] .standard-public-header:has(> .national-status) > .public-language-switch {
+    right: calc(var(--header-right) + var(--header-coverage-space));
+  }
+  html[data-theme] .standard-public-header:has(> .national-status) nav > .public-theme-switch {
+    right: calc(var(--header-right) + var(--header-coverage-space) + var(--header-language-space));
+  }
+  html[data-theme] .standard-public-header > .national-status {
+    position: absolute;
+    top: 50%;
+    right: var(--header-right);
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 1199px) {
+  html[data-theme] .site-header.global-header.standard-public-header:has(> .national-status) {
+    grid-template-columns: 30px 42px minmax(0,1fr) auto auto auto !important;
+    gap: 6px !important;
+  }
+  html[data-theme] .site-header.global-header.standard-public-header > .national-status {
+    grid-column: 6;
+    grid-row: 1;
+    width: auto;
+    margin: 0;
+    padding: 6px 7px;
+    gap: 5px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  html[data-theme] .site-header.global-header.standard-public-header:has(> .national-status) {
+    grid-template-columns: 30px 120px minmax(0,1fr) auto auto auto !important;
+  }
+}
+@media (max-width: 380px) {
+  html[data-theme] .site-header.global-header.standard-public-header:has(> .national-status) {
+    grid-template-columns: 26px 34px minmax(0,1fr) auto auto auto !important;
+    padding-inline: 8px !important;
+    gap: 4px !important;
+  }
+  html[data-theme] .site-header.global-header.standard-public-header:has(> .national-status) :is(.menu-toggle, .brand-wordmark) { width: 100% !important; }
+  html[data-theme] .site-header.global-header.standard-public-header > .public-theme-switch { grid-template-columns: repeat(3,22px); }
+  html[data-theme] .site-header.global-header.standard-public-header > .public-theme-switch button { width: 22px; }
+  html[data-theme] body .site-header.global-header.standard-public-header > .public-language-switch button { min-width: 27px; padding-inline: 3px; }
+  html[data-theme] .site-header.global-header.standard-public-header > .national-status { padding-inline: 5px; font-size: 10px; }
+}
