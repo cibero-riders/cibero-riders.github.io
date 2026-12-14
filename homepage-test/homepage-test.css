@@ -346,3 +346,15 @@ body.audience-prompt-open { overflow: hidden; }
 }
 .demo-thumbnail-frame .video-play { top: 48.3%; }
 .demo-thumbnail-frame .video-shade { background: linear-gradient(180deg, transparent 85%, #0c0710a6 100%); }
+
+@media (min-width: 961px) {
+  .testmode-page .test-presentation .video-frame.demo-thumbnail-frame {
+    height: 100%;
+    aspect-ratio: auto;
+    align-self: stretch;
+    container-type: inline-size;
+  }
+  .demo-thumbnail-frame .video-poster { background: #080708; }
+  .demo-thumbnail-frame .video-poster img { position: absolute; top: 0; left: 0; height: auto; }
+  .demo-thumbnail-frame .video-play { top: 85.82cqw; }
+}
