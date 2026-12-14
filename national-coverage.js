@@ -70,7 +70,15 @@
   const compact = header.matches('.standard-public-header, [data-compact-coverage]');
   const labelRo = compact ? 'Național' : 'Activ în toată țara';
   const labelEn = compact ? 'Nationwide' : 'Active nationwide';
-  status.innerHTML = `<span class="coverage-flag" aria-hidden="true"></span><span lang="ro">${labelRo}</span><span lang="en">${labelEn}</span>`;
+  status.innerHTML = `
+    <svg class="coverage-icon" viewBox="0 0 20 16" aria-hidden="true" focusable="false">
+      <path d="M2.8 2.4a9 9 0 0 0 0 11.2m2-9a5.8 5.8 0 0 0 0 6.8m10.4-6.8a5.8 5.8 0 0 1 0 6.8m2-9a9 9 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+      <path d="M6.1 4.7h2.6v6.6H6.1z" fill="#3264df"/>
+      <path d="M8.7 4.7h2.6v6.6H8.7z" fill="#ffdb40"/>
+      <path d="M11.3 4.7h2.6v6.6h-2.6z" fill="#eb3846"/>
+      <rect x="6.1" y="4.7" width="7.8" height="6.6" rx=".5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".65"/>
+    </svg>
+    <span lang="ro">${labelRo}</span><span lang="en">${labelEn}</span>`;
   if (location.pathname === status.pathname) status.setAttribute('aria-current', 'page');
   const navigation = header.querySelector('nav');
   const brand = header.querySelector('.brand-wordmark');
