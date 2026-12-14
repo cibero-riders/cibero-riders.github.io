@@ -1,19 +1,26 @@
 .national-status { display:flex; align-items:center; justify-content:center; gap:9px; width:fit-content; margin:14px auto 0; padding:7px 15px; border:1px solid #35ba7b80; border-radius:999px; background:#103a29; color:#d5ffe8; font:700 13px/1.4 "DM Sans",sans-serif; text-decoration:none; }
-.coverage-dot {
+.coverage-signal {
   flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #63f1a0;
-  box-shadow: 0 0 9px #4dde9780;
+  width: 18px;
+  height: 18px;
 }
 
-html[data-theme=light] .coverage-dot {
-  background: #157a4b;
-  box-shadow: none;
+.coverage-signal path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  opacity: .8;
 }
 
+.coverage-signal circle {
+  fill: #63f1a0;
+  filter: drop-shadow(0 0 2px #4dde97b3);
+}
+
+html[data-theme=light] .coverage-signal circle { fill: #157a4b; filter: none; }
 .global-header nav .national-status, .subfleet-header > .national-status { margin: 0; padding: 6px 10px; font-size: 11px; flex-shrink: 0; color: #d5ffe8; }
+.subfleet-header > .national-status { padding: 6.5px 11px; font-size: 12px; }
 html[data-theme=light] .global-header nav .national-status { color: #175535; }
 @media (max-width: 390px) {
   .subfleet-header[data-compact-coverage] > .national-status { gap: 5px; padding-inline: 8px; }
@@ -22,7 +29,7 @@ html[data-theme=light] .global-header nav .national-status { color: #175535; }
   .subfleet-header[data-compact-coverage] { gap: 6px; padding-inline: 8px; }
   .subfleet-header[data-compact-coverage] > .public-theme-switch { grid-template-columns: repeat(3, 25px); }
   .subfleet-header[data-compact-coverage] > .public-theme-switch button { width: 25px; }
-  .subfleet-header[data-compact-coverage] > .national-status { padding-inline: 6px; }
+  .subfleet-header[data-compact-coverage] > .national-status { padding-inline: 6px; font-size: 11px; }
 }
 @media (max-width: 760px) {
   .site-header.global-header.winter-header { height: auto; min-height: 102px; padding-bottom: 32px; }
@@ -51,9 +58,9 @@ html[data-theme=light] .national-status { background:#e5f7ea; color:#175535; }
     align-self: flex-end;
     /* Bring the badge closer to the visible artwork inside the wordmark box. */
     margin: 0 0 6px -12px;
-    padding: 4px 9px;
-    gap: 6px;
-    font-size: 11px;
+    padding: 3px 11px;
+    gap: 7px;
+    font-size: 12px;
     line-height: 1.2;
   }
 }
