@@ -715,7 +715,14 @@ html[lang][data-theme="light"] .site-header.global-header nav > .courier-nav > s
   }
 }
 
-/* The page entrances retain distinct CibeRO finishes across themes. */
+/* Compact audience pills follow the selected display palette. */
+html[lang][data-theme] body .site-header.global-header nav > .nav-manage,
+html[lang][data-theme] body .site-header.global-header nav > .courier-nav > summary {
+  min-height: 42px;
+  padding: 6px 28px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 html[lang][data-theme] body .site-header.global-header nav > .nav-manage {
   background: linear-gradient(130deg, #fff1bd, #e6bf65 56%, #c99337);
   color: #372510;
@@ -725,4 +732,33 @@ html[lang][data-theme] body .site-header.global-header nav > .courier-nav > summ
   background: linear-gradient(135deg, #4a234f, #241029);
   color: #f5d57a;
   border-color: #d9ad4b8c;
+}
+html[lang][data-theme="light"] body .site-header.global-header nav > .nav-manage {
+  background: linear-gradient(135deg, #f3e5c9, #e4d1aa);
+  color: #44351f;
+  border-color: #9a8156;
+}
+html[lang][data-theme="light"] body .site-header.global-header nav > .courier-nav > summary {
+  background: linear-gradient(135deg, #fffdfa, #eae5da);
+  color: #32383d;
+  border-color: #8d9295;
+}
+html[lang][data-theme="night"] body .site-header.global-header nav > .nav-manage {
+  background: linear-gradient(135deg, #41474e, #2a2e33);
+  color: #faf8f3;
+  border-color: #a4adb6;
+}
+html[lang][data-theme="night"] body .site-header.global-header nav > .courier-nav > summary {
+  background: linear-gradient(135deg, #2f353c, #202429);
+  color: #f1f3f5;
+  border-color: #7e8b99;
+}
+html[lang][data-theme] body .site-header.global-header nav > .nav-manage:hover,
+html[lang][data-theme] body .site-header.global-header nav > .courier-nav:is(:hover, [open]) > summary {
+  border-color: currentColor;
+  box-shadow: inset 0 1px 0 #ffffff25, 0 3px 12px #00000020;
+}
+@media (max-width: 760px) {
+  html[lang][data-theme] body .site-header.global-header nav > .nav-manage,
+  html[lang][data-theme] body .site-header.global-header nav > .courier-nav > summary { min-height: 44px; }
 }
