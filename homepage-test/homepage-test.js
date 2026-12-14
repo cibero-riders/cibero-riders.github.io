@@ -153,6 +153,7 @@
       const isEnglish = language === 'en';
       image.src = isEnglish ? image.dataset.infographicEnSrc : image.dataset.infographicRoSrc;
       image.alt = isEnglish ? image.dataset.infographicEnAlt : image.dataset.infographicRoAlt;
+      image.closest('a.subfleet-network-image')?.setAttribute('href', image.src);
     });
   }
 
