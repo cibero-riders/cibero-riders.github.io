@@ -313,17 +313,22 @@
     document.body.append(script);
   }
 
+  const videoPosters = new WeakMap();
   function initVideos(root) {
     root.querySelectorAll('.video-frame[data-youtube-id]').forEach(frame => {
       if (frame.dataset.demoReady) return;
       frame.dataset.demoReady = 'true';
       const poster = frame.querySelector('.video-poster');
+      if (!videoPosters.has(frame)) videoPosters.set(frame, [...frame.childNodes].map(node => node.cloneNode(true)));
       const thumbnail = poster?.querySelector('img[data-thumbnail-fallback]');
       thumbnail?.addEventListener('error', () => { if (thumbnail.dataset.thumbnailFallback) thumbnail.src = thumbnail.dataset.thumbnailFallback; }, { once: true });
-      if ((document.body.dataset.courierVideo === "tiktok" || document.body.dataset.tiktokPreview) && root === courierContent && frame.closest(".test-showcase")) {
+      const tiktokId = frame.dataset.tiktokId || (
+        (document.body.dataset.courierVideo === "tiktok" || document.body.dataset.tiktokPreview) &&
+        frame.closest('[data-choice-panel="courier"] .test-showcase') ? '7691410032071626006' : null);
+      if (tiktokId) {
         poster?.addEventListener('click', () => {
           const player = document.createElement('iframe');
-          player.src = 'https://www.tiktok.com/player/v1/7691410032071626006?autoplay=0&description=0&music_info=0&rel=0';
+          player.src = `https://www.tiktok.com/player/v1/${encodeURIComponent(tiktokId)}?autoplay=0&description=0&music_info=0&rel=0`;
           player.title = 'CibeRO — TikTok'; player.allow = 'fullscreen'; player.allowFullscreen = true;
           frame.replaceChildren(player);
         }, {once:true});
@@ -489,6 +494,16 @@
   }
 
   function activate(value, updateHash = true) {
+    panels.filter(panel => panel.dataset.choicePanel !== value).forEach(panel => {
+      panel.querySelectorAll('video, audio').forEach(media => media.pause());
+      panel.querySelectorAll('.video-frame:has(iframe)').forEach(frame => {
+        const poster = videoPosters.get(frame);
+        if (!poster) return;
+        frame.replaceChildren(...poster.map(node => node.cloneNode(true)));
+        delete frame.dataset.demoReady;
+      });
+      initVideos(panel);
+    });
     activeChoice = value;
     syncChoiceTabs(value);
     panels.forEach(panel => { const active = panel.dataset.choicePanel === value; panel.hidden = !active; panel.classList.toggle('is-active', active); });

@@ -1,8 +1,12 @@
 (() => {
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
   const key = 'cibero-welcome-v1';
+  const repeatAfter = 15 * 60 * 1000;
   function showWelcome() {
-  try { if (localStorage.getItem(key)) return; } catch {}
+  try {
+    const lastShown = Number(localStorage.getItem(key));
+    if (lastShown && Date.now() - lastShown < repeatAfter) return;
+  } catch {}
   // A direct audience link already expresses the visitor's intent.
   if (['#curieri', '#sub-flote'].includes(location.hash)) return;
   const dialog = document.createElement('dialog');
@@ -11,7 +15,7 @@
   let english = document.documentElement.lang === 'en';
   dialog.innerHTML = `<button type="button" class="welcome-close" aria-label="${english ? 'Close' : 'Închide'}">×</button><h2 id="welcome-title">${english ? 'Where would you like to go?' : 'În ce direcție pornim?'}</h2><div class="welcome-options"><button data-welcome="courier"><span aria-hidden="true">↗</span>${english ? 'I want to deliver independently' : 'M-ar interesa să livrez independent'}</button><button data-welcome="subfleet"><span aria-hidden="true">⌘</span>${english ? 'I want to partner as a fleet' : 'M-ar interesa să colaborez ca flotă'}</button><button data-welcome="explore"><span aria-hidden="true">◎</span>${english ? 'Just passing by…' : 'Eram prin trecere...'}</button></div>`;
   document.body.append(dialog);
-  const remember = () => { try { localStorage.setItem(key, 'seen'); } catch {} };
+  const remember = () => { try { localStorage.setItem(key, String(Date.now())); } catch {} };
   dialog.addEventListener('close', remember);
   dialog.querySelector('.welcome-close').onclick = () => dialog.close();
   dialog.querySelectorAll('[data-welcome]').forEach(button => button.onclick = () => {
@@ -33,6 +37,7 @@
   };
   new MutationObserver(syncLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.addEventListener('cibero:language-change',syncLanguage);
+  remember();
   dialog.showModal();
   }
   if (document.documentElement.dataset.languageReady === 'true') showWelcome();

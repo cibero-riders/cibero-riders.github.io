@@ -89,3 +89,7 @@ html[data-theme] body :is(.global-header, .subfleet-header, .stats-header, heade
 .language-welcome .language-welcome-options button strong { font-size: 27px; color: inherit; }
 .language-welcome .language-welcome-options button:hover { border-color: var(--display-accent, #f3cf75); }
 .language-welcome .language-welcome-options button:focus-visible { outline: 2px solid var(--display-accent, #f3cf75); outline-offset: 3px; }
+
+html[data-theme="night"] .language-welcome :is(.public-language-switch, .language-welcome-options button) {
+  background: var(--display-panel, #22252a);
+}
