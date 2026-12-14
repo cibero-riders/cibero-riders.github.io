@@ -20,7 +20,7 @@ const ACTIVE_PAGES = [
   { path: '/', label: 'Pagina principală' },
   { path: '/hub/', label: 'CIBERO Hub' },
   { path: '/subfleethub/', label: 'Courier Hub' },
-  { path: '/subflote/', label: 'Parteneriate sub-flote' },
+  { path: '/subflote/', label: 'Parteneriate flote' },
   { path: '/campanii/', label: 'Campanii' },
   { path: '/platforme/', label: 'Bolt Food, Glovo sau Wolt?' },
   { path: '/orase/', label: 'Orașe' },

@@ -71,14 +71,14 @@
     const header = document.querySelector(".site-header.global-header");
     const navigation = header?.querySelector("nav");
     const account = navigation?.querySelector(".nav-account");
-    if (!header || !navigation || !account || header.dataset.mobileNavigationInstalled) return;
+    if (!header || !navigation || header.dataset.mobileNavigationInstalled) return;
     header.dataset.mobileNavigationInstalled = "true";
     const language = header.querySelector(":scope > .public-language-switch");
     const theme = navigation.querySelector(":scope > .public-theme-switch");
     const accountSlot = document.createComment("Desktop registration position");
     const languageSlot = document.createComment("Desktop language position");
     const themeSlot = document.createComment("Desktop theme position");
-    account.before(accountSlot);
+    account?.before(accountSlot);
     language?.before(languageSlot);
     theme?.before(themeSlot);
     const controls = document.createElement("div");
@@ -91,20 +91,20 @@
       header.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false");
       if (mobile.matches) {
         if (simplifiedHubMobile) {
-          account.classList.remove("mobile-header-account");
+          account?.classList.remove("mobile-header-account");
           if (theme) header.append(theme);
           if (language) header.append(language);
           controls.remove();
         } else {
-          accountSlot.after(account);
-          account.classList.remove("mobile-header-account");
+          if (account) accountSlot.after(account);
+          account?.classList.remove("mobile-header-account");
           if (language) header.append(language);
           if (theme) header.append(theme);
           controls.remove();
         }
       } else {
-        accountSlot.after(account);
-        account.classList.remove("mobile-header-account");
+        if (account) accountSlot.after(account);
+        account?.classList.remove("mobile-header-account");
         if (language) languageSlot.after(language);
         if (theme) themeSlot.after(theme);
         controls.remove();

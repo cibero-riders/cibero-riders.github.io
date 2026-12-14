@@ -1,28 +1,27 @@
 (() => {
   'use strict';
   const text = {
-    ro: { recommended:'Recomandat', potential:'Cel mai mare potențial de câștig', copyright:'© Powered by CibeRO – 2026 | Toate drepturile rezervate', general:'Pe scurt', detailed:'În detaliu', understood:'Am înțeles', 'official-fees':'Acestea sunt formele de colaborare disponibile în prezent la CibeRO. Nu promitem un comision de 7% însoțit de taxe sau rețineri descoperite abia ulterior. Cifrele afișate corespund analizelor reale ale veniturilor și comisioanelor generale.', back:'Înapoi la site ↗', preview:'PREVIEW · EXPLORATOR DE VENITURI', title:'Taxe și Venituri', rate:'LEI / oră · interval estimativ', hours:'Ore lucrate / săptămână', 'hour-unit':'ore',gross:'BRUT ESTIMAT',week:'Săptămână',month:'Lună',year:'An',periodLabel:'Perioada estimării',low:'Scenariul minim · 30 LEI/h',high:'Scenariul maxim · 80 LEI/h',compare:'Compară ce rămâne.',weekly:'Aceleași ore · trei modalități · pe săptămână',negative:cost=>'Valoarea negativă rezultă din costul fix de '+cost+' LEI din formulă; nu reprezintă o datorie contractuală certă.',transparency:'Colaborare cu cifrele la vedere.',proof1:'Comisioane explicite',proof2:'Rapoarte de venituri',proof3:'Calendar de plată',proof4:'Suport în CibeRO Manager',cta:'Alege colaborarea',terms:'Termeni și Condiții',privacy:'Confidențialitate',partnership:'Parteneriat',pfa:'PFA',employment:'Carte de muncă',remaining:'Rămas după deducerile afișate',deduction:'Deduceri',commission:'comision din venituri',fleet:'comision flotă',scale:'Scară comună · LEI',negotiable:'PFA: comision negociabil la venituri constante peste 2.500 LEI/săptămână.',minimum:'Minim',maximum:'Maxim',commissionLabel:'Comision',fixedLabel:'Cost fix', formula:'Formula' },
-    en: { recommended:'Recommended', potential:'Greatest earning potential', copyright:'© Powered by CibeRO – 2026 | All rights reserved', general:'In brief', detailed:'Detailed Info', understood:'I understand', 'official-fees':'These are the collaboration options currently available at CibeRO. We do not advertise a 7% commission with fees or deductions disclosed later. The figures shown reflect actual analyses of earnings and standard commissions.', back:'Back to website ↗', preview:'PREVIEW · EARNINGS EXPLORER',title:'Fees & Earnings',rate:'LEI / hour · estimated range',hours:'Hours worked / week','hour-unit':'hours',gross:'ESTIMATED GROSS',week:'Week',month:'Month',year:'Year',periodLabel:'Estimate period',low:'Low scenario · 30 LEI/h',high:'High scenario · 80 LEI/h',compare:'Compare what remains.',weekly:'Same hours · three arrangements · per week',negative:cost=>'The negative amount follows from the fixed '+cost+' LEI cost in this formula; it is not a confirmed contractual debt.',transparency:'Collaboration with the figures in view.',proof1:'Explicit commissions',proof2:'Earnings reports',proof3:'Payment calendar',proof4:'CibeRO Manager support',cta:'Choose your arrangement',terms:'Terms & Conditions',privacy:'Privacy',partnership:'Partnership',pfa:'Sole trader · PFA',employment:'Employment contract',remaining:'Remaining after displayed deductions',deduction:'Deductions',commission:'commission on earnings',fleet:'fleet commission',scale:'Shared scale · LEI',negotiable:'PFA: commission negotiable for consistent earnings above 2,500 LEI/week.',minimum:'Minimum',maximum:'Maximum',commissionLabel:'Commission',fixedLabel:'Fixed cost',formula:'Formula' },
+    ro: { direct:'Colaborare directă cu CibeRO', lowerRate:'Comisionul poate scădea când câștigi mai mult', transparent:'Fără rețineri ascunse', directFormula:'Brut × 0,90', other:'Alte forme contractuale', partners:'Prin partenerii noștri', otherCopy:'Nu ai PFA sau SRL? Scrie-ne și un coleg îți va explica variantele disponibile.', requestContact:'Vreau să fiu contactat', recommended:'Recomandat', copyright:'© Powered by CibeRO – 2026 | Toate drepturile rezervate', general:'Pe scurt', detailed:'În detaliu', understood:'Am înțeles', 'official-fees':'Acestea sunt formele de colaborare disponibile în prezent la CibeRO. Nu promitem un comision de 7% însoțit de taxe sau rețineri descoperite abia ulterior. Cifrele afișate corespund analizelor reale ale veniturilor și comisioanelor generale.', title:'Simulare Venituri', rate:'LEI / oră · interval estimativ', hours:'Ore lucrate / săptămână', 'hour-unit':'ore',gross:'BRUT ESTIMAT',week:'Săptămână',month:'Lună',year:'An',periodLabel:'Perioada estimării',low:'Scenariul minim · 30 LEI/h',high:'Scenariul maxim · 80 LEI/h',compare:'Compară ce rămâne.', transparency:'Colaborare cu cifrele la vedere.',proof1:'Comisioane explicite',proof2:'Rapoarte de venituri',proof3:'Calendar de plată',proof4:'Suport în CibeRO Manager',cta:'Alege colaborarea', remaining:'Rămas după deducerile afișate',deduction:'Deduceri', fleet:'comision flotă', negotiable:'Comision negociabil la venituri constante', formula:'Formula' },
+    en: { direct:'Work directly with CibeRO', lowerRate:'Your commission may decrease as you earn more', transparent:'No hidden deductions', directFormula:'Gross × 0.90', other:'Other contract options', partners:'Through our partners', otherCopy:'Don’t have a PFA or an SRL? Message us and a team member will explain the available options.', requestContact:'I’d like to be contacted', recommended:'Recommended', copyright:'© Powered by CibeRO – 2026 | All rights reserved', general:'In brief', detailed:'Detailed Info', understood:'I understand', 'official-fees':'These are the collaboration options currently available at CibeRO. We do not advertise a 7% commission with fees or deductions disclosed later. The figures shown reflect actual analyses of earnings and standard commissions.', title:'Earnings Simulator',rate:'LEI / hour · estimated range',hours:'Hours worked / week','hour-unit':'hours',gross:'ESTIMATED GROSS',week:'Week',month:'Month',year:'Year',periodLabel:'Estimate period',low:'Low scenario · 30 LEI/h',high:'High scenario · 80 LEI/h',compare:'Compare what remains.', transparency:'Collaboration with the figures in view.',proof1:'Explicit commissions',proof2:'Earnings reports',proof3:'Payment calendar',proof4:'CibeRO Manager support',cta:'Choose your arrangement', remaining:'Remaining after displayed deductions',deduction:'Deductions', fleet:'fleet commission', negotiable:'Negotiable commission with consistent earnings', formula:'Formula' },
   };
   const range = document.getElementById('hours');
   const number = document.getElementById('hours-number');
-  const results = document.getElementById('results');
   let language = 'ro';
   try { language = localStorage.getItem('cibero-language') === 'en' ? 'en' : 'ro'; } catch {}
   const periodControl = document.getElementById('earnings-period-control');
   const periodButtons = [...periodControl.querySelectorAll('[data-period]')];
   const grossTitle = document.getElementById('earnings-gross-title');
-  const negativeNote = document.getElementById('negative-note');
   let hours = 40;
   let period = 'week';
-  const fmt = (n, maximumFractionDigits = 2) => new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'ro-RO', { maximumFractionDigits }).format(n);
-  const span = (low,high) => `<span class="range-end">${fmt(low)}</span> <span class="dash">—</span> <span class="range-end">${fmt(high)}</span>`;
-  const symbol = id => ({ partnership:'<path d="m4 12 4-5 5 1 4-1 3 5-6 7-4-1-6-6Zm4-5 4 5 3-3M7 15l4 4m0-4 3 3"/>', pfa:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>', employment:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12h18m-11 0v3h4v-3"/>' })[id];
+  const fmt = n => new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'ro-RO', { maximumFractionDigits: 2 }).format(n);
+  const remainingLabel = document.getElementById('direct-remaining-label');
+  const remaining = document.getElementById('direct-remaining');
+  const deductionLabel = document.getElementById('direct-deduction-label');
+  const deductions = document.getElementById('direct-deductions');
   function render(syncNumber = true) {
     const t = text[language];
     const data = window.CiberoEarnings.calculate(hours, period);
     const unit = t[period].toLocaleLowerCase(language);
-    const fixedCost = fmt(data.fixedCost);
     periodButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.period === period)));
     grossTitle.textContent = unit.toLocaleUpperCase(language);
     hours = data.hours; range.value = hours; if(syncNumber) number.value = hours;
@@ -32,20 +31,14 @@
     document.getElementById('gross-min').textContent=fmt(data.min.gross);
     document.getElementById('gross-max').textContent=fmt(data.max.gross);
     document.querySelectorAll('[data-hours]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.hours)===hours);b.setAttribute('aria-pressed',String(Number(b.dataset.hours)===hours));});
-    const maxAxis=Math.max(data.fixedCost,data.max.gross), domain=maxAxis+data.fixedCost;
-    const pos=n=>(n+data.fixedCost)/domain*100;
-    results.innerHTML=['pfa','partnership','employment'].map(id=>{
-      const lo=data.min[id],hi=data.max[id];
-      const rate=id==='partnership'?fmt(18.5)+'%':id==='pfa'?'10%':fixedCost;
-      const rateLabel=id==='partnership'?t.commission:id==='pfa'?t.fleet:'LEI / '+unit+' + 10%';
-      const factor = id === 'partnership' ? fmt(0.815, 3) : (language === 'en' ? '0.90' : '0,90');
-      const formula = '× ' + factor + (id === 'employment' ? ' − ' + fixedCost : '');
-      const negative=lo.remaining<0;
-      return `<article class="result-card ${id}${negative?' has-negative':''}">${id==='pfa'?`<span class="recommended-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2-4.6-4.5 6.3-.9Z"/></svg>${t.recommended}</span>`:''}<header><span class="mode-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${symbol(id)}</svg></span><h3>${t[id]}</h3></header>${id==='pfa'?`<p class="recommendation-note">${t.potential}</p>`:''}<div class="fee"><strong>${rate}</strong><span>${id==='employment'?rateLabel.replace('10%','<b class="fee-rate">10%</b>'):rateLabel}</span></div><div class="result-total"><span>${t.remaining} / ${unit}</span><p><output><span class="amount-end">${fmt(lo.remaining)}<small>LEI</small></span><span class="dash">—</span><span class="amount-end">${fmt(hi.remaining)}<small>LEI</small></span></output></p></div><div class="interval-chart" role="img" aria-label="${t.minimum} ${fmt(lo.remaining)} LEI; ${t.maximum} ${fmt(hi.remaining)} LEI"><div class="axis"><span class="zero" style="left:${pos(0)}%"></span><span class="interval" style="left:${pos(lo.remaining)}%;width:${Math.max(0,pos(hi.remaining)-pos(lo.remaining))}%"></span><i class="point low" style="left:${pos(lo.remaining)}%"></i><i class="point high" style="left:${pos(hi.remaining)}%"></i></div><div class="axis-labels"><span>−${fixedCost}</span><span style="left:${pos(0)}%">0</span><span>${fmt(maxAxis)}</span></div><small>${t.scale}</small></div><dl class="deductions"><div><dt>${t.deduction} / ${unit}</dt><dd>${span(lo.deduction,hi.deduction)} <small>LEI</small></dd></div>${id==='employment'?`<div><dt>${t.commissionLabel}</dt><dd>10%</dd></div><div><dt>${t.fixedLabel}</dt><dd>${fixedCost} LEI / ${unit}</dd></div>`:''}</dl><details class="formula"><summary>${t.formula}</summary><p>${language==='en'?'Gross':'Brut'} ${formula}</p></details>${id==='pfa'&&data.max.negotiable?`<p class="negotiation">${t.negotiable}</p>`:''}</article>`;
-    }).join('');
-    document.getElementById('announced-results').textContent = hours+' '+t['hour-unit']+' / '+t.week.toLocaleLowerCase(language)+'. '+t.gross+' / '+unit+': '+fmt(data.min.gross)+' — '+fmt(data.max.gross)+' LEI. '+['pfa','partnership','employment'].map(id=>t[id]+': '+fmt(data.min[id].remaining)+' — '+fmt(data.max[id].remaining)+' LEI').join('. ');
-    negativeNote.hidden = data.min.employment.remaining >= 0;
-    negativeNote.textContent = negativeNote.hidden ? '' : t.negative(fixedCost);
+    const low = data.min.pfa;
+    const high = data.max.pfa;
+    remainingLabel.textContent = t.remaining + ' / ' + unit;
+    remaining.innerHTML = `<span class="amount-end">${fmt(low.remaining)}<small>LEI</small></span><span class="dash">—</span><span class="amount-end">${fmt(high.remaining)}<small>LEI</small></span>`;
+    deductionLabel.textContent = t.deduction + ' / ' + unit;
+    deductions.textContent = fmt(low.deduction) + ' — ' + fmt(high.deduction) + ' LEI';
+    document.getElementById('announced-results').textContent =
+      `PFA / SRL · ${unit} · ${fmt(low.remaining)} — ${fmt(high.remaining)} LEI`;
   }
   function translate() {
     document.documentElement.lang=language;

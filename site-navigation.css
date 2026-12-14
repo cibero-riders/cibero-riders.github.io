@@ -686,3 +686,31 @@ html[data-theme] .site-header.global-header .courier-nav:has([aria-current="page
   }
   .hub-audience-links a { color: var(--gold); font: 700 13px/1.3 "DM Sans", sans-serif; text-decoration: none; }
 }
+
+.nav-manage [lang="en"], html[lang="en"] .nav-manage [lang="ro"] { display: none; }
+html[lang="en"] .nav-manage [lang="en"] { display: inline; }
+html[lang][data-theme] .site-header.global-header nav > .nav-manage {
+  min-height: 54px;
+  background: linear-gradient(130deg, #55304d, #301a39);
+}
+html[lang][data-theme] .site-header.global-header nav > .courier-nav > summary {
+  min-height: 54px;
+  background: linear-gradient(130deg, #244347, #192e39);
+  border-color: #7ab7b28c;
+  color: #e2fbf5;
+}
+html[lang][data-theme="light"] .site-header.global-header nav > .nav-manage {
+  background: linear-gradient(135deg, #f8ebf3, #ebd7e6);
+  color: #542f4c;
+}
+html[lang][data-theme="light"] .site-header.global-header nav > .courier-nav > summary {
+  background: linear-gradient(135deg, #eaf6f3, #cee7e6);
+  color: #18434b;
+}
+@media (min-width: 1200px) {
+  html[data-theme] .site-header.global-header:not(:has(.nav-account)) {
+    --header-action-width: 0px;
+    --header-action-gap: 0px;
+    --header-language-width: 94px;
+  }
+}

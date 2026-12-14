@@ -199,3 +199,21 @@ html[lang="en"] .earnings-page .transparency h2 {
   .earnings-page .gross-header .rate-range { max-width: 110px; }
   .earnings-page .gross-numbers { font-size: clamp(27px, 7vw, 42px); }
 }
+
+.earnings-page .collaborations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.earnings-page .earnings-card-cta { margin-top: auto; align-self: stretch; }
+.earnings-page .earnings-criteria {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 22px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+.earnings-criteria li { display: flex; align-items: baseline; gap: 8px; }
+.earnings-criteria li::before { content: "✓"; color: var(--gold); font-weight: 800; }
+.earnings-page .other-contracts-copy { margin: 24px 0; color: var(--muted); line-height: 1.6; }
+.earnings-page .transparency { grid-template-columns: 1fr 1fr; }
+@media (max-width: 680px) {
+  .earnings-page .collaborations, .earnings-page .transparency { grid-template-columns: minmax(0, 1fr); }
+}

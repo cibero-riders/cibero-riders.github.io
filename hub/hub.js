@@ -162,12 +162,12 @@
   if(isSubfleet)Object.assign(translations,{
     hubTitle:'Courier Hub',
     hubSubtitle:'Information and resources for partner couriers.',
-    subfleetReimbursementSummary:'General guidance; ask your sub-fleet administrator for the details.',
+    subfleetReimbursementSummary:'General guidance; ask your fleet administrator for the details.',
     subfleetReimbursementIntro:'💰 The fleet offers 5% reimbursement for services and purchases made for delivery work.',
     subfleetReimbursementCui:'🧾 Ask your fleet administrator which company tax ID to use for reimbursement.',
     subfleetReimbursementHow1:'ℹ️ Whenever you purchase products or services related to delivery work, ask the merchant to add the company tax ID to the receipt/invoice.',
-    subfleetReimbursementHow2:'🧾 Use only the company tax ID provided by your sub-fleet administrator and keep the supporting documents.',
-    subfleetReimbursementHow3:'📅 Your sub-fleet sets the deadline, submission method and payment date.'
+    subfleetReimbursementHow2:'🧾 Use only the company tax ID provided by your fleet administrator and keep the supporting documents.',
+    subfleetReimbursementHow3:'📅 Your fleet sets the deadline, submission method and payment date.'
   });
   function createGroupHeadingArrow(){
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');

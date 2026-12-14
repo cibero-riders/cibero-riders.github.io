@@ -8,7 +8,7 @@
   dialog.className = 'welcome-guide';
   dialog.setAttribute('aria-labelledby', 'welcome-title');
   let english = document.documentElement.lang === 'en';
-  dialog.innerHTML = `<button type="button" class="welcome-close" aria-label="${english ? 'Close' : 'Închide'}">×</button><h2 id="welcome-title">${english ? 'Where would you like to go?' : 'În ce direcție pornim?'}</h2><div class="welcome-options"><button data-welcome="courier"><span aria-hidden="true">↗</span>${english ? 'I want to deliver independently' : 'M-ar interesa să livrez independent'}</button><button data-welcome="subfleet"><span aria-hidden="true">⌘</span>${english ? 'I want to partner as a sub-fleet' : 'M-ar interesa să colaborez ca sub-flotă'}</button><button data-welcome="explore"><span aria-hidden="true">◎</span>${english ? 'Just passing by…' : 'Eram prin trecere...'}</button></div>`;
+  dialog.innerHTML = `<button type="button" class="welcome-close" aria-label="${english ? 'Close' : 'Închide'}">×</button><h2 id="welcome-title">${english ? 'Where would you like to go?' : 'În ce direcție pornim?'}</h2><div class="welcome-options"><button data-welcome="courier"><span aria-hidden="true">↗</span>${english ? 'I want to deliver independently' : 'M-ar interesa să livrez independent'}</button><button data-welcome="subfleet"><span aria-hidden="true">⌘</span>${english ? 'I want to partner as a fleet' : 'M-ar interesa să colaborez ca flotă'}</button><button data-welcome="explore"><span aria-hidden="true">◎</span>${english ? 'Just passing by…' : 'Eram prin trecere...'}</button></div>`;
   document.body.append(dialog);
   const remember = () => { try { localStorage.setItem(key, 'seen'); } catch {} };
   dialog.addEventListener('close', remember);
@@ -27,7 +27,7 @@
     english = document.documentElement.lang === 'en';
     dialog.querySelector('h2').textContent = english ? 'Where would you like to go?' : 'În ce direcție pornim?';
     dialog.querySelector('.welcome-close').setAttribute('aria-label', english ? 'Close' : 'Închide');
-    const labels = english ? ['I want to deliver independently','I want to partner as a sub-fleet','Just passing by…'] : ['M-ar interesa să livrez independent','M-ar interesa să colaborez ca sub-flotă','Eram prin trecere...'];
+    const labels = english ? ['I want to deliver independently','I want to partner as a fleet','Just passing by…'] : ['M-ar interesa să livrez independent','M-ar interesa să colaborez ca flotă','Eram prin trecere...'];
     dialog.querySelectorAll('[data-welcome]').forEach((button,index)=>{button.lastChild.textContent=labels[index];});
   };
   new MutationObserver(syncLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

@@ -28,22 +28,22 @@
     'Tu alegi direcția. Noi îți oferim infrastructura și suportul.': 'You choose the direction. We provide the infrastructure and support.',
     'CURIER': 'COURIER',
     'Livrează la Bolt Food/Glovo/Wolt': 'Deliver with Bolt Food/Glovo/Wolt',
-    'SUB-FLOTĂ': 'SUB-FLEET',
+    'Flotă': 'Fleet',
     'Dezvoltă propria afacere în Delivery': 'Grow your own delivery business',
     'Curieri': 'Couriers',
     'Vreau să livrez': 'I want to deliver',
-    'Sub-Flote': 'Sub-Fleets',
+    'Flote': 'Fleets',
     'Vreau să-mi dezvolt echipa': 'I want to grow my team',
-    'Alege tab-ul „Curieri” sau „Sub-Flote” pentru informațiile aferente.': 'Choose the “Couriers” or “Sub-Fleets” tab for the relevant information.',
+    'Alege tab-ul „Curieri” sau „Flote” pentru informațiile aferente.': 'Choose the “Couriers” or “Fleets” tab for the relevant information.',
     'Pregătim pagina pentru curieri…': 'Preparing the courier page…',
     'Introducere': 'Introduction',
-    'Prezentare CIBERO pentru sub-flote': 'CIBERO presentation for sub-fleets',
-    'Redă prezentarea CIBERO pentru sub-flote': 'Play the CIBERO presentation for sub-fleets',
-    'Coperta prezentării CIBERO pentru sub-flote': 'CIBERO sub-fleet presentation cover',
+    'Prezentare CIBERO pentru flote': 'CIBERO presentation for fleets',
+    'Redă prezentarea CIBERO pentru flote': 'Play the CIBERO presentation for fleets',
+    'Coperta prezentării CIBERO pentru flote': 'CIBERO fleet presentation cover',
     'infrastructură pentru creștere': 'infrastructure for growth',
     'VEZI O SCURTĂ PREZENTARE': 'WATCH A SHORT PRESENTATION',
-    'Aplică drept sub-flotă': 'Apply as a sub-fleet',
-    'Ce primești ca sub-flotă': 'What you get as a sub-fleet',
+    'Aplică drept flotă': 'Apply as a fleet',
+    'Ce primești ca flotă': 'What you get as a fleet',
     'Panou propriu': 'Your own dashboard',
     'Control într-un singur loc': 'Control in one place',
     'Îți vezi curierii, statusurile, cererile și istoricul operațiunilor disponibile.': 'View your couriers, statuses, requests and available operation history.',
@@ -72,26 +72,27 @@
     'Mai puțină muncă manuală, mai mult control': 'Less manual work, more control',
     'Operațiunile integrate reduc pașii repetați și păstrează istoricul acțiunilor.': 'Integrated operations reduce repetitive steps and preserve the action history.',
     'Cum funcționează rețeaua operațională CIBERO': 'How the CIBERO operational network works',
-    'Infografic despre rețeaua operațională CIBERO pentru sub-flote': 'Infographic about the CIBERO operational network for sub-fleets',
-    'Vezi pagina completă pentru sub-flote ↗': 'View the full sub-fleet page ↗',
+    'Infografic despre rețeaua operațională CIBERO pentru flote': 'Infographic about the CIBERO operational network for fleets',
+    'Vezi pagina completă pentru flote ↗': 'View the full fleet page ↗',
     'Informații utile': 'Useful information',
     'Întrebări frecvente': 'Frequently asked questions',
     'Cine suntem': 'Who we are',
     'Despre noi': 'About us',
-    'CibeRO - flotă parteneră cu toate cele 3 platforme delivery din țară, Bolt Food, Glovo și Wolt. Colaborăm cu persoane care vor să facă curierat la oricare din platforme, cu posibilitatea de activare la toate 3 platformele. De asemenea, colaborăm cu sub-flote deja existente sau în dezvoltare (și tu poți avea una).': 'CibeRO is a partner fleet working with all three delivery platforms in the country: Bolt Food, Glovo and Wolt. We work with people who want to deliver on any of the platforms, with the option to activate accounts on all three. We also work with existing sub-fleets or ones in development (you can build one, too).',
+    'CibeRO - flotă parteneră cu toate cele 3 platforme delivery din țară, Bolt Food, Glovo și Wolt. Colaborăm cu persoane care vor să facă curierat la oricare din platforme, cu posibilitatea de activare la toate 3 platformele. De asemenea, colaborăm cu flote deja existente sau în dezvoltare (și tu poți avea una).': 'CibeRO is a partner fleet working with all three delivery platforms in the country: Bolt Food, Glovo and Wolt. We work with people who want to deliver on any of the platforms, with the option to activate accounts on all three. We also work with existing fleets or ones in development (you can build one, too).',
     'Tu ce alegi să faci din această oportunitate?': 'What will you do with this opportunity?',
-    'Cine poate aplica drept sub-flotă?': 'Who can apply as a sub-fleet?',
+    'Scrii': 'Message', 'administratorului pe WhatsApp': 'the administrator on WhatsApp', 'și menționezi că reprezinți un SRL și vrei să colaborezi ca flotă.': 'and mention that you represent a limited company and want to partner as a fleet.',
+    'Cine poate aplica drept flotă?': 'Who can apply as a fleet?',
     'O societate activă (SRL), cu acte la zi și o persoană de contact responsabilă de administrarea curierilor proprii.': 'An active company with up-to-date documents and a contact person responsible for managing its couriers.',
     'Cum aplic pentru parteneriat?': 'How do I apply for a partnership?',
     'Completezi formularul de': 'Complete the',
     'Înregistrare': 'registration form',
-    ', selectezi „SRL” și menționezi că vrei să colaborezi ca sub-flotă.': ', select “SRL” and mention that you want to collaborate as a sub-fleet.',
+    ', selectezi „SRL” și menționezi că vrei să colaborezi ca flotă.': ', select “SRL” and mention that you want to collaborate as a fleet.',
     'Ce pot administra în CIBERO Manager?': 'What can I manage in CIBERO Manager?',
     'În funcție de permisiuni: curieri, statusuri, cereri, vehicule, balanțe, acces cash, leaduri și istoricul operațiunilor.': 'Depending on your permissions: couriers, statuses, requests, vehicles, balances, cash access, leads and operation history.',
     'Primesc ajutor pentru recrutare?': 'Do I receive recruitment support?',
     'Da. Poți primi candidați prin sistemul de repartizare și îi poți urmări până la activare. Contactarea și coordonarea lor rămân în responsabilitatea ta.': 'Yes. You can receive candidates through the allocation system and track them through activation. Contacting and coordinating them remains your responsibility.',
     'Cine răspunde de banii cash?': 'Who is responsible for cash?',
-    'Administratorul sub-flotei răspunde de curierii proprii care lucrează cu numerar și de respectarea termenelor de depunere.': 'The sub-fleet administrator is responsible for their couriers who handle cash and for meeting deposit deadlines.',
+    'Administratorul flotei răspunde de curierii proprii care lucrează cu numerar și de respectarea termenelor de depunere.': 'The fleet administrator is responsible for their couriers who handle cash and for meeting deposit deadlines.',
     'Cum stabilim comisionul și plățile?': 'How are commission and payments agreed?',
     'Condițiile financiare se discută direct și sunt stabilite clar înainte de semnarea colaborării.': 'Financial terms are discussed directly and clearly agreed before the partnership is signed.',
     'Ce suport primesc curierii mei?': 'What support do my couriers receive?',
@@ -198,8 +199,8 @@
         ]
       },
       subfleet: {
-        title: 'Parteneriat pentru sub-flote',
-        cta: 'Mergi la pagina de Sub-Flote',
+        title: 'Parteneriat pentru flote',
+        cta: 'Mergi la pagina de Flote',
         general: [
           'Panou propriu, administrarea curierilor, recrutare, tichete, rapoarte și suport operațional într-un singur ecosistem.',
           'Ai un SRL activ, o persoană responsabilă, curieri verificați și respecți regulile platformelor, GDPR și controlul cash.',
@@ -224,7 +225,7 @@
           ],
           [
             'Rezultatele depind de cât de activă e echipa ta. Noi îți dăm infrastructura, iar munca de coordonare rămâne la tine.',
-            'Accesul în panou e limitat la curierii sub-flotei tale.',
+            'Accesul în panou e limitat la curierii flotei tale.',
             'Condițiile financiare (comision, plăți) le stabilim direct, la discuție, înainte de semnare.'
           ]
         ]
@@ -270,8 +271,8 @@
         ]
       },
       subfleet: {
-        title: 'Sub-fleet partnership',
-        cta: 'Go to the Sub-Fleet page',
+        title: 'Fleet partnership',
+        cta: 'Go to the Fleet page',
         general: [
           'Your own dashboard, courier administration, recruitment, tickets, reports and operational support in one ecosystem.',
           'You have an active company, a responsible contact person, verified couriers, and follow platform, GDPR and cash-control rules.',
@@ -296,7 +297,7 @@
           ],
           [
             'Results depend on how active your team is. We provide the infrastructure; coordination remains your responsibility.',
-            'Dashboard access is limited to your sub-fleet’s couriers.',
+            'Dashboard access is limited to your fleet’s couriers.',
             'Financial terms (commission and payments) are agreed directly before signing.'
           ]
         ]
@@ -308,7 +309,7 @@
     if (languageReady) return;
     languageReady = true;
     const script = document.createElement('script');
-    script.src = '/site-language.js?v=22';
+    script.src = '/site-language.js?v=24';
     document.body.append(script);
   }
 

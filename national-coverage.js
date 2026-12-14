@@ -64,6 +64,7 @@
     new ResizeObserver(sizeMapSnow).observe(mapFrame);
     sizeMapSnow();
   }
+  if (header.hasAttribute('data-no-national-status')) return;
   const status = document.createElement('a');
   status.className = 'national-status';
   status.href = '/orase/';

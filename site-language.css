@@ -32,3 +32,22 @@
   .global-header > .public-language-switch { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); margin: 0; z-index: 4; }
   .global-header > .public-language-switch button { min-width: 34px; padding: 5px 7px; }
 }
+
+/* A larger language selector wherever it lives in the public header. */
+html[data-theme] body :is(.global-header, .subfleet-header, .stats-header, header.site-title, .registration-header, .availability-header) .public-language-switch {
+  min-height: 42px;
+  padding: 3px;
+  justify-content: center;
+}
+html[data-theme] body :is(.global-header, .subfleet-header, .stats-header, header.site-title, .registration-header, .availability-header) .public-language-switch button {
+  min-width: 39px;
+  min-height: 34px;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+@media (min-width: 1200px) {
+  html[data-theme] body .global-header > .public-language-switch button {
+    min-width: 42px;
+    min-height: 36px;
+  }
+}
