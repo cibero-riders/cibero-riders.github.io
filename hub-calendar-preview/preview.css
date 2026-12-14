@@ -6,6 +6,10 @@
   overflow: clip;
 }
 
+.hub-payment-panel:has(.preview-calendar:not([hidden])) {
+  border-color: transparent;
+}
+
 .hub-payment-content:has(.preview-calendar) {
   max-height: none;
   overflow: visible;

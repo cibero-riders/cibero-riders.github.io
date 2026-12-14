@@ -209,7 +209,7 @@
         summary.innerHTML = icon('start')+'<span><b>'+shortDate(period(platform,selected).start)+' — '+shortDate(period(platform,selected).end)+'</b><small>'+(language==='en'?'Reporting in progress':'Raportare în curs')+'</small></span>';
       } else for (const kind of kinds) {
         const row = document.createElement('div'); row.className='day-event-summary';
-        const title = kind === 'reset' ? (language==='en'?'Cash balance deposit day':'Zi de depunere a balanței cash') : kindName(kind);
+        const title = kind === 'reset' ? (language==='en'?'Deposit your full cash balance on this day':'Depune integral balanța cash în această zi') : kindName(kind);
         row.innerHTML = icon(kind)+'<span><b>'+shortDate(selected)+'</b><small>'+title+'</small></span>';
         summary.append(row);
       }
@@ -226,7 +226,7 @@
     elements['back-link'].textContent = t.back; elements.eyebrow.textContent = t.eyebrow; elements['page-title'].textContent = t.title; elements.intro.textContent = t.intro; elements['range-label'].textContent = t.range; elements['calendar-title'].textContent = t.calendar; elements['legend-note'].innerHTML = [
       ['start',language === 'en' ? 'New fiscal period' : 'Început de perioadă fiscală'],
       ['end',language === 'en' ? 'Fiscal period closes' : 'Încheiere de perioadă fiscală'],
-      ['reset',language === 'en' ? 'Cash balance reset' : 'Reset al balanței cash'],
+      ['reset',language === 'en' ? 'Reset - deposit the full cash balance' : 'Reset - depunere integrală a balanței cash'],
       ['payment',language === 'en' ? 'Payment day' : 'Zi de plată']
     ].map(([kind,label])=>'<span class="legend-event">'+icon(kind)+'<span>'+label+'</span></span>').join(''); document.querySelector('[data-filter=payment]').parentElement.lastChild.textContent = language === 'en' ? ' Payments' : ' Plăți'; document.querySelector('[data-filter=period]').parentElement.lastChild.textContent = language === 'en' ? ' Periods' : ' Perioade'; document.querySelector('.filters legend').textContent = language === 'en' ? 'Show in calendar' : 'Afișează în calendar'; elements.legend.setAttribute('aria-label', language === 'en' ? 'Calendar legend' : 'Legendă calendar'); document.querySelector('.calendar-video-link span').textContent = language === 'en' ? 'Payment Calendar Explained' : 'Calendarul de Plată Explicat';
     document.querySelectorAll('[data-density]').forEach(button=>{button.textContent=button.dataset.density==='brief'?(language==='en'?'In brief':'Pe scurt'):(language==='en'?'In detail':'În detaliu');button.setAttribute('aria-pressed',String(button.dataset.density===density));});
