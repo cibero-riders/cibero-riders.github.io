@@ -336,3 +336,13 @@ body.audience-prompt-open { overflow: hidden; }
   .audience-prompt-footer { display: flex; padding: 14px 12px 13px; }
   .audience-prompt-cta { width: 100%; min-height: 54px; border-radius: 6px; font-size: 15px; }
 }
+
+/* Keep the supplied portrait artwork fully visible above its caption. */
+.testmode-page .test-presentation .video-frame.demo-thumbnail-frame {
+  aspect-ratio: 941 / 1672;
+  height: auto;
+  min-height: 0;
+  align-self: start;
+}
+.demo-thumbnail-frame .video-play { top: 48.3%; }
+.demo-thumbnail-frame .video-shade { background: linear-gradient(180deg, transparent 85%, #0c0710a6 100%); }
