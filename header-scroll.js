@@ -3,7 +3,7 @@
   const scroller = document.scrollingElement || root;
   let lastOpacity;
   function update() {
-    const opacity = scroller.scrollTop > 0 ? '0.05' : '1';
+    const opacity = scroller.scrollTop > 0 ? '0' : '1';
     if (opacity === lastOpacity) return;
     root.style.setProperty('--cibero-header-opacity', opacity);
     lastOpacity = opacity;

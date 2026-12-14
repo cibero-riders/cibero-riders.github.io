@@ -441,7 +441,7 @@
     renderAudiencePrompt();
     prompt.hidden = false;
     document.body.classList.add('audience-prompt-open');
-    requestAnimationFrame(() => prompt.querySelector('.audience-prompt-close')?.focus());
+    requestAnimationFrame(() => prompt.querySelector('.audience-prompt-close')?.focus({ preventScroll: true }));
   }
 
   function closeAudiencePrompt() {
@@ -449,7 +449,7 @@
     prompt.hidden = true;
     document.body.classList.remove('audience-prompt-open');
     syncChoiceTabs(activeChoice);
-    promptReturnFocus?.focus();
+    promptReturnFocus?.focus({ preventScroll: true });
   }
 
   async function prepareCourier() {
@@ -502,44 +502,12 @@
       openAudiencePrompt(value, sourceTab);
       return;
     }
-    switchAudienceWithoutScroll(value);
+    selectAudienceAtTop(value);
   }
 
-  function switchAudienceWithoutScroll(value) {
-    const left = window.scrollX;
-    const top = window.scrollY;
-    const root = document.documentElement;
-    const previousBehavior = root.style.scrollBehavior;
-    const previousOverflowAnchor = root.style.overflowAnchor;
-    root.style.scrollBehavior = 'auto';
-    root.style.overflowAnchor = 'none';
+  function selectAudienceAtTop(value) {
     activate(value);
-    const restorePosition = () => window.scrollTo(left, top);
-    restorePosition();
-    requestAnimationFrame(() => {
-      restorePosition();
-      requestAnimationFrame(() => {
-        restorePosition();
-        root.style.scrollBehavior = previousBehavior;
-        root.style.overflowAnchor = previousOverflowAnchor;
-      });
-    });
-  }
-
-  async function revealAudience(value) {
-    activate(value);
-    if (value === 'courier') await prepareCourier();
-    const panel = panels.find(item => item.dataset.choicePanel === value);
-    const target = panel?.querySelector('.test-showcase') || panel;
-    setTimeout(() => {
-      if (!target) return;
-      const headerOffset = (document.querySelector('.site-header')?.offsetHeight || 0) + 16;
-      const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
-      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, Math.max(0, top));
-      requestAnimationFrame(() => { document.documentElement.style.scrollBehavior = previousScrollBehavior; });
-    }, 360);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   tabs.forEach((tab, index) => {
@@ -548,7 +516,7 @@
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-      tabs[next].focus();
+      tabs[next].focus({ preventScroll: true });
       chooseAudience(tabs[next].dataset.choice, tabs[next]);
     });
   });
@@ -569,9 +537,9 @@
   document.querySelector('[data-prompt-cta]')?.addEventListener('click', () => {
     const value = promptAudience;
     if (!value) return;
-    revealAudience(value);
     prompt.hidden = true;
     document.body.classList.remove('audience-prompt-open');
+    selectAudienceAtTop(value);
   });
   document.addEventListener('keydown', event => {
     if (!prompt || prompt.hidden) return;
@@ -631,7 +599,7 @@
   function openAudienceFromNavigation(value) {
     prompt.hidden = true;
     document.body.classList.remove('audience-prompt-open');
-    revealAudience(value);
+    selectAudienceAtTop(value);
   }
 
   document.querySelectorAll('.site-header [data-audience-link]').forEach(link => {
