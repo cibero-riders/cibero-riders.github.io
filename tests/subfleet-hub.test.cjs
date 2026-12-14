@@ -197,7 +197,7 @@ for (const html of [fleet, subfleet]) {
   assert.match(html, /id="subfleet-vehicle-options"[\s\S]*?Alege platforma la care vrei să schimbi vehiculul/);
   const vehicleOptions = html.match(/<div id="subfleet-vehicle-options"[\s\S]*?<\/div>\s*<\/div>/)[0];
   assert.match(vehicleOptions, /href="https:\/\/ciberomanager\.com\/cibero-curieri-vehicle"[\s\S]*?Bolt Food/);
-  assert.match(html, /Când e următoarea plată/);
+  assert.match(html, /Calendar de plăți/);
 }
 assert.match(fleet, /<a class="hub-action" href="https:\/\/ciberomanager\.com\/suport-curieri\?cod=RLDE" target="_blank" rel="noopener noreferrer"[\s\S]*?Deschide un ticket[\s\S]*?<\/a>/);
 assert.equal((fleet.match(/href="https:\/\/ciberomanager\.com\/suport-curieri\?cod=RLDE"/g) || []).length, 3);
@@ -207,7 +207,7 @@ assert.doesNotMatch(subfleet, /suport-curieri\?cod=RLDE/);
 assert.match(supportScript, /aria-expanded/);
 assert.match(supportScript, /options\.hidden = expanded/);
 assert.match(script, /subfleetVehiclePrompt:'Choose the platform where you want to change your vehicle'/);
-assert.match(script, /paymentsCategory:'When is the next payment\?'/);
+assert.match(script, /paymentsCategory:'Payment calendar'/);
 assert.match(script, /schedule\.delayed\?\(language==='en'\?'Friday, ':'Vineri, '\):\(language==='en'\?'no later than Friday, ':'cel târziu Vineri, '\)/);
 assert.match(subfleetStyles, /\.hub-subfleet-support \{[\s\S]*?border-bottom: 1px solid var\(--hb-line\)/);
 assert.doesNotMatch(subfleetStyles, /subfleet-browser|subfleet-sidebar|subfleet-view/);

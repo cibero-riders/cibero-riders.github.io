@@ -12,7 +12,7 @@
     hubKicker:'CIBERO · COURIER TOOLS',
     paymentDate:'Payment date',
     paymentPeriod:'Payment period',
-    paymentsCategory:'When is the next payment?',
+    paymentsCategory:'Payment calendar',
     subfleetSupportTitle:'Support and requests',
     subfleetTicketTitle:'Open a ticket',
     subfleetTicketBody:'Send a request to the support team.',
@@ -150,7 +150,7 @@
     woltDepositGuide:'Watch the deposit video guide',
     aircashLocations:'See Aircash locations',
     appsDialogTitle:'Choose a platform and device',
-    paymentsDialogTitle:'Dynamic payment calendar',
+    paymentsDialogTitle:'Payment calendar',
     cashDialogTitle:'Cash rules and deposit guide',
     reimbursementDialogTitle:'See how the 5% reimbursement works',
     faqDialogTitle:'Choose the platform whose FAQ you want to view',
@@ -254,7 +254,7 @@
     },
     plati:{
       titleKey:'paymentsDialogTitle',
-      title:'Calendar dinamic de plată'
+      title:'Calendar de plăți'
     },
     'reguli-cash-si-reset':{
       titleKey:'cashDialogTitle',
