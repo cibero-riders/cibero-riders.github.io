@@ -1,0 +1,260 @@
+/* Shared day/night palettes. Midday continues to use the original CibeRO theme. */
+html[data-theme="light"] {
+  --display-bg: #f5f2eb;
+  --display-panel: #fffdfa;
+  --display-raised: #eee8dd;
+  --display-line: #b7ad9c;
+  --display-ink: #24292c;
+  --display-muted: #50575d;
+  --display-accent: #644912;
+  --display-action: #2b3a43;
+  --display-action-ink: #ffffff;
+}
+html[data-theme="night"] {
+  --display-bg: #17191c;
+  --display-panel: #22252a;
+  --display-raised: #2a2e33;
+  --display-line: #62676d;
+  --display-ink: #f6f3eb;
+  --display-muted: #cbc9c1;
+  --display-accent: #dfc488;
+  --display-action: #e5ca8d;
+  --display-action-ink: #211b13;
+}
+html:is([data-theme="light"], [data-theme="night"]) body {
+  --cibero-header-bg: var(--display-panel);
+  --cream: var(--display-ink);
+  --ivory: var(--display-ink);
+  --text: var(--display-ink);
+  --muted: var(--display-muted);
+  --line: var(--display-line);
+  --panel: var(--display-panel);
+  --surface: var(--display-panel);
+  --surface2: var(--display-raised);
+  --bg: var(--display-bg);
+  --gold: var(--display-accent);
+  --gold-light: var(--display-accent);
+  background: var(--display-bg);
+  color: var(--display-ink);
+}
+html:is([data-theme="light"], [data-theme="night"]) body:not(.onboarding-page)::before {
+  opacity: .045;
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.global-header, .registration-header, .availability-header, .stats-header, header.subfleet-header) {
+  background: var(--display-panel);
+  border-color: var(--display-line);
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.public-theme-switch, .public-language-switch) {
+  background: var(--display-raised);
+  border-color: var(--display-line);
+  box-shadow: none;
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.public-theme-switch, .public-language-switch) button {
+  color: var(--display-muted);
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.public-theme-switch, .public-language-switch) button.active {
+  background: var(--display-action);
+  color: var(--display-action-ink);
+  box-shadow: none;
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.public-theme-switch, .public-language-switch) button:focus-visible {
+  outline: 2px solid var(--display-accent);
+  outline-offset: 2px;
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.courier-nav-panel, .global-header nav.open) {
+  background: var(--display-panel);
+  color: var(--display-ink);
+  border-color: var(--display-line);
+}
+html:is([data-theme="light"], [data-theme="night"]) body .courier-nav-panel a { color: var(--display-ink); }
+html[data-theme="light"] body .global-header .menu-toggle { color: var(--display-action); }
+html[data-theme="night"] body .global-header .menu-toggle { color: var(--display-ink); }
+
+html:is([data-theme="light"], [data-theme="night"]) body :is(.legal-document, .city-banner, .map-shell, .map-summary, .city-search, .city-search-results, .map-selection,
+  .benefit-grid article, .intro-card, .campaign-shell, .campaign-panel, .platform-comparison tbody th) {
+  border-color: var(--display-line);
+  background: var(--display-panel);
+  color: var(--display-ink);
+  box-shadow: none;
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.map-summary, .city-search, .city-search-results, .map-selection) :is(input, select) {
+  background: var(--display-panel);
+  color: var(--display-ink);
+  border-color: var(--display-line);
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.legal-document, .city-banner, .intro-card, .campaign-panel) :is(h1,h2,h3,strong) {
+  color: var(--display-ink);
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.legal-document, .city-banner, .intro-card, .campaign-panel) :is(p, li, small) {
+  color: var(--display-muted);
+}
+html:is([data-theme="light"], [data-theme="night"]) body :is(.legal-kicker, .platforms-kicker, .comparison-hint, .rating-info) { color: var(--display-accent); }
+
+html:is([data-theme="light"], [data-theme="night"]) body.testmode-page {
+  --test-text: var(--display-ink);
+  --test-muted: var(--display-muted);
+  --test-gold: var(--display-accent);
+  --test-surface: var(--display-panel);
+  --test-border: var(--display-line);
+  --test-shadow: #0000;
+}
+html:is([data-theme="light"], [data-theme="night"]) body.testmode-page :is(.test-showcase-glow, .showcase-glow) { display: none; }
+html:is([data-theme="light"], [data-theme="night"]) body.testmode-page :is(.choice-toggle, .test-benefit.showcase-benefit, .home-faq, .home-about, .audience-prompt-dialog, .welcome-guide) {
+  background: var(--display-panel);
+  color: var(--display-ink);
+  border-color: var(--display-line);
+  box-shadow: none;
+}
+html:is([data-theme="light"], [data-theme="night"]) body.testmode-page :is(.test-heading, .showcase-section-title, .home-about h2, .home-faq h2) {
+  color: var(--display-ink);
+  text-shadow: none;
+}
+html:is([data-theme="light"], [data-theme="night"]) body.testmode-page .test-heading-question span {
+  color: var(--display-ink);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+html:is([data-theme="light"], [data-theme="night"]) body.testmode-page :is(.showcase-benefit-toggle, .audience-info-section h3, .home-faq summary) {
+  color: var(--display-ink);
+}
+html:is([data-theme="light"], [data-theme="night"]) body.testmode-page :is(.home-about-copy p, .home-faq details p, .showcase-benefit-detail p, .audience-info-row p) {
+  color: var(--display-muted);
+}
+html:is([data-theme="light"], [data-theme="night"]) body.testmode-page :is(.home-about-question, .test-benefit-icon, .test-benefit-cue, .showcase-heading-arrow) { color: var(--display-accent); }
+html:is([data-theme="light"], [data-theme="night"]) body.testmode-page :is(.home-faq details, .audience-info-card, .welcome-options button) {
+  background: var(--display-raised);
+  color: var(--display-ink);
+  border-color: var(--display-line);
+}
+html:is([data-theme="light"], [data-theme="night"]) body .home-simulator {
+  --sim-text: var(--display-ink);
+  --sim-muted: var(--display-muted);
+  --sim-gold: var(--display-accent);
+  --sim-line: var(--display-line);
+  --sim-base: var(--display-panel);
+  --sim-surface: var(--display-panel);
+}
+html:is([data-theme="light"], [data-theme="night"]) body .collaboration-cta[href] {
+  background: var(--display-action);
+  border-color: var(--display-action);
+  color: var(--display-action-ink);
+  box-shadow: none;
+}
+
+html:is([data-theme="light"], [data-theme="night"]) body.earnings-page {
+  --surface: var(--display-panel);
+  --surface2: var(--display-raised);
+  --line: var(--display-line);
+  --text: var(--display-ink);
+  --muted: var(--display-muted);
+  --gold: var(--display-accent);
+}
+html:is([data-theme="light"], [data-theme="night"]) body.earnings-page :is(.workbench, .result-card) {
+  color: var(--display-ink);
+  background: var(--display-panel);
+}
+html:is([data-theme="light"], [data-theme="night"]) body.earnings-page :is(.gross-panel, .hours-number input, .earnings-view) {
+  background: var(--display-raised);
+  color: var(--display-ink);
+}
+html:is([data-theme="light"], [data-theme="night"]) body.earnings-page :is(.gross-title, .fee > strong, .earnings-criteria li::before) { color: var(--display-accent); }
+html:is([data-theme="light"], [data-theme="night"]) body.earnings-page :is(.collaboration-cta span, .recommended-label span) { color: inherit; }
+
+html:is([data-theme="light"], [data-theme="night"]) body.hub-body {
+  --hb-bg: var(--display-bg);
+  --hb-panel: var(--display-panel);
+  --hb-panel-2: var(--display-raised);
+  --hb-text: var(--display-ink);
+  --hb-muted: var(--display-muted);
+  --hb-gold: var(--display-accent);
+  --hb-line: var(--display-line);
+  --hb-soft: color-mix(in srgb, var(--display-accent), transparent 90%);
+  background: var(--display-bg);
+}
+html:is([data-theme="light"], [data-theme="night"]) body.hub-body :is(.hub-essential, .hub-category-dialog, .hub-category-dialog-shell, .hub-payment-panel, .hub-category-accordion, .hub-category-accordion > summary, .hub-rule, .hub-resource) {
+  background: var(--display-panel);
+  color: var(--display-ink);
+}
+html:is([data-theme="light"], [data-theme="night"]) body .support-guide {
+  --guide-bg: var(--display-panel);
+  --guide-card: var(--display-raised);
+  --guide-text: var(--display-ink);
+  --guide-muted: var(--display-muted);
+  --guide-accent: var(--display-accent);
+  --guide-border: var(--display-line);
+}
+html:is([data-theme="light"], [data-theme="night"]) body:has(.calendar-shell) {
+  --cell: var(--display-raised);
+}
+html:is([data-theme="light"], [data-theme="night"]) body.calendar-preview {
+  background: transparent;
+}
+html:is([data-theme="light"], [data-theme="night"]) body:has(.calendar-shell) :is(.calendar-shell, .calendar-box, .calendar-controls) {
+  color: var(--display-ink);
+  background: var(--display-panel);
+  border-color: var(--display-line);
+}
+
+html:is([data-theme="light"], [data-theme="night"]) body.subfleet-body {
+  --sf-text: var(--display-ink);
+  --sf-muted: var(--display-muted);
+  --sf-gold: var(--display-accent);
+  --sf-gold-strong: var(--display-accent);
+  --sf-line: var(--display-line);
+  --sf-surface: var(--display-panel);
+  --sf-surface-strong: var(--display-panel);
+  --sf-card: var(--display-raised);
+  --sf-gold-soft: color-mix(in srgb, var(--display-accent), transparent 92%);
+}
+html:is([data-theme="light"], [data-theme="night"]) body.subfleet-body :is(.sf-feature-card, .sf-operation-card, .sf-manager-preview, .sf-final-cta, .manager-demo),
+html:is([data-theme="light"], [data-theme="night"]) body[data-i18n="network"] article {
+  color: var(--display-ink);
+  background: var(--display-panel);
+  border-color: var(--display-line);
+}
+html:is([data-theme="light"], [data-theme="night"]) body.onboarding-page {
+  --onboarding-bg: var(--display-bg);
+  --onboarding-card: var(--display-panel);
+  --onboarding-soft: var(--display-raised);
+  --onboarding-active: color-mix(in srgb, var(--display-accent), var(--display-raised) 85%);
+  --onboarding-border: var(--display-line);
+  --onboarding-text: var(--display-ink);
+  --onboarding-muted: var(--display-muted);
+  --onboarding-accent: var(--display-accent);
+  background: var(--display-bg);
+}
+
+html:is([data-theme="light"], [data-theme="night"]) body :is(.site-footer, .subfleet-footer, .site-footer .footer-company-details, .site-footer .footer-company-name, .site-footer .footer-copyright, .subfleet-footer small) {
+  color: var(--display-muted);
+}
+html:is([data-theme="light"], [data-theme="night"]) body .site-footer :is(.footer-legal-links a, .footer-company-details i) {
+  color: var(--display-accent);
+}
+
+/* Section plaques and platform columns use the page palette; icons and dots identify platforms. */
+html:is([data-theme="light"], [data-theme="night"]) body.hub-body .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > :is(summary, .hub-category-link) > :is(.hub-category-title, i) {
+  color: var(--display-ink);
+  text-shadow: none;
+}
+html:is([data-theme="light"], [data-theme="night"]) body.hub-body .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > :is(summary, .hub-category-link) > i {
+  background: var(--display-raised);
+  box-shadow: none;
+}
+html:is([data-theme="light"], [data-theme="night"]) body .platform-comparison tr > :nth-child(n+2) {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--display-panel) 92%, var(--cell-accent)), var(--display-panel));
+  border-color: color-mix(in srgb, var(--display-line) 75%, var(--cell-accent));
+  color: var(--display-ink);
+  box-shadow: none;
+}
+html:is([data-theme="light"], [data-theme="night"]) body .platform-comparison :is(.platform-name, td strong, .score) {
+  color: var(--display-ink);
+  text-shadow: none;
+}
+html:is([data-theme="light"], [data-theme="night"]) body .platform-comparison .score {
+  background: var(--display-raised);
+  border-color: var(--display-line);
+  box-shadow: none;
+}
+html[data-theme="light"] body .winter-map-note { color: var(--display-muted); opacity: 1; }
+html[data-theme="light"] body .city-search input::placeholder { color: var(--display-muted); opacity: 1; }
+html:is([data-theme="light"], [data-theme="night"]) body.earnings-page :is(.gross-numbers output, .result-total output) { color: var(--display-ink); }

@@ -122,3 +122,10 @@ html[data-theme] body[data-home-design] .site-footer a { color:var(--preview-acc
   body[data-home-design="albastru"] .choice-gate .choice-heading { justify-content:flex-start; }
   body[data-home-design="albastru"] .choice-gate { width:min(1120px,100%); }
 }
+
+html[data-theme] body[data-home-design] .site-footer :is(.footer-company-details,.footer-company-name,.footer-copyright) {
+  color: var(--preview-muted);
+}
+html[data-theme] body[data-home-design] .site-footer .footer-company-details i {
+  color: var(--preview-accent);
+}

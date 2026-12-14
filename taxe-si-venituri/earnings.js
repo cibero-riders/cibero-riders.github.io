@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const text = {
-    ro: { direct:'Colaborare directă cu CibeRO', lowerRate:'Comisionul poate scădea când câștigi mai mult', transparent:'Fără rețineri ascunse', directFormula:'Brut × 0,90', other:'Alte forme contractuale', partners:'Prin partenerii noștri', otherCopy:'Nu ai PFA/SRL? Completează formularul și unul din partenerii noștri te va contacta cât mai curând să-ți ofere mai multe detalii.', requestContact:'Vreau să fiu contactat', recommended:'Recomandat', copyright:'© Powered by CibeRO – 2026 | Toate drepturile rezervate', general:'Pe scurt', detailed:'În detaliu', understood:'Am înțeles', 'official-fees':'Acestea sunt formele de colaborare disponibile în prezent la CibeRO. Nu promitem un comision de 7% însoțit de taxe sau rețineri descoperite abia ulterior. Cifrele afișate corespund analizelor reale ale veniturilor și comisioanelor generale.', title:'Simulare Venituri', rate:'LEI / oră · interval estimativ', hours:'Ore lucrate / săptămână', 'hour-unit':'ore',gross:'BRUT ESTIMAT',week:'Săptămână',month:'Lună',year:'An',periodLabel:'Perioada estimării',low:'Scenariul minim · 30 LEI/h',high:'Scenariul maxim · 80 LEI/h',compare:'Compară ce rămâne.', transparency:'Colaborare cu cifrele la vedere.',proof1:'Comisioane explicite',proof2:'Rapoarte de venituri',proof3:'Calendar de plată',proof4:'Suport în CibeRO Manager',cta:'Alege colaborarea', remaining:'Rămas după deducerile afișate',deduction:'Deduceri', fleet:'comision flotă', negotiable:'Comision negociabil la venituri constante', formula:'Formula' },
-    en: { direct:'Work directly with CibeRO', lowerRate:'Your commission may decrease as you earn more', transparent:'No hidden deductions', directFormula:'Gross × 0.90', other:'Other contract options', partners:'Through our partners', otherCopy:'Don’t have a PFA or an SRL? Complete the form and one of our partners will contact you as soon as possible with more details.', requestContact:'I’d like to be contacted', recommended:'Recommended', copyright:'© Powered by CibeRO – 2026 | All rights reserved', general:'In brief', detailed:'Detailed Info', understood:'I understand', 'official-fees':'These are the collaboration options currently available at CibeRO. We do not advertise a 7% commission with fees or deductions disclosed later. The figures shown reflect actual analyses of earnings and standard commissions.', title:'Earnings Simulator',rate:'LEI / hour · estimated range',hours:'Hours worked / week','hour-unit':'hours',gross:'ESTIMATED GROSS',week:'Week',month:'Month',year:'Year',periodLabel:'Estimate period',low:'Low scenario · 30 LEI/h',high:'High scenario · 80 LEI/h',compare:'Compare what remains.', transparency:'Collaboration with the figures in view.',proof1:'Explicit commissions',proof2:'Earnings reports',proof3:'Payment calendar',proof4:'CibeRO Manager support',cta:'Choose your arrangement', remaining:'Remaining after displayed deductions',deduction:'Deductions', fleet:'fleet commission', negotiable:'Negotiable commission with consistent earnings', formula:'Formula' },
+    ro: { direct:'Colaborare directă cu CibeRO', lowerRate:'Comisionul poate scădea când câștigi mai mult', transparent:'Fără rețineri ascunse', directFormula:'Brut × 0,90', other:'Alte forme contractuale', partners:'Prin partenerii noștri', otherCopy:'Nu ai PFA/SRL? Completează formularul și unul din partenerii noștri te va contacta cât mai curând să-ți ofere mai multe detalii.', requestContact:'Vreau să fiu contactat', recommended:'Recomandat', copyright:'© Powered by CibeRO – 2026 | Toate drepturile rezervate', general:'Pe scurt', detailed:'În detaliu', title:'Simulare Venituri', rate:'LEI / oră · interval estimativ', hours:'Ore lucrate / săptămână', 'hour-unit':'ore',gross:'BRUT ESTIMAT',week:'Săptămână',month:'Lună',year:'An',periodLabel:'Perioada estimării',low:'Scenariul minim · 30 LEI/h',high:'Scenariul maxim · 80 LEI/h',compare:'Compară ce rămâne.',cta:'Alege colaborarea', remaining:'Rămas după deducerile afișate',deduction:'Deduceri', fleet:'comision flotă', negotiable:'Comision negociabil la venituri constante', formula:'Formula' },
+    en: { direct:'Work directly with CibeRO', lowerRate:'Your commission may decrease as you earn more', transparent:'No hidden deductions', directFormula:'Gross × 0.90', other:'Other contract options', partners:'Through our partners', otherCopy:'Don’t have a PFA or an SRL? Complete the form and one of our partners will contact you as soon as possible with more details.', requestContact:'I’d like to be contacted', recommended:'Recommended', copyright:'© Powered by CibeRO – 2026 | All rights reserved', general:'In brief', detailed:'Detailed Info', title:'Earnings Simulator',rate:'LEI / hour · estimated range',hours:'Hours worked / week','hour-unit':'hours',gross:'ESTIMATED GROSS',week:'Week',month:'Month',year:'Year',periodLabel:'Estimate period',low:'Low scenario · 30 LEI/h',high:'High scenario · 80 LEI/h',compare:'Compare what remains.',cta:'Choose your arrangement', remaining:'Remaining after displayed deductions',deduction:'Deductions', fleet:'fleet commission', negotiable:'Negotiable commission with consistent earnings', formula:'Formula' },
   };
   const range = document.getElementById('hours');
   const number = document.getElementById('hours-number');
@@ -44,13 +44,6 @@
     document.documentElement.lang=language;
     document.title=`${text[language].title} · CibeRO`;
     document.querySelectorAll('[data-copy]').forEach(e=>{e.textContent=text[language][e.dataset.copy];});
-    const notice = document.querySelector('[data-copy="official-fees"]');
-    const sentence = language === 'en'
-      ? 'We do not advertise a 7% commission with fees or deductions disclosed later.'
-      : 'Nu promitem un comision de 7% însoțit de taxe sau rețineri descoperite abia ulterior.';
-    const [before, after] = text[language]['official-fees'].split(sentence);
-    const emphasis = document.createElement('span'); emphasis.className = 'notice-emphasis'; emphasis.textContent = sentence;
-    notice.replaceChildren(document.createTextNode(before), emphasis, document.createTextNode(after));
     periodControl.setAttribute('aria-label', text[language].periodLabel);
     document.querySelector('[data-view-label]').setAttribute('aria-label', language === 'en' ? 'Level of detail' : 'Nivel de detaliu');
     render();
@@ -89,16 +82,4 @@
   window.addEventListener('storage',e=>{if(e.key==='cibero-language'){language=e.newValue==='en'?'en':'ro';translate();}});
   translate();
 
-  const intro = document.getElementById('earnings-intro');
-  intro.addEventListener('cancel', event => event.preventDefault());
-  intro.addEventListener('keydown', event => {
-    if (event.key === 'Escape') event.preventDefault();
-  });
-  intro.querySelector('button').addEventListener('click', () => {
-    intro.close();
-    content.inert = false;
-    document.getElementById('earnings-title').focus({ preventScroll: true });
-  });
-  content.inert = true;
-  intro.showModal();
 })();

@@ -12,7 +12,6 @@ html[data-theme] #hours{background:linear-gradient(to right,var(--gold) var(--pr
   --surface2: #33212f;
   --line: #735869;
 }
-.earnings-page [inert] { visibility: hidden; }
 .earnings-page .results-heading { align-items: center; }
 .earnings-view {
   display: inline-flex;
@@ -51,51 +50,6 @@ html[data-theme] #hours{background:linear-gradient(to right,var(--gold) var(--pr
 [data-view="general"] :is(.gross-caps, .interval-chart, .deductions, .formula, .proofs) { display: none; }
 [data-view="general"] .transparency { grid-template-columns: 1fr auto; }
 [data-view="general"] .result-total { margin-bottom: 5px; }
-.earnings-intro {
-  width: min(520px, calc(100% - 28px));
-  max-height: calc(100dvh - 28px);
-  margin: auto;
-  padding: clamp(20px, 5vw, 32px);
-  border: 1px solid #b69a647a;
-  border-radius: 18px;
-  color: #fff1dc;
-  background:
-    radial-gradient(ellipse at 15% 0%, #b395c41a, transparent 70%),
-    linear-gradient(135deg, #38283f, #291e32 62%, #221a2b);
-  box-shadow: inset 0 1px 0 #f7e5bd16, 0 18px 50px #10091460;
-}
-.earnings-intro::backdrop { background: #100a13c7; backdrop-filter: blur(4px); }
-.earnings-page .earnings-intro button {
-  font-family: "DM Sans", Arial, sans-serif !important;
-}
-.earnings-page .earnings-intro p {
-  font-family: "DM Sans", Arial, sans-serif !important;
-}
-.earnings-intro p {
-  margin: 0 0 22px;
-  text-align: center;
-  color: #eee1ef;
-  font-size: clamp(16px, 3.8vw, 18px);
-  font-weight: 400;
-  line-height: 1.65;
-}
-.earnings-intro button {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid #e8c77a;
-  border-radius: 8px;
-  background: linear-gradient(125deg,#f8e29e,#d5a74d);
-  color: #281b20;
-  font-size: 15px;
-  font-weight: 700;
-}
-html[data-theme="light"] .earnings-intro {
-  color: #392642;
-  background: linear-gradient(135deg, #f3ebf5, #e5d7eb);
-}
-html[data-theme="light"] .earnings-intro p { color: #49334f; }
-.earnings-page #earnings-title:focus { outline: none; }
 html[data-theme="light"] .earnings-page {
   --surface: #fffaf3;
   --surface2: #f5ebee;
@@ -134,7 +88,6 @@ html[data-theme="night"] .earnings-page .site-header.global-header nav :is(.nav-
 @media(max-width:900px){.earnings-page .result-card,.earnings-page [data-view=general] .result-card{padding:20px}.earnings-page .result-card h3{font-size:19px}.earnings-page .fee>strong{font-size:42px}.earnings-page [data-view=general] .fee>strong{font-size:50px}}
 @media(max-width:680px){.earnings-page .rate-range{max-width:125px}.earnings-page .rate-range strong{font-size:29px}.earnings-page .rate-range span{font-size:12px}.earnings-page .gross-numbers{font-size:clamp(32px,9vw,44px);gap:4px 8px}.earnings-page .gross-numbers>span{font-size:23px}.earnings-page .control-top label{font-size:16px}.earnings-page .hours-number input{width:76px;font-size:30px}.earnings-page .result-card h3{font-size:22px}.earnings-page .result-total output,.earnings-page [data-view=general] .result-total output{font-size:clamp(31px,9vw,40px)}.earnings-page .gross-caps{flex-wrap:wrap;font-size:13px}.earnings-page .results-heading h2{font-size:26px}.earnings-page .fine{font-size:13px}}
 
-.earnings-intro .notice-emphasis{text-decoration-line:underline;text-decoration-color:#c9a75f;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-skip-ink:auto}
 .earnings-page .result-card{position:relative}.earnings-page .result-card.pfa{--accent:var(--gold);border:2px solid var(--gold);box-shadow:inset 0 1px 0 #fff2,0 8px 20px #0001}.earnings-page .recommended-label{position:absolute;top:-15px;right:16px;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid #e8c66c;border-radius:99px;background:linear-gradient(120deg,#f9e3a1,#d4ad52);color:#2c1e23;font-size:12px;line-height:1.4;font-weight:800}.recommended-label svg{width:15px;height:15px;fill:currentColor;flex:none}.earnings-page .recommendation-note{font-size:14px;line-height:1.45;color:var(--gold);margin:10px 0 0}.earnings-page .collaborations{margin-top:22px}
 
 .earnings-page .page-heading{display:block;text-align:center}.earnings-page .gross-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.earnings-page .gross-header .eyebrow{margin-top:7px}.earnings-page .gross-header .rate-range{flex:none;text-align:right}.earnings-page .result-total p>small{display:none}.earnings-page .result-total output{align-items:baseline}.earnings-page .amount-end{display:inline-flex;align-items:baseline;white-space:nowrap;gap:.12em}.earnings-page .amount-end small{font-size:.5em;font-weight:400;line-height:1;margin:0;align-self:baseline}.earnings-page .result-total output .dash{font-size:.62em;font-weight:400}@media(max-width:680px){.earnings-page .gross-header .rate-range{max-width:145px}.earnings-page .gross-header .rate-range strong{font-size:23px}.earnings-page .gross-header .rate-range span{font-size:11px}.earnings-page .amount-end small{font-size:.48em}}
