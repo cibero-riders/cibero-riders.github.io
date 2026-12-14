@@ -355,6 +355,8 @@ body.audience-prompt-open { overflow: hidden; }
     container-type: inline-size;
   }
   .demo-thumbnail-frame .video-poster { background: #080708; }
-  .demo-thumbnail-frame .video-poster img { position: absolute; top: 0; left: 0; height: auto; }
-  .demo-thumbnail-frame .video-play { top: 85.82cqw; }
+  .demo-thumbnail-frame .video-poster img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center; }
+  .demo-thumbnail-frame .video-play { top: 48.3%; }
 }
+
+.demo-thumbnail-frame .video-poster picture { display: contents; }
