@@ -124,10 +124,21 @@ html[lang="en"] .home-simulator [lang="en"] { display: inline; }
 .homepage-choice-page { --home-section-gap:58px; --home-control-gap:28px; }
 .homepage-choice-page .home-simulator { margin-block:var(--home-section-gap) 0; }
 .homepage-choice-page .home-simulator-footer { display:flex; justify-content:center; margin-top:var(--home-control-gap); }
-.homepage-choice-page .home-simulator:has(#home-manager-title) { padding-bottom:var(--home-control-gap); }
+.homepage-choice-page .home-simulator:has(#home-manager-title) { padding-bottom:0; }
 .homepage-choice-page .home-platform-comparison { margin-top:var(--home-section-gap); }
-.homepage-choice-page .subfleet-network { margin-block:0; }
+.homepage-choice-page .subfleet-network { margin-block:var(--home-section-gap) 0; }
 .homepage-choice-page .subfleet-network > .home-section-heading { margin:0 0 24px; text-align:center; font-size:clamp(28px,3.1vw,39px); font-weight:800; line-height:1.2; letter-spacing:-.045em; color:var(--test-text); }
 .subfleet-network [lang="en"], html[lang="en"] .subfleet-network [lang="ro"] { display:none; }
 html[lang="en"] .subfleet-network [lang="en"] { display:inline; }
 @media(max-width:760px) { .homepage-choice-page { --home-section-gap:42px; --home-control-gap:24px; } }
+
+/* Keep full-page actions inside their corresponding simulator. */
+.quick-simulator-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+.homepage-choice-page :is(.quick-simulator-topbar,.md-topbar) > .collaboration-cta { min-height:44px; padding:11px 16px; font-size:14px; line-height:1.3; text-align:center; }
+.homepage-choice-page .md-topbar > .collaboration-cta { margin-inline:auto; }
+@media(max-width:760px) {
+  .homepage-choice-page .md-topbar { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; }
+  .homepage-choice-page .md-topbar > .md-demo-tag { grid-column:2; grid-row:1; }
+  .homepage-choice-page .md-topbar > .collaboration-cta { grid-column:1/-1; grid-row:2; margin:0; justify-self:stretch; }
+  .quick-simulator-topbar > .collaboration-cta { width:100%; }
+}
