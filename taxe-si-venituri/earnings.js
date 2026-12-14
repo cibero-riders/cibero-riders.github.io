@@ -24,7 +24,7 @@
     const unit = t[period].toLocaleLowerCase(language);
     const fixedCost = fmt(data.fixedCost);
     periodButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.period === period)));
-    grossTitle.textContent = t.gross + ' / ' + unit.toLocaleUpperCase(language);
+    grossTitle.textContent = unit.toLocaleUpperCase(language);
     hours = data.hours; range.value = hours; if(syncNumber) number.value = hours;
     range.style.setProperty('--progress', `${hours/168*100}%`);
     range.setAttribute('aria-valuetext',`${hours} ${t['hour-unit']}`);

@@ -39,7 +39,8 @@ html[data-theme] #hours{background:linear-gradient(to right,var(--gold) var(--pr
 }
 
 .earnings-page .earnings-period {
-  margin-top: 16px;
+  margin: 0;
+  justify-self: start;
 }
 
 .earnings-page .earnings-view.earnings-period button {
@@ -152,4 +153,49 @@ html[lang="en"] .earnings-page .transparency h2 {
   .earnings-page [data-view="detailed"] .transparency {
     grid-template-columns: max-content minmax(0, 1fr) auto;
   }
+}
+
+.earnings-page .workbench {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+}
+.earnings-page .hours-control,
+.earnings-page .gross-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-width: 0;
+  gap: 14px;
+  padding: clamp(18px, 2.5vw, 32px);
+}
+.earnings-page .hours-control .control-top { margin-bottom: 2px; }
+.earnings-page .gross-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin: 0;
+  color: var(--gold);
+  font-size: clamp(13px, 1.2vw, 17px);
+  line-height: 1.25;
+  letter-spacing: .035em;
+}
+.earnings-page .gross-title strong {
+  display: block;
+  font-size: clamp(19px, 2vw, 27px);
+  letter-spacing: .01em;
+}
+.earnings-page .gross-header { align-items: center; }
+.earnings-page .gross-numbers {
+  margin: 0;
+  font-size: clamp(27px, 3.5vw, 50px);
+  font-variant-numeric: tabular-nums;
+}
+.earnings-page .gross-numbers output { white-space: nowrap; }
+.earnings-page .gross-numbers small { align-self: baseline; }
+
+@media (max-width: 740px) {
+  .earnings-page .workbench { grid-template-columns: minmax(0, 1fr); }
+  .earnings-page .gross-panel { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .earnings-page .gross-header .rate-range { max-width: 110px; }
+  .earnings-page .gross-numbers { font-size: clamp(27px, 7vw, 42px); }
 }

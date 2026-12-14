@@ -1,5 +1,5 @@
 html[data-theme] {
-  --cibero-header-bg: linear-gradient(110deg, #332229fa, #221621fa);
+  --cibero-header-bg: linear-gradient(110deg, #39252afc, #241a24fc);
 }
 
 html[data-theme="light"] { --cibero-header-bg: #fffaf1fa; }
@@ -10,15 +10,16 @@ html[data-theme] body :is(.site-header.global-header, header.subfleet-header, .s
   top: 0;
   z-index: 100;
   background: var(--cibero-header-bg);
-  transition: opacity .22s ease;
+  opacity: var(--cibero-header-opacity, 1);
+  transition: opacity .16s ease-out;
 }
 
-html[data-header-scrolled] body :is(.site-header.global-header, header.subfleet-header, .stats-header, header.site-title):not(:focus-within, :has(nav.open, details[open])) {
-  opacity: .76;
+html[data-theme] body :is(.site-header.global-header, header.subfleet-header, .stats-header, header.site-title):is(:focus-within, :active, :has(nav.open, details[open])) {
+  opacity: 1;
 }
 
 @media (hover: hover) {
-  html[data-theme][data-header-scrolled] body :is(.site-header.global-header, header.subfleet-header, .stats-header, header.site-title):hover {
+  html[data-theme] body :is(.site-header.global-header, header.subfleet-header, .stats-header, header.site-title):hover {
     opacity: 1;
   }
 }
@@ -77,9 +78,9 @@ html[data-theme="midday"] body {
 html[data-theme="midday"] body,
 html[data-theme="midday"] body.hub-body {
   background:
-    radial-gradient(ellipse 75% 85svh at 12% 0, #71473b38, transparent 90%),
-    radial-gradient(ellipse 70% 80svh at 92% 38svh, #69324720, transparent 90%),
-    linear-gradient(180deg, #291a23, #221621 min(48svh, 52%), #160e20 min(110svh, 87%), #201326);
+    radial-gradient(ellipse 84% 90svh at 10% 12svh, #82534139, transparent 92%),
+    radial-gradient(ellipse 72% 95svh at 91% 0, #351e351c, transparent 90%),
+    linear-gradient(178deg, #35252a 0%, #2a1c26 32%, #231429 70%, #1c1028 100%);
 }
 html[data-theme="midday"] body:not(.onboarding-page)::before { opacity: .25; }
 html[data-theme="midday"] .testmode-page :is(.test-showcase-glow, .showcase-glow) { opacity: .1; }

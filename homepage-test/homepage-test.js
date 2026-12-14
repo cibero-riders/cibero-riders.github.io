@@ -461,6 +461,8 @@
       const sourceMain = source.querySelector('main#acasa');
       if (!sourceMain) throw new Error('Homepage content missing');
       courierContent.replaceChildren(...[...sourceMain.children].map(section => document.importNode(section, true)));
+      const calculator = courierContent.parentElement.querySelector('.home-simulator');
+      if (calculator) courierContent.querySelector('.test-showcase')?.after(calculator);
       const benefitTitle = courierContent.querySelector('#showcase-title > span');
       if (benefitTitle) benefitTitle.textContent = 'Ce primești ca și curier';
       courierLoading.hidden = true;
