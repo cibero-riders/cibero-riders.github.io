@@ -28,7 +28,7 @@ for(const page of pages) {
   assert.ok(head.includes(`rel="canonical" href="${origin}${page.path}"`));
   assert.ok(!head.includes('cibero-riders.github.io'));
   assert.ok(!head.includes('hreflang='),'Do not fabricate separate language URLs');
-  assert.ok(html.includes('<h1'),`${page.file}: primary heading`);
+  assert.equal((html.match(/<h1\b/gi)||[]).length,1,`${page.file}: exactly one primary heading`);
   assert.ok(!titles.has(page.title));titles.add(page.title);
   assert.ok(!descriptions.has(page.description));descriptions.add(page.description);
   const ld=[...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -55,7 +55,15 @@ assert.ok(!sitemap.includes('<lastmod>'));
 for(const route of ['hub','subfleethub','onboarding','statistici','hub-calendar-preview','homepage-test','tiktok-video-preview','design-preview','calendar-concept','calendar-sample','og-quality-002'])assert.match(read(route+'/index.html'),/name="robots" content="noindex/);
 for(const route of ['admin','ticket','tickete','inregistrare','locuri'])assert.match(read(route+'/index.html'),/name="robots" content="noindex/);
 const robots=read('robots.txt');assert.ok(robots.includes('User-agent: *\nAllow: /'));assert.match(robots,/User-agent: GPTBot\nDisallow: \//);assert.match(robots,/Sitemap: https:\/\/cibero.delivery\/sitemap.xml/);
-const home=read('index.html');assert.ok(home.includes('data-prerendered="true"'));assert.ok(home.includes('CibeRO — Delivery Network'));assert.ok(home.includes('Întrebări frecvente'));assert.ok(home.includes('href="/taxe-si-venituri/"'));assert.ok(!home.includes('footer-site-links'));
+const courierSource=read('homepage-test/courier-content.html');
+assert.ok(!/<h1\b/i.test(courierSource),'Injected courier source must not introduce another H1');
+const home=read('index.html');
+assert.match(home, /<h1 class="homepage-primary-heading">/);
+for(const html of [home,courierSource]) {
+  assert.ok(!/<h2><button class="showcase-benefit-toggle"/.test(html),'Benefit headings belong below H2');
+  assert.match(html, /<h3><button class="showcase-benefit-toggle"/);
+}
+assert.ok(home.includes('data-prerendered="true"'));assert.ok(home.includes('CibeRO — Delivery Network'));assert.ok(home.includes('Întrebări frecvente'));assert.ok(home.includes('href="/taxe-si-venituri/"'));assert.ok(!home.includes('footer-site-links'));
 const ctx={window:{}};vm.runInNewContext(read('assets/platform-coverage.js'),ctx);const cities=[...new Set(Object.values(ctx.window.CIBERO_PLATFORM_COVERAGE.cities).flat())];const cityHTML=read('orase/index.html');for(const c of cities)assert.ok(cityHTML.includes(`<li>${c}</li>`));
 const tax=read('taxe-si-venituri/index.html');assert.ok(tax.includes('id="colaborare-pfa-srl"'));assert.ok(tax.includes('id="taxe-si-venituri"'));
 console.log(`PASS SEO: ${pages.length} unique canonical pages, valid JSON-LD/OG, internal links and fragments, sitemap, robots, protected routes, prerendered homepage and ${cities.length} confirmed cities.`);

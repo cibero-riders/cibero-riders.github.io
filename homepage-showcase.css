@@ -131,7 +131,7 @@ html[data-theme="night"] .testmode-page {
   box-shadow: inset 0 1px 0 #fff6d514, 0 8px 22px var(--test-shadow);
   transform: none;
 }
-.testmode-page .test-benefit.showcase-benefit > h2 { max-height: 132px; color: var(--test-text); font-size: clamp(15.3px, 1.215vw, 18px); font-weight: 800; line-height: 1.28; }
+.testmode-page .test-benefit.showcase-benefit > :is(h2,h3) { max-height: 132px; color: var(--test-text); font-size: clamp(15.3px, 1.215vw, 18px); font-weight: 800; line-height: 1.28; }
 .testmode-page .test-benefit .showcase-benefit-toggle {
   grid-template-columns: 38px minmax(0, 1fr) 12px;
   gap: 10px;
@@ -161,7 +161,7 @@ html[data-theme="night"] .testmode-page {
   box-shadow: inset 0 1px 0 #fff7c42b, 0 12px 32px var(--test-shadow);
 }
 .testmode-page .test-benefit:hover .test-benefit-icon { transform: rotate(-7deg) scale(1.06); }
-.testmode-page .test-benefit.showcase-benefit.is-open > h2 { max-height: 0; }
+.testmode-page .test-benefit.showcase-benefit.is-open > :is(h2,h3) { max-height: 0; }
 .testmode-page .test-benefit.showcase-benefit.is-open .showcase-benefit-detail { max-height: 550px; }
 .testmode-page .test-benefit .showcase-benefit-detail p {
   padding: 17px 19px;
@@ -178,7 +178,7 @@ html[data-theme="night"] .testmode-page {
   .testmode-page .test-showcase { grid-template-columns: minmax(260px, .75fr) minmax(0, 1.6fr); gap: 28px; }
   .testmode-page .test-benefit .showcase-benefit-toggle { padding: 15px 12px; gap: 9px; grid-template-columns: 35px minmax(0, 1fr) 12px; }
   .testmode-page .test-benefit-icon { width: 35px; height: 35px; border-radius: 11px; }
-  .testmode-page .test-benefit.showcase-benefit > h2 { font-size: 15.3px; }
+  .testmode-page .test-benefit.showcase-benefit > :is(h2,h3) { font-size: 15.3px; }
 }
 @media (max-width: 960px) {
   .testmode-page .test-showcase { grid-template-columns: 1fr; gap: 38px; padding-top: 30px; }
@@ -200,7 +200,7 @@ html[data-theme="night"] .testmode-page {
   .testmode-page .test-benefit-icon svg { width: 24px; height: 24px; }
   .testmode-page .test-benefit .showcase-benefit-toggle > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   .testmode-page .test-benefit .test-benefit-cue { grid-column: 2; grid-row: 1; }
-  .testmode-page .test-benefit.showcase-benefit > h2 { font-size: 15.3px; }
+  .testmode-page .test-benefit.showcase-benefit > :is(h2,h3) { font-size: 15.3px; }
   .testmode-page .test-benefit .showcase-benefit-detail p { padding: 17px; }
   .testmode-page .test-benefit .showcase-benefit-detail p + p { padding-top: 0; }
   .testmode-page .home-activity-video { width: calc(100% - 32px); margin-top: 42px; }
@@ -253,13 +253,13 @@ html[data-theme="night"] .testmode-page {
   .testmode-page .test-heading-question > span { animation: none; }
 }
 /* Fade the two faces without changing desktop grid dimensions. */
-.testmode-page .test-benefit.showcase-benefit > h2,
+.testmode-page .test-benefit.showcase-benefit > :is(h2,h3),
 .testmode-page .test-benefit .showcase-benefit-detail {
   transform: none;
   transition: opacity .65s ease;
 }
 .testmode-page .test-benefit:hover .test-benefit-icon { transform: none; }
-.testmode-page .test-benefit.showcase-benefit.is-open > h2 { pointer-events: none; }
+.testmode-page .test-benefit.showcase-benefit.is-open > :is(h2,h3) { pointer-events: none; }
 @media (min-width: 961px) {
   .testmode-page .test-benefit.showcase-benefit {
     overflow: hidden;
@@ -270,7 +270,7 @@ html[data-theme="night"] .testmode-page {
     z-index: 4;
     transition: border-color .65s ease, box-shadow .65s ease, z-index 0s;
   }
-  .testmode-page .test-benefit.showcase-benefit.is-open > h2 {
+  .testmode-page .test-benefit.showcase-benefit.is-open > :is(h2,h3) {
     max-height: 132px;
     pointer-events: none;
   }
@@ -368,7 +368,7 @@ html[data-theme="night"] .testmode-page .home-about-cta:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .testmode-page .test-benefit.showcase-benefit,
-  .testmode-page .test-benefit.showcase-benefit > h2,
+  .testmode-page .test-benefit.showcase-benefit > :is(h2,h3),
   .testmode-page .test-benefit .showcase-benefit-detail { transition: none; }
 }
 /* Keep every mobile card in its original two-column slot while its detail opens. */
@@ -389,3 +389,25 @@ html[data-theme="night"] .testmode-page .home-about-cta:focus-visible {
   flex: none;
   color: var(--test-gold);
 }
+
+/* One visible homepage title, shared by both audience tabs. */
+.testmode-page .homepage-primary-heading {
+  width: min(1125px, calc(100% - 40px));
+  margin: clamp(24px, 3vw, 36px) auto 0;
+  color: var(--test-text);
+  font: 800 clamp(22px, 2.3vw, 32px)/1.2 "DM Sans", sans-serif;
+  letter-spacing: -.035em;
+  text-align: center;
+  text-wrap: balance;
+}
+.testmode-page .homepage-primary-heading small {
+  display: block;
+  margin-top: 8px;
+  color: var(--test-muted);
+  font-size: .56em;
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+.homepage-primary-heading [lang="en"], html[lang="en"] .homepage-primary-heading [lang="ro"] { display: none; }
+html[lang="en"] .homepage-primary-heading [lang="en"] { display: inline; }
