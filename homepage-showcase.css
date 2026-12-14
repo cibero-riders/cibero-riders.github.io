@@ -216,6 +216,7 @@ html[data-theme="night"] .testmode-page {
 
 .testmode-page .test-heading {
   min-height: 49px;
+  font-size: clamp(32px, 3.4vw, 44px);
 }
 
 .testmode-page .home-activity-video .showcase-section-title {
@@ -235,6 +236,7 @@ html[data-theme="night"] .testmode-page {
 
   .testmode-page .test-heading {
     min-height: 35px;
+    font-size: 31px;
   }
 
   .testmode-page .home-activity-video .showcase-section-title {
@@ -308,8 +310,6 @@ html[data-theme="night"] .testmode-page {
 .testmode-page .home-faq { margin-bottom: 72px; }
 .testmode-page .home-faq summary { font-size: clamp(16px, 1.25vw, 18px); font-weight: 800; }
 .testmode-page .home-faq details p { font-size: clamp(15px, 1.15vw, 17px); }
-.testmode-page .home-about-copy p { font-size: clamp(16px, 1.3vw, 19px); }
-.testmode-page .home-about-copy .home-about-question { font-size: clamp(20px, 1.75vw, 24px); }
 html[data-theme="light"] .testmode-page .home-about {
   border-color: #c49a4c73;
   background: radial-gradient(ellipse at 50% 0, #f0cf762b, transparent 48%), linear-gradient(145deg, #fffdf8, #f5efe5) !important;
