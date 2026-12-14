@@ -23,9 +23,11 @@ html[data-theme="night"] :is(.network-surface, .network-preview-page) { --net-bg
 @media(prefers-reduced-motion:reduce) { .network-node,.network-wires path[data-from] { transition:none; } }
 
 /* Keep the embedded infographic independent of the page’s global styles. */
-.sf-network-preview .network-surface { padding:24px 18px; min-width:0; font-family:"DM Sans",sans-serif; }
-.sf-network-preview .network-node strong { color:var(--net-text); }
-.sf-network-preview .network-map { column-gap:22px; }
-.sf-network-preview .network-platforms { width:100%; gap:10px; }
-.sf-network-preview .network-surface .platform-node { gap:8px; }
-@media(min-width:981px) { .sf-network-preview .network-node strong { font-size:14px; } .sf-network-preview .platform-node img { width:34px; height:34px; } .sf-network-preview .service-node { padding:14px 8px; } }
+.sf-network-embedded { padding:24px 18px; min-width:0; font-family:"DM Sans",sans-serif; }
+.sf-network-embedded .network-node strong { color:var(--net-text); }
+.sf-network-embedded .network-map { column-gap:22px; }
+.sf-network-embedded .network-platforms { width:100%; gap:10px; }
+.sf-network-embedded .platform-node { gap:8px; }
+@media(min-width:981px) { .sf-network-embedded .network-node strong { font-size:14px; } .sf-network-embedded .platform-node img { width:34px; height:34px; } .sf-network-embedded .service-node { padding:14px 8px; } }
+
+.subfleet-network > .network-surface { width:min(1100px,100%); }

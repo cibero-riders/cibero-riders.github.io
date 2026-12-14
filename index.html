@@ -43,6 +43,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/cibero-favicon-96.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="/assets/cibero-touch-icon-192.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://cibero.delivery/#organization","name":"CibeRO","legalName":"CibeRO S.R.L.","url":"https://cibero.delivery/","logo":{"@type":"ImageObject","url":"https://cibero.delivery/assets/cibero-ci-badge.png","width":1448,"height":1448},"taxID":"RO53182698","telephone":"+40736364334","areaServed":{"@type":"Country","name":"România"},"contactPoint":{"@type":"ContactPoint","telephone":"+40736364334","contactType":"customer support","availableLanguage":["ro","en"],"url":"https://wa.me/40736364334"},"sameAs":["https://www.facebook.com/cibero.riders","https://www.instagram.com/cibero_riders/","https://www.tiktok.com/@cibero.riders","https://www.youtube.com/@CibeRORiders/"]},{"@type":"WebSite","@id":"https://cibero.delivery/#website","name":"CibeRO","url":"https://cibero.delivery/","inLanguage":["ro","en"],"publisher":{"@id":"https://cibero.delivery/#organization"}},{"@type":"WebPage","@id":"https://cibero.delivery/#webpage","url":"https://cibero.delivery/","name":"CibeRO – Rețea de curieri și flote | Bolt Food, Glovo, Wolt","description":"Delivery Network. Livrează independent sau dezvoltă-ți propria flotă de curieri cu CibeRO. Acoperire națională, plăți săptămânale și infrastructură CibeRO Manager.","isPartOf":{"@id":"https://cibero.delivery/#website"},"about":{"@id":"https://cibero.delivery/#organization"},"inLanguage":"ro","mentions":{"@type":"WebPage","name":"CibeRO Manager","url":"https://ciberomanager.com/"}}]}</script>
+<link rel="stylesheet" href="/retea-ui-preview/network.css?v=3"><script defer src="/retea-ui-preview/network.js?v=3"></script>
 </head>
 <body class="testmode-page homepage-choice-page audience-switch-page" data-default-audience="subfleet" data-courier-video="tiktok">
   <header class="site-header global-header standard-public-header">
@@ -310,7 +311,21 @@
         <div class="home-simulator-footer"><a class="collaboration-cta" href="/subflote/"><span lang="ro">Vezi pagina completă pentru flote</span><span lang="en">See the full fleet page</span><span aria-hidden="true">↗</span></a></div>
       </section>
 
-<div class="home-activity-video subfleet-network"><a class="subfleet-network-image" href="/assets/cibero-network-infographic-ro-v2.webp"><img src="/assets/cibero-network-infographic-ro-v2.webp" data-infographic-ro-src="/assets/cibero-network-infographic-ro-v2.webp" data-infographic-en-src="/assets/cibero-network-infographic-en-v2.webp" data-infographic-ro-alt="Infografic despre rețeaua operațională CIBERO pentru flote" data-infographic-en-alt="Infographic about the CIBERO operational network for fleets" alt="Infografic despre rețeaua operațională CIBERO pentru flote" width="1672" height="941" decoding="async" loading="lazy" /></a></div>
+<div class="home-activity-video subfleet-network"><section class="network-surface" aria-label="Rețeaua CibeRO">
+      <div class="network-map">
+        <svg class="network-wires" aria-hidden="true"><defs><marker id="wire-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--net-line)" stroke-width="1.5"/></marker></defs><g data-wires></g></svg>
+        <div class="network-platforms">
+          <div class="network-node platform-node" data-node="bolt"><img src="/assets/ticket-bolt-round.png?v=network-2" alt="" width="42" height="42"><strong>Bolt Food</strong></div>
+          <div class="network-node platform-node" data-node="glovo"><img src="/assets/glovo-round.png?v=network-2" alt="" width="42" height="42"><strong>Glovo</strong></div>
+          <div class="network-node platform-node" data-node="wolt"><img src="/assets/wolt-round.png?v=network-2" alt="" width="42" height="42"><strong>Wolt</strong></div>
+        </div>
+        <div class="network-node manager-node" data-node="manager"><span class="manager-orbit" aria-hidden="true"></span><img src="/assets/cibero-header-gold-desktop@2x.png" width="380" height="144" alt="CibeRO"><strong>CibeRO Manager</strong><small data-net-copy="infrastructure">Infrastructura rețelei</small></div>
+        <div class="network-node service-node admin-node" data-node="admin"><span data-icon="dashboard" aria-hidden="true"></span><strong data-net-copy="admin">Panou administrativ</strong></div>
+        <div class="network-node service-node automation-node" data-node="automation"><span data-icon="automation" aria-hidden="true"></span><strong data-net-copy="automation">Sisteme automatizate</strong></div>
+        <div class="network-node flow-node fleets-node" data-node="fleets"><span data-icon="fleets" aria-hidden="true"></span><strong data-net-copy="fleets">Flote partenere</strong></div>
+        <div class="network-node flow-node couriers-node" data-node="couriers"><span data-icon="courier" aria-hidden="true"></span><strong data-net-copy="couriers">Curieri</strong></div>
+      </div>
+    </section></div>
       <div data-shared-about><!-- fleet-about:start --><section id="despre-noi-flota" class="home-about" aria-labelledby="home-about-title-flota">
       <header>
         <p class="showcase-kicker"><span></span>Cine suntem<span></span></p>

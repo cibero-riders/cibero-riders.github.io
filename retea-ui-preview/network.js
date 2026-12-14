@@ -1,8 +1,10 @@
 (() => {
   const map=document.querySelector('.network-map'), wires=document.querySelector('[data-wires]');
-  const nodes=[...document.querySelectorAll('[data-node]')];
+  if (!map || !wires) return;
+  const surface=map.closest('.network-surface');
+  const nodes=[...surface.querySelectorAll('[data-node]')];
   const icons={dashboard:'M3 4h18v16H3z M3 9h18 M9 9v11',automation:'M9 2h6l1 3 3-1 3 5-2 3 2 3-3 5-3-1-1 3H9l-1-3-3 1-3-5 2-3-2-3 3-5 3 1Z M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',fleets:'M12 3v6 M4 15v-4h16v4 M9 3h6v5H9z M1 16h6v5H1z M9 16h6v5H9z M17 16h6v5h-6z',courier:'M6 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M24 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M3 17h12l3-9h-5 M12 8l-3 6 M8 4h6v5H8z M18 4h3l3 13'};
-  document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[e.dataset.icon]}"/></svg>`);
+  surface.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[e.dataset.icon]}"/></svg>`);
   const copy={ro:{back:'← Înapoi la site',preview:'PREVIEW · REȚEAUA CibeRO',title:'O infrastructură. Conexiuni care contează.',infrastructure:'Infrastructura rețelei',admin:'Panou administrativ',automation:'Sisteme automatizate',fleets:'Flote partenere',couriers:'Curieri',caption:'CibeRO e legătura dintre tine și platforme. Tu îți creezi propriile legături mai departe. Infrastructura noastră te susține!',manager:'CibeRO Manager',bolt:'Bolt Food',glovo:'Glovo',wolt:'Wolt'},en:{back:'← Back to the website',preview:'PREVIEW · CibeRO NETWORK',title:'One infrastructure. Connections that matter.',infrastructure:'The network infrastructure',admin:'Administrative dashboard',automation:'Automated systems',fleets:'Partner fleets',couriers:'Couriers',caption:'CibeRO is the link between you and the platforms. You build your own connections further on. Our infrastructure supports you!',manager:'CibeRO Manager',bolt:'Bolt Food',glovo:'Glovo',wolt:'Wolt'}};
   const edges=[['bolt','manager'],['glovo','manager'],['wolt','manager'],['admin','manager'],['automation','manager'],['manager','fleets'],['fleets','couriers']];
   function language(){return document.documentElement.lang==='en'?'en':'ro';}
