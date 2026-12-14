@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="../hub/hub-dialog-titles.css?v=2" />
   <link rel="stylesheet" href="../hub/hub-cash-priority.css?v=1" />
   <link rel="stylesheet" href="../hub/hub-engraved-controls.css?v=1" />
-<link rel="stylesheet" href="/national-coverage.css?v=13"><link rel="stylesheet" href="/cibero-burgundy.css?v=12"><link rel="stylesheet" href="/hub-calendar-preview/support-guide.css?v=4"><link rel="stylesheet" href="/experience-refinement.css?v=8"></head>
+<link rel="stylesheet" href="/national-coverage.css?v=13"><link rel="stylesheet" href="/cibero-burgundy.css?v=12"><link rel="stylesheet" href="/hub-calendar-preview/support-guide.css?v=4"><link rel="stylesheet" href="/experience-refinement.css?v=8"><link rel="stylesheet" href="/hub-calendar-preview/preview.css?v=7"><link rel="stylesheet" href="/calendar-concept/day-detail.css?v=7"><link rel="stylesheet" href="/hub/video-guides.css?v=1"></head>
 <body class="hub-body" data-hub-variant="subfleet">
   <header class="subfleet-header" data-compact-coverage aria-label="Preferințe de afișare">
     <div class="language-switch public-language-switch" role="group" aria-label="Alege limba"><button class="active" type="button" data-language="ro" aria-pressed="true">RO</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
@@ -124,6 +124,8 @@
 
         <section id="urmatoarea-plata" class="hub-payment-panel">
           <div class="hub-payment-content">
+            <iframe class="preview-calendar" title="Calendar dinamic de plată" height="660" data-src="/calendar-concept/embedded.html?v=10" scrolling="no" hidden></iframe>
+            <div class="preview-old-content">
             <div class="hub-platform-tabs hub-payment-selector" role="tablist" aria-label="Selectează platforma" data-hub-i18n-aria="paymentSelector"><button class="active" type="button" role="tab" aria-selected="true" data-payment-platform="bolt">Bolt Food</button><button type="button" role="tab" aria-selected="false" data-payment-platform="glovo">Glovo</button><button type="button" role="tab" aria-selected="false" data-payment-platform="wolt">Wolt</button></div>
             <div class="hub-pay-stack" aria-live="polite">
               <article class="hub-pay-row hub-payment-bolt" data-payment-card="bolt">
@@ -147,6 +149,7 @@
               </article>
             </div>
             <a class="hub-calendar-button hub-youtube-button" href="https://youtu.be/iBThwch_Tn0" target="_blank" rel="noopener noreferrer"><span class="hub-youtube-mark" aria-hidden="true"><img src="../assets/social-youtube.svg" width="48" height="48" alt="" /></span><span data-hub-i18n="openCalendarYoutube">Vezi calendarul de plată</span><b aria-hidden="true">↗</b></a>
+            </div>
           </div>
         </section>
 
@@ -263,5 +266,5 @@
   <script src="../hub/hub.js?v=68"></script>
   <script src="subfleet-support.js?v=1"></script>
   <script defer src="/site-analytics.js?v=1"></script>
-<script defer src="/national-coverage.js?v=14"></script><script defer src="/hub-calendar-preview/support-guide.js?v=3"></script></body>
+<script defer src="/national-coverage.js?v=14"></script><script defer src="/hub-calendar-preview/support-guide.js?v=3"></script><script src="/hub-calendar-preview/preview.js?v=5"></script><script defer src="/calendar-concept/card-motion.js?v=1"></script></body>
 </html>

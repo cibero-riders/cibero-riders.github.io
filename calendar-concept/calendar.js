@@ -255,7 +255,16 @@
   controls.forEach(button => button.addEventListener('click', () => { language = button.dataset.language; try { localStorage.setItem('cibero-language', language); } catch {} render(); }));
   try { language = localStorage.getItem('cibero-language') === 'en' ? 'en' : 'ro'; } catch {}
   window.addEventListener('storage',event=>{if(event.key==='cibero-language'){language=event.newValue==='en'?'en':'ro';render();}});
-  window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='calendar-settings')return;language=event.data.language==='en'?'en':'ro';render();});
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'calendar-settings') return;
+    if (['light', 'midday', 'night'].includes(event.data.theme)) {
+      document.documentElement.dataset.theme = event.data.theme;
+    }
+    const nextLanguage = event.data.language === 'en' ? 'en' : 'ro';
+    if (language === nextLanguage) return;
+    language = nextLanguage;
+    render();
+  });
   const refresh = () => { const next = todayBucharest(); if (same(next, current)) return; const priorAnchor = anchor; current = next; anchor = parts(current); if (view.year === priorAnchor.year && view.month === priorAnchor.month) view = { ...anchor }; if (same(selected, add(next, -1))) selected = next; render(); };
   setInterval(refresh, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
