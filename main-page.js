@@ -96,6 +96,7 @@ offerTabs.forEach((tab, index) => {
 });
 
 document.querySelectorAll(".video-frame[data-youtube-id]").forEach(frame => {
+  if (frame.closest("[data-choice-panel]")) return; // Audience demos own their player lifecycle.
   const poster = frame.querySelector(".video-poster");
   const thumbnail = poster?.querySelector("img[data-thumbnail-fallback]");
   if (thumbnail) {

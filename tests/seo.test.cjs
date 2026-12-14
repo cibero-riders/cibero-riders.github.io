@@ -1,0 +1,61 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const pages = require('../scripts/seo-pages.json');
+const origin = 'https://cibero.delivery';
+const read = p => fs.readFileSync(path.join(root,p),'utf8');
+const decode = s => s.replace(/&amp;/g,'&').replace(/&quot;/g,'"');
+const titles=new Set(), descriptions=new Set(), errors=[];
+for(const page of pages) {
+  const html=read(page.file), head=html.split('</head>')[0];
+  const get=(attribute,key)=>{
+    const matches=[...head.matchAll(new RegExp(`<meta\\b(?=[^>]*${attribute}="${key}")[^>]*content="([^"]*)"[^>]*>`, 'g'))];
+    assert.equal(matches.length,1,`${page.file}: ${key} count`);
+    return decode(matches[0][1]);
+  };
+  assert.equal(decode(head.match(/<title>(.*?)<\/title>/s)[1]),page.title);
+  assert.equal(get('name','description'),page.description);
+  assert.ok(!get('name','robots').includes('noindex'));
+  assert.equal(get('property','og:url'),origin+page.path);
+  assert.equal(get('property','og:site_name'),'CibeRO');
+  assert.equal(get('property','og:title'),page.title);
+  assert.equal(get('property','og:image'),origin+'/assets/cibero-social-preview-d-v1.png');
+  assert.equal(get('property','og:image:width'),'600');
+  assert.equal(get('property','og:image:height'),'600');
+  assert.equal((head.match(/rel="canonical"/g)||[]).length,1);
+  assert.ok(head.includes(`rel="canonical" href="${origin}${page.path}"`));
+  assert.ok(!head.includes('cibero-riders.github.io'));
+  assert.ok(!head.includes('hreflang='),'Do not fabricate separate language URLs');
+  assert.ok(html.includes('<h1'),`${page.file}: primary heading`);
+  assert.ok(!titles.has(page.title));titles.add(page.title);
+  assert.ok(!descriptions.has(page.description));descriptions.add(page.description);
+  const ld=[...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(ld.length,1);const graph=JSON.parse(ld[0][1])['@graph'];
+  assert.equal(graph.find(n=>n['@type']==='Organization').name,'CibeRO');
+  assert.equal(graph.find(n=>n['@type']==='WebSite').url,origin+'/');
+  assert.equal(graph.find(n=>n['@type']==='WebPage').url,origin+page.path);
+  if(page.path!=='/')assert.equal(graph.find(n=>n['@type']==='BreadcrumbList').itemListElement.at(-1).item,origin+page.path);
+  for(const match of html.matchAll(/\b(?:href|src|srcset)="([^"\s]+)"/g)) {
+    const value=decode(match[1]);if(/^(?:https?:|data:|mailto:|tel:|javascript:)/.test(value))continue;
+    const u=new URL(value,origin+page.path);if(u.origin!==origin)continue;
+    let file=decodeURIComponent(u.pathname).slice(1);if(!file||file.endsWith('/'))file+='index.html';
+    if(!fs.existsSync(path.join(root,file)))errors.push(`${page.file}: missing ${value}`);
+    if(u.hash && fs.existsSync(path.join(root,file)) && file.endsWith('.html')) {
+      const target=read(file);const id=decodeURIComponent(u.hash.slice(1));
+      if(!new RegExp(`\\bid=["']${id}["']`).test(target)) errors.push(`${page.file}: missing fragment ${value}`);
+    }
+  }
+}
+assert.deepEqual(errors,[]);
+const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>/g)||[]).length,pages.length);
+for(const p of pages)assert.ok(sitemap.includes(`<loc>${origin}${p.path}</loc>`));
+assert.ok(!sitemap.includes('<lastmod>'));
+for(const route of ['hub','subfleethub','onboarding','statistici','hub-calendar-preview','homepage-test','tiktok-video-preview','design-preview','calendar-concept','calendar-sample','og-quality-002'])assert.match(read(route+'/index.html'),/name="robots" content="noindex/);
+for(const route of ['admin','ticket','tickete','inregistrare','locuri'])assert.match(read(route+'/index.html'),/name="robots" content="noindex/);
+const robots=read('robots.txt');assert.ok(robots.includes('User-agent: *\nAllow: /'));assert.match(robots,/User-agent: GPTBot\nDisallow: \//);assert.match(robots,/Sitemap: https:\/\/cibero.delivery\/sitemap.xml/);
+const home=read('index.html');assert.ok(home.includes('data-prerendered="true"'));assert.ok(home.includes('CibeRO — Delivery Network'));assert.ok(home.includes('Întrebări frecvente'));assert.ok(home.includes('Colaborare PFA &amp; SRL'));
+const ctx={window:{}};vm.runInNewContext(read('assets/platform-coverage.js'),ctx);const cities=[...new Set(Object.values(ctx.window.CIBERO_PLATFORM_COVERAGE.cities).flat())];const cityHTML=read('orase/index.html');for(const c of cities)assert.ok(cityHTML.includes(`<li>${c}</li>`));
+const tax=read('taxe-si-venituri/index.html');assert.ok(tax.includes('id="colaborare-pfa-srl"'));assert.ok(tax.includes('id="taxe-si-venituri"'));
+console.log(`PASS SEO: ${pages.length} unique canonical pages, valid JSON-LD/OG, internal links and fragments, sitemap, robots, protected routes, prerendered homepage and ${cities.length} confirmed cities.`);

@@ -14,7 +14,7 @@ function audit(directory) {
     const html = fs.readFileSync(file,'utf8');
     for (const header of html.matchAll(/<header\b[^>]*>[\s\S]*?<\/header>/g)) {
       for (const anchor of header[0].matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)) {
-        if (!anchor[0].includes('cibero-ci-badge.png')) continue;
+        if (!/cibero-ci-badge(?:-240)?\.png/.test(anchor[0])) continue;
         checked++;
         assert.match(anchor[0], /<picture>/, `${file}: Ci must have a responsive desktop source`);
         assert.match(anchor[0], /<source[^>]*media="\(min-width: 761px\)"[^>]*cibero-header-gold-desktop/, `${file}: full wordmark required above phone widths`);

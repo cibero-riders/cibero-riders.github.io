@@ -10,7 +10,7 @@ body:not(.onboarding-page)::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: url("/onboarding/assets/onboarding-ornamental-background.png") center/cover no-repeat;
+  background: url("/assets/cibero-ornamental-background.webp") center/cover no-repeat;
   opacity: .42;
   mix-blend-mode: screen;
   pointer-events: none;

@@ -1,0 +1,23 @@
+# Public search pages and rendering resources are crawlable.
+# Noindex on operational/preview pages is served in their HTML, not replaced by robots rules.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Search access does not imply opting into AI model training.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://cibero.delivery/sitemap.xml

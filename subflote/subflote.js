@@ -1,7 +1,7 @@
 (() => {
   const en = {
     heroEyebrow: 'PARTNERSHIP FOR FleetS',
-    heroTitleFirst: 'You grow your team —',
+    heroTitleFirst: 'Build your own fleet —',
     heroTitleSecond: 'we provide the infrastructure.',
     heroSupport: 'You have tools for direct action and support for operations that require our involvement.',
     applyButton: 'Apply as a fleet',

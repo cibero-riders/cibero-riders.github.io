@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-15",
+  "method": "Local Chromium, 8 Mbps down, 80 ms latency, CPU 1x desktop / 4x mobile; external HTTPS blocked, returning RO visitor, cold cache; resource transfer excludes initial HTML document; not field CWV or Lighthouse.",
+  "before": [
+    {
+      "width": 1440,
+      "lcp": 14020,
+      "cls": 0.0044258033240997235,
+      "bytes": 20426537,
+      "resources": 59,
+      "topResources": [
+        {
+          "name": "cibero-courier-demo-desktop-v2.png",
+          "bytes": 2379307
+        },
+        {
+          "name": "social-instagram-cibero.png",
+          "bytes": 2349570
+        },
+        {
+          "name": "social-youtube-cibero.png",
+          "bytes": 2340610
+        },
+        {
+          "name": "cibero-favicon.png?v=6",
+          "bytes": 2313511
+        },
+        {
+          "name": "cibero-fleet-demo-desktop-v2.png",
+          "bytes": 2299226
+        },
+        {
+          "name": "social-facebook-cibero.png",
+          "bytes": 2258289
+        },
+        {
+          "name": "social-tiktok-cibero.png",
+          "bytes": 2188866
+        },
+        {
+          "name": "cibero-subfleet-network-infographic.png",
+          "bytes": 2027093
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "lcp": 7672,
+      "cls": 0.0013862165088903593,
+      "bytes": 18216134,
+      "resources": 58,
+      "topResources": [
+        {
+          "name": "social-instagram-cibero.png",
+          "bytes": 2349570
+        },
+        {
+          "name": "social-youtube-cibero.png",
+          "bytes": 2340610
+        },
+        {
+          "name": "social-facebook-cibero.png",
+          "bytes": 2258289
+        },
+        {
+          "name": "social-tiktok-cibero.png",
+          "bytes": 2188866
+        },
+        {
+          "name": "cibero-subfleet-network-infographic.png",
+          "bytes": 2027093
+        },
+        {
+          "name": "cibero-courier-demo-thumbnail.png",
+          "bytes": 2003676
+        },
+        {
+          "name": "onboarding-ornamental-background.png",
+          "bytes": 1673602
+        },
+        {
+          "name": "cibero-ci-badge.png",
+          "bytes": 1666566
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "width": 1440,
+      "lcp": 1512,
+      "cls": 0.003815922991689751,
+      "bytes": 1280514,
+      "resources": 49,
+      "topResources": [
+        {
+          "name": "cibero-fleet-demo-desktop-v3.webp",
+          "bytes": 310044
+        },
+        {
+          "name": "cibero-subfleet-network-infographic.webp",
+          "bytes": 299874
+        },
+        {
+          "name": "cibero-ornamental-background.webp",
+          "bytes": 156038
+        },
+        {
+          "name": "site-language.js?v=26",
+          "bytes": 53447
+        },
+        {
+          "name": "main-page.css?v=40",
+          "bytes": 44032
+        },
+        {
+          "name": "homepage-test.js?v=39",
+          "bytes": 40821
+        },
+        {
+          "name": "site-theme.css?v=14",
+          "bytes": 33421
+        },
+        {
+          "name": "site-navigation.css?v=41",
+          "bytes": 25381
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "lcp": 1628,
+      "cls": 0.0013862165088903593,
+      "bytes": 1584744,
+      "resources": 49,
+      "topResources": [
+        {
+          "name": "cibero-courier-demo-mobile-v3.webp",
+          "bytes": 327874
+        },
+        {
+          "name": "cibero-subfleet-network-infographic.webp",
+          "bytes": 299874
+        },
+        {
+          "name": "cibero-fleet-demo-mobile-v3.webp",
+          "bytes": 265224
+        },
+        {
+          "name": "cibero-ornamental-background.webp",
+          "bytes": 156038
+        },
+        {
+          "name": "cibero-ci-badge-240.png",
+          "bytes": 70371
+        },
+        {
+          "name": "site-language.js?v=26",
+          "bytes": 53447
+        },
+        {
+          "name": "main-page.css?v=40",
+          "bytes": 44032
+        },
+        {
+          "name": "homepage-test.js?v=39",
+          "bytes": 40821
+        }
+      ]
+    }
+  ]
+}

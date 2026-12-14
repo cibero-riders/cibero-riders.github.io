@@ -309,7 +309,7 @@
     if (languageReady) return;
     languageReady = true;
     const script = document.createElement('script');
-    script.src = '/site-language.js?v=25';
+    script.src = '/site-language.js?v=26';
     document.body.append(script);
   }
 
@@ -462,12 +462,16 @@
     if (courierReady) return;
     if (courierPromise) return courierPromise;
     courierPromise = (async () => { try {
-      const response = await fetch('/homepage-test/courier-content.html', { cache: 'no-store' });
-      if (!response.ok) throw new Error(`Homepage unavailable: ${response.status}`);
-      const source = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const sourceMain = source.querySelector('main#acasa');
-      if (!sourceMain) throw new Error('Homepage content missing');
-      courierContent.replaceChildren(...[...sourceMain.children].map(section => document.importNode(section, true)));
+      const inline = courierContent.dataset.prerendered === 'true';
+      let source = document;
+      if (!inline) {
+        const response = await fetch('/homepage-test/courier-content.html', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Homepage unavailable: ${response.status}`);
+        source = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const sourceMain = source.querySelector('main#acasa');
+        if (!sourceMain) throw new Error('Homepage content missing');
+        courierContent.replaceChildren(...[...sourceMain.children].map(section => document.importNode(section, true)));
+      }
       const calculator = courierContent.parentElement.querySelector('.home-simulator');
       if (calculator) courierContent.querySelector('.test-showcase')?.after(calculator);
       const benefitTitle = courierContent.querySelector('#showcase-title > span');
@@ -479,7 +483,12 @@
       const about = source.querySelector('.home-about');
       const sharedAbout = document.querySelector('[data-shared-about]');
       if (about && sharedAbout) {
-        sharedAbout.replaceChildren(document.importNode(about, true));
+        const copy = document.importNode(about, true);
+        copy.id = 'despre-noi-flota';
+        copy.setAttribute('aria-labelledby', 'home-about-title-flota');
+        const heading = copy.querySelector('#home-about-title');
+        if (heading) heading.id = 'home-about-title-flota';
+        sharedAbout.replaceChildren(copy);
         rememberPageCopy(sharedAbout);
       }
       courierReady = true;

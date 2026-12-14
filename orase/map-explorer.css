@@ -86,3 +86,9 @@ html[lang=ro] :is(.map-explorer-tools,.map-explorer-hint) [lang=en],html[lang=en
   html[data-theme=night] .winter-map .map-selection { background:#202722fa; }
   .map-selection strong { font-size:20px; }
 }
+
+.cities-directory { width: min(1180px, calc(100% - 40px)); margin: 0 auto 36px; color: var(--text); }
+.cities-directory summary { cursor: pointer; font-weight: 700; padding-block: 12px; }
+.cities-directory ul { columns: 4 160px; padding-left: 22px; line-height: 1.8; }
+.cities-directory li { break-inside: avoid; }
+.cities-directory a { color: var(--gold); }

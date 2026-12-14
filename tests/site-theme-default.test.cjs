@@ -79,7 +79,7 @@ for (const file of htmlFiles(root)) {
 for (const cssPath of ['site-theme.css', path.join('public', 'site-theme.css')]) {
   const css = fs.readFileSync(path.join(root, cssPath), 'utf8');
   assert.match(css, /body:not\(\.onboarding-page\)::before/);
-  assert.match(css, /onboarding\/assets\/onboarding-ornamental-background\.png/);
+  assert.match(css, /(?:onboarding\/assets\/onboarding-ornamental-background\.png|assets\/cibero-ornamental-background\.webp)/);
   assert.match(css, /html\[data-theme="light"\] body:not\(\.onboarding-page\)::before/);
   assert.match(css, /html\[data-theme="night"\] body:not\(\.onboarding-page\)::before/);
 }
