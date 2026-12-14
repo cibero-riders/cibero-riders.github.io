@@ -382,3 +382,10 @@ html[data-theme="night"] .testmode-page .home-about-cta:focus-visible {
     grid-column: 1 / -1;
   }
 }
+
+.testmode-page .test-heading .demo-video-icon {
+  width: .9em;
+  height: .9em;
+  flex: none;
+  color: var(--test-gold);
+}

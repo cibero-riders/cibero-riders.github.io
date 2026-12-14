@@ -73,7 +73,7 @@ for (const file of htmlFiles(root)) {
   const html = fs.readFileSync(file, 'utf8');
   if (!/site-theme\.js\?v=15\b/.test(html)) continue;
   const relative = path.relative(root, file).replaceAll('\\', '/');
-  assert.match(html, /<html lang="ro" data-theme="night">/, relative);
+  assert.match(html, /<html lang="ro" data-theme="night"(?: data-language-prompt)?>/, relative);
 }
 
 for (const cssPath of ['site-theme.css', path.join('public', 'site-theme.css')]) {

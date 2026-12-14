@@ -96,3 +96,10 @@ html[data-theme="light"] .audience-switch-page .choice-toggle[data-active="subfl
   .audience-switch-page .choice-toggle { width: 330px; }
   .audience-switch-page .choice-toggle button { min-height: 90px; }
 }
+
+.audience-switch-page .choice-gate:has(.choice-toggle):not(:has(.choice-heading)) {
+  padding-block: 0;
+}
+@media (max-width: 1199px) {
+  .audience-switch-page .choice-gate:not(:has(.choice-heading)) .choice-toggle-row { margin-block: 20px 0; }
+}

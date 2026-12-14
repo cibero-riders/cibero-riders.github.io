@@ -2,6 +2,22 @@
   const key = 'cibero-language';
   const controls = document.querySelectorAll('.public-language-switch [data-language]');
   if (!controls.length) return;
+  const visitKey = 'cibero-language-visit-v1';
+  const visitTimeout = 30 * 60 * 1000;
+  let lastActivity = 0;
+  let languageConfirmed = false;
+  let languageDialog;
+  function rememberVisit() {
+    lastActivity = Date.now();
+    try { localStorage.setItem(visitKey, String(lastActivity)); } catch {}
+  }
+  function finishLanguageChoice() {
+    languageConfirmed = true;
+    rememberVisit();
+    if (languageDialog?.open) languageDialog.close();
+    document.documentElement.dataset.languageReady = 'true';
+    document.dispatchEvent(new CustomEvent('cibero:language-ready'));
+  }
   const originalTitle = document.title;
   const originalDescription = document.querySelector('meta[name="description"]')?.getAttribute('content');
   const translations = {
@@ -96,7 +112,7 @@
   });
   const attributeOriginals = new WeakMap();
   Object.assign(translations, {
-    'CibeRO - Prezentare': 'CibeRO - Introduction', '- Prezentare': '- Introduction', 'Introducere': 'Intro', 'Cu noi ai parte de': 'What you get from us', 'Din atâtea flote, de ce noi?': 'Out of so many fleets, why us?', 'o treaptă în dezvoltare': 'One step in your development', 'Înregistrează-te': 'Sign up', 'Tot ce ai nevoie': 'Everything you need', 'ca să livrezi': 'to deliver',
+    'CibeRO - Prezentare': 'CibeRO - Introduction', '- Prezentare': '- Introduction', 'Introducere': 'Intro', 'Curier - DEMO': 'Courier - DEMO', 'Flotă - DEMO': 'Fleet - DEMO', 'Cu noi ai parte de': 'What you get from us', 'Din atâtea flote, de ce noi?': 'Out of so many fleets, why us?', 'o treaptă în dezvoltare': 'One step in your development', 'Înregistrează-te': 'Sign up', 'Tot ce ai nevoie': 'Everything you need', 'ca să livrezi': 'to deliver',
     'Activare rapidă': 'Fast activation', 'Rapoarte și plăți săptămânale': 'Weekly reports and payments',
     'Campanii și beneficii exclusive': 'Exclusive campaigns and benefits', 'Suport dedicat': 'Dedicated support', '50+ orașe': '50+ cities',
     '800+ membri parteneri': '800+ partner members', 'O comunitate numeroasă care îți poate spune mai multe despre noi. Acces în grup imediat după înregistrare.': 'A large community that can tell you more about us. You can join the group right after registration.', 'Oportunități de dezvoltare': 'Growth opportunities', 'Dacă ai deja o flotă sau vrei să îți deschizi una prin CibeRO, noi îți oferim infrastructura și platformele noastre pentru o dezvoltare mult mai ușoară, cât și rapidă. 🚀': 'If you already have a fleet or want to start one through CibeRO, we provide our infrastructure and platforms to help you grow much more easily and quickly. 🚀', 'Grup pentru comunitate': 'Community group', 'Canal de anunțuri oficial': 'Official announcements channel',
@@ -202,8 +218,45 @@
     try { localStorage.setItem(key, lang); } catch {}
     document.dispatchEvent(new CustomEvent('cibero:language-change', { detail: { language: lang } }));
   }
-  controls.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+  controls.forEach((button) => button.addEventListener('click', () => {
+    setLanguage(button.dataset.language);
+    if (document.documentElement.hasAttribute('data-language-prompt')) finishLanguageChoice();
+  }));
   let savedLanguage;
   try { savedLanguage = localStorage.getItem(key) || localStorage.getItem('cibero-campaign-language'); } catch {}
   setLanguage(savedLanguage === 'en' ? 'en' : 'ro');
+  if (!document.documentElement.hasAttribute('data-language-prompt')) return;
+  let previousActivity = 0;
+  try { previousActivity = Number(localStorage.getItem(visitKey)) || 0; } catch {}
+  if (previousActivity && Date.now() - previousActivity < visitTimeout && ['ro', 'en'].includes(savedLanguage)) {
+    finishLanguageChoice();
+  } else {
+    try { localStorage.removeItem('cibero-welcome-v1'); } catch {}
+    languageDialog = document.createElement('dialog');
+    languageDialog.className = 'language-welcome';
+    languageDialog.setAttribute('aria-labelledby', 'language-welcome-title');
+    languageDialog.innerHTML = '<div class="public-language-switch"><h2 id="language-welcome-title"><span lang="ro">Alege limba</span><span lang="en">Choose your language</span></h2><div class="language-welcome-options"><button type="button" data-choose-language="ro"><strong>RO</strong><span lang="ro">Română</span></button><button type="button" data-choose-language="en"><strong>EN</strong><span lang="en">English</span></button></div></div>';
+    languageDialog.addEventListener('cancel', event => event.preventDefault());
+    languageDialog.querySelectorAll('[data-choose-language]').forEach(button => button.addEventListener('click', () => {
+      setLanguage(button.dataset.chooseLanguage);
+      finishLanguageChoice();
+    }));
+    document.body.append(languageDialog);
+    languageDialog.showModal();
+  }
+  function recordActivity() {
+    if (languageConfirmed && Date.now() - lastActivity > 60000) rememberVisit();
+  }
+  window.addEventListener('pointerdown', recordActivity, { passive: true });
+  window.addEventListener('keydown', recordActivity);
+  window.addEventListener('scroll', recordActivity, { passive: true });
+  window.addEventListener('pagehide', () => { if (languageConfirmed) rememberVisit(); });
+  window.addEventListener('storage', event => {
+    if (event.key !== visitKey || !event.newValue) return;
+    let selection;
+    try { selection = localStorage.getItem(key); } catch {}
+    if (!['ro', 'en'].includes(selection)) return;
+    setLanguage(selection);
+    if (!languageConfirmed) finishLanguageChoice();
+  });
 })();

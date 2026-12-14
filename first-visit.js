@@ -1,6 +1,7 @@
 (() => {
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
   const key = 'cibero-welcome-v1';
+  function showWelcome() {
   try { if (localStorage.getItem(key)) return; } catch {}
   // A direct audience link already expresses the visitor's intent.
   if (['#curieri', '#sub-flote'].includes(location.hash)) return;
@@ -33,4 +34,7 @@
   new MutationObserver(syncLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.addEventListener('cibero:language-change',syncLanguage);
   dialog.showModal();
+  }
+  if (document.documentElement.dataset.languageReady === 'true') showWelcome();
+  else document.addEventListener('cibero:language-ready', showWelcome, { once: true });
 })();

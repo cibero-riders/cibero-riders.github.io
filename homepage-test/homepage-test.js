@@ -309,7 +309,7 @@
     if (languageReady) return;
     languageReady = true;
     const script = document.createElement('script');
-    script.src = '/site-language.js?v=24';
+    script.src = '/site-language.js?v=25';
     document.body.append(script);
   }
 

@@ -52,5 +52,6 @@
   checkbox.required = !confirmed;
   checkbox.closest("label").hidden = confirmed;
   enter.disabled = !confirmed;
-  guide.showModal();
+  if (document.documentElement.dataset.languageReady === 'true' || !document.documentElement.hasAttribute('data-language-prompt')) guide.showModal();
+  else document.addEventListener('cibero:language-ready', () => guide.showModal(), { once: true });
 })();
