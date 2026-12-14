@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/site-theme.css?v=14"><link rel="stylesheet" href="/site-language.css?v=6">
-  <link rel="stylesheet" href="network.css?v=1">
-  <script defer src="/site-theme.js?v=15"></script><script defer src="/site-language.js?v=26"></script><script defer src="network.js?v=1"></script>
+  <link rel="stylesheet" href="network.css?v=2">
+  <script defer src="/site-theme.js?v=15"></script><script defer src="/site-language.js?v=26"></script><script defer src="network.js?v=2"></script>
 </head>
-<body>
+<body class="network-preview-page">
   <header class="network-preview-header">
     <a class="preview-brand" href="/#sub-flote" aria-label="CibeRO"><img src="/assets/cibero-header-gold-desktop@2x.png" width="380" height="144" alt="CibeRO"></a>
     <div class="preview-controls"><div data-theme-switch></div><div class="public-language-switch" role="group" aria-label="RO / EN"><button type="button" data-language="ro">RO</button><button type="button" data-language="en">EN</button></div></div>
@@ -24,19 +24,16 @@
       <div class="network-map">
         <svg class="network-wires" aria-hidden="true"><defs><marker id="wire-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--net-line)" stroke-width="1.5"/></marker></defs><g data-wires></g></svg>
         <div class="network-platforms">
-          <button type="button" class="network-node platform-node" data-node="bolt"><img src="/assets/ticket-bolt-round.png" alt="" width="42" height="42"><strong>Bolt Food</strong></button>
-          <button type="button" class="network-node platform-node" data-node="glovo"><img src="/assets/glovo-round.png" alt="" width="42" height="42"><strong>Glovo</strong></button>
-          <button type="button" class="network-node platform-node" data-node="wolt"><img src="/assets/wolt-round.png" alt="" width="42" height="42"><strong>Wolt</strong></button>
+          <div class="network-node platform-node" data-node="bolt"><img src="/assets/ticket-bolt-round.png?v=network-2" alt="" width="42" height="42"><strong>Bolt Food</strong></div>
+          <div class="network-node platform-node" data-node="glovo"><img src="/assets/glovo-round.png?v=network-2" alt="" width="42" height="42"><strong>Glovo</strong></div>
+          <div class="network-node platform-node" data-node="wolt"><img src="/assets/wolt-round.png?v=network-2" alt="" width="42" height="42"><strong>Wolt</strong></div>
         </div>
-        <button type="button" class="network-node manager-node" data-node="manager"><span class="manager-orbit" aria-hidden="true"></span><img src="/assets/cibero-header-gold-desktop@2x.png" width="380" height="144" alt="CibeRO"><strong>CibeRO Manager</strong><small data-net-copy="infrastructure">Infrastructura rețelei</small></button>
-        <button type="button" class="network-node service-node admin-node" data-node="admin"><span data-icon="dashboard" aria-hidden="true"></span><strong data-net-copy="admin">Panou administrativ</strong></button>
-        <button type="button" class="network-node service-node support-node" data-node="support"><span data-icon="support" aria-hidden="true"></span><strong data-net-copy="support">Ticketing cu asistență integrată</strong></button>
-        <button type="button" class="network-node service-node automation-node" data-node="automation"><span data-icon="automation" aria-hidden="true"></span><strong data-net-copy="automation">Sisteme automatizate</strong></button>
-        <button type="button" class="network-node flow-node fleets-node" data-node="fleets"><span data-icon="fleets" aria-hidden="true"></span><strong data-net-copy="fleets">Flote partenere</strong></button>
-        <button type="button" class="network-node flow-node couriers-node" data-node="couriers"><span data-icon="courier" aria-hidden="true"></span><strong data-net-copy="couriers">Curieri</strong></button>
-        <button type="button" class="network-node flow-node customers-node" data-node="customers"><span data-icon="customers" aria-hidden="true"></span><strong data-net-copy="customers">Clienți</strong></button>
+        <div class="network-node manager-node" data-node="manager"><span class="manager-orbit" aria-hidden="true"></span><img src="/assets/cibero-header-gold-desktop@2x.png" width="380" height="144" alt="CibeRO"><strong>CibeRO Manager</strong><small data-net-copy="infrastructure">Infrastructura rețelei</small></div>
+        <div class="network-node service-node admin-node" data-node="admin"><span data-icon="dashboard" aria-hidden="true"></span><strong data-net-copy="admin">Panou administrativ</strong></div>
+        <div class="network-node service-node automation-node" data-node="automation"><span data-icon="automation" aria-hidden="true"></span><strong data-net-copy="automation">Sisteme automatizate</strong></div>
+        <div class="network-node flow-node fleets-node" data-node="fleets"><span data-icon="fleets" aria-hidden="true"></span><strong data-net-copy="fleets">Flote partenere</strong></div>
+        <div class="network-node flow-node couriers-node" data-node="couriers"><span data-icon="courier" aria-hidden="true"></span><strong data-net-copy="couriers">Curieri</strong></div>
       </div>
-      <div class="network-detail" aria-live="polite" aria-atomic="true"><span class="detail-mark" aria-hidden="true"></span><div><h2 data-detail-title>CibeRO Manager</h2><p data-detail-body></p></div></div>
     </section>
     <p class="network-caption" data-net-copy="caption">CibeRO e legătura dintre tine și platforme. Tu îți creezi propriile legături mai departe. Infrastructura noastră te susține!</p>
   </main>
