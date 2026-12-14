@@ -61,8 +61,7 @@ html[data-theme="night"] .earnings-page {
   --line: #554b57;
 }
 
-html[data-theme="night"] .earnings-page .workbench,
-html[data-theme="night"] .earnings-page .site-header.global-header nav :is(.nav-manage, .courier-nav > summary) {
+html[data-theme="night"] .earnings-page .workbench {
   background: linear-gradient(125deg, var(--surface2), var(--surface));
 }
 

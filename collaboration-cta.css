@@ -42,6 +42,10 @@ html[data-theme] .collaboration-cta .collaboration-icon {
   object-fit: contain;
 }
 
+html[data-theme="night"] .collaboration-cta img.collaboration-icon {
+  filter: var(--collaboration-icon-filter, brightness(0));
+}
+
 .collaboration-cta [lang="en"], html[lang="en"] .collaboration-cta [lang="ro"] { display: none; }
 html[lang="en"] .collaboration-cta [lang="en"] { display: inline; }
 html[data-theme] .site-header nav .collaboration-cta::after { display: none; }

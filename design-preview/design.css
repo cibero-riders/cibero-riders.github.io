@@ -1,5 +1,6 @@
 /* Palette studies for the interactive homepage preview. */
 body[data-home-design="clar"] {
+  --collaboration-icon-filter: brightness(0) invert(1);
   --preview-bg: #f5f2eb;
   --preview-panel: #fffdfa;
   --preview-contrast: #e9e4da;
