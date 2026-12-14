@@ -250,3 +250,9 @@ p.sf-feature-lead { display: block; font-size: 17px; line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) {
   .subfleet-page :is(.sf-button, .sf-jump-grid a) { transition: none; }
 }
+
+/* Match the adjacent network infographic on desktop. */
+@media(min-width:981px) {
+  .sf-hero-media:has(> .network-surface) .sf-video-showcase { display:flex; align-items:stretch; }
+  .sf-hero-media:has(> .network-surface) .sf-video-frame { flex:1; aspect-ratio:auto; }
+}

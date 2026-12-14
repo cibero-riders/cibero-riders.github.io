@@ -503,6 +503,18 @@
     return courierPromise;
   }
 
+  function syncPrimaryHeading() {
+    if (!document.body.hasAttribute('data-home-heading-sync')) return;
+    document.querySelectorAll('[data-home-tab-heading]').forEach(heading => {
+      const tag = heading.closest('[data-choice-panel]')?.dataset.choicePanel === activeChoice ? 'h1' : 'h2';
+      if (heading.localName === tag) return;
+      const replacement = document.createElement(tag);
+      [...heading.attributes].forEach(attribute => replacement.setAttribute(attribute.name, attribute.value));
+      replacement.append(...heading.childNodes);
+      heading.replaceWith(replacement);
+    });
+  }
+
   function activate(value, updateHash = true) {
     panels.filter(panel => panel.dataset.choicePanel !== value).forEach(panel => {
       panel.querySelectorAll('video, audio').forEach(media => media.pause());
@@ -519,7 +531,8 @@
     panels.forEach(panel => { const active = panel.dataset.choicePanel === value; panel.hidden = !active; panel.classList.toggle('is-active', active); });
     gate.classList.add('has-selection');
     if (updateHash) history.replaceState(null, '', value === 'subfleet' ? '#sub-flote' : '#curieri');
-    if (value === 'courier') prepareCourier();
+    syncPrimaryHeading();
+    if (value === 'courier') prepareCourier().then(syncPrimaryHeading);
   }
 
   function chooseAudience(value, sourceTab) {

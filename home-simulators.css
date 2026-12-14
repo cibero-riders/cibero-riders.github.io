@@ -120,3 +120,14 @@ html[lang="en"] .home-simulator [lang="en"] { display: inline; }
 
 .home-platform-comparison { margin-top: clamp(40px, 5vw, 58px); }
 .home-simulator > .home-section-heading, .home-platform-comparison > .home-section-heading { margin: 0 0 24px; text-align: center; font-size: clamp(28px, 3.1vw, 39px); font-weight: 800; line-height: 1.2; letter-spacing: -.045em; }
+/* Shared section rhythm and balanced fleet demo CTA. */
+.homepage-choice-page { --home-section-gap:58px; --home-control-gap:28px; }
+.homepage-choice-page .home-simulator { margin-block:var(--home-section-gap) 0; }
+.homepage-choice-page .home-simulator-footer { display:flex; justify-content:center; margin-top:var(--home-control-gap); }
+.homepage-choice-page .home-simulator:has(#home-manager-title) { padding-bottom:var(--home-control-gap); }
+.homepage-choice-page .home-platform-comparison { margin-top:var(--home-section-gap); }
+.homepage-choice-page .subfleet-network { margin-block:0; }
+.homepage-choice-page .subfleet-network > .home-section-heading { margin:0 0 24px; text-align:center; font-size:clamp(28px,3.1vw,39px); font-weight:800; line-height:1.2; letter-spacing:-.045em; color:var(--test-text); }
+.subfleet-network [lang="en"], html[lang="en"] .subfleet-network [lang="ro"] { display:none; }
+html[lang="en"] .subfleet-network [lang="en"] { display:inline; }
+@media(max-width:760px) { .homepage-choice-page { --home-section-gap:42px; --home-control-gap:24px; } }

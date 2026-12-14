@@ -58,7 +58,7 @@ const robots=read('robots.txt');assert.ok(robots.includes('User-agent: *\nAllow:
 const courierSource=read('homepage-test/courier-content.html');
 assert.ok(!/<h1\b/i.test(courierSource),'Injected courier source must not introduce another H1');
 const home=read('index.html');
-assert.match(home, /<h1 class="homepage-primary-heading">/);
+assert.match(home, /<h1 class="test-heading" data-home-tab-heading>/);
 for(const html of [home,courierSource]) {
   assert.ok(!/<h2><button class="showcase-benefit-toggle"/.test(html),'Benefit headings belong below H2');
   assert.match(html, /<h3><button class="showcase-benefit-toggle"/);
