@@ -401,7 +401,8 @@
     promptContent.innerHTML = common.sectionTitles.map((title, index) => {
       const rows = content[index].map((item, itemIndex) => {
         const icon = infoMode === 'general' ? ['✦', '✓', 'i'][index] : iconSets[index][itemIndex];
-        return `<li class="audience-info-row"><span aria-hidden="true">${icon}</span><p>${item}</p></li>`;
+        const iconClass = icon === '🤝' ? ' class="handshake-unframed"' : '';
+        return `<li class="audience-info-row"><span${iconClass} aria-hidden="true">${icon}</span><p>${item}</p></li>`;
       }).join('');
       return `<section class="audience-info-section"><h3>${title}</h3><ul class="audience-info-list">${rows}</ul></section>`;
     }).join('');

@@ -46,6 +46,12 @@ html[data-theme] .collaboration-cta .collaboration-icon {
 html[lang="en"] .collaboration-cta [lang="en"] { display: inline; }
 html[data-theme] .site-header nav .collaboration-cta::after { display: none; }
 
+html[data-theme] body .handshake-unframed {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
 @media (min-width: 761px) {
   html[data-theme] body .collaboration-cta.mobile-registration-cta[href] { display: none; }
 }
