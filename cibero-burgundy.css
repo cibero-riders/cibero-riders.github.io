@@ -1,9 +1,35 @@
+html[data-theme] {
+  --cibero-header-bg: linear-gradient(110deg, #332229fa, #221621fa);
+}
+
+html[data-theme="light"] { --cibero-header-bg: #fffaf1fa; }
+html[data-theme="night"] { --cibero-header-bg: #151513fa; }
+
+html[data-theme] body :is(.site-header.global-header, header.subfleet-header, .stats-header, header.site-title) {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cibero-header-bg);
+}
+
 html[data-theme] body :is(.site-header.global-header, header.subfleet-header) {
-  position: relative;
-  background: transparent;
   border-bottom-color: transparent;
   box-shadow: none;
   backdrop-filter: none;
+}
+
+html[data-theme] body header.site-title { z-index: 8; }
+
+html[data-theme] body:not(.audience-prompt-open):has(:is(.site-header.global-header, header.subfleet-header, .stats-header, header.site-title)) {
+  overflow-x: clip;
+}
+
+html[data-theme]:has(body > :is(.site-header.global-header, header.subfleet-header, .stats-header)) {
+  scroll-padding-top: 88px;
+}
+
+@media (max-width: 780px) {
+  .onboarding-page .shell:has(> header.site-title) { overflow: clip; }
 }
 
 .nav-earnings [lang="en"], html[lang="en"] .nav-earnings [lang="ro"] {
