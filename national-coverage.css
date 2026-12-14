@@ -1,37 +1,18 @@
 .national-status { display:flex; align-items:center; justify-content:center; gap:9px; width:fit-content; margin:14px auto 0; padding:7px 15px; border:1px solid #35ba7b80; border-radius:999px; background:#103a29; color:#d5ffe8; font:700 13px/1.4 "DM Sans",sans-serif; text-decoration:none; }
-.coverage-signal {
+.coverage-dot {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #63f1a0;
+  box-shadow: 0 0 9px #4dde9780;
 }
 
-.coverage-signal path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.15;
-  stroke-linecap: round;
-  opacity: .8;
+html[data-theme=light] .coverage-dot {
+  background: #157a4b;
+  box-shadow: none;
 }
 
-.coverage-signal circle {
-  fill: #63f1a0;
-  filter: drop-shadow(0 0 2px #4dde97b3);
-}
-
-.coverage-check {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  margin-inline-start: -3px;
-  fill: none;
-  stroke: #74e9a6;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-html[data-theme=light] .coverage-signal circle { fill: #157a4b; filter: none; }
-html[data-theme=light] .coverage-check { stroke: #157a4b; }
 .global-header nav .national-status, .subfleet-header > .national-status { margin: 0; padding: 6px 10px; font-size: 11px; flex-shrink: 0; color: #d5ffe8; }
 html[data-theme=light] .global-header nav .national-status { color: #175535; }
 @media (max-width: 390px) {

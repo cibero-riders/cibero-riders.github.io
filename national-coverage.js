@@ -68,14 +68,8 @@
   status.className = 'national-status';
   status.href = '/orase/';
   status.innerHTML = `
-    <svg class="coverage-signal" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path d="M3.3 12.7a6.65 6.65 0 0 1 0-9.4m9.4 0a6.65 6.65 0 0 1 0 9.4M5.2 10.8a3.95 3.95 0 0 1 0-5.6m5.6 0a3.95 3.95 0 0 1 0 5.6" />
-      <circle cx="8" cy="8" r="1.7" />
-    </svg>
-    <span lang="ro">Național</span><span lang="en">Nationwide</span>
-    <svg class="coverage-check" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-      <path d="m2.5 6 2.3 2.3 4.7-5" />
-    </svg>`;
+    <span class="coverage-dot" aria-hidden="true"></span>
+    <span lang="ro">Toată țara</span><span lang="en">Nationwide</span>`;
   if (location.pathname === status.pathname) status.setAttribute('aria-current', 'page');
   const navigation = header.querySelector('nav');
   const brand = header.querySelector('.brand-wordmark');
