@@ -37,6 +37,12 @@ html[data-theme=light] .global-header nav .national-status { color: #175535; }
 @media (max-width: 390px) {
   .subfleet-header[data-compact-coverage] > .national-status { gap: 5px; padding-inline: 8px; }
 }
+@media (max-width: 360px) {
+  .subfleet-header[data-compact-coverage] { gap: 6px; padding-inline: 8px; }
+  .subfleet-header[data-compact-coverage] > .public-theme-switch { grid-template-columns: repeat(3, 25px); }
+  .subfleet-header[data-compact-coverage] > .public-theme-switch button { width: 25px; }
+  .subfleet-header[data-compact-coverage] > .national-status { padding-inline: 6px; }
+}
 @media (max-width: 760px) {
   .site-header.global-header.winter-header { height: auto; min-height: 102px; padding-bottom: 32px; }
   .global-header > .national-status { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); margin: 0; padding: 4px 11px; font-size: 11px; white-space: nowrap; }
