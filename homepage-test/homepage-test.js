@@ -43,7 +43,7 @@
     'infrastructură pentru creștere': 'infrastructure for growth',
     'VEZI O SCURTĂ PREZENTARE': 'WATCH A SHORT PRESENTATION',
     'Aplică drept flotă': 'Apply as a fleet',
-    'Ce primești ca flotă': 'What you get as a fleet',
+    'Ce primești ca FLOTĂ': 'What you get as a FLEET',
     'Panou propriu': 'Your own dashboard',
     'Control într-un singur loc': 'Control in one place',
     'Îți vezi curierii, statusurile, cererile și istoricul operațiunilor disponibile.': 'View your couriers, statuses, requests and available operation history.',
@@ -136,7 +136,7 @@
       });
     });
     const benefitTitle = courierContent?.querySelector('#showcase-title > span');
-    if (benefitTitle) benefitTitle.textContent = language === 'en' ? 'What you get as a courier' : 'Ce primești ca și curier';
+    if (benefitTitle) benefitTitle.textContent = language === 'en' ? 'What you get as a COURIER' : 'Ce primești ca și CURIER';
     const courierVideoAction = courierContent?.querySelector('.test-showcase .video-action');
     if (courierVideoAction) courierVideoAction.textContent = language === 'en' ? 'WATCH A SHORT PRESENTATION' : 'VEZI O SCURTĂ PREZENTARE';
     const courierAboutParagraph = courierContent?.querySelector('[data-testmode-i18n="about-values"]');
@@ -415,11 +415,11 @@
     if (!main || !detail) return;
     const copy = language === 'en'
       ? value === 'courier'
-        ? ['Deliver independently', 'we connect you with the platforms; you maintain the relationship going forward.']
-        : ['Manage a fleet', 'we provide the infrastructure; you grow and coordinate your team.']
+        ? ['COURIER', 'Deliver independently — we connect you with the platforms; you maintain the relationship going forward.']
+        : ['FLEET', 'Manage a fleet — we provide the infrastructure; you grow and coordinate your team.']
       : value === 'courier'
-        ? ['Livrează independent', 'noi îți facem legătura cu platformele, tu o menții mai departe.']
-        : ['Administrează o flotă', 'noi îți oferim infrastructura, tu îți dezvolți și coordonezi echipa.'];
+        ? ['CURIER', 'Livrează independent — noi îți facem legătura cu platformele, tu o menții mai departe.']
+        : ['FLOTĂ', 'Administrează o flotă — noi îți oferim infrastructura, tu îți dezvolți și coordonezi echipa.'];
     main.textContent = copy[0];
     detail.textContent = copy[1];
   }
@@ -466,7 +466,7 @@
       const calculator = courierContent.parentElement.querySelector('.home-simulator');
       if (calculator) courierContent.querySelector('.test-showcase')?.after(calculator);
       const benefitTitle = courierContent.querySelector('#showcase-title > span');
-      if (benefitTitle) benefitTitle.textContent = 'Ce primești ca și curier';
+      if (benefitTitle) benefitTitle.textContent = 'Ce primești ca și CURIER';
       courierLoading.hidden = true;
       initVideos(courierContent);
       initBenefits(courierContent);
