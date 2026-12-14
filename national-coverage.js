@@ -67,18 +67,15 @@
   const status = document.createElement('a');
   status.className = 'national-status';
   status.href = '/orase/';
-  const compact = header.matches('.standard-public-header, [data-compact-coverage]');
-  const labelRo = compact ? 'Național' : 'Activ în toată țara';
-  const labelEn = compact ? 'Nationwide' : 'Active nationwide';
   status.innerHTML = `
-    <svg class="coverage-icon" viewBox="0 0 20 16" aria-hidden="true" focusable="false">
-      <path d="M2.8 2.4a9 9 0 0 0 0 11.2m2-9a5.8 5.8 0 0 0 0 6.8m10.4-6.8a5.8 5.8 0 0 1 0 6.8m2-9a9 9 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
-      <path d="M6.1 4.7h2.6v6.6H6.1z" fill="#3264df"/>
-      <path d="M8.7 4.7h2.6v6.6H8.7z" fill="#ffdb40"/>
-      <path d="M11.3 4.7h2.6v6.6h-2.6z" fill="#eb3846"/>
-      <rect x="6.1" y="4.7" width="7.8" height="6.6" rx=".5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".65"/>
+    <svg class="coverage-signal" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M3.3 12.7a6.65 6.65 0 0 1 0-9.4m9.4 0a6.65 6.65 0 0 1 0 9.4M5.2 10.8a3.95 3.95 0 0 1 0-5.6m5.6 0a3.95 3.95 0 0 1 0 5.6" />
+      <circle cx="8" cy="8" r="1.7" />
     </svg>
-    <span lang="ro">${labelRo}</span><span lang="en">${labelEn}</span>`;
+    <span lang="ro">Național</span><span lang="en">Nationwide</span>
+    <svg class="coverage-check" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+      <path d="m2.5 6 2.3 2.3 4.7-5" />
+    </svg>`;
   if (location.pathname === status.pathname) status.setAttribute('aria-current', 'page');
   const navigation = header.querySelector('nav');
   const brand = header.querySelector('.brand-wordmark');
