@@ -1,0 +1,169 @@
+{
+  "checkedAt": "2026-12-14T22:05:39.188Z",
+  "results": [
+    {
+      "url": "https://cibero.delivery/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/subflote/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/orase/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/taxe-si-venituri/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/beneficii/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/network/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/campanii/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/platforme/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/confidentialitate/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/termeni/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "url": "https://cibero.delivery/cookie-uri/",
+      "status": 200,
+      "canonical": true,
+      "indexable": true
+    },
+    {
+      "file": "robots.txt",
+      "status": 200,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "file": "sitemap.xml",
+      "status": 200,
+      "type": "application/xml"
+    },
+    {
+      "crawler": "Googlebot",
+      "status": 200,
+      "initialHTML": true
+    },
+    {
+      "crawler": "bingbot",
+      "status": 200,
+      "initialHTML": true
+    },
+    {
+      "crawler": "OAI-SearchBot",
+      "status": 200,
+      "initialHTML": true
+    },
+    {
+      "crawler": "PerplexityBot",
+      "status": 200,
+      "initialHTML": true
+    },
+    {
+      "url": "http://cibero.delivery/",
+      "status": 301,
+      "redirect": "https://cibero.delivery/"
+    },
+    {
+      "url": "https://www.cibero.delivery/",
+      "status": 301,
+      "redirect": "https://cibero.delivery/"
+    },
+    {
+      "url": "https://cibero-riders.github.io/",
+      "status": 301,
+      "redirect": "https://cibero.delivery/"
+    },
+    {
+      "url": "https://cibero.delivery/subflote",
+      "status": 301,
+      "redirect": "https://cibero.delivery/subflote/"
+    },
+    {
+      "url": "/index.html",
+      "status": 200,
+      "canonical": "/",
+      "limitation": "GitHub Pages does not expose per-path HTTP redirect configuration."
+    },
+    {
+      "url": "missing-page",
+      "status": 404
+    },
+    {
+      "route": "hub",
+      "noindex": true
+    },
+    {
+      "route": "subfleethub",
+      "noindex": true
+    },
+    {
+      "route": "onboarding",
+      "noindex": true
+    },
+    {
+      "route": "hub-calendar-preview",
+      "noindex": true
+    },
+    {
+      "image": "cibero-favicon-96.png",
+      "width": 96,
+      "height": 96,
+      "bytes": 23642,
+      "identicalToRepository": true
+    },
+    {
+      "image": "cibero-social-preview-d-v1.png",
+      "width": 600,
+      "height": 600,
+      "bytes": 276492,
+      "identicalToRepository": true
+    },
+    {
+      "manager": "/",
+      "status": 200
+    },
+    {
+      "manager": "/inscriere",
+      "status": 200
+    }
+  ]
+}

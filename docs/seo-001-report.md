@@ -4,7 +4,7 @@ Data: 15 decembrie 2026. Branch: `main`. Flux: commit și push direct, GitHub Pa
 
 ## Rezultat și limite
 
-Implementarea locală și verificările de mai jos sunt finalizate. După publicare, verificarea read-only `node scripts/check-public-seo.cjs` confirmă livrarea publică; rezultatul este păstrat în `docs/seo-001-public-validation.json`.
+Implementat și publicat pe GitHub Pages prin commit-ul `5406821`. Verificarea read-only `node scripts/check-public-seo.cjs` a trecut toate cele **31 de controale publice**; rezultatul este păstrat în `docs/seo-001-public-validation.json`. Au fost confirmate separat afișarea reală publicată pe desktop și mobil, cu resursele externe și fonturile active, și lipsa overflow-ului orizontal. Fără PR, conform fluxului proiectului.
 
 Sitelinks, titlurile și descrierile din rezultatele reale sunt alese de motoarele de căutare. Nu sunt garantate poziții, rich results, citări AI sau termene de reindexare. [Documentația Google despre sitelinks](https://developers.google.com/search/docs/appearance/sitelinks).
 
@@ -95,6 +95,7 @@ Imaginile principale sunt prioritizate, cele neesențiale sunt lazy-loaded, iar 
 - `node tests/site-theme-default.test.cjs` — trecut; testul acceptă și fundalul WebP echivalent.
 - `npm run typecheck`, `npm run build`, verificarea sintaxei scripturilor modificate și `git diff --check` — trecute. Proiectul nu definește o comandă lint separată.
 - JSON-LD verificat local ca JSON și ca structură/conținut coerent; validarea manuală Google Rich Results / Schema.org nu este declarată executată automat.
+- Verificare publică: 11 pagini HTTP 200 cu canonical și indexare corecte, robots/sitemap HTTP 200, patru user-agent-uri de căutare HTTP 200 cu HTML inițial complet, patru redirecturi 301 existente, 404 real, patru rute operaționale/preview noindex, favicon și imagine OG cu dimensiuni/Content-Type/SHA-256 corecte, CibeRO Manager și `/inscriere` HTTP 200.
 - Un test mai vechi, `tests/privacy-contact.test.cjs`, eșuează deoarece așteaptă o adresă email într-o secțiune unde ea lipsea deja în `main` înaintea SEO-001. Confirmat cu `git show HEAD:confidentialitate/index.html` înainte de publicare. Nu a fost modificat textul juridic pentru a satisface o aserțiune veche și nu a fost ascunsă această diferență.
 
 ## Întreținere și fișiere
