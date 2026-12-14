@@ -78,7 +78,7 @@ html[data-theme] .audience-switch-page .choice-toggle button[aria-selected=true]
   background: linear-gradient(140deg, #633c57, #39243f);
   border-color: #d3a6c5;
 }
-.audience-switch-page .choice-toggle button strong { font-size: 15px; }
+.audience-switch-page .choice-toggle button strong { font-size: 15px; text-transform: uppercase; }
 html[data-theme="light"] .audience-switch-page .choice-toggle button[data-choice="courier"] strong { color: #19444b !important; }
 html[data-theme="light"] .audience-switch-page .choice-toggle button[data-choice="subfleet"] strong { color: #5b3653 !important; }
 html[data-theme="light"] .audience-switch-page .choice-toggle[data-active="courier"]::before {
