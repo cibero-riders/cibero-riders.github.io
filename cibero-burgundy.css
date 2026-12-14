@@ -150,3 +150,10 @@ html[data-theme="midday"] body .hub-essential-list > .hub-category-accordion:not
     var(--cibero-card-gradient);
 }
 html[data-theme="midday"] body .hub-essential-list > .hub-category-accordion:not(.hub-category-whatsapp) > summary { background:transparent; }
+
+/* Touch and narrow-screen headers stay readable while scrolling. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  html[data-theme] body :is(.site-header.global-header, header.subfleet-header, .stats-header, header.site-title) {
+    opacity: 1;
+  }
+}
