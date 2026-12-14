@@ -306,7 +306,7 @@ html[data-theme="night"] .testmode-page {
   .testmode-page .test-benefit .showcase-benefit-detail strong { font-size: 18px; }
   .testmode-page .test-benefit .showcase-benefit-detail em { display: inline; margin-top: 0; }
 }
-.testmode-page .home-about { margin-top: 58px; margin-bottom: 0; }
+.testmode-page .home-about { margin-top: 58px; margin-bottom: 58px; }
 .testmode-page .home-faq { margin-bottom: 72px; }
 .testmode-page .home-faq summary { font-size: clamp(16px, 1.25vw, 18px); font-weight: 800; }
 .testmode-page .home-faq details p { font-size: clamp(15px, 1.15vw, 17px); }
@@ -360,7 +360,7 @@ html[data-theme="night"] .testmode-page .home-about-cta:focus-visible {
   box-shadow: inset 0 1px 0 #fffbe6, 0 10px 26px #000c;
 }
 @media (max-width: 600px) {
-  .testmode-page .home-about { margin-top: 42px; }
+  .testmode-page .home-about { margin-top: 42px; margin-bottom: 42px; }
 }
 @media (max-width: 360px) {
   .testmode-page .test-benefit .showcase-benefit-toggle { padding-inline: 10px; }
