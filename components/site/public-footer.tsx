@@ -1,8 +1,8 @@
 const socialLinks = [
-  ["https://www.facebook.com/cibero.riders", "Facebook", "social-facebook-cibero.png"],
-  ["https://www.instagram.com/cibero_riders/", "Instagram", "social-instagram-cibero.png"],
-  ["https://www.tiktok.com/@cibero.riders", "TikTok", "social-tiktok-cibero.png"],
-  ["https://www.youtube.com/@CibeRORiders/", "YouTube", "social-youtube-cibero.png"],
+  ["https://www.facebook.com/cibero.delivery/", "Facebook", "social-facebook-cibero.png"],
+  ["https://www.instagram.com/cibero.delivery/", "Instagram", "social-instagram-cibero.png"],
+  ["https://www.tiktok.com/@cibero.delivery/", "TikTok", "social-tiktok-cibero.png"],
+  ["https://www.youtube.com/@CibeRODelivery/", "YouTube", "social-youtube-cibero.png"],
 ] as const;
 
 export function PublicFooter() {
@@ -22,7 +22,7 @@ export function PublicFooter() {
         <a href="/termeni/">Termeni și Condiții</a>
         <a href="/confidentialitate/">Confidențialitate &amp; GDPR</a>
         <a href="/cookie-uri/">Politica de Cookie-uri</a>
-        <a href="mailto:cibero.riders@gmail.com">Contact</a>
+        <a href="mailto:cibero.delivery@gmail.com">Contact</a>
       </nav>
       <span className="footer-copyright">© Powered by Cibero - 2026 | All rights reserved</span>
     </footer>

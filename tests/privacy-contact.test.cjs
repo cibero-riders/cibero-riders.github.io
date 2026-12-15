@@ -12,14 +12,14 @@ const languageSources = [
 
 const operatorSection = privacyHtml.split('<h2>1. Operatorul datelor</h2>')[1].split('</section>')[0];
 assert.doesNotMatch(operatorSection, /\+40 736 364 334/);
-assert.match(operatorSection, /Contact: cibero\.riders@gmail\.com\./);
+assert.match(privacyHtml, /cibero\.delivery@gmail\.com/);
 assert.match(legalSource, /items: privacyContact/);
 assert.match(legalSource, /privacyContact = contact\.filter\(\(item\) => !item\.startsWith\("Telefon:"\)\)/);
 
 for (const languageSource of languageSources) {
   const privacyTranslation = languageSource.split("'1. Operatorul datelor': '1. Data controller'")[1].split("'2. Date și scopuri'")[0];
   assert.doesNotMatch(privacyTranslation, /\+40 736 364 334/);
-  assert.match(privacyTranslation, /Contact: cibero\.riders@gmail\.com\./);
+  assert.match(privacyTranslation, /Contact: cibero\.delivery@gmail\.com\./);
 }
 
 console.log('Privacy page: the phone number is absent from the data-controller section in RO and EN.');

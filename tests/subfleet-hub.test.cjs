@@ -64,7 +64,7 @@ for (const html of [fleet, subfleet]) {
   assert.match(html, /class="hub-calendar-button hub-youtube-button" href="https:\/\/youtu\.be\/iBThwch_Tn0"/);
   assert.doesNotMatch(html, /class="hub-payment-panel-head"/);
   assert.match(html, /class="hub-youtube-button" href="https:\/\/(?:www\.)?youtube\.com\/shorts\//);
-  assert.match(html, /class="hub-video-category" href="https:\/\/www\.youtube\.com\/@CibeRORiders\/"/);
+  assert.match(html, /class="hub-video-category" href="https:\/\/www\.youtube\.com\/@CibeRODelivery\/"/);
   assert.match(html, /hub-cash-bubbles\.css\?v=4/);
   assert.match(html, /hub\.js\?v=58/);
   assert.doesNotMatch(html, /class="hub-rule-section"|data-hub-i18n="cashKnowTitle"|data-hub-i18n="cashDoTitle"/);

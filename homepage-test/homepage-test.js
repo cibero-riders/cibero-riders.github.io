@@ -310,7 +310,7 @@
     if (languageReady) return;
     languageReady = true;
     const script = document.createElement('script');
-    script.src = '/site-language.js?v=26';
+    script.src = '/site-language.js?v=27';
     document.body.append(script);
   }
 
