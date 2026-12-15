@@ -169,3 +169,8 @@ html[lang="en"] .earnings-page .transparency h2 {
 @media (max-width: 680px) {
   .earnings-page .collaborations, .earnings-page .transparency { grid-template-columns: minmax(0, 1fr); }
 }
+
+.earnings-page .page-heading h1 { font-size:clamp(34px,4.2vw,56px); line-height:1.13; text-wrap:balance; }
+.earnings-page .earnings-subtitle { max-width:790px; margin:18px auto 0; color:var(--muted); font-size:clamp(15px,1.4vw,18px); line-height:1.65; text-wrap:pretty; }
+.earnings-page .collaborations { margin-top:40px; }
+@media(max-width:680px) { .earnings-page .collaborations { margin-top:28px; } }

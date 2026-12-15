@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const text = {
-    ro: { direct:'Colaborare directă cu CibeRO', lowerRate:'Comisionul poate scădea când câștigi mai mult', transparent:'Fără rețineri ascunse', directFormula:'Brut × 0,90', other:'Alte forme contractuale', partners:'Prin partenerii noștri', otherCopy:'Nu ai PFA/SRL? Completează formularul și unul din partenerii noștri te va contacta cât mai curând să-ți ofere mai multe detalii.', requestContact:'Vreau să fiu contactat', recommended:'Recomandat', copyright:'© Powered by CibeRO – 2026 | Toate drepturile rezervate', general:'Pe scurt', detailed:'În detaliu', title:'Simulare Venituri', rate:'LEI / oră · interval estimativ', hours:'Ore lucrate / săptămână', 'hour-unit':'ore',gross:'BRUT ESTIMAT',week:'Săptămână',month:'Lună',year:'An',periodLabel:'Perioada estimării',low:'Scenariul minim · 30 LEI/h',high:'Scenariul maxim · 80 LEI/h',compare:'Compară ce rămâne.',cta:'Alege colaborarea', remaining:'Rămas după deducerile afișate',deduction:'Deduceri', fleet:'comision flotă', negotiable:'Comision negociabil la venituri constante', formula:'Formula' },
-    en: { direct:'Work directly with CibeRO', lowerRate:'Your commission may decrease as you earn more', transparent:'No hidden deductions', directFormula:'Gross × 0.90', other:'Other contract options', partners:'Through our partners', otherCopy:'Don’t have a PFA or an SRL? Complete the form and one of our partners will contact you as soon as possible with more details.', requestContact:'I’d like to be contacted', recommended:'Recommended', copyright:'© Powered by CibeRO – 2026 | All rights reserved', general:'In brief', detailed:'Detailed Info', title:'Earnings Simulator',rate:'LEI / hour · estimated range',hours:'Hours worked / week','hour-unit':'hours',gross:'ESTIMATED GROSS',week:'Week',month:'Month',year:'Year',periodLabel:'Estimate period',low:'Low scenario · 30 LEI/h',high:'High scenario · 80 LEI/h',compare:'Compare what remains.',cta:'Choose your arrangement', remaining:'Remaining after displayed deductions',deduction:'Deductions', fleet:'fleet commission', negotiable:'Negotiable commission with consistent earnings', formula:'Formula' },
+    ro: { direct:'Colaborare directă cu CibeRO', lowerRate:'Comisionul poate scădea când câștigi mai mult', transparent:'Fără rețineri ascunse', directFormula:'Brut × 0,90', other:'Alte forme contractuale', partners:'Prin partenerii noștri', otherCopy:'Nu ai PFA/SRL? Completează formularul și unul din partenerii noștri te va contacta cât mai curând să-ți ofere mai multe detalii.', requestContact:'Vreau să fiu contactat', recommended:'Recomandat', copyright:'© Powered by CibeRO – 2026 | Toate drepturile rezervate', general:'Pe scurt', detailed:'În detaliu', title:'Cât poți câștiga ca și curier', subtitle:'Află cât poți câștiga ca și curier, atât BRUT cât și NET, în funcție de contract, ore muncite săptămânal și perioadă.', rate:'LEI / oră · interval estimativ', hours:'Ore lucrate / săptămână', 'hour-unit':'ore',gross:'BRUT ESTIMAT',week:'Săptămână',month:'Lună',year:'An',periodLabel:'Perioada estimării',low:'Scenariul minim · 30 LEI/h',high:'Scenariul maxim · 80 LEI/h',compare:'Compară ce rămâne.',cta:'Alege colaborarea', remaining:'Rămas după deducerile afișate',deduction:'Deduceri', fleet:'comision flotă', negotiable:'Comision negociabil la venituri constante', formula:'Formula' },
+    en: { direct:'Work directly with CibeRO', lowerRate:'Your commission may decrease as you earn more', transparent:'No hidden deductions', directFormula:'Gross × 0.90', other:'Other contract options', partners:'Through our partners', otherCopy:'Don’t have a PFA or an SRL? Complete the form and one of our partners will contact you as soon as possible with more details.', requestContact:'I’d like to be contacted', recommended:'Recommended', copyright:'© Powered by CibeRO – 2026 | All rights reserved', general:'In brief', detailed:'Detailed Info', title:'How much can you earn as a courier', subtitle:'Find out how much you can earn as a courier, both GROSS and NET, depending on your contract, weekly working hours and selected period.',rate:'LEI / hour · estimated range',hours:'Hours worked / week','hour-unit':'hours',gross:'ESTIMATED GROSS',week:'Week',month:'Month',year:'Year',periodLabel:'Estimate period',low:'Low scenario · 30 LEI/h',high:'High scenario · 80 LEI/h',compare:'Compare what remains.',cta:'Choose your arrangement', remaining:'Remaining after displayed deductions',deduction:'Deductions', fleet:'fleet commission', negotiable:'Negotiable commission with consistent earnings', formula:'Formula' },
   };
   const range = document.getElementById('hours');
   const number = document.getElementById('hours-number');
@@ -45,7 +45,6 @@
     document.title=`${text[language].title} · CibeRO`;
     document.querySelectorAll('[data-copy]').forEach(e=>{e.textContent=text[language][e.dataset.copy];});
     periodControl.setAttribute('aria-label', text[language].periodLabel);
-    document.querySelector('[data-view-label]').setAttribute('aria-label', language === 'en' ? 'Level of detail' : 'Nivel de detaliu');
     render();
   }
   periodButtons.forEach(button => button.addEventListener('click', () => {
@@ -61,13 +60,6 @@
     language = event.detail.language === 'en' ? 'en' : 'ro';
     translate();
   });
-  const viewButtons = [...document.querySelectorAll('[data-view-choice]')];
-  const content = document.getElementById('earnings-content');
-  viewButtons.forEach(button => button.addEventListener('click', () => {
-    content.dataset.view = button.dataset.viewChoice;
-    viewButtons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
-  }));
-
   const menuToggle = document.querySelector('.menu-toggle');
   const navigation = document.getElementById('main-nav');
   menuToggle.addEventListener('click', () => {
