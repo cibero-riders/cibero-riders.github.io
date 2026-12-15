@@ -1,7 +1,12 @@
-/* Uppercase presentation only: source text and translations keep their natural casing. */
-:is(h1,h2,h3,h4,h5,h6), :is(h1,h2,h3,h4,h5,h6) * { text-transform:uppercase !important; }
-/* Give uppercase benefit titles enough room on the narrowest phones. */
-@media(max-width:360px) {
-  .testmode-page .test-benefit.showcase-benefit > :is(h2,h3) { max-height:132px; font-size:13px; }
-  .testmode-page .test-benefit .showcase-benefit-toggle { min-height:132px; padding-block:10px; row-gap:6px; }
-}
+/* Natural case is the default for secondary headings. */
+:is(h2,h3,h4,h5,h6), :is(h2,h3,h4,h5,h6) * { text-transform:none !important; }
+/* Keep capitals for page titles and primary homepage sections only. */
+body main h1, body main h1 *,
+.homepage-choice-page :is([data-home-tab-heading], .test-benefits > .test-heading, .home-section-heading, .showcase-section-title, .home-about h2, .home-faq h2),
+.homepage-choice-page :is([data-home-tab-heading], .test-benefits > .test-heading, .home-section-heading, .showcase-section-title, .home-about h2, .home-faq h2) *,
+.hub-body .hub-group-heading, .hub-body .hub-group-heading * { text-transform:uppercase !important; }
+/* Prompt copy and benefit labels keep their original, natural capitalization. */
+:is(dialog,[role="dialog"]) :is(h1,h2,h3,h4,h5,h6),
+:is(dialog,[role="dialog"]) :is(h1,h2,h3,h4,h5,h6) *,
+.homepage-choice-page .showcase-benefit :is(h2,h3),
+.homepage-choice-page .showcase-benefit :is(h2,h3) * { text-transform:none !important; }
