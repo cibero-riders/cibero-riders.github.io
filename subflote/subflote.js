@@ -1,5 +1,6 @@
 (() => {
   const en = {
+    heroTitle: 'Managing a fleet through CIBERO',
     heroEyebrow: 'PARTNERSHIP FOR FleetS',
     heroTitleFirst: 'You grow your team -',
     heroTitleSecond: 'we provide the infrastructure',

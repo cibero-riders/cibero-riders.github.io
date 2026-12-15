@@ -258,9 +258,8 @@ p.sf-feature-lead { display: block; font-size: 17px; line-height: 1.7; }
 }
 
 @media(min-width:761px) {
-  .sf-hero-heading-compact { max-width:none; }
-  .sf-hero .sf-hero-heading-compact h1 { max-width:none; font-size:clamp(26px,3vw,42px); line-height:1.2; letter-spacing:-.035em; white-space:nowrap; text-wrap:nowrap; }
-  .sf-hero .sf-hero-heading-compact h1 em { font-size:.74em; }
+  .sf-hero-heading-primary { max-width:none; }
+  .sf-hero .sf-hero-heading-primary h1 { max-width:none; font-size:clamp(36px,4.2vw,58px); line-height:1.14; letter-spacing:-.035em; white-space:nowrap; text-wrap:nowrap; }
 }
 
 /* Consistent section hierarchy and readable introduction widths. */
