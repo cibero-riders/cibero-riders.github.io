@@ -159,5 +159,12 @@ html[lang="en"] .subfleet-network [lang="en"] { display:inline; }
   .homepage-choice-page :is(.home-section-heading,.home-about h2,.home-faq h2) { display:flex; align-items:center; justify-content:center; gap:10px; }
   .homepage-choice-page .home-heading-copy { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:0; }
   .homepage-choice-page .home-added-heading-arrow { display:block; flex:0 0 30px; }
-  .homepage-choice-page .test-presentation .test-heading { flex-wrap:nowrap; font-size:clamp(26px,2.2vw,32px); }
+  .homepage-choice-page .test-presentation .test-heading { flex-wrap:nowrap; }
+}
+
+/* Give DEMO and benefit headings the same visual weight in both columns. */
+@media(min-width:761px) {
+  .homepage-choice-page .test-showcase .test-heading { font-size:clamp(28px,2.65vw,38px); line-height:1.25; }
+  .homepage-choice-page .test-showcase .test-heading .showcase-heading-arrow { width:26px; height:26px; flex-basis:26px; }
+  .homepage-choice-page .test-presentation .home-heading-copy { white-space:nowrap; }
 }
