@@ -262,3 +262,16 @@ p.sf-feature-lead { display: block; font-size: 17px; line-height: 1.7; }
   .sf-hero .sf-hero-heading-compact h1 { max-width:none; font-size:clamp(26px,3vw,42px); line-height:1.2; letter-spacing:-.035em; white-space:nowrap; text-wrap:nowrap; }
   .sf-hero .sf-hero-heading-compact h1 em { font-size:.74em; }
 }
+
+/* Consistent section hierarchy and readable introduction widths. */
+.sf-layout-unified :is(.sf-section-head,.sf-manager-intro) { display:block; width:100%; max-width:960px; margin:0 auto 34px; text-align:center; }
+.sf-layout-unified :is(.sf-section-head,.sf-manager-intro,.sf-final-cta) .sf-overline { display:flex; justify-content:center; text-align:center; }
+.sf-layout-unified :is(.sf-section-head,.sf-manager-intro,.sf-final-cta) h2 { max-width:900px; margin:0 auto; font-size:clamp(30px,3.8vw,48px); line-height:1.14; letter-spacing:-.04em; text-wrap:balance; }
+.sf-layout-unified :is(.sf-section-head,.sf-manager-intro) > p:last-child,
+.sf-layout-unified .sf-final-cta > div > p:last-child { max-width:720px; margin:16px auto 0; font-size:16px; line-height:1.68; text-wrap:pretty; }
+.sf-layout-unified .sf-final-cta { flex-direction:column; align-items:center; gap:24px; text-align:center; }
+.sf-layout-unified .sf-final-cta > div { width:100%; max-width:900px; }
+@media(max-width:760px) {
+  .sf-layout-unified :is(.sf-section-head,.sf-manager-intro) { margin-bottom:28px; }
+  .sf-layout-unified .sf-final-cta .sf-button { width:auto; max-width:100%; }
+}
