@@ -150,6 +150,20 @@
     'Claritate pentru fiecare plan al tău.': 'Clarity for every one of your plans.', 'Oferim tuturor curierilor acces complet gratuit la': 'We offer every courier completely free access to', 'consultanță financiară personalizată, 1 la 1.': 'personalised one-to-one financial consultancy.', 'Beneficiul este disponibil inclusiv pentru curierii care colaborează prin PFA sau SRL.': 'This benefit is also available to couriers working through a sole trader business or limited company.', 'Consultantul te poate ajuta cu:': 'Your consultant can help with:', 'Credite & rate': 'Loans & instalments', 'Credite și refinanțări': 'Loans and refinancing', 'Reducerea sau optimizarea ratei lunare': 'Reducing or optimising your monthly instalment', 'Rambursarea anticipată a creditelor': 'Early loan repayment', 'Casă & protecție': 'Home & protection', 'Finanțarea unei locuințe': 'Home financing', 'Asigurarea locuinței, sănătății și familiei': 'Home, health and family insurance', 'Familie & viitor': 'Family & future', 'Economii și investiții pentru copii': 'Savings and investments for children', 'Economii pentru pensie și viitor': 'Savings for retirement and the future', 'Planul tău': 'Your plan', 'Organizarea veniturilor și cheltuielilor': 'Organising income and expenses', 'Un plan financiar potrivit obiectivelor tale': 'A financial plan suited to your goals', 'Serviciul este complet gratuit pentru curierii noștri.': 'The service is completely free for our couriers.',
     'Construiește ceva pe numele tău.': 'Build something in your own name.', 'Transformă activitatea de curier într-un job pe cont propriu: continui colaborarea cu noi în condiții mai avantajoase și îți duci activitatea la următorul nivel.': 'Turn courier work into self-employment: continue working with us on more favourable terms and take your activity to the next level.', 'Comision mai mic': 'Lower commission', 'Comisionul scade imediat după activarea colaborării pe PFA, astfel încât rămâi cu mai mulți bani din activitate.': 'Commission decreases immediately after activating your sole trader collaboration, so you keep more of your earnings.', 'Autofactura este emisă de noi': 'We issue the self-invoice', 'Nu trebuie să emiți facturi săptămânal. Noi ne ocupăm de autofactură, iar tu continui să livrezi fără această bătaie de cap.': 'You do not need to issue weekly invoices. We handle the self-invoice while you continue delivering without this hassle.', 'O lună SOLO din partea noastră': 'One month of SOLO on us', 'După prima lună completă de activitate cu noi pe PFA, îți achităm o lună de abonament SOLO.': 'After your first full month of activity with us as a sole trader, we pay for one month of SOLO subscription.', 'Istoric financiar propriu': 'Your own financial history', 'Veniturile se înregistrează pe PFA-ul tău: îți construiești rulaj și poți demonstra veniturile obținute.': 'Earnings are recorded on your sole trader business: you build turnover and can prove your income.', 'Mai multe opțiuni': 'More options', 'Poți aplica pentru leasing auto sau alte forme de finanțare, în funcție de eligibilitate.': 'You can apply for car leasing or other financing options, depending on eligibility.', 'Control & continuitate': 'Control & continuity', 'Îți gestionezi activitatea pe numele tău și beneficiezi în continuare de suport, rapoarte, plăți și acces la platforme.': 'You manage your activity in your own name and continue to benefit from support, reports, payments and access to platforms.', 'Cheltuieli ale activității': 'Business expenses', 'Poți înregistra cheltuieli justificate.': 'You can record eligible expenses.', 'În funcție de regulile fiscale și de documentele justificative.': 'Subject to tax rules and supporting documents.', 'Combustibil': 'Fuel', 'Reparații & întreținere': 'Repairs & maintenance', 'Telefon & internet': 'Phone & internet', 'Echipamente de livrare': 'Delivery equipment', 'Costuri pentru vehicul': 'Vehicle costs', 'Alte cheltuieli necesare': 'Other necessary expenses', 'Fă trecerea la PFA, plătește un comision mai mic și construiește ceva pe numele tău.': 'Move to a sole trader business, pay a lower commission and build something in your own name.', 'Vreau să deschid un PFA': 'I want to open a sole trader business',
   });
+  Object.assign(translations, {
+  "© Powered by CibeRO – 2026 | Toate drepturile rezervate": "© Powered by CibeRO – 2026 | All rights reserved",
+  "Site-ul cibero.delivery este operat de CibeRO S.R.L., CUI RO53182698, Nr. Registrul Comerțului J2026005444001, cu sediul în Strada Farului 31, Constanța, România.": "The cibero.delivery website is operated by CibeRO S.R.L., VAT ID RO53182698, Trade Register No. J2026005444001, registered at 31 Farului Street, Constanța, Romania.",
+  "CibeRO S.R.L., CUI RO53182698, Nr. Registrul Comerțului J2026005444001, Strada Farului 31, Constanța, România, prelucrează datele persoanelor care folosesc site-ul, solicită înscrierea în flotă sau colaborează cu CibeRO.": "CibeRO S.R.L., VAT ID RO53182698, Trade Register No. J2026005444001, 31 Farului Street, Constanța, Romania, processes the personal data of people who use the website, apply to join the fleet or collaborate with CibeRO."
+});
+  Object.assign(translations, {
+  "Rețeaua CibeRO": "The CibeRO network",
+  "Prezentare video CIBERO pentru flote": "CIBERO video presentation for fleets",
+  "Contactează administratorul CibeRO pe WhatsApp": "Contact the CibeRO administrator on WhatsApp",
+  "Orașe active CibeRO": "Active CibeRO cities",
+  "Hartă / Map": "Map",
+  "Preferințe de afișare": "Display preferences",
+  "CibeRO · PFA, SRL, Flote · Bolt Food, Glovo, Wolt": "CibeRO · PFA, SRL, Fleets · Bolt Food, Glovo, Wolt"
+});
   function swap(value, lang) {
     const trimmed = value.trim(); const translated = translations[trimmed];
     return lang === 'en' && translated ? value.replace(trimmed, translated) : value;
@@ -180,6 +194,19 @@
         if (!original) { original = {}; attributeOriginals.set(element, original); }
         if (!(attribute in original)) original[attribute] = element.getAttribute(attribute);
         element.setAttribute(attribute, swap(original[attribute], lang));
+      });
+    });
+    // Shared labels can also live inside shells whose visible copy is page-specific.
+    document.querySelectorAll('[data-i18n] [aria-label], [data-i18n] [alt], [data-i18n][aria-label]').forEach(element => {
+      ['aria-label', 'alt'].forEach(attribute => {
+        const current = element.getAttribute(attribute);
+        if (!current) return;
+        let original = attributeOriginals.get(element) || {};
+        const value = original[attribute] || current;
+        if (!translations[value.trim()]) return;
+        original[attribute] = value;
+        attributeOriginals.set(element, original);
+        element.setAttribute(attribute, swap(value, lang));
       });
     });
     controls.forEach((button) => { const active = button.dataset.language === lang; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });

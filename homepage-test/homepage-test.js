@@ -19,6 +19,9 @@
   const infoButtons = [...document.querySelectorAll('[data-info-mode]')];
 
   const pageTranslations = {
+    "Flotă - DEMO": "Fleet - DEMO",
+    "Curier - DEMO": "Courier - DEMO",
+    "CibeRO — Delivery Network pentru curieri independenți PFA/SRL și flote partenere, pe Bolt Food, Glovo și Wolt în România. Colaborăm cu persoane care vor să facă curierat la oricare din platforme, cu posibilitatea de activare la toate 3 platformele. De asemenea, colaborăm cu flote deja existente sau în dezvoltare (și tu poți avea una).": "CibeRO — a Delivery Network for independent PFA/SRL couriers and partner fleets working with Bolt Food, Glovo and Wolt in Romania. We work with people who want to deliver on the platforms, with the option to activate accounts on all three. We also work with existing fleets or ones in development (you can build one, too).",
     'Alege tipul de colaborare': 'Choose how you want to collaborate',
     'Alege direcția potrivită pentru tine': 'Choose the right direction for you',
     'Pe traseu. La birou. Sau ambele.': 'On the road. At the desk. Or both.',
@@ -310,7 +313,7 @@
     if (languageReady) return;
     languageReady = true;
     const script = document.createElement('script');
-    script.src = '/site-language.js?v=27';
+    script.src = '/site-language.js?v=28';
     document.body.append(script);
   }
 

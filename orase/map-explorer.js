@@ -199,6 +199,10 @@
     viewport.scrollTop = 0;
   });
   viewport.addEventListener('scroll',() => mapTooltip?.classList.remove('visible'),{passive:true});
-  new MutationObserver(() => { updateOptions(); if (selected) showSelection(selected); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(() => {
+    cities.forEach(city => markers.get(normalizeCity(city.name))?.setAttribute('aria-label', `${city.name}: ${english() ? 'Active' : 'Activ'}`));
+    updateOptions();
+    if (selected) showSelection(selected);
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   updateOptions(); applyZoom();
 })();

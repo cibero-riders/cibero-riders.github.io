@@ -1,7 +1,7 @@
 (() => {
   const en = {
     heroTitle: 'Managing a fleet through CIBERO',
-    heroEyebrow: 'PARTNERSHIP FOR FleetS',
+    heroEyebrow: 'FLEET PARTNERSHIPS',
     heroTitleFirst: 'You grow your team -',
     heroTitleSecond: 'we provide the infrastructure',
     heroSupport: 'You have tools for direct action and support for operations that require our involvement.',
@@ -11,7 +11,7 @@
     videoLink: 'Play the presentation',
     infographicCaption: 'Tap the infographic to view it at full size.',
     previewActive: 'OPERATIONAL',
-    previewEyebrow: 'Fleet DASHBOARD',
+    previewEyebrow: 'FLEET DASHBOARD',
     previewTitle: 'One place for your team.',
     previewCouriers: 'Couriers',
     previewCouriersMeta: 'statuses and operations',

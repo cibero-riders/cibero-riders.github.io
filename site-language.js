@@ -194,6 +194,20 @@
     'Deschide propria flotă de curieri': 'Build your own courier fleet',
     'CibeRO — Delivery Network pentru curieri independenți PFA/SRL și flote partenere, pe Bolt Food, Glovo și Wolt în România. Colaborăm cu persoane care vor să facă curierat la oricare din platforme, cu posibilitatea de activare la toate 3 platformele. De asemenea, colaborăm cu flote deja existente sau în dezvoltare (și tu poți avea una).': 'CibeRO — a Delivery Network for independent PFA/SRL couriers and partner fleets working with Bolt Food, Glovo and Wolt in Romania. We work with people who want to deliver on the platforms, with the option to activate accounts on all three. We also work with existing fleets or ones in development (you can build one, too).'
   });
+  Object.assign(translations, {
+  "© Powered by CibeRO – 2026 | Toate drepturile rezervate": "© Powered by CibeRO – 2026 | All rights reserved",
+  "Site-ul cibero.delivery este operat de CibeRO S.R.L., CUI RO53182698, Nr. Registrul Comerțului J2026005444001, cu sediul în Strada Farului 31, Constanța, România.": "The cibero.delivery website is operated by CibeRO S.R.L., VAT ID RO53182698, Trade Register No. J2026005444001, registered at 31 Farului Street, Constanța, Romania.",
+  "CibeRO S.R.L., CUI RO53182698, Nr. Registrul Comerțului J2026005444001, Strada Farului 31, Constanța, România, prelucrează datele persoanelor care folosesc site-ul, solicită înscrierea în flotă sau colaborează cu CibeRO.": "CibeRO S.R.L., VAT ID RO53182698, Trade Register No. J2026005444001, 31 Farului Street, Constanța, Romania, processes the personal data of people who use the website, apply to join the fleet or collaborate with CibeRO."
+});
+  Object.assign(translations, {
+  "Rețeaua CibeRO": "The CibeRO network",
+  "Prezentare video CIBERO pentru flote": "CIBERO video presentation for fleets",
+  "Contactează administratorul CibeRO pe WhatsApp": "Contact the CibeRO administrator on WhatsApp",
+  "Orașe active CibeRO": "Active CibeRO cities",
+  "Hartă / Map": "Map",
+  "Preferințe de afișare": "Display preferences",
+  "CibeRO · PFA, SRL, Flote · Bolt Food, Glovo, Wolt": "CibeRO · PFA, SRL, Fleets · Bolt Food, Glovo, Wolt"
+});
   function swap(value, lang) {
     const trimmed = value.trim(); const translated = translations[trimmed];
     return lang === 'en' && translated ? value.replace(trimmed, translated) : value;
@@ -224,6 +238,19 @@
         if (!original) { original = {}; attributeOriginals.set(element, original); }
         if (!(attribute in original)) original[attribute] = element.getAttribute(attribute);
         element.setAttribute(attribute, swap(original[attribute], lang));
+      });
+    });
+    // Shared labels can also live inside shells whose visible copy is page-specific.
+    document.querySelectorAll('[data-i18n] [aria-label], [data-i18n] [alt], [data-i18n][aria-label]').forEach(element => {
+      ['aria-label', 'alt'].forEach(attribute => {
+        const current = element.getAttribute(attribute);
+        if (!current) return;
+        let original = attributeOriginals.get(element) || {};
+        const value = original[attribute] || current;
+        if (!translations[value.trim()]) return;
+        original[attribute] = value;
+        attributeOriginals.set(element, original);
+        element.setAttribute(attribute, swap(value, lang));
       });
     });
     controls.forEach((button) => { const active = button.dataset.language === lang; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
