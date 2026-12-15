@@ -159,3 +159,33 @@
     }
   });
 })();
+
+/* Start prompts on neutral text rather than an automatically highlighted action. */
+(() => {
+  if (/^\/(?:admin|ticket|tickete|locuri|inregistrare)(?:\/|$)/.test(location.pathname)) return;
+  if (/^\/(?:deschide-cont|legacy-home|glovo-flow-variante|prima-sectiune-variante|wolt-variante|wolt-card-variante|wolt-card-sampleuri)\.html$/.test(location.pathname)) return;
+  const selector = 'dialog, [role="dialog"][aria-modal="true"]';
+  const opened = new WeakSet();
+  function update(root) {
+    if (!(root instanceof Element) && root !== document) return;
+    const dialogs = [...root.querySelectorAll(selector)];
+    if (root instanceof Element && root.matches(selector)) dialogs.unshift(root);
+    dialogs.forEach(dialog => {
+      const visible = dialog.localName === 'dialog' ? dialog.open : !dialog.closest('[hidden]') && dialog.getClientRects().length > 0;
+      if (!visible) { opened.delete(dialog); return; }
+      if (opened.has(dialog)) return;
+      opened.add(dialog);
+      const target = dialog.querySelector('h1, h2') || dialog;
+      target.tabIndex = -1;
+      target.classList.add('prompt-initial-focus');
+      target.focus({ preventScroll: true });
+    });
+  }
+  new MutationObserver(records => {
+    records.forEach(record => {
+      if (record.type === 'attributes') update(record.target);
+      else record.addedNodes.forEach(update);
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden'] });
+  update(document);
+})();

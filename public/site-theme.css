@@ -326,3 +326,6 @@ html[data-theme="night"] .hero h1 em { color:#c7a776; }
   body footer { flex-wrap:wrap; }
   .footer-socials { max-width:100%; }
 }
+
+/* Neutral initial prompt focus; interactive keyboard focus remains visible. */
+.prompt-initial-focus:focus { outline:none !important; }

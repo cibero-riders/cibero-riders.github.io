@@ -448,7 +448,12 @@
     renderAudiencePrompt();
     prompt.hidden = false;
     document.body.classList.add('audience-prompt-open');
-    requestAnimationFrame(() => prompt.querySelector('.audience-prompt-close')?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      const dialog = prompt.querySelector('[role="dialog"]');
+      dialog.tabIndex = -1;
+      dialog.classList.add('prompt-initial-focus');
+      dialog.focus({ preventScroll: true });
+    });
   }
 
   function closeAudiencePrompt() {
@@ -588,7 +593,7 @@
     if (!focusable.length) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    if (event.shiftKey && (document.activeElement === first || document.activeElement.classList.contains('prompt-initial-focus'))) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
   document.addEventListener('cibero:language-change', event => {
