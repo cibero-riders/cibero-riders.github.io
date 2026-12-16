@@ -1,12 +1,12 @@
 const { execFileSync } = require('node:child_process');
-const { readFileSync, writeFileSync } = require('node:fs');
 const { createHash } = require('node:crypto');
 const path = require('node:path').posix;
 const { setTimeout: delay } = require('node:timers/promises');
 
 const origin = 'https://cibero.delivery';
-const initial = '405e8b4b7928a09a911e60a5de1a5b4badf8e8a6';
-const state = '.indexnow-state';
+// Initial notification accepted by IndexNow in run 49917450460 (HTTP 202).
+const initial = '963fd943c1feade6d4e6438ce0449d196d74db81';
+const artifactPrefix = 'indexnow-checkpoint-';
 const keyFile = '78bfe79e3a2ade167806e31788f02a52.txt';
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const safeRoute = /^\/(?:[a-z0-9-]+\/)*$/;
@@ -77,7 +77,7 @@ async function production() {
   for (const deployment of deployments) {
     if (deployment.environment !== 'github-pages' || deployment.ref !== 'main') continue;
     const [status] = await github('/deployments/' + deployment.id + '/statuses?per_page=1');
-    if (status?.state === 'success' && status.environment_url === origin + '/') return deployment.sha;
+    if (status?.state === 'success' && status.environment_url === origin + '/') return { head: deployment.sha, deployments };
   }
   throw new Error('No confirmed production deployment');
 }
@@ -115,9 +115,21 @@ async function main() {
     return;
   }
   if (!['--production', '--dry-run'].includes(mode)) throw new Error('Use --dry-run BASE HEAD or --production in GitHub Actions');
-  const head = await production();
+  const { head, deployments } = await production();
   let base = initial;
-  try { base = readFileSync(state, 'utf8').trim(); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  for (const deployment of deployments) {
+    if (deployment.sha === initial) break;
+    const { artifacts } = await github('/actions/artifacts?per_page=20&name=' + artifactPrefix + deployment.sha);
+    for (const artifact of artifacts) {
+      if (artifact.expired || artifact.workflow_run?.head_branch !== 'main') continue;
+      const run = await github('/actions/runs/' + artifact.workflow_run.id);
+      if (run.path === '.github/workflows/indexnow.yml' && run.conclusion === 'success') {
+        base = deployment.sha;
+        break;
+      }
+    }
+    if (base !== initial) break;
+  }
   if (!/^[\da-f]{40}$/.test(base) || !/^[\da-f]{40}$/.test(head)) throw new Error('Invalid deployment revision');
   git('merge-base', '--is-ancestor', head, 'origin/main');
   git('merge-base', '--is-ancestor', base, head);
@@ -133,8 +145,9 @@ async function main() {
     const status = await submit({ host: new URL(origin).host, key, keyLocation: verification, urlList: urls });
     console.log('IndexNow accepted ' + urls.length + ' URLs (HTTP ' + status + ').');
   }
-  writeFileSync(state, head + '\n');
-  if (process.env.GITHUB_OUTPUT) require('node:fs').appendFileSync(process.env.GITHUB_OUTPUT, 'checkpoint=' + head + '\n');
+  const fs = require('node:fs');
+  fs.writeFileSync('indexnow-checkpoint.txt', head + '\n');
+  fs.appendFileSync(process.env.GITHUB_OUTPUT, 'checkpoint=' + head + '\n');
 }
 
 module.exports = { snapshot, changes, submit };

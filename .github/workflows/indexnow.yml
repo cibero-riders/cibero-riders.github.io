@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   deployments: read
+  actions: read
 
 concurrency:
   group: indexnow-production
@@ -31,17 +32,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/cache/restore@v4
-        with:
-          path: .indexnow-state
-          key: indexnow-production-state-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: indexnow-production-state-
       - id: notify
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/indexnow.cjs ${{ github.event_name == 'workflow_dispatch' && '--dry-run' || '--production' }}
-      - uses: actions/cache/save@v4
+      - uses: actions/upload-artifact@v4
         if: steps.notify.outputs.checkpoint != ''
         with:
-          path: .indexnow-state
-          key: indexnow-production-state-${{ steps.notify.outputs.checkpoint }}
+          name: indexnow-checkpoint-${{ steps.notify.outputs.checkpoint }}
+          path: indexnow-checkpoint.txt
+          if-no-files-found: error
