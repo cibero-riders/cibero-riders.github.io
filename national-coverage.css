@@ -210,3 +210,10 @@ html[data-theme] .standard-public-header > .national-status {
   html[data-theme] body .site-header.global-header.standard-public-header > .public-language-switch button { min-width: 27px; padding-inline: 3px; }
   html[data-theme] .site-header.global-header.standard-public-header > .national-status { padding-inline: 5px; font-size: 10px; }
 }
+
+/* Keep the seasonal greeting on one line within the map. */
+.winter-map-note { white-space:nowrap; }
+@media(max-width:760px) { .winter-map-note { font-size:clamp(7px,2.1vw,12px); padding-inline:4px; } }
+
+html body .winter-map-note { max-width:calc(100% - 32px); }
+@media(max-width:760px) { html body .winter-map-note { max-width:calc(100% - 24px); font-size:clamp(7px,2.1vw,12px); } }

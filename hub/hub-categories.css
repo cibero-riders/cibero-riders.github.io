@@ -2009,3 +2009,7 @@ html[data-theme="light"] .hub-category-symbol {
     grid-row: 2;
   }
 }
+
+/* Match the gold benefits cards in every theme. */
+html[data-theme] body.hub-body .hub-benefits-list .hub-category-reimbursement > summary { background:linear-gradient(135deg,#ffeaa3,#e5af3e) !important; color:#21180b !important; border-color:#e4bd67 !important; }
+html[data-theme] body.hub-body .hub-benefits-list .hub-category-reimbursement > summary :is(h2,small,i,.hub-category-symbol) { color:#21180b !important; }

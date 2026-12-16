@@ -168,3 +168,10 @@ html[lang="en"] .subfleet-network [lang="en"] { display:inline; }
   .homepage-choice-page .test-showcase .test-heading .showcase-heading-arrow { width:26px; height:26px; flex-basis:26px; }
   .homepage-choice-page .test-presentation .home-heading-copy { white-space:nowrap; }
 }
+
+/* Section separators: same muted line used on the fleet page. */
+.homepage-choice-page :is(.home-simulator,.home-platform-comparison,.home-activity-video,.home-about,.home-faq) { position:relative; }
+.homepage-choice-page :is(.home-simulator,.home-platform-comparison,.home-activity-video,.home-about,.home-faq)::before { content:""; position:absolute; left:0; right:0; top:calc(-1 * var(--home-heading-gap, 41px)); height:1px; background:var(--sf-line, var(--test-border)); pointer-events:none; }
+.homepage-choice-page .home-simulator:has(#home-manager-title)::before { display:none; }
+.homepage-choice-page :is(.home-about,.home-faq)::before { top:-29px; }
+@media(max-width:760px){.homepage-choice-page :is(.home-about,.home-faq)::before { top:-21px; }}

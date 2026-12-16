@@ -1,0 +1,9 @@
+/* Social identities are inline vectors; every visual token follows the active theme. */
+body { --sm-fill:radial-gradient(circle at 34% 18%,#634066 0%,#321a40 55%,#211129 100%); --sm-ink:#f3d37e; --sm-line:#b89953; --sm-line-hover:#ffe4a0; --sm-highlight:#fff2bd20; --sm-shadow:#09030e30; }
+html[data-theme="light"] body { --sm-fill:linear-gradient(145deg,#fffdfa,#eee7da); --sm-ink:#6b5129; --sm-line:#b5a68d; --sm-line-hover:#80632e; --sm-highlight:#ffffffd9; --sm-shadow:#6b512912; }
+html[data-theme="night"] body { --sm-fill:linear-gradient(145deg,#30353a,#202328); --sm-ink:#dfc488; --sm-line:#71777d; --sm-line-hover:#dfc488; --sm-highlight:#ffffff10; --sm-shadow:#00000020; }
+html[data-theme] body .header-socials a { display:flex; align-items:center; justify-content:center; padding:0; border:1px solid var(--sm-line); border-radius:50%; background:var(--sm-fill); color:var(--sm-ink); box-shadow:inset 0 1px 0 var(--sm-highlight),0 3px 9px var(--sm-shadow); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+html[data-theme] body .header-socials a:hover { transform:translateY(-2px); border-color:var(--sm-line-hover); box-shadow:inset 0 1px 0 var(--sm-highlight),0 5px 12px var(--sm-shadow); }
+html[data-theme] body .header-socials a:focus-visible { outline:2px solid var(--sm-line-hover); outline-offset:4px; }
+body .header-socials .sm-symbol { display:block; width:56%; height:56%; fill:currentColor; flex:none; filter:none; }
+body .header-socials a:first-child .sm-symbol { width:52%; height:58%; }
