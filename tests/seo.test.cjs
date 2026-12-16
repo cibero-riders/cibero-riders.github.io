@@ -10,6 +10,9 @@ const decode = s => s.replace(/&amp;/g,'&').replace(/&quot;/g,'"');
 const titles=new Set(), descriptions=new Set(), errors=[];
 for(const page of pages) {
   const html=read(page.file), head=html.split('</head>')[0];
+  for(const image of html.matchAll(/<img\b[^>]*>/gi)) {
+    assert.match(image[0], /\salt\s*=\s*(?:"[^"]*"|'[^']*')/i, page.file + ': ' + image[0]);
+  }
   const get=(attribute,key)=>{
     const matches=[...head.matchAll(new RegExp(`<meta\\b(?=[^>]*${attribute}="${key}")[^>]*content="([^"]*)"[^>]*>`, 'g'))];
     assert.equal(matches.length,1,`${page.file}: ${key} count`);
