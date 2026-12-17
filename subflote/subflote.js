@@ -112,7 +112,6 @@
   const originals = new WeakMap();
   const nodes = document.querySelectorAll('[data-i18n]');
   nodes.forEach(node => originals.set(node, node.textContent));
-  const description = document.querySelector('meta[name="description"]');
   const videoFrame = document.querySelector('.sf-video-frame[data-youtube-id]');
   const videoPoster = videoFrame?.querySelector('.sf-video-poster');
   const videoThumbnail = videoPoster?.querySelector('img[data-thumbnail-fallback]');
@@ -128,10 +127,6 @@
     nodes.forEach(node => {
       node.textContent = isEnglish ? en[node.dataset.i18n] ?? originals.get(node) : originals.get(node);
     });
-    document.title = isEnglish ? 'Fleet partnerships | CibeRO' : 'Parteneriate flote | CibeRO';
-    description?.setAttribute('content', isEnglish
-      ? 'Manage and grow your fleet with CibeRO Manager, operational tools, recruitment and dedicated support.'
-      : 'Administrează și dezvoltă-ți flota cu CibeRO Manager, instrumente operaționale, recrutare și suport dedicat.');
     const videoTitle = isEnglish
       ? 'CIBERO presentation for partner fleets'
       : 'Prezentare CIBERO pentru flote';

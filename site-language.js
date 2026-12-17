@@ -215,16 +215,31 @@
   function setLanguage(lang) {
     document.documentElement.lang = lang;
     const pageInfo = {
-      '/': ['CibeRO – Courier and fleet network | Bolt Food, Glovo, Wolt', 'Delivery Network. Deliver independently or grow your courier fleet with CibeRO. Nationwide coverage, weekly payments and CibeRO Manager infrastructure.'],
-      '/orase/': ['Active cities | CibeRO', 'A map of cities where the CibeRO fleet is active.'],
-      '/beneficii/': ['Courier benefits | CibeRO', 'Discover CibeRO courier benefits: reimbursements, campaigns, financial consultancy and sole trader collaboration.'],
-      '/termeni/': ['Terms and Conditions | CibeRO', ''], '/confidentialitate/': ['Privacy & GDPR | CibeRO', ''], '/cookie-uri/': ['Cookie Policy | CibeRO', ''],
-      '/platforme/': ['Bolt Food, Glovo or Wolt? | CibeRO', 'Compare Bolt Food, Glovo and Wolt before choosing the platform you deliver with through CibeRO.']
+      "/": ["CibeRO – Bolt Food, Glovo and Wolt courier fleet | PFA, SRL","Nationwide network for PFA and SRL couriers and partner fleets. Fast activation, CibeRO Manager, automation, weekly payments and dedicated support."],
+      "/subflote/": ["Start your own courier fleet | CibeRO","Grow a Bolt Food, Glovo and Wolt courier fleet with CibeRO Manager, self-billing, automation, financial reports and dedicated support."],
+      "/taxe-si-venituri/": ["How much does a courier earn? Taxes, earnings and fees | CibeRO","Calculate estimated courier earnings, compare working as a PFA or SRL, and explore CibeRO commissions and terms."],
+      "/orase/": ["Courier fleet in Romania – Active cities | CibeRO","Find the cities where you can work with CibeRO on Bolt Food, Glovo and Wolt. Nationwide coverage depends on platform availability."],
+      "/platforme/": ["Bolt Food vs. Glovo vs. Wolt – Courier comparison | CibeRO","Compare Bolt Food, Glovo and Wolt from a courier’s perspective: flexibility, apps, payments and working terms."],
+      "/beneficii/": ["Benefits for PFA and SRL couriers | CibeRO","Fast activation, weekly reports and payments, a courier community, dedicated support and benefits for eligible couriers."],
+      "/network/": ["CibeRO Network – Independent couriers and partner fleets","Deliver independently as a PFA or SRL, or manage your own fleet. Explore the CibeRO network and the tools in CibeRO Manager."],
+      '/termeni/': ['Terms and Conditions | CibeRO', ''], '/confidentialitate/': ['Privacy & GDPR | CibeRO', ''], '/cookie-uri/': ['Cookie Policy | CibeRO', '']
     };
     const info = pageInfo[location.pathname];
     const description = document.querySelector('meta[name="description"]');
-    if (lang === 'en' && info) { document.title = info[0]; if (description && info[1]) description.setAttribute('content', info[1]); }
-    if (lang === 'ro') { document.title = originalTitle; if (description && originalDescription) description.setAttribute('content', originalDescription); }
+    const [title, summary] = lang === 'en' && info ? info : [originalTitle, originalDescription];
+    document.title = title;
+    if (summary) description?.setAttribute('content', summary);
+    const structuredData = document.querySelector('script[data-localized-webpage]');
+    if (info?.[1] && structuredData) {
+      document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(tag => tag.content = title);
+      document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]').forEach(tag => tag.content = summary);
+      document.querySelector('meta[property="og:locale"]')?.setAttribute('content', lang === 'en' ? 'en_GB' : 'ro_RO');
+      document.querySelector('meta[property="og:locale:alternate"]')?.setAttribute('content', lang === 'en' ? 'ro_RO' : 'en_GB');
+      const data = JSON.parse(structuredData.textContent);
+      const webpage = data['@graph'].find(node => node['@type'] === 'WebPage');
+      Object.assign(webpage, { name: title, description: summary, inLanguage: lang });
+      structuredData.textContent = JSON.stringify(data);
+    }
     document.querySelectorAll('body *').forEach((element) => {
       // Page-specific dictionaries own these nodes, including their nested markup.
       if (['SCRIPT', 'STYLE'].includes(element.tagName) || element.closest('.public-language-switch, [data-i18n], [data-hub-i18n]') || element.hasAttribute('data-i18n-aria')) return;

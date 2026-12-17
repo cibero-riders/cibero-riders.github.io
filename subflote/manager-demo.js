@@ -4,7 +4,7 @@
   const words = {
     ro: {
       eyebrow:'CONTROL ÎNTR-UN SINGUR LOC', title:'Încearcă perspectiva de administrator.',
-      intro:'Explorează curieri, recrutare, solicitări și rapoarte într-o demonstrație interactivă a fluxurilor CibeRO Manager.',
+      intro:'CibeRO Manager este sistemul nostru de administrare pentru flote partenere și curieri, cu automatizări, autofacturare, rapoarte financiare și tichete de suport. Explorează panoul în demonstrația interactivă.',
       workspace:'Flota ta', demo:'Demo interactiv', navigation:'SPAȚIUL TĂU DE LUCRU',
       couriers:'Curieri', recruitment:'Recrutare', support:'Solicitări', finance:'Rapoarte',
       scope:'Vezi doar datele echipei tale, în limita permisiunilor acordate.',
@@ -28,7 +28,7 @@
     },
     en: {
       eyebrow:'CONTROL IN ONE PLACE', title:'Try the administrator’s perspective.',
-      intro:'Explore couriers, recruitment, requests and reports in an interactive demonstration of CibeRO Manager workflows.',
+      intro:'CibeRO Manager is our management system for partner fleets and couriers, with automation, self-billing, financial reports and support tickets. Explore the dashboard in the interactive demo.',
       workspace:'Your fleet', demo:'Interactive demo', navigation:'YOUR WORKSPACE',
       couriers:'Couriers', recruitment:'Recruitment', support:'Requests', finance:'Reports',
       scope:'Access is limited to your team’s data and the permissions granted.',
