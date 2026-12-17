@@ -311,7 +311,7 @@
   };
 
   function loadLanguageScript() {
-    if (languageReady) return;
+    if (languageReady || document.getElementById('homepage-language-script')) return;
     languageReady = true;
     const script = document.createElement('script');
     script.src = '/site-language.js?v=30';
@@ -324,7 +324,6 @@
       if (frame.dataset.demoReady) return;
       frame.dataset.demoReady = 'true';
       const poster = frame.querySelector('.video-poster');
-      if (!videoPosters.has(frame)) videoPosters.set(frame, [...frame.childNodes].map(node => node.cloneNode(true)));
       const thumbnail = poster?.querySelector('img[data-thumbnail-fallback]');
       thumbnail?.addEventListener('error', () => { if (thumbnail.dataset.thumbnailFallback) thumbnail.src = thumbnail.dataset.thumbnailFallback; }, { once: true });
       const tiktokId = frame.dataset.tiktokId || (
@@ -335,6 +334,7 @@
           const player = document.createElement('iframe');
           player.src = `https://www.tiktok.com/player/v1/${encodeURIComponent(tiktokId)}?autoplay=0&description=0&music_info=0&rel=0`;
           player.title = 'CibeRO — TikTok'; player.allow = 'fullscreen'; player.allowFullscreen = true;
+          videoPosters.set(frame, [...frame.childNodes]);
           frame.replaceChildren(player);
         }, {once:true});
         return;
@@ -345,6 +345,7 @@
         iframe.title = frame.dataset.videoTitle || 'Videoclip de prezentare CibeRO';
         iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
         iframe.allowFullscreen = true;
+        videoPosters.set(frame, [...frame.childNodes]);
         frame.replaceChildren(iframe);
       }, { once: true });
     });
@@ -525,19 +526,25 @@
   }
 
   function activate(value, updateHash = true) {
+    const switching = activeChoice !== null && activeChoice !== value;
     panels.filter(panel => panel.dataset.choicePanel !== value).forEach(panel => {
       panel.querySelectorAll('video, audio').forEach(media => media.pause());
       panel.querySelectorAll('.video-frame:has(iframe)').forEach(frame => {
         const poster = videoPosters.get(frame);
         if (!poster) return;
-        frame.replaceChildren(...poster.map(node => node.cloneNode(true)));
+        frame.replaceChildren(...poster);
         delete frame.dataset.demoReady;
       });
       initVideos(panel);
     });
     activeChoice = value;
     syncChoiceTabs(value);
-    panels.forEach(panel => { const active = panel.dataset.choicePanel === value; panel.hidden = !active; panel.classList.toggle('is-active', active); });
+    panels.forEach(panel => {
+      const active = panel.dataset.choicePanel === value;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+      panel.classList.toggle('is-switching', active && switching);
+    });
     gate.classList.add('has-selection');
     if (updateHash) history.replaceState(null, '', value === 'subfleet' ? '#sub-flote' : '#curieri');
     syncPrimaryHeading();
