@@ -20,6 +20,7 @@
   }
   const originalTitle = document.title;
   const originalDescription = document.querySelector('meta[name="description"]')?.getAttribute('content');
+  const originalStructuredData = document.querySelector('script[data-localized-webpage]')?.textContent;
   const translations = {
     'Administrează': 'Manage',
     'Curieri': 'Couriers', 'Flote': 'Fleets',
@@ -208,6 +209,30 @@
   "Preferințe de afișare": "Display preferences",
   "CibeRO · PFA, SRL, Flote · Bolt Food, Glovo, Wolt": "CibeRO · PFA, SRL, Fleets · Bolt Food, Glovo, Wolt"
 });
+  Object.assign(translations, {
+  "Pentru colaborarea directă cu CibeRO prin PFA sau SRL, comisionul de flotă este 10%. Acesta este comisionul integral perceput de flotă.": "For direct collaboration with CibeRO as a PFA or SRL, the fleet commission is 10%. This is the full commission charged by the fleet.",
+  "Fără alte comisioane suplimentare sau taxe administrative ascunse ori necomunicate. Obligațiile fiscale legale sunt distincte de comisionul flotei.": "No additional fleet commissions or hidden or undisclosed administrative fees. Statutory tax obligations are separate from the fleet commission.",
+  "Flotele partenere pot oferi alte forme de colaborare, cu condiții comerciale, comisioane și taxe personalizate pentru fiecare flotă parteneră. Condițiile specifice sunt comunicate înaintea începerii colaborării.": "Partner fleets may offer other collaboration options, with commercial terms, commissions and fees specific to each partner fleet. Specific terms are communicated before collaboration starts.",
+  "Aplică prin site pentru a fi contactat de un partener.": "Apply through the website to be contacted by a partner.",
+  "Comisionul de 10% include obligațiile fiscale?": "Does the 10% commission include tax obligations?",
+  "Nu. Comisionul de 10% este comisionul integral al flotei pentru colaborarea directă PFA/SRL. Obligațiile fiscale legale sunt distincte. Simulatorul scade doar comisionul flotei din brutul estimat, fără a calcula venitul net fiscal.": "No. The 10% is the full fleet commission for direct PFA/SRL collaboration. Statutory tax obligations are separate. The simulator deducts only the fleet commission from estimated gross earnings and does not calculate after-tax income.",
+  "Pot colabora dacă nu am PFA sau SRL?": "Can I collaborate without a PFA or SRL?",
+  "Comisionul de 10% se aplică și administratorilor de flote?": "Does the 10% commission also apply to fleet administrators?",
+  "Nu. Administratorii de flote au condiții comerciale personalizate, stabilite individual. Comisionul de 10% pentru curierii independenți PFA/SRL nu li se aplică automat.": "No. Fleet administrators have individually agreed commercial terms. The 10% commission for independent PFA/SRL couriers does not automatically apply to them.",
+  "Detalii despre comisioane și colaborare": "Commission and collaboration details",
+  "Condițiile comerciale pentru administratorii de flote se stabilesc individual. Comisionul de 10% pentru curierii independenți PFA/SRL nu se aplică automat administratorilor.": "Commercial terms for fleet administrators are agreed individually. The 10% commission for independent PFA/SRL couriers does not automatically apply to administrators.",
+  "PFA · comision 10%": "PFA · 10% commission",
+  "Comision de flotă 10%": "10% fleet commission",
+  "Colaborarea directă cu CibeRO prin PFA sau SRL are un comision integral de flotă de 10%. Obligațiile fiscale legale sunt distincte.": "Direct collaboration with CibeRO as a PFA or SRL has a full fleet commission of 10%. Statutory tax obligations are separate.",
+  "Fă trecerea la PFA și construiește ceva pe numele tău.": "Move to a PFA and build something in your own name.",
+  "Continuă activitatea de curier pe cont propriu, prin colaborare directă cu CibeRO pe PFA sau SRL.": "Continue working independently as a courier through direct collaboration with CibeRO as a PFA or SRL.",
+  "Comision integral de flotă de 10% pentru curierii independenți PFA/SRL care colaborează direct cu CibeRO. Fără alte comisioane suplimentare sau taxe administrative ascunse ori necomunicate. Obligațiile fiscale legale sunt distincte.": "A full fleet commission of 10% for independent PFA/SRL couriers collaborating directly with CibeRO. No additional fleet commissions or hidden or undisclosed administrative fees. Statutory tax obligations are separate.",
+  "Comisioane și forme de colaborare": "Commissions and collaboration options",
+  "Flotele partenere pot oferi alte forme de colaborare, cu condiții comerciale, comisioane și taxe personalizate pentru fiecare flotă parteneră. Condițiile specifice sunt comunicate înaintea începerii colaborării. Aplică prin site pentru a fi contactat de un partener.": "Partner fleets may offer other collaboration options, with commercial terms, commissions and fees specific to each partner fleet. Specific terms are communicated before collaboration starts. Apply through the website to be contacted by a partner.",
+  "Pentru colaborarea directă cu CibeRO prin PFA sau SRL, comisionul de flotă este 10%. Acesta este comisionul integral perceput de flotă. Fără alte comisioane suplimentare sau taxe administrative ascunse ori necomunicate. Obligațiile fiscale legale sunt distincte de comisionul flotei.": "For direct collaboration with CibeRO as a PFA or SRL, the fleet commission is 10%. This is the full commission charged by the fleet. No additional fleet commissions or hidden or undisclosed administrative fees. Statutory tax obligations are separate from the fleet commission."
+});
+  translations["detalii despre comisioane și colaborare"] = 'commission and collaboration details';
+  Object.assign(translations, {"Colaborare directă PFA/SRL:": "Direct PFA/SRL collaboration:", "comision integral de flotă. Obligațiile fiscale legale sunt distincte.": "full fleet commission. Statutory tax obligations are separate.", "Alte forme prin flote partenere, cu condiții personalizate comunicate înainte de colaborare.": "Other options through partner fleets, with individual terms communicated before collaboration starts."});
   function swap(value, lang) {
     const trimmed = value.trim(); const translated = translations[trimmed];
     return lang === 'en' && translated ? value.replace(trimmed, translated) : value;
@@ -215,9 +240,9 @@
   function setLanguage(lang) {
     document.documentElement.lang = lang;
     const pageInfo = {
-      "/": ["CibeRO – Bolt Food, Glovo and Wolt courier fleet | PFA, SRL","Nationwide network for PFA and SRL couriers and partner fleets. Fast activation, CibeRO Manager, automation, weekly payments and dedicated support."],
-      "/subflote/": ["Start your own courier fleet | CibeRO","Grow a Bolt Food, Glovo and Wolt courier fleet with CibeRO Manager, self-billing, automation, financial reports and dedicated support."],
-      "/taxe-si-venituri/": ["How much does a courier earn? Taxes, earnings and fees | CibeRO","Calculate estimated courier earnings, compare working as a PFA or SRL, and explore CibeRO commissions and terms."],
+      "/": ["CibeRO – Bolt Food, Glovo and Wolt courier fleet | PFA, SRL","Nationwide PFA/SRL courier network: full fleet commission of 10% for direct collaboration. Partner fleets with individual terms. Bolt Food, Glovo, Wolt."],
+      "/subflote/": ["Start your own courier fleet | CibeRO","Grow a courier fleet with CibeRO Manager, automation and dedicated support. Commercial terms for administrators are agreed individually."],
+      "/taxe-si-venituri/": ["How much does a courier earn? Taxes, earnings and fees | CibeRO","Full fleet commission of 10% for PFA/SRL couriers collaborating directly with CibeRO. Estimate earnings and explore partner fleet terms."],
       "/orase/": ["Courier fleet in Romania – Active cities | CibeRO","Find the cities where you can work with CibeRO on Bolt Food, Glovo and Wolt. Nationwide coverage depends on platform availability."],
       "/platforme/": ["Bolt Food vs. Glovo vs. Wolt – Courier comparison | CibeRO","Compare Bolt Food, Glovo and Wolt from a courier’s perspective: flexibility, apps, payments and working terms."],
       "/beneficii/": ["Benefits for PFA and SRL couriers | CibeRO","Fast activation, weekly reports and payments, a courier community, dedicated support and benefits for eligible couriers."],
@@ -235,9 +260,19 @@
       document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]').forEach(tag => tag.content = summary);
       document.querySelector('meta[property="og:locale"]')?.setAttribute('content', lang === 'en' ? 'en_GB' : 'ro_RO');
       document.querySelector('meta[property="og:locale:alternate"]')?.setAttribute('content', lang === 'en' ? 'ro_RO' : 'en_GB');
-      const data = JSON.parse(structuredData.textContent);
+      const data = JSON.parse(originalStructuredData);
       const webpage = data['@graph'].find(node => node['@type'] === 'WebPage');
       Object.assign(webpage, { name: title, description: summary, inLanguage: lang });
+      data['@graph'].forEach(node => {
+        if (node['@type'] === 'Service') node.description = swap(node.description, lang);
+        if (node['@type'] === 'FAQPage') {
+          node.inLanguage = lang;
+          node.mainEntity.forEach(question => {
+            question.name = swap(question.name, lang);
+            question.acceptedAnswer.text = swap(question.acceptedAnswer.text, lang);
+          });
+        }
+      });
       structuredData.textContent = JSON.stringify(data);
     }
     document.querySelectorAll('body *').forEach((element) => {

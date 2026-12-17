@@ -174,3 +174,9 @@ html[lang="en"] .earnings-page .transparency h2 {
 .earnings-page .earnings-subtitle { max-width:790px; margin:18px auto 0; color:var(--muted); font-size:clamp(15px,1.4vw,18px); line-height:1.65; text-wrap:pretty; }
 .earnings-page .collaborations { margin-top:40px; }
 @media(max-width:680px) { .earnings-page .collaborations { margin-top:28px; } }
+
+.earnings-page .commercial-faq { margin-top: 40px; gap: 16px; }
+.commercial-faq h2 { margin: 0 0 8px; }
+.commercial-faq details { border-top: 1px solid var(--line); padding-top: 16px; }
+.commercial-faq summary { cursor: pointer; font-weight: 700; }
+.commercial-faq p { color: var(--muted); line-height: 1.65; margin: 12px 0 0; }

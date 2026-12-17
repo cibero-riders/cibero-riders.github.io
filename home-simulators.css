@@ -175,3 +175,7 @@ html[lang="en"] .subfleet-network [lang="en"] { display:inline; }
 .homepage-choice-page .home-simulator:has(#home-manager-title)::before { display:none; }
 .homepage-choice-page :is(.home-about,.home-faq)::before { top:-29px; }
 @media(max-width:760px){.homepage-choice-page :is(.home-about,.home-faq)::before { top:-21px; }}
+
+/* Public commission terms share the simulator palette in every theme. */
+.quick-commercial { color: var(--sim-muted); line-height: 1.65; margin: 18px 0 0; }
+.quick-commercial a { color: var(--sim-gold); text-decoration: underline; text-underline-offset: .2em; }
