@@ -11,6 +11,9 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
+User-agent: Applebot-Extended
+Disallow: /
+
 User-agent: CCBot
 Disallow: /
 
