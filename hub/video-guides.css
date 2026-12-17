@@ -17,6 +17,11 @@ html[data-theme="night"] :is(.calendar-video-link, .calendar-preview .month-tab,
   color: #f7f1e7;
 }
 
+/* Cash action labels and arrows have their own legacy colors. Match the themed button. */
+html[data-theme] .hub-category-cash .hub-rule-actions .hub-youtube-button :is([data-hub-i18n="depositGuide"], b) {
+  color: inherit;
+}
+
 html[data-theme] .calendar-preview .month-tab.active {
   border-color: var(--gold);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold) 35%, transparent);
