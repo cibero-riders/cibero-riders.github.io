@@ -49,6 +49,7 @@ html[data-theme="night"] .choice-toggle button[aria-selected="true"] small { col
 .choice-panel .test-showcase { padding-top: 22px; }
 .subfleet-benefits .test-benefit-icon { font-size: 21px; font-weight: 800; }
 @media (max-width: 760px) {
+  [data-home-heading-sync] .choice-panel:not(.is-switching) { animation: none; }
   .testmode-page #subfleet-benefits-title {
     display: grid;
     grid-template-columns: 26px minmax(0, 1fr) 26px;

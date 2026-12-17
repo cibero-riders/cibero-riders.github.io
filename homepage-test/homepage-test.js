@@ -19,6 +19,7 @@
   const infoButtons = [...document.querySelectorAll('[data-info-mode]')];
 
   const pageTranslations = {
+    "CibeRO — Rețea națională pentru curieri independenți și sub-flote noi sau existente. Partener Bolt Food, Glovo și Wolt, cu sistem propriu CibeRO Manager. Activări rapide, automatizări administrative, autofacturare, rapoarte financiare, plăți săptămânale și suport dedicat. Poți solicita activarea pe toate cele trei platforme.": "CibeRO — a nationwide network for independent couriers and new or existing partner fleets. A partner of Bolt Food, Glovo and Wolt, with its own CibeRO Manager system. Fast activation, administrative automation, self-billing, financial reports, weekly payments and dedicated support. You can request activation on all three platforms.",
     "Flotă - DEMO": "Fleet - DEMO",
     "Curier - DEMO": "Courier - DEMO",
     "CibeRO — Delivery Network pentru curieri independenți PFA/SRL și flote partenere, pe Bolt Food, Glovo și Wolt în România. Colaborăm cu persoane care vor să facă curierat la oricare din platforme, cu posibilitatea de activare la toate 3 platformele. De asemenea, colaborăm cu flote deja existente sau în dezvoltare (și tu poți avea una).": "CibeRO — a Delivery Network for independent PFA/SRL couriers and partner fleets working with Bolt Food, Glovo and Wolt in Romania. We work with people who want to deliver on the platforms, with the option to activate accounts on all three. We also work with existing fleets or ones in development (you can build one, too).",
@@ -310,10 +311,10 @@
   };
 
   function loadLanguageScript() {
-    if (languageReady) return;
+    if (languageReady || document.getElementById('homepage-language-script')) return;
     languageReady = true;
     const script = document.createElement('script');
-    script.src = '/site-language.js?v=29';
+    script.src = '/site-language.js?v=30';
     document.body.append(script);
   }
 
@@ -323,7 +324,6 @@
       if (frame.dataset.demoReady) return;
       frame.dataset.demoReady = 'true';
       const poster = frame.querySelector('.video-poster');
-      if (!videoPosters.has(frame)) videoPosters.set(frame, [...frame.childNodes].map(node => node.cloneNode(true)));
       const thumbnail = poster?.querySelector('img[data-thumbnail-fallback]');
       thumbnail?.addEventListener('error', () => { if (thumbnail.dataset.thumbnailFallback) thumbnail.src = thumbnail.dataset.thumbnailFallback; }, { once: true });
       const tiktokId = frame.dataset.tiktokId || (
@@ -334,6 +334,7 @@
           const player = document.createElement('iframe');
           player.src = `https://www.tiktok.com/player/v1/${encodeURIComponent(tiktokId)}?autoplay=0&description=0&music_info=0&rel=0`;
           player.title = 'CibeRO — TikTok'; player.allow = 'fullscreen'; player.allowFullscreen = true;
+          videoPosters.set(frame, [...frame.childNodes]);
           frame.replaceChildren(player);
         }, {once:true});
         return;
@@ -344,6 +345,7 @@
         iframe.title = frame.dataset.videoTitle || 'Videoclip de prezentare CibeRO';
         iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
         iframe.allowFullscreen = true;
+        videoPosters.set(frame, [...frame.childNodes]);
         frame.replaceChildren(iframe);
       }, { once: true });
     });
@@ -524,19 +526,25 @@
   }
 
   function activate(value, updateHash = true) {
+    const switching = activeChoice !== null && activeChoice !== value;
     panels.filter(panel => panel.dataset.choicePanel !== value).forEach(panel => {
       panel.querySelectorAll('video, audio').forEach(media => media.pause());
       panel.querySelectorAll('.video-frame:has(iframe)').forEach(frame => {
         const poster = videoPosters.get(frame);
         if (!poster) return;
-        frame.replaceChildren(...poster.map(node => node.cloneNode(true)));
+        frame.replaceChildren(...poster);
         delete frame.dataset.demoReady;
       });
       initVideos(panel);
     });
     activeChoice = value;
     syncChoiceTabs(value);
-    panels.forEach(panel => { const active = panel.dataset.choicePanel === value; panel.hidden = !active; panel.classList.toggle('is-active', active); });
+    panels.forEach(panel => {
+      const active = panel.dataset.choicePanel === value;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+      panel.classList.toggle('is-switching', active && switching);
+    });
     gate.classList.add('has-selection');
     if (updateHash) history.replaceState(null, '', value === 'subfleet' ? '#sub-flote' : '#curieri');
     syncPrimaryHeading();

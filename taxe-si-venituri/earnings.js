@@ -42,7 +42,6 @@
   }
   function translate() {
     document.documentElement.lang=language;
-    document.title=`${text[language].title} · CibeRO`;
     document.querySelectorAll('[data-copy]').forEach(e=>{e.textContent=text[language][e.dataset.copy];});
     periodControl.setAttribute('aria-label', text[language].periodLabel);
     render();

@@ -8,6 +8,9 @@ const origin = 'https://cibero.delivery';
 const read = p => fs.readFileSync(path.join(root,p),'utf8');
 const decode = s => s.replace(/&amp;/g,'&').replace(/&quot;/g,'"');
 const titles=new Set(), descriptions=new Set(), errors=[];
+const organizations = [];
+const managerDefinitions = [];
+const managerReferences = [];
 for(const page of pages) {
   const html=read(page.file), head=html.split('</head>')[0];
   for(const image of html.matchAll(/<img\b[^>]*>/gi)) {
@@ -18,12 +21,17 @@ for(const page of pages) {
     assert.equal(matches.length,1,`${page.file}: ${key} count`);
     return decode(matches[0][1]);
   };
-  assert.equal(decode(head.match(/<title>(.*?)<\/title>/s)[1]),page.title);
+  const pageTitles = [...head.matchAll(/<title>(.*?)<\/title>/gs)];
+  assert.equal(pageTitles.length, 1, page.file);
+  assert.equal(decode(pageTitles[0][1]),page.title);
   assert.equal(get('name','description'),page.description);
   assert.ok(!get('name','robots').includes('noindex'));
   assert.equal(get('property','og:url'),origin+page.path);
   assert.equal(get('property','og:site_name'),'CibeRO');
   assert.equal(get('property','og:title'),page.title);
+  assert.equal(get('property','og:description'), page.description);
+  assert.equal(get('name','twitter:title'), page.title);
+  assert.equal(get('name','twitter:description'), page.description);
   assert.equal(get('property','og:image'),origin+'/assets/cibero-social-preview-d-v1.png');
   assert.equal(get('property','og:image:width'),'600');
   assert.equal(get('property','og:image:height'),'600');
@@ -34,9 +42,17 @@ for(const page of pages) {
   assert.equal((html.match(/<h1\b/gi)||[]).length,1,`${page.file}: exactly one primary heading`);
   assert.ok(!titles.has(page.title));titles.add(page.title);
   assert.ok(!descriptions.has(page.description));descriptions.add(page.description);
-  const ld=[...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const ld=[...head.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   assert.equal(ld.length,1);const graph=JSON.parse(ld[0][1])['@graph'];
-  assert.equal(graph.find(n=>n['@type']==='Organization').name,'CibeRO');
+  const organization = graph.find(node => node['@type'] === 'Organization');
+  assert.equal(organization.name, 'CibeRO');
+  assert.match(organization.description, /Rețea națională.*CibeRO Manager/);
+  organizations.push(organization);
+  const webpage = graph.find(node => node['@type'] === 'WebPage');
+  assert.equal(webpage.name, page.title);
+  assert.equal(webpage.description, page.description);
+  if (webpage.mentions) managerReferences.push(webpage.mentions);
+  managerDefinitions.push(...graph.filter(node => node['@type'] === 'WebApplication'));
   assert.equal(graph.find(n=>n['@type']==='WebSite').url,origin+'/');
   assert.equal(graph.find(n=>n['@type']==='WebPage').url,origin+page.path);
   if(page.path!=='/')assert.equal(graph.find(n=>n['@type']==='BreadcrumbList').itemListElement.at(-1).item,origin+page.path);
@@ -52,6 +68,13 @@ for(const page of pages) {
   }
 }
 assert.deepEqual(errors,[]);
+assert.ok(organizations.every(organization => organization.description === organizations[0].description));
+assert.equal(managerDefinitions.length, 1);
+const [manager] = managerDefinitions;
+assert.equal(manager.url, 'https://ciberomanager.com/');
+assert.deepEqual(manager.publisher, { '@id': organizations[0]['@id'] });
+assert.equal(managerReferences.length, 3);
+for (const reference of managerReferences) assert.deepEqual(reference, { '@id': manager['@id'] });
 const sitemap=read('sitemap.xml');assert.equal((sitemap.match(/<loc>/g)||[]).length,pages.length);
 for(const p of pages)assert.ok(sitemap.includes(`<loc>${origin}${p.path}</loc>`));
 assert.ok(!sitemap.includes('<lastmod>'));
@@ -66,7 +89,7 @@ for(const html of [home,courierSource]) {
   assert.ok(!/<h2><button class="showcase-benefit-toggle"/.test(html),'Benefit headings belong below H2');
   assert.match(html, /<h3><button class="showcase-benefit-toggle"/);
 }
-assert.ok(home.includes('data-prerendered="true"'));assert.ok(home.includes('CibeRO — Delivery Network'));assert.ok(home.includes('Întrebări frecvente'));assert.ok(home.includes('href="/taxe-si-venituri/"'));assert.ok(!home.includes('footer-site-links'));
+assert.ok(home.includes('data-prerendered="true"'));assert.ok(home.includes('CibeRO — Rețea națională pentru curieri independenți'));assert.ok(home.includes('Întrebări frecvente'));assert.ok(home.includes('href="/taxe-si-venituri/"'));assert.ok(!home.includes('footer-site-links'));
 const ctx={window:{}};vm.runInNewContext(read('assets/platform-coverage.js'),ctx);const cities=[...new Set(Object.values(ctx.window.CIBERO_PLATFORM_COVERAGE.cities).flat())];const cityHTML=read('orase/index.html');for(const c of cities)assert.ok(cityHTML.includes(`<li>${c}</li>`));
 const tax=read('taxe-si-venituri/index.html');assert.ok(tax.includes('id="colaborare-pfa-srl"'));assert.ok(tax.includes('id="taxe-si-venituri"'));
 console.log(`PASS SEO: ${pages.length} unique canonical pages, valid JSON-LD/OG, internal links and fragments, sitemap, robots, protected routes, prerendered homepage and ${cities.length} confirmed cities.`);
