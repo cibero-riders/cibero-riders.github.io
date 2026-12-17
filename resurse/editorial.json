@@ -1,4 +1,5 @@
 {
+  "featured": "curieratul-rutina-sau-dezvoltare",
   "categories": [
     {
       "id": "ghiduri",
@@ -63,6 +64,10 @@
       "description": {
         "ro": "Aceeași activitate poate avea semnificații diferite. O reflecție despre curierat, inițiativă și propria dezvoltare.",
         "en": "The same work can mean different things. A reflection on courier work, initiative and personal development."
+      },
+      "tags": {
+        "ro": ["autonomie profesională", "dezvoltare personală"],
+        "en": ["professional autonomy", "personal growth"]
       },
       "content": [
         {

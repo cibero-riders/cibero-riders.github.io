@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/site-language.css?v=6">
   <link rel="stylesheet" href="/cibero-burgundy.css?v=16">
   <link rel="stylesheet" href="/display-palettes.css?v=1">
-  <link rel="stylesheet" href="/resurse/resources.css?v=2">
+  <link rel="stylesheet" href="/resurse/resources.css?v=3">
   <script defer src="/site-theme.js?v=16"></script>
   <script defer src="/site-language.js?v=30"></script>
 <script>
@@ -29,6 +29,9 @@ document.addEventListener("cibero:language-change", event => {
   const data = JSON.parse(script.textContent);
   Object.assign(data["@graph"][0], {headline: {"ro":"Curieratul – o rutină sau o treaptă în dezvoltarea ta?","en":"Courier work – a routine or a stepping stone in your development?"}[language], description:metadata[language].description, inLanguage:language, articleSection:{"ro":"Oportunități profesionale","en":"Career Opportunities"}[language]});
   script.textContent = JSON.stringify(data);
+  document.querySelectorAll('img[data-alt-en]').forEach(image => {
+    image.alt = language === "en" ? image.dataset.altEn : image.dataset.altRo;
+  });
 });
 </script>
 <meta property="og:type" content="article"><meta property="og:url" content="https://cibero.delivery/resurse/curieratul-rutina-sau-dezvoltare/"><meta property="og:title" content="Curieratul – o rutină sau o treaptă în dezvoltarea ta? | CibeRO"><meta property="og:description" content="Aceeași activitate poate avea semnificații diferite. O reflecție despre curierat, inițiativă și propria dezvoltare.">
@@ -48,7 +51,7 @@ document.addEventListener("cibero:language-change", event => {
         <button type="button" data-language="en" aria-pressed="false">EN</button>
       </div>
     </div>
-  </header><main class="resources-main article-main"><a class="resources-back" href="/resurse/"><span lang="ro">Înapoi la Resurse</span><span lang="en">Back to Resources</span></a><article><header class="resources-intro"><p class="article-meta"><span lang="ro">Oportunități profesionale</span><span lang="en">Career Opportunities</span></p><h1><span lang="ro">Curieratul – o rutină sau o treaptă în dezvoltarea ta?</span><span lang="en">Courier work – a routine or a stepping stone in your development?</span></h1><p class="article-meta">CibeRO · <span lang="ro">2 min de lectură</span><span lang="en">2 min read</span></p></header><nav class="article-toc" aria-label="Cuprins / Contents"><h2><span lang="ro">În acest articol</span><span lang="en">In this article</span></h2><ol><li><a href="#section-0"><span lang="ro">Mai mult decât un venit</span><span lang="en">More than an income</span></a></li><li><a href="#section-1"><span lang="ro">De la activitate la inițiativă</span><span lang="en">From work to initiative</span></a></li><li><a href="#section-2"><span lang="ro">Ce susține CibeRO?</span><span lang="en">What does CibeRO support?</span></a></li></ol></nav><div class="article-body"><p><span lang="ro">Poți trata curieratul ca pe un job obișnuit. Ca pe o altă rutină, o modalitate de a-ți acoperi cheltuielile și de a trece de la o săptămână la alta.</span><span lang="en">You can treat courier work as an ordinary job. As another routine, a way to cover your expenses and get from one week to the next.</span></p>
+  </header><main class="resources-main article-main" data-i18n><a class="resources-back resources-text-link" href="/resurse/#biblioteca"><span aria-hidden="true">← </span><span lang="ro">Toate articolele</span><span lang="en">All articles</span></a><article><header class="resources-intro"><p class="editorial-category"><span lang="ro">Oportunități profesionale</span><span lang="en">Career Opportunities</span></p><h1><span lang="ro">Curieratul – o rutină sau o treaptă în dezvoltarea ta?</span><span lang="en">Courier work – a routine or a stepping stone in your development?</span></h1><p class="article-meta">CibeRO · <span lang="ro">2 min de lectură</span><span lang="en">2 min read</span></p></header><nav class="article-toc" aria-label="Cuprins / Contents"><h2><span lang="ro">În acest articol</span><span lang="en">In this article</span></h2><ol><li><a href="#section-0"><span lang="ro">Mai mult decât un venit</span><span lang="en">More than an income</span></a></li><li><a href="#section-1"><span lang="ro">De la activitate la inițiativă</span><span lang="en">From work to initiative</span></a></li><li><a href="#section-2"><span lang="ro">Ce susține CibeRO?</span><span lang="en">What does CibeRO support?</span></a></li></ol></nav><div class="article-body"><p><span lang="ro">Poți trata curieratul ca pe un job obișnuit. Ca pe o altă rutină, o modalitate de a-ți acoperi cheltuielile și de a trece de la o săptămână la alta.</span><span lang="en">You can treat courier work as an ordinary job. As another routine, a way to cover your expenses and get from one week to the next.</span></p>
 <p><span lang="ro">Sau îl poți privi ca pe o treaptă în propria dezvoltare.</span><span lang="en">Or you can see it as a stepping stone in your own development.</span></p>
 <p><span lang="ro">Aceeași activitate poate avea semnificații diferite, în funcție de ceea ce alegi să construiești prin intermediul ei.</span><span lang="en">The same activity can mean different things, depending on what you choose to build through it.</span></p>
 <h2 id="section-0"><span lang="ro">Mai mult decât un venit</span><span lang="en">More than an income</span></h2>
