@@ -61,7 +61,7 @@
     'Urmărești candidații, platforma, disponibilitatea și progresul până la activare.': 'Track candidates, platforms, availability and progress through activation.',
     'Recrutare și leaduri': 'Recruitment and leads',
     'Oportunități noi de recrutare': 'New recruitment opportunities',
-    'Primești candidați alocați și îi urmărești în sistem până la activare.': 'Receive assigned candidates and track them in the system through activation.',
+    'Îți recrutezi propria echipă. Poți primi ocazional candidați, în funcție de disponibilitate.': 'You recruit your own team. Candidates may occasionally be assigned to you, depending on availability.',
     'Tichete și suport': 'Tickets and support',
     'Cereri urmărite cap-coadă': 'Requests tracked end to end',
     'Trimiți solicitări pentru conturi, vehicule sau date și vezi stadiul lor.': 'Submit account, vehicle or data requests and follow their status.',
@@ -71,7 +71,7 @@
     'Suport pentru curierii tăi': 'Support for your couriers',
     'Sprijin înainte și după activare': 'Support before and after activation',
     'Onboarding, transferuri și modificări de cont, vehicul sau oraș.': 'Onboarding, transfers and account, vehicle or city changes.',
-    'Automatizări CIBERO Manager': 'CIBERO Manager automation',
+    'Automatizări CibeRO Manager': 'CibeRO Manager automation',
     'Mai puțină muncă manuală, mai mult control': 'Less manual work, more control',
     'Operațiunile integrate reduc pașii repetați și păstrează istoricul acțiunilor.': 'Integrated operations reduce repetitive steps and preserve the action history.',
     'Cum funcționează rețeaua operațională CIBERO': 'How the CIBERO operational network works',
@@ -90,14 +90,14 @@
     'Completezi formularul de': 'Complete the',
     'Înregistrare': 'registration form',
     ', selectezi „SRL” și menționezi că vrei să colaborezi ca flotă.': ', select “SRL” and mention that you want to collaborate as a fleet.',
-    'Ce pot administra în CIBERO Manager?': 'What can I manage in CIBERO Manager?',
+    'Ce pot administra în CibeRO Manager?': 'What can I manage in CibeRO Manager?',
     'În funcție de permisiuni: curieri, statusuri, cereri, vehicule, balanțe, acces cash, leaduri și istoricul operațiunilor.': 'Depending on your permissions: couriers, statuses, requests, vehicles, balances, cash access, leads and operation history.',
     'Primesc ajutor pentru recrutare?': 'Do I receive recruitment support?',
-    'Da. Poți primi candidați prin sistemul de repartizare și îi poți urmări până la activare. Contactarea și coordonarea lor rămân în responsabilitatea ta.': 'Yes. You can receive candidates through the allocation system and track them through activation. Contacting and coordinating them remains your responsibility.',
+    'Îți recrutezi propria echipă. Poți primi ocazional candidați, în funcție de disponibilitate. Contactarea și coordonarea lor îți revin.': 'You recruit your own team. Candidates may occasionally be assigned to you, depending on availability. You are responsible for contacting and coordinating them.',
     'Cine răspunde de banii cash?': 'Who is responsible for cash?',
     'Administratorul flotei răspunde de curierii proprii care lucrează cu numerar și de respectarea termenelor de depunere.': 'The fleet administrator is responsible for their couriers who handle cash and for meeting deposit deadlines.',
     'Cum stabilim comisionul și plățile?': 'How are commission and payments agreed?',
-    'Condițiile financiare se discută direct și sunt stabilite clar înainte de semnarea colaborării.': 'Financial terms are discussed directly and clearly agreed before the partnership is signed.',
+    'Comisionul flotei se negociază individual. Condițiile financiare se stabilesc înainte de semnarea colaborării.': 'The fleet commission is negotiated individually. Financial terms are agreed before signing.',
     'Ce suport primesc curierii mei?': 'What support do my couriers receive?',
     'Îndrumare pentru onboarding, transferuri, modificări de cont sau vehicul și clarificări administrative, în limitele operațiunilor disponibile.': 'Guidance for onboarding, transfers, account or vehicle changes and administrative clarification within the available operations.',
     'Susținem ideea că, atunci când oamenii au libertate la a alege ei cum își gestionează viața, timpul, banii, și nu mai sunt condiționați de o rutină strictă și norme rigide, sunt mult mai predispuși să se dezvolte și să devină mai buni administratori ai resurselor lor.': 'We believe that when people are free to choose how they manage their lives, time and money, without being tied to a strict routine and rigid rules, they are much more likely to grow and become better stewards of their resources.',
@@ -183,8 +183,8 @@
           [
             'Acces la Bolt Food, Glovo și Wolt, prin flota CIBERO.',
             'Ajutor la început: te ghidăm la crearea contului, la acte și la primele livrări.',
-            'Suport când apare o problemă cu contul, vehiculul, orașul sau plățile. Faci un ticket prin Cibero Manager și rezolvăm cât putem de repede.',
-            'Plăți și rapoarte clare: în fiecare miercuri-joi primești raport cu veniturile încasate în perioadele de lucru anterioare.',
+            'Suport când apare o problemă cu contul, vehiculul, orașul sau plățile. Faci un ticket prin CibeRO Manager și rezolvăm cât putem de repede.',
+            'Rapoartele se trimit joi, iar plățile se efectuează vineri, până la 18:00, cu excepțiile operaționale aplicabile.',
             'Program flexibil: lucrezi când vrei, cât vrei (condiționat de programul platformelor și al formei de colaborare).'
           ],
           [
@@ -212,9 +212,9 @@
         ],
         detailed: [
           [
-            'Panou propriu în CIBERO Manager: îți vezi curierii, statusurile, cererile și istoricul.',
+            'Panou propriu în CibeRO Manager: îți vezi curierii, statusurile, cererile și istoricul.',
             'Administrare Bolt Food: cauți curieri, verifici vehiculul înregistrat, soldurile și accesul la cash.',
-            'Recrutare și leaduri: primești candidați și îi urmărești până la activare.',
+            'Recrutare și leaduri: Îți recrutezi propria echipă. Poți primi ocazional candidați, în funcție de disponibilitate.',
             'Sistem de tichete: trimiți cereri și vezi stadiul lor.',
             'Rapoarte și situații financiare: activitate, plăți, solduri, lămurirea diferențelor.',
             'Suport pentru curierii tăi: onboarding, transferuri, modificări de cont sau de vehicul.'
@@ -230,7 +230,7 @@
           [
             'Rezultatele depind de cât de activă e echipa ta. Noi îți dăm infrastructura, iar munca de coordonare rămâne la tine.',
             'Accesul în panou e limitat la curierii flotei tale.',
-            'Condițiile financiare (comision, plăți) le stabilim direct, la discuție, înainte de semnare.'
+            'Comisionul flotei se negociază individual. Condițiile financiare se stabilesc înainte de semnare.'
           ]
         ]
       }
@@ -255,8 +255,8 @@
           [
             'Access to Bolt Food, Glovo and Wolt through the CIBERO fleet.',
             'Getting-started help: we guide you through account creation, documents and your first deliveries.',
-            'Support when an issue arises with your account, vehicle, city or payments. Submit a ticket through Cibero Manager and we will resolve it as quickly as possible.',
-            'Clear payments and reports: every Wednesday–Thursday you receive a report of income earned during previous work periods.',
+            'Support when an issue arises with your account, vehicle, city or payments. Submit a ticket through CibeRO Manager and we will resolve it as quickly as possible.',
+            'Reports are sent on Thursday and payments are made by 18:00 on Friday, subject to operational exceptions.',
             'Flexible schedule: work when you want, for as long as you want (subject to platform schedules and your collaboration arrangement).'
           ],
           [
@@ -284,9 +284,9 @@
         ],
         detailed: [
           [
-            'Your own CIBERO Manager dashboard: view your couriers, statuses, requests and history.',
+            'Your own CibeRO Manager dashboard: view your couriers, statuses, requests and history.',
             'Bolt Food administration: find couriers and check registered vehicles, balances and cash access.',
-            'Recruitment and leads: receive candidates and track them through activation.',
+            'Recruitment and leads: You recruit your own team. Candidates may occasionally be assigned to you, depending on availability.',
             'Ticketing system: submit requests and follow their progress.',
             'Reports and financial statements: activity, payments, balances and discrepancy clarification.',
             'Support for your couriers: onboarding, transfers, and account or vehicle changes.'
@@ -302,7 +302,7 @@
           [
             'Results depend on how active your team is. We provide the infrastructure; coordination remains your responsibility.',
             'Dashboard access is limited to your fleet’s couriers.',
-            'Financial terms (commission and payments) are agreed directly before signing.'
+            'The fleet commission is negotiated individually. Financial terms are agreed before signing.'
           ]
         ]
       }
@@ -313,7 +313,7 @@
     if (languageReady) return;
     languageReady = true;
     const script = document.createElement('script');
-    script.src = '/site-language.js?v=28';
+    script.src = '/site-language.js?v=29';
     document.body.append(script);
   }
 

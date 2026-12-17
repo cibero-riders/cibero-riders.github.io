@@ -59,7 +59,7 @@
     cashNote: 'You can take action within the available operations and granted permissions.',
     recruitOverline: 'GROWING YOUR TEAM',
     recruitTitle: 'From the first lead to activation.',
-    recruitIntro: 'Organise candidates, track their progress and claim recruitment opportunities assigned to your fleet.',
+    recruitIntro: 'Recruit your own team and track candidates’ progress in the system.',
     waitingTitle: 'Waiting lists and registrations',
     waiting1: 'Register and track candidates through activation.',
     waiting2: 'Use automatically updated waiting lists.',
@@ -69,7 +69,7 @@
     glovoNote: 'Manage onboarding statuses, tags, reconfirmations and automated communication in configured flows.',
     woltNote: 'Track requests, recruitment needs and available places. Activation depends on platform availability in each city.',
     leadsTitle: 'Recruitment support and access to leads',
-    leads1: 'Access candidates allocated to your fleet.',
+    leads1: 'Candidates may be assigned occasionally, depending on availability.',
     leads2: 'Claim and track leads directly in the system.',
     leads3: 'Receive support for onboarding and activation.',
     leads4: 'Support for registration, onboarding and activation steps.',
@@ -82,7 +82,7 @@
     tickets2: 'Receive support with accounts, vehicles and data.',
     tickets3: 'CIBERO steps in when centralised processing is required.',
     tickets4: 'CIBERO team intervention for centralised processing or platform communication.',
-    tickets5: 'Courier support channel through CIBERO Manager.',
+    tickets5: 'Courier support channel through CibeRO Manager.',
     financeTitle: 'Reports and financial administration',
     finance1: 'Receive activity reports and payment statements.',
     finance2: 'Track balances, payments and settlements.',
@@ -130,8 +130,8 @@
     });
     document.title = isEnglish ? 'Fleet partnerships | CibeRO' : 'Parteneriate flote | CibeRO';
     description?.setAttribute('content', isEnglish
-      ? 'Manage and grow your fleet with CIBERO Manager, operational tools, recruitment and dedicated support.'
-      : 'Administrează și dezvoltă-ți flota cu CIBERO Manager, instrumente operaționale, recrutare și suport dedicat.');
+      ? 'Manage and grow your fleet with CibeRO Manager, operational tools, recruitment and dedicated support.'
+      : 'Administrează și dezvoltă-ți flota cu CibeRO Manager, instrumente operaționale, recrutare și suport dedicat.');
     const videoTitle = isEnglish
       ? 'CIBERO presentation for partner fleets'
       : 'Prezentare CIBERO pentru flote';
