@@ -20,3 +20,6 @@ html[data-theme=light]{color-scheme:light;--bg:#faf6ee;--surface:#fffdf6;--surfa
 .calendar-board .weekdays{border-bottom:1px solid color-mix(in srgb,var(--gold) 22%,transparent);margin-bottom:10px;padding-bottom:2px}.calendar-board .weekdays>span{letter-spacing:.06em}
 html[data-theme=midday] .calendar-board{background:radial-gradient(ellipse 70% 100% at 50% 0%, #794a5c57 0%, #44254424 45%, transparent 78%), linear-gradient(180deg, #261231, #180c21)}
 @media(max-width:620px){.calendar-board{padding:21px 9px 12px;border-radius:16px}.calendar-board::before,.calendar-board::after{height:20px;width:9px;top:-10px}.calendar-layout{gap:10px}}
+
+.calendar-density button { font-weight: 700; }
+html[data-theme="light"] .calendar-density button[aria-pressed="true"] { background: #e9c977; color: #241a10; font-weight: 800; }
