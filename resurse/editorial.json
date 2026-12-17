@@ -140,10 +140,10 @@
       ],
       "links": [
         {
-          "url": "/network/",
+          "url": "/",
           "label": {
-            "ro": "Descoperă rețeaua CibeRO",
-            "en": "Explore the CibeRO network"
+            "ro": "Descoperă CibeRO",
+            "en": "Discover CibeRO"
           }
         }
       ]

@@ -85,7 +85,8 @@ for (const article of catalog.articles) {
   const links = items => items.map(item => '<li><a href="' + escape(item.url) + '">' + bilingual(item.label) + '</a></li>').join('');
   const references = (article.sources || []).length ? '<section><h2>' + bilingual({ro:'Surse și referințe',en:'Sources and references'}) + '</h2><ul>' + links(article.sources) + '</ul></section>' : '';
   const relatedHTML = related.length ? '<nav><h2>' + bilingual({ro:'Articole conexe',en:'Related articles'}) + '</h2><ul>' + links(related) + '</ul></nav>' : '';
-  const contextLinks = article.links?.length ? '<nav class="article-links"><ul>' + links(article.links) + '</ul></nav>' : '';
+  const articleLinks = article.links ?? [{url:'/',label:{ro:'Descoperă CibeRO',en:'Discover CibeRO'}}];
+  const contextLinks = articleLinks.length ? '<nav class="article-links"><ul>' + links(articleLinks) + '</ul></nav>' : '';
   const subtitle = article.subtitle ? '<p class="article-subtitle">' + bilingual(article.subtitle) + '</p>' : '';
   const output = articleHead + '</head><body>\n' + shellHeader +
     '<main class="resources-main article-main"><a class="resources-back" href="/resurse/">' + bilingual({ro:'Înapoi la Resurse',en:'Back to Resources'}) +
