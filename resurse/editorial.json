@@ -1,0 +1,152 @@
+{
+  "categories": [
+    {
+      "id": "ghiduri",
+      "name": {
+        "ro": "Ghiduri CibeRO",
+        "en": "CibeRO Guides"
+      }
+    },
+    {
+      "id": "oportunitati",
+      "name": {
+        "ro": "Oportunități profesionale",
+        "en": "Career Opportunities"
+      }
+    },
+    {
+      "id": "activitate-independenta",
+      "name": {
+        "ro": "Activitate independentă",
+        "en": "Independent Work"
+      }
+    },
+    {
+      "id": "antreprenoriat",
+      "name": {
+        "ro": "Antreprenoriat",
+        "en": "Entrepreneurship"
+      }
+    },
+    {
+      "id": "noutati",
+      "name": {
+        "ro": "Noutăți și reglementări",
+        "en": "Industry News & Regulations"
+      }
+    },
+    {
+      "id": "analize",
+      "name": {
+        "ro": "Analize și statistici",
+        "en": "Insights & Statistics"
+      }
+    },
+    {
+      "id": "instrumente",
+      "name": {
+        "ro": "Instrumente și resurse",
+        "en": "Tools & Resources"
+      }
+    }
+  ],
+  "articles": [
+    {
+      "slug": "curieratul-rutina-sau-dezvoltare",
+      "category": "oportunitati",
+      "status": "prelaunch",
+      "author": "CibeRO",
+      "title": {
+        "ro": "Curieratul – o rutină sau o treaptă în dezvoltarea ta?",
+        "en": "Courier work – a routine or a stepping stone in your development?"
+      },
+      "description": {
+        "ro": "Aceeași activitate poate avea semnificații diferite. O reflecție despre curierat, inițiativă și propria dezvoltare.",
+        "en": "The same work can mean different things. A reflection on courier work, initiative and personal development."
+      },
+      "content": [
+        {
+          "ro": "Poți trata curieratul ca pe un job obișnuit. Ca pe o altă rutină, o modalitate de a-ți acoperi cheltuielile și de a trece de la o săptămână la alta.",
+          "en": "You can treat courier work as an ordinary job. As another routine, a way to cover your expenses and get from one week to the next."
+        },
+        {
+          "ro": "Sau îl poți privi ca pe o treaptă în propria dezvoltare.",
+          "en": "Or you can see it as a stepping stone in your own development."
+        },
+        {
+          "ro": "Aceeași activitate poate avea semnificații diferite, în funcție de ceea ce alegi să construiești prin intermediul ei.",
+          "en": "The same activity can mean different things, depending on what you choose to build through it."
+        },
+        {
+          "ro": "## Mai mult decât un venit",
+          "en": "## More than an income"
+        },
+        {
+          "ro": "Curieratul îți poate oferi ocazia de a învăța să îți administrezi timpul, veniturile, cheltuielile și propriile decizii profesionale.",
+          "en": "Courier work can give you the opportunity to learn how to manage your time, income, expenses and professional decisions."
+        },
+        {
+          "ro": "Poți descoperi ce înseamnă să lucrezi independent, să îți evaluezi rezultatele și să îți asumi responsabilitatea pentru direcția în care evoluezi.",
+          "en": "You can discover what it means to work independently, assess your results and take responsibility for the direction in which you grow."
+        },
+        {
+          "ro": "Nu trebuie să rămâi curier pentru totdeauna. Dar poți valorifica experiența dobândită în această perioadă, indiferent de ceea ce vei alege să faci mai departe.",
+          "en": "You do not have to remain a courier forever. But you can make use of the experience gained during this time, whatever you choose to do next."
+        },
+        {
+          "ro": "## De la activitate la inițiativă",
+          "en": "## From work to initiative"
+        },
+        {
+          "ro": "Pentru unii, curieratul reprezintă un venit suplimentar. Pentru alții, începutul unei activități independente prin PFA sau SRL. Pentru alții, poate deveni primul pas către antreprenoriat și construirea unei echipe proprii.",
+          "en": "For some, courier work provides extra income. For others, it is the start of independent work through a PFA or SRL. For others, it can become the first step towards entrepreneurship and building their own team."
+        },
+        {
+          "ro": "Niciuna dintre aceste direcții nu este obligatorie.",
+          "en": "None of these directions is compulsory."
+        },
+        {
+          "ro": "Dezvoltarea nu înseamnă neapărat să faci mai mult, ci să înțelegi mai bine ceea ce faci și să alegi conștient ce urmează.",
+          "en": "Development does not necessarily mean doing more. It means understanding what you do better and consciously choosing what comes next."
+        },
+        {
+          "ro": "## Ce susține CibeRO?",
+          "en": "## What does CibeRO support?"
+        },
+        {
+          "ro": "Credem că infrastructura profesională ar trebui să sprijine dezvoltarea oamenilor, nu să îi limiteze la o singură formă de activitate.",
+          "en": "We believe that professional infrastructure should support people’s development, rather than limit them to a single way of working."
+        },
+        {
+          "ro": "De aceea, construim o rețea care susține atât curierii independenți, cât și persoanele care aleg să își dezvolte și să își administreze propriile flote.",
+          "en": "That is why we are building a network that supports both independent couriers and people who choose to develop and manage their own fleets."
+        },
+        {
+          "ro": "Prin instrumente administrative, automatizări, transparență financiară și suport operațional, urmărim să reducem dificultățile administrative și să oferim mai mult spațiu pentru inițiativă.",
+          "en": "Through administrative tools, automation, financial transparency and operational support, we aim to reduce administrative difficulties and create more room for initiative."
+        },
+        {
+          "ro": "Tu alegi direcția. Noi construim infrastructura care te poate susține.",
+          "en": "You choose the direction. We build the infrastructure that can support you."
+        },
+        {
+          "ro": "**Pe traseu. La birou. Sau ambele.**",
+          "en": "**On the road. At the desk. Or both.**"
+        },
+        {
+          "ro": "**CibeRO — Livrează. Coordonează. Evoluează.**",
+          "en": "**CibeRO — Deliver. Coordinate. Evolve.**"
+        }
+      ],
+      "links": [
+        {
+          "url": "/network/",
+          "label": {
+            "ro": "Descoperă rețeaua CibeRO",
+            "en": "Explore the CibeRO network"
+          }
+        }
+      ]
+    }
+  ]
+}
