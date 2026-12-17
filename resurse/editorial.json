@@ -66,8 +66,14 @@
         "en": "The same work can mean different things. A reflection on courier work, initiative and personal development."
       },
       "tags": {
-        "ro": ["autonomie profesională", "dezvoltare personală"],
-        "en": ["professional autonomy", "personal growth"]
+        "ro": [
+          "autonomie profesională",
+          "dezvoltare personală"
+        ],
+        "en": [
+          "professional autonomy",
+          "personal growth"
+        ]
       },
       "content": [
         {
@@ -149,6 +155,464 @@
           "label": {
             "ro": "Descoperă CibeRO",
             "en": "Discover CibeRO"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cum-alegi-o-flota-de-curieri",
+      "category": "ghiduri",
+      "status": "prelaunch",
+      "author": "CibeRO",
+      "title": {
+        "ro": "Cum alegi o flotă de curieri în România?",
+        "en": "How do you choose a courier fleet in Romania?"
+      },
+      "subtitle": {
+        "ro": "Comisioane, taxe, transparență financiară, condiții de colaborare și oportunități de dezvoltare. Ce merită să analizezi înainte de a lua o decizie?",
+        "en": "Commissions, fees, financial transparency, collaboration terms and opportunities for growth. What should you consider before making a decision?"
+      },
+      "metaTitle": {
+        "ro": "Cum alegi o flotă de curieri în România? Comisioane și taxe | CibeRO",
+        "en": "How to choose a courier fleet in Romania: commissions and fees | CibeRO"
+      },
+      "description": {
+        "ro": "Află cum să compari flotele Bolt Food, Glovo și Wolt: comisioane, taxe administrative, colaborare PFA/SRL, plăți și instrumente de administrare.",
+        "en": "Learn how to compare Bolt Food, Glovo and Wolt fleets: commissions, administrative fees, PFA/SRL collaboration, payments and management tools."
+      },
+      "tags": {
+        "ro": [
+          "comisioane",
+          "taxe administrative",
+          "transparență",
+          "PFA",
+          "SRL",
+          "autofacturare",
+          "alegere flotă"
+        ],
+        "en": [
+          "commissions",
+          "administrative fees",
+          "transparency",
+          "PFA",
+          "SRL",
+          "self-billing",
+          "choosing a fleet"
+        ]
+      },
+      "content": [
+        {
+          "ro": "Dacă intenționezi să livrezi prin Bolt Food, Glovo sau Wolt, alegerea flotei cu care vei colabora poate influența atât rezultatele tale financiare, cât și experiența profesională pe termen lung.",
+          "en": "If you intend to deliver through Bolt Food, Glovo or Wolt, your choice of fleet can influence both your financial results and your long-term professional experience."
+        },
+        {
+          "ro": "La prima vedere, ofertele flotelor de curieri pot părea asemănătoare. Diferențele devin însă mai evidente atunci când analizezi condițiile în ansamblu.",
+          "en": "At first glance, courier fleet offers may seem similar. The differences become clearer when you consider the terms as a whole."
+        },
+        {
+          "ro": "## 1. Analizează costul integral, nu doar comisionul afișat",
+          "en": "## 1. Look at the total cost, not just the advertised commission"
+        },
+        {
+          "ro": "Un comision de 2%, 3% sau 5% poate părea mai avantajos decât unul de 10%. Însă procentul afișat inițial nu reflectă întotdeauna costul integral al colaborării.",
+          "en": "A commission of 2%, 3% or 5% may seem more attractive than one of 10%. However, the percentage initially advertised does not always reflect the total cost of collaboration."
+        },
+        {
+          "ro": "Înainte de a lua o decizie, verifică dacă oferta presupune și:",
+          "en": "Before making a decision, check whether the offer also involves:"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ro": "Taxe administrative săptămânale sau lunare.",
+              "en": "Weekly or monthly administrative fees."
+            },
+            {
+              "ro": "Costuri de procesare a documentelor.",
+              "en": "Document processing costs."
+            },
+            {
+              "ro": "Taxe pentru utilizarea unor aplicații.",
+              "en": "Fees for using applications."
+            },
+            {
+              "ro": "Alte comisioane sau rețineri contractuale.",
+              "en": "Other contractual commissions or deductions."
+            },
+            {
+              "ro": "Condiții de eligibilitate pentru procentul promovat.",
+              "en": "Eligibility conditions for the advertised percentage."
+            }
+          ]
+        },
+        {
+          "ro": "Este important să înțelegi și diferența dintre costurile percepute de flotă și obligațiile fiscale datorate statului.",
+          "en": "It is also important to understand the difference between charges imposed by the fleet and tax obligations owed to the state."
+        },
+        {
+          "ro": "### Un exemplu simplu de calcul",
+          "en": "### A simple calculation example"
+        },
+        {
+          "ro": "Să presupunem că două flote oferă următoarele condiții ipotetice, pentru aceeași formă de colaborare și aceeași bază de calcul:",
+          "en": "Suppose two fleets offer the following hypothetical terms, for the same collaboration arrangement and the same calculation base:"
+        },
+        {
+          "type": "table",
+          "id": "comparatie-costuri",
+          "caption": {
+            "ro": "Comparație ipotetică a costurilor săptămânale",
+            "en": "Hypothetical comparison of weekly costs"
+          },
+          "columns": [
+            {
+              "ro": "Încasări săptămânale",
+              "en": "Weekly receipts"
+            },
+            {
+              "ro": "Flota A: 3% + 70 lei taxă fixă",
+              "en": "Fleet A: 3% + 70 lei fixed fee"
+            },
+            {
+              "ro": "Flota B: 10%, fără taxe suplimentare",
+              "en": "Fleet B: 10%, no additional fees"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "ro": "500 lei",
+                "en": "500 lei"
+              },
+              {
+                "ro": "85 lei (17%)",
+                "en": "85 lei (17%)"
+              },
+              {
+                "ro": "50 lei (10%)",
+                "en": "50 lei (10%)"
+              }
+            ],
+            [
+              {
+                "ro": "1.000 lei",
+                "en": "1,000 lei"
+              },
+              {
+                "ro": "100 lei (10%)",
+                "en": "100 lei (10%)"
+              },
+              {
+                "ro": "100 lei (10%)",
+                "en": "100 lei (10%)"
+              }
+            ],
+            [
+              {
+                "ro": "2.000 lei",
+                "en": "2,000 lei"
+              },
+              {
+                "ro": "130 lei (6,5%)",
+                "en": "130 lei (6.5%)"
+              },
+              {
+                "ro": "200 lei (10%)",
+                "en": "200 lei (10%)"
+              }
+            ],
+            [
+              {
+                "ro": "3.000 lei",
+                "en": "3,000 lei"
+              },
+              {
+                "ro": "160 lei (5,33%)",
+                "en": "160 lei (5.33%)"
+              },
+              {
+                "ro": "300 lei (10%)",
+                "en": "300 lei (10%)"
+              }
+            ]
+          ]
+        },
+        {
+          "ro": "Exemplul este strict demonstrativ și nu reprezintă oferta unei anumite flote. Calculele nu includ obligațiile fiscale sau cheltuielile proprii ale curierului.",
+          "en": "This example is purely illustrative and does not represent the offer of any particular fleet. The calculations do not include tax obligations or the courier’s own expenses."
+        },
+        {
+          "ro": "După cum poți observa, o ofertă poate fi mai avantajoasă pentru un curier care livrează ocazional și mai puțin avantajoasă pentru unul care desfășoară activitatea cu normă întreagă sau invers.",
+          "en": "As you can see, an offer may be more advantageous for a courier who delivers occasionally and less advantageous for someone working full-time, or vice versa."
+        },
+        {
+          "ro": "Nu există un procent care să fie automat cel mai bun pentru toată lumea.",
+          "en": "No percentage is automatically the best for everyone."
+        },
+        {
+          "ro": "Există însă posibilitatea de a calcula și de a decide informat.",
+          "en": "You can, however, calculate the costs and make an informed decision."
+        },
+        {
+          "ro": "## 2. Verifică forma de colaborare",
+          "en": "## 2. Check the collaboration arrangement"
+        },
+        {
+          "ro": "Nu toate comisioanele promovate de flotele de curieri se aplică tuturor formelor de colaborare.",
+          "en": "Not every commission advertised by courier fleets applies to every collaboration arrangement."
+        },
+        {
+          "ro": "Un procent afișat pentru un anumit tip de contract poate fi diferit de cel aplicabil curierilor independenți prin PFA sau SRL.",
+          "en": "A percentage advertised for one type of contract may differ from the one applicable to independent couriers working through a PFA or SRL."
+        },
+        {
+          "ro": "Solicită informații specifice situației tale și verifică dacă acestea corespund condițiilor contractuale.",
+          "en": "Ask for information specific to your situation and check that it matches the contractual terms."
+        },
+        {
+          "ro": "Nu compara două oferte fără să înțelegi mai întâi ce presupune fiecare.",
+          "en": "Do not compare two offers without first understanding what each involves."
+        },
+        {
+          "ro": "## 3. Acordă atenție transparenței financiare",
+          "en": "## 3. Pay attention to financial transparency"
+        },
+        {
+          "ro": "O colaborare profesională ar trebui să îți permită să înțelegi proveniența fiecărei sume încasate sau reținute.",
+          "en": "A professional collaboration should allow you to understand the origin of every amount received or deducted."
+        },
+        {
+          "ro": "Verifică dacă flota îți oferă:",
+          "en": "Check whether the fleet provides:"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ro": "Rapoarte financiare detaliate.",
+              "en": "Detailed financial reports."
+            },
+            {
+              "ro": "Evidența comisioanelor și a eventualelor deduceri.",
+              "en": "Records of commissions and any deductions."
+            },
+            {
+              "ro": "Acces la documentele aferente activității.",
+              "en": "Access to documents relating to your work."
+            },
+            {
+              "ro": "Informații clare despre plăți și termenele de decontare.",
+              "en": "Clear information about payments and settlement deadlines."
+            },
+            {
+              "ro": "Posibilitatea de a verifica și clarifica eventualele diferențe financiare.",
+              "en": "A way to check and clarify any financial discrepancies."
+            }
+          ]
+        },
+        {
+          "ro": "Transparența nu înseamnă doar să cunoști suma pe care o primești. Înseamnă să poți înțelege cum s-a ajuns la ea.",
+          "en": "Transparency means more than knowing how much you receive. It means being able to understand how that amount was calculated."
+        },
+        {
+          "ro": "## 4. Analizează infrastructura administrativă",
+          "en": "## 4. Assess the administrative infrastructure"
+        },
+        {
+          "ro": "Timpul investit în rezolvarea problemelor administrative face și el parte din costul activității tale.",
+          "en": "Time spent resolving administrative issues is also part of the cost of your work."
+        },
+        {
+          "ro": "O flotă care dispune de sisteme digitale, automatizări, rapoarte centralizate, autofacturare și suport organizat îți poate reduce timpul necesar administrării activității.",
+          "en": "A fleet with digital systems, automation, centralised reports, self-billing and organised support can reduce the time you need to spend on administration."
+        },
+        {
+          "ro": "Întreabă ce instrumente ai la dispoziție și cât de mult control îți oferă acestea asupra propriilor informații.",
+          "en": "Ask which tools are available to you and how much control they give you over your own information."
+        },
+        {
+          "ro": "## 5. Verifică platformele și orașele disponibile",
+          "en": "## 5. Check the available platforms and cities"
+        },
+        {
+          "ro": "Dacă dorești să livrezi prin Bolt Food, Glovo sau Wolt, verifică dacă flota oferă acces la platformele care te interesează și în orașul în care intenționezi să activezi.",
+          "en": "If you want to deliver through Bolt Food, Glovo or Wolt, check whether the fleet offers access to the platforms you are interested in and in the city where you intend to work.",
+          "inlineLinks": [
+            {
+              "text": {
+                "ro": "Bolt Food, Glovo sau Wolt",
+                "en": "Bolt Food, Glovo or Wolt"
+              },
+              "url": "/platforme/"
+            },
+            {
+              "text": {
+                "ro": "orașul în care intenționezi să activezi",
+                "en": "the city where you intend to work"
+              },
+              "url": "/orase/"
+            }
+          ]
+        },
+        {
+          "ro": "Disponibilitatea activărilor și condițiile de acces pot varia.",
+          "en": "Activation availability and access conditions may vary."
+        },
+        {
+          "ro": "Posibilitatea de a colabora cu mai multe platforme prin aceeași infrastructură îți poate oferi mai multă flexibilitate, în funcție de condițiile contractuale și operaționale.",
+          "en": "Being able to work with several platforms through the same infrastructure can offer greater flexibility, depending on contractual and operational conditions."
+        },
+        {
+          "ro": "## 6. Privește și dincolo de activitatea imediată",
+          "en": "## 6. Look beyond your immediate work"
+        },
+        {
+          "ro": "Poate că momentan îți dorești doar un venit suplimentar. Poate că vrei să desfășori o activitate independentă pe termen lung. Sau poate că, în viitor, vei dori să îți construiești propria flotă de curieri.",
+          "en": "Perhaps you currently only want extra income. Perhaps you want to work independently over the long term. Or perhaps, in the future, you will want to build your own courier fleet.",
+          "inlineLinks": [
+            {
+              "text": {
+                "ro": "propria flotă de curieri",
+                "en": "your own courier fleet"
+              },
+              "url": "/subflote/"
+            }
+          ]
+        },
+        {
+          "ro": "Merită să analizezi dacă infrastructura alături de care lucrezi îți poate susține și aceste direcții.",
+          "en": "It is worth considering whether the infrastructure you work with can also support these directions."
+        },
+        {
+          "ro": "O colaborare potrivită nu trebuie să îți limiteze perspectivele de dezvoltare.",
+          "en": "The right collaboration should not limit your opportunities for growth."
+        },
+        {
+          "ro": "## 7. Care sunt condițiile de colaborare cu CibeRO?",
+          "en": "## 7. What are the terms for working with CibeRO?"
+        },
+        {
+          "ro": "CibeRO este o rețea națională care susține activitatea curierilor independenți și dezvoltarea flotelor partenere, prin conectarea la Bolt Food, Glovo și Wolt.",
+          "en": "CibeRO is a nationwide network that supports independent couriers and the development of partner fleets by connecting them to Bolt Food, Glovo and Wolt.",
+          "inlineLinks": [
+            {
+              "text": {
+                "ro": "CibeRO",
+                "en": "CibeRO"
+              },
+              "url": "/"
+            }
+          ]
+        },
+        {
+          "ro": "### Pentru curierii independenți prin PFA sau SRL",
+          "en": "### For independent couriers working through a PFA or SRL"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "ro": "Comision integral de flotă: **10%**.",
+              "en": "Full fleet commission: **10%**.",
+              "inlineLinks": [
+                {
+                  "text": {
+                    "ro": "Comision integral de flotă",
+                    "en": "Full fleet commission"
+                  },
+                  "url": "/taxe-si-venituri/"
+                }
+              ]
+            },
+            {
+              "ro": "Fără alte comisioane suplimentare sau taxe administrative ascunse ori necomunicate.",
+              "en": "No additional fleet commissions or hidden or undisclosed administrative fees."
+            },
+            {
+              "ro": "Rapoarte financiare și plăți săptămânale.",
+              "en": "Financial reports and weekly payments."
+            },
+            {
+              "ro": "Acces la infrastructura digitală CibeRO Manager.",
+              "en": "Access to the CibeRO Manager digital infrastructure."
+            },
+            {
+              "ro": "Automatizări administrative și autofacturare.",
+              "en": "Administrative automation and self-billing."
+            },
+            {
+              "ro": "Suport dedicat.",
+              "en": "Dedicated support."
+            }
+          ]
+        },
+        {
+          "ro": "Obligațiile fiscale legale aferente activității independente sunt distincte de comisionul flotei.",
+          "en": "Statutory tax obligations arising from independent work are separate from the fleet commission."
+        },
+        {
+          "ro": "### Pentru alte forme de colaborare",
+          "en": "### For other collaboration arrangements"
+        },
+        {
+          "ro": "Flotele partenere din rețeaua CibeRO pot oferi și alte forme de colaborare, cu propriile condiții, comisioane și taxe.",
+          "en": "Partner fleets in the CibeRO network may offer other collaboration arrangements, with their own terms, commissions and fees."
+        },
+        {
+          "ro": "Persoanele interesate pot aplica prin intermediul site-ului CibeRO pentru a fi contactate de un partener și informate asupra condițiilor specifice înainte de începerea colaborării.",
+          "en": "Interested people can apply through the CibeRO website to be contacted by a partner and informed of the specific terms before collaboration begins."
+        },
+        {
+          "ro": "### Pentru viitorii administratori de flote",
+          "en": "### For future fleet administrators"
+        },
+        {
+          "ro": "CibeRO pune la dispoziția flotelor noi și existente infrastructură administrativă, instrumente digitale, automatizări și suport operațional.",
+          "en": "CibeRO provides new and existing fleets with administrative infrastructure, digital tools, automation and operational support."
+        },
+        {
+          "ro": "Condițiile comerciale sunt stabilite individual, în funcție de particularitățile fiecărei colaborări.",
+          "en": "Commercial terms are agreed individually, according to the particular circumstances of each collaboration."
+        },
+        {
+          "ro": "## Alege informat, nu impulsiv",
+          "en": "## Make an informed choice, not an impulsive one"
+        },
+        {
+          "ro": "Nu alege o flotă exclusiv pentru că afișează cel mai mic comision. Dar nici nu presupune că o ofertă mai costisitoare este automat mai bună.",
+          "en": "Do not choose a fleet solely because it advertises the lowest commission. But do not assume that a more expensive offer is automatically better, either."
+        },
+        {
+          "ro": "Analizează costurile integrale, serviciile oferite, condițiile contractuale, transparența și posibilitățile de dezvoltare.",
+          "en": "Assess the total costs, services provided, contractual terms, transparency and opportunities for growth."
+        },
+        {
+          "ro": "Solicită informații în scris și compară-le în raport cu propriile obiective.",
+          "en": "Ask for information in writing and compare it against your own goals."
+        },
+        {
+          "ro": "**O alegere informată valorează mai mult decât o promisiune atrăgătoare.**",
+          "en": "**An informed choice is worth more than an attractive promise.**"
+        },
+        {
+          "ro": "CibeRO — Livrează. Coordonează. Evoluează.",
+          "en": "CibeRO — Deliver. Coordinate. Evolve."
+        }
+      ],
+      "links": [
+        {
+          "url": "/",
+          "label": {
+            "ro": "Descoperă CibeRO",
+            "en": "Discover CibeRO"
+          }
+        },
+        {
+          "url": "/resurse/",
+          "label": {
+            "ro": "Biblioteca editorială CibeRO",
+            "en": "The CibeRO editorial library"
           }
         }
       ]

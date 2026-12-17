@@ -6,9 +6,18 @@ const indexPath = path.join(root, 'resurse/index.html');
 let listing = fs.readFileSync(indexPath, 'utf8');
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const bilingual = value => ['ro', 'en'].map(lang => '<span lang="' + lang + '">' + escape(value[lang]) + '</span>').join('');
+const articleText = block => ['ro', 'en'].map(lang => {
+  let text = escape(block[lang]).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  for (const link of block.inlineLinks || []) {
+    if (!/^\/(?!\/)/.test(link.url)) throw new Error('Article links must be internal');
+    text = text.replace(escape(link.text[lang]), '<a href="' + escape(link.url) + '">' + escape(link.text[lang]) + '</a>');
+  }
+  return '<span lang="' + lang + '">' + text + '</span>';
+}).join('');
 const urlFor = article => '/resurse/' + article.slug + '/';
 const readingMinutes = (article, lang) => {
   const words = article.content.flatMap(block => {
+    if (block.type === 'list') return block.items.map(item => item[lang]);
     if (block.type === 'table') return [...block.columns, ...block.rows.flat()].map(cell => cell[lang]);
     return block[lang] ?? block.caption?.[lang] ?? '';
   }).join(' ').match(/[\p{L}\p{N}]+/gu);
@@ -90,9 +99,10 @@ for (const article of catalog.articles) {
   const headings = article.content.filter(block => block.ro?.startsWith('## '));
   const sectionId = index => 'section-' + index;
   const toc = headings.length >= 3 ? '<nav class="article-toc" aria-label="Cuprins / Contents"><h2>' + bilingual({ro:'În acest articol',en:'In this article'}) +
-    '</h2><ol>' + headings.map((block, index) => '<li><a href="#' + sectionId(index) + '">' + bilingual({ro:block.ro.slice(3),en:block.en.slice(3)}) + '</a></li>').join('') + '</ol></nav>' : '';
+    '</h2><ol>' + headings.map((block, index) => '<li><a href="#' + sectionId(index) + '">' + bilingual({ro:block.ro.slice(3).replace(/^\d+\.\s*/, ''),en:block.en.slice(3).replace(/^\d+\.\s*/, '')}) + '</a></li>').join('') + '</ol></nav>' : '';
   let headingIndex = 0;
   const body = article.content.map(block => {
+    if (block.type === 'list') return '<ul>' + block.items.map(item => '<li>' + articleText(item) + '</li>').join('') + '</ul>';
     if (block.type === 'quote') return '<blockquote><p>' + bilingual(block) + '</p>' + (block.attribution ? '<cite>' + bilingual(block.attribution) + '</cite>' : '') + '</blockquote>';
     if (block.type === 'figure') {
       return '<figure>' + imageTag(block.image, true) +
@@ -100,13 +110,14 @@ for (const article of catalog.articles) {
     }
     if (block.type === 'table') {
       const columns = block.columns.map(cell => '<th scope="col">' + bilingual(cell) + '</th>').join('');
-      const rows = block.rows.map(row => '<tr>' + row.map(cell => '<td>' + bilingual(cell) + '</td>').join('') + '</tr>').join('');
+      const rows = block.rows.map(row => '<tr>' + row.map((cell, index) => index === 0 ? '<th scope="row">' + bilingual(cell) + '</th>' : '<td>' + bilingual(cell) + '</td>').join('') + '</tr>').join('');
       return '<div class="article-table" role="region" aria-labelledby="' + escape(block.id) + '" tabindex="0"><table><caption id="' +
         escape(block.id) + '">' + bilingual(block.caption) + '</caption><thead><tr>' + columns + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
     }
     if (block.ro.startsWith('## ')) return '<h2 id="' + sectionId(headingIndex++) + '">' + bilingual({ro:block.ro.slice(3),en:block.en.slice(3)}) + '</h2>';
+    if (block.ro.startsWith('### ')) return '<h3>' + bilingual({ro:block.ro.slice(4),en:block.en.slice(4)}) + '</h3>';
     if (block.ro.startsWith('**')) return '<p><strong>' + bilingual({ro:block.ro.slice(2,-2),en:block.en.slice(2,-2)}) + '</strong></p>';
-    return '<p>' + bilingual(block) + '</p>';
+    return '<p>' + articleText(block) + '</p>';
   }).join('\n');
   const entity = {
     '@type':'Article', '@id':url + '#article', headline:article.title.ro, description:article.description.ro,
@@ -135,11 +146,11 @@ for (const article of catalog.articles) {
     {'@type':'ListItem',position:3,name:article.title.ro,item:url}
   ]};
   const graph = {'@context':'https://schema.org','@graph':[entity,breadcrumb]};
-  let articleHead = head.replace(/<title>.*?<\/title>/, '<title>' + escape(article.title.ro) + ' | CibeRO</title>')
+  const metadata = {ro:{title:article.metaTitle?.ro ?? article.title.ro + ' | CibeRO',description:article.description.ro},en:{title:article.metaTitle?.en ?? article.title.en + ' | CibeRO',description:article.description.en}};
+  let articleHead = head.replace(/<title>.*?<\/title>/, '<title>' + escape(metadata.ro.title) + '</title>')
     .replace(/(<meta name="description" content=")[^"]+/, '$1' + escape(article.description.ro))
     .replace('href="https://cibero.delivery/resurse/"', 'href="' + url + '"')
     .replace('href="resources.css', 'href="/resurse/resources.css');
-  const metadata = {ro:{title:article.title.ro + ' | CibeRO',description:article.description.ro},en:{title:article.title.en + ' | CibeRO',description:article.description.en}};
   articleHead = articleHead.replace(/  <script>[\s\S]*?<\/script>/, '<script>\ndocument.addEventListener("cibero:language-change", event => {\n  const language = event.detail.language;\n  const metadata = ' + JSON.stringify(metadata) + ';\n  document.title = metadata[language].title;\n  document.querySelectorAll(\'meta[name="description"], meta[property="og:description"]\').forEach(tag => tag.content = metadata[language].description);\n  document.querySelector(\'meta[property="og:title"]\').content = metadata[language].title;\n  const script = document.querySelector(\'script[type="application/ld+json"]\');\n  const data = JSON.parse(script.textContent);\n  Object.assign(data["@graph"][0], {headline: ' + JSON.stringify(article.title) + '[language], description:metadata[language].description, inLanguage:language, articleSection:' + JSON.stringify(category.name) + '[language]});\n  script.textContent = JSON.stringify(data);\n  document.querySelectorAll(\'img[data-alt-en]\').forEach(image => {\n    image.alt = language === "en" ? image.dataset.altEn : image.dataset.altRo;\n  });\n});\n</script>');
   articleHead += '<meta property="og:type" content="article"><meta property="og:url" content="' + url + '"><meta property="og:title" content="' + escape(metadata.ro.title) + '"><meta property="og:description" content="' + escape(article.description.ro) + '">\n<script type="application/ld+json">' + JSON.stringify(graph) + '</script>\n';
   const related = (article.related || []).map(slug => {
