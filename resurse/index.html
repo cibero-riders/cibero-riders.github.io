@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ro" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Ghiduri și resurse despre curierat în România, activitate independentă și administrarea flotelor.">
+  <link rel="canonical" href="https://cibero.delivery/resurse/">
+  <title>CibeRO – Informații publice și resurse</title>
+  <link rel="icon" href="/assets/cibero-favicon-96.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/site-theme.css?v=16">
+  <link rel="stylesheet" href="/site-language.css?v=6">
+  <link rel="stylesheet" href="/cibero-burgundy.css?v=16">
+  <link rel="stylesheet" href="/display-palettes.css?v=1">
+  <link rel="stylesheet" href="resources.css">
+  <script defer src="/site-theme.js?v=16"></script>
+  <script defer src="/site-language.js?v=30"></script>
+  <script>
+    document.addEventListener('cibero:language-change', ({ detail: { language } }) => {
+      const english = language === 'en';
+      document.title = english ? 'CibeRO – Public Knowledge & Resources' : 'CibeRO – Informații publice și resurse';
+      document.querySelector('meta[name="description"]').content = english
+        ? 'Guides and resources on courier work in Romania, independent work and fleet management.'
+        : 'Ghiduri și resurse despre curierat în România, activitate independentă și administrarea flotelor.';
+    });
+  </script>
+</head>
+<body>
+  <header class="resources-header">
+    <a class="resources-brand" href="/" aria-label="CibeRO">
+      <picture>
+        <source media="(min-width: 761px)" srcset="/assets/cibero-header-gold-desktop.png 1x, /assets/cibero-header-gold-desktop@2x.png 2x">
+        <img src="/assets/cibero-ci-badge-128.webp" width="128" height="128" alt="CibeRO">
+      </picture>
+    </a>
+    <div class="resources-controls">
+      <div data-theme-switch></div>
+      <div class="public-language-switch language-switch" role="group" aria-label="Alege limba">
+        <button type="button" class="active" data-language="ro" aria-pressed="true">RO</button>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="resources-main">
+    <header class="resources-intro">
+      <h1><span lang="ro">CibeRO – Informații publice și resurse</span><span lang="en">CibeRO – Public Knowledge &amp; Resources</span></h1>
+      <p><span lang="ro">Ghiduri și instrumente pentru cei care vor să înțeleagă curieratul în România, să lucreze independent sau să dezvolte o flotă.</span><span lang="en">Guides and tools for people looking to understand courier work in Romania, work independently or grow a fleet.</span></p>
+    </header>
+
+    <div class="resources-grid">
+      <section class="resources-card" id="ghiduri">
+        <h2><span lang="ro">Ghiduri CibeRO</span><span lang="en">CibeRO Guides</span></h2>
+        <p><span lang="ro">Primii pași în curierat și diferențele dintre platformele de livrare.</span><span lang="en">Getting started as a courier and understanding the differences between delivery platforms.</span></p>
+        <a href="/platforme/"><span lang="ro">Compară platformele</span><span lang="en">Compare delivery platforms</span></a>
+      </section>
+      <section class="resources-card" id="oportunitati">
+        <h2><span lang="ro">Oportunități profesionale</span><span lang="en">Career Opportunities</span></h2>
+        <p><span lang="ro">Forme de colaborare, activitate flexibilă și posibilități de venit suplimentar în curierat.</span><span lang="en">Ways to work, flexible schedules and opportunities to earn extra income as a courier.</span></p>
+      </section>
+      <section class="resources-card" id="activitate-independenta">
+        <h2><span lang="ro">Activitate independentă</span><span lang="en">Independent Work</span></h2>
+        <p><span lang="ro">Ce presupune activitatea prin PFA sau SRL și ce întrebări merită clarificate înainte de a începe.</span><span lang="en">What working through a Romanian PFA or SRL involves and which questions to ask before getting started.</span></p>
+      </section>
+      <section class="resources-card" id="antreprenoriat">
+        <h2><span lang="ro">Antreprenoriat</span><span lang="en">Entrepreneurship</span></h2>
+        <p><span lang="ro">Înființarea unei flote, organizarea echipei și deciziile care apar pe măsură ce aceasta crește.</span><span lang="en">Starting a fleet, organising a team and making decisions as it grows.</span></p>
+      </section>
+      <section class="resources-card" id="noutati">
+        <h2><span lang="ro">Noutăți și reglementări</span><span lang="en">Industry News &amp; Regulations</span></h2>
+        <p><span lang="ro">Schimbări legislative și operaționale care influențează activitatea de curierat.</span><span lang="en">Legal and operational developments affecting courier work.</span></p>
+      </section>
+      <section class="resources-card" id="analize">
+        <h2><span lang="ro">Analize și statistici</span><span lang="en">Insights &amp; Statistics</span></h2>
+        <p><span lang="ro">Date documentate despre industrie și contextul necesar pentru a le interpreta.</span><span lang="en">Industry data with sources and the context needed to interpret it.</span></p>
+      </section>
+      <section class="resources-card" id="instrumente">
+        <h2><span lang="ro">Instrumente și resurse</span><span lang="en">Tools &amp; Resources</span></h2>
+        <p><span lang="ro">Calculatoare și materiale practice pentru planificarea activității.</span><span lang="en">Calculators and practical material for planning your work.</span></p>
+        <a href="/taxe-si-venituri/"><span lang="ro">Simulează veniturile</span><span lang="en">Estimate your earnings</span></a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
