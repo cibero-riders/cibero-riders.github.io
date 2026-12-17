@@ -84,7 +84,7 @@
     'Despre noi': 'About us',
     'CibeRO - flotă parteneră cu toate cele 3 platforme delivery din țară, Bolt Food, Glovo și Wolt. Colaborăm cu persoane care vor să facă curierat la oricare din platforme, cu posibilitatea de activare la toate 3 platformele. De asemenea, colaborăm cu flote deja existente sau în dezvoltare (și tu poți avea una).': 'CibeRO is a partner fleet working with all three delivery platforms in the country: Bolt Food, Glovo and Wolt. We work with people who want to deliver on any of the platforms, with the option to activate accounts on all three. We also work with existing fleets or ones in development (you can build one, too).',
     'Tu ce alegi să faci din această oportunitate?': 'What will you do with this opportunity?',
-    'Scrii': 'Message', 'administratorului pe WhatsApp': 'the administrator on WhatsApp', 'și menționezi că reprezinți un SRL și vrei să colaborezi ca flotă.': 'and mention that you represent a limited company and want to partner as a fleet.',
+    'Completează': 'Complete', 'formularul de înscriere': 'the application form', 'pentru a aplica drept curier sau flotă parteneră.': 'to apply as a courier or partner fleet.',
     'Cine poate aplica drept flotă?': 'Who can apply as a fleet?',
     'O societate activă (SRL), cu acte la zi și o persoană de contact responsabilă de administrarea curierilor proprii.': 'An active company with up-to-date documents and a contact person responsible for managing its couriers.',
     'Cum aplic pentru parteneriat?': 'How do I apply for a partnership?',

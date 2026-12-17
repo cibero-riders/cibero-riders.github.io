@@ -105,7 +105,7 @@
     closeInfographic: 'Back',
     finalOverline: 'THE NEXT STEP',
     finalTitle: 'Build your fleet on a solid foundation.',
-    finalBody: 'Message us on WhatsApp if you represent a limited company and want to work with us. We’ll discuss your fleet and next steps.',
+    finalBody: 'Complete the application form and select “SRL” to apply as a partner fleet. The CibeRO team will contact you about the next steps.',
     finalButton: 'Apply as a fleet'
   };
 
