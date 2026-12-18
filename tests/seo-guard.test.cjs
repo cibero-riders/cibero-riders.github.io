@@ -68,4 +68,3 @@ assert.equal(require('../scripts/seo-guard.cjs').crawlAllowed('User-agent: *\nDi
 const crawl=validate({read:f=>f==='robots.txt'?'User-agent: *\nDisallow: /':policy.read(f)});assert.ok(crawl.errors.some(e=>e.code==='robots-crawl'));
 const workflow=policy.read('.github/workflows/ci.yml');assert.match(workflow,/needs: \[seo, quality\]/);assert.ok(workflow.includes("github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"));
 console.log('PASS real RO/EN controller, isolated existing editorial generator, crawler rules and gated deployment dependencies.');
-
