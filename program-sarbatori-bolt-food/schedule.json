@@ -1,0 +1,235 @@
+{
+  "season": "2026–2027",
+  "dates": [
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-31",
+    "2027-01-01"
+  ],
+  "groups": [
+    {
+      "source": "source-1.jpg",
+      "cities": [
+        {
+          "name": "Brașov",
+          "id": "brasov"
+        },
+        {
+          "name": "Craiova",
+          "id": "craiova"
+        },
+        {
+          "name": "Oradea",
+          "id": "oradea"
+        },
+        {
+          "name": "Iași",
+          "id": "iasi"
+        },
+        {
+          "name": "Constanța",
+          "id": "constanta"
+        },
+        {
+          "name": "Cluj-Napoca",
+          "id": "cluj-napoca"
+        },
+        {
+          "name": "București",
+          "id": "bucuresti"
+        },
+        {
+          "name": "Timișoara",
+          "id": "timisoara"
+        },
+        {
+          "name": "Sibiu",
+          "id": "sibiu"
+        }
+      ],
+      "schedule": [
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ]
+    },
+    {
+      "source": "source-2.jpg",
+      "cities": [
+        {
+          "name": "Bistrița",
+          "id": "bistrita"
+        },
+        {
+          "name": "Baia Mare",
+          "id": "baia-mare"
+        },
+        {
+          "name": "Galați",
+          "id": "galati"
+        },
+        {
+          "name": "Ploiești",
+          "id": "ploiesti"
+        },
+        {
+          "name": "Arad",
+          "id": "arad"
+        },
+        {
+          "name": "Târgu Mureș",
+          "id": "targu-mures"
+        },
+        {
+          "name": "Târgu Jiu",
+          "id": "targu-jiu"
+        }
+      ],
+      "schedule": [
+        "normal",
+        "normal",
+        "normal",
+        "from12"
+      ]
+    },
+    {
+      "source": "source-3.jpg",
+      "cities": [
+        {
+          "name": "Focșani",
+          "id": "focsani"
+        },
+        {
+          "name": "Reșița",
+          "id": "resita"
+        },
+        {
+          "name": "Drobeta-Turnu Severin",
+          "id": "drobeta-turnu-severin"
+        },
+        {
+          "name": "Brăila",
+          "id": "braila"
+        },
+        {
+          "name": "Giurgiu",
+          "id": "giurgiu"
+        },
+        {
+          "name": "Alba Iulia",
+          "id": "alba-iulia"
+        },
+        {
+          "name": "Râmnicu Vâlcea",
+          "id": "ramnicu-valcea"
+        },
+        {
+          "name": "Buzău",
+          "id": "buzau"
+        },
+        {
+          "name": "Slatina",
+          "id": "slatina"
+        },
+        {
+          "name": "Satu Mare",
+          "id": "satu-mare"
+        },
+        {
+          "name": "Târgoviște",
+          "id": "targoviste"
+        },
+        {
+          "name": "Tulcea",
+          "id": "tulcea"
+        },
+        {
+          "name": "Zalău",
+          "id": "zalau"
+        }
+      ],
+      "schedule": [
+        "normal",
+        "normal",
+        "limited",
+        "from12"
+      ]
+    },
+    {
+      "source": "source-4.jpg",
+      "cities": [
+        {
+          "name": "Pitești",
+          "id": "pitesti"
+        },
+        {
+          "name": "Piatra Neamț",
+          "id": "piatra-neamt"
+        },
+        {
+          "name": "Miercurea-Ciuc",
+          "id": "miercurea-ciuc"
+        },
+        {
+          "name": "Mediaș",
+          "id": "medias"
+        },
+        {
+          "name": "Hunedoara",
+          "id": "hunedoara"
+        },
+        {
+          "name": "Deva",
+          "id": "deva"
+        },
+        {
+          "name": "Călărași",
+          "id": "calarasi"
+        },
+        {
+          "name": "Botoșani",
+          "id": "botosani"
+        },
+        {
+          "name": "Bârlad",
+          "id": "barlad"
+        },
+        {
+          "name": "Bacău",
+          "id": "bacau"
+        },
+        {
+          "name": "Roman",
+          "id": "roman"
+        },
+        {
+          "name": "Sfântu Gheorghe",
+          "id": "sfantu-gheorghe"
+        },
+        {
+          "name": "Slobozia",
+          "id": "slobozia"
+        },
+        {
+          "name": "Suceava",
+          "id": "suceava"
+        },
+        {
+          "name": "Turda",
+          "id": "turda"
+        },
+        {
+          "name": "Vaslui",
+          "id": "vaslui"
+        }
+      ],
+      "schedule": [
+        "limited",
+        "normal",
+        "limited",
+        "from12"
+      ]
+    }
+  ]
+}
