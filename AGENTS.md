@@ -32,3 +32,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Exclude aceste rute din modificările generale de design, antet, footer, teme, traduceri și conținut, cu excepția cazului în care utilizatorul cere explicit lucrul la una dintre ele.
 - Păstrează URL-urile și codul existent; statutul inactiv nu autorizează ștergerea lor.
 - Consultă `ROUTE_STATUS.md` înaintea unei modificări generale care atinge mai multe pagini.
+## SEO publishing standards
+
+- Pentru pagini noi sau schimbări de metadate/publicare, urmează [standardul SEO unic](docs/seo-standards.md). Reutilizează registrul `scripts/seo-pages.json`, generatoarele existente, `scripts/seo.cjs`, sitemap-ul și IndexNow; nu construi sisteme paralele.
+- Declară explicit starea și tipul fiecărei pagini. Păstrează stările existente; `/resurse/` rămâne PRE-LAUNCH până la aprobare explicită. `noindex` nu înlocuiește protecția accesului.
+- Folosește metadatele aprobate și conținut HTML util fără interacțiune. Nu inventa date, traduceri, sedii, programe, prețuri sau recenzii. Nu genera pagini locale fără diferențe reale de conținut.
+- Rulează `npm run seo:check` și `npm run seo:test`; pentru o schimbare autorizată a URL-urilor/indexabilității, regenerează sitemap-ul cu `npm run seo:sitemap`. Erorile critice opresc publicarea; raportează avertismentele fără a le transforma automat în modificări editoriale.
+- Nu adăuga PRE-LAUNCH automat în navigație și nu trimite notificări IndexNow suplimentare. Nu declara gate-ul Production activ înainte de configurarea și verificarea fluxului GitHub Pages descris în standard.

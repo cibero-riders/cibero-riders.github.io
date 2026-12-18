@@ -1,14 +1,452 @@
 [
-  {"path":"/","file":"index.html","title":"CibeRO – Flotă curieri Bolt Food, Glovo și Wolt | PFA, SRL","description":"Rețea națională pentru curieri PFA/SRL: comision integral de flotă 10% la colaborarea directă. Flote partenere cu condiții personalizate. Bolt Food, Glovo, Wolt.","label":"CibeRO"},
-  {"path":"/subflote/","file":"subflote/index.html","title":"Deschide propria sub-flotă de curieri | CibeRO","description":"Dezvoltă o flotă de curieri cu CibeRO Manager, automatizări și suport dedicat. Condiții comerciale pentru administratori stabilite individual.","label":"Deschide propria flotă"},
-  {"path":"/taxe-si-venituri/","file":"taxe-si-venituri/index.html","title":"Cât câștigă un curier? Taxe, venituri și comisioane | CibeRO","description":"Comision integral de flotă 10% pentru curieri PFA/SRL în colaborare directă cu CibeRO. Simulează veniturile și află condițiile flotelor partenere.","label":"Colaborare PFA & SRL"},
-  {"path":"/orase/","file":"orase/index.html","title":"Flotă curieri în România – Orașe active | CibeRO","description":"Descoperă orașele în care poți colabora cu CibeRO pe Bolt Food, Glovo și Wolt. Acoperire națională, în funcție de disponibilitatea platformelor.","label":"Orașe active"},
-  {"path":"/platforme/","file":"platforme/index.html","title":"Bolt Food vs. Glovo vs. Wolt – Comparație curieri | CibeRO","description":"Compară Bolt Food, Glovo și Wolt din perspectiva curierilor: flexibilitate, aplicații, plăți și condiții de colaborare.","label":"Compară platformele"},
-  {"path":"/beneficii/","file":"beneficii/index.html","title":"Beneficii pentru curieri PFA și SRL | CibeRO","description":"Activări rapide, rapoarte și plăți săptămânale, comunitate, suport dedicat și beneficii pentru curierii eligibili.","label":"Beneficii pentru curieri"},
-  {"path":"/campanii/","file":"campanii/index.html","title":"Campanii pentru curierii CibeRO | Veteran și tombolă","description":"Descoperă campaniile CibeRO pentru curieri și condițiile de participare la campania Veteran și tombolă.","label":"Campanii CibeRO"},
-  {"path":"/network/","file":"network/index.html","title":"CibeRO Network – Curieri independenți și sub-flote","description":"Livrează independent prin PFA sau SRL ori administrează propria sub-flotă. Descoperă rețeaua CibeRO și infrastructura CibeRO Manager.","label":"CibeRO Network"},
-  {"path":"/termeni/","file":"termeni/index.html","title":"Termeni și Condiții de utilizare | CibeRO","description":"Consultă termenii și condițiile de utilizare a website-ului CibeRO, informațiile despre servicii și responsabilitățile utilizatorilor.","label":"Termeni și Condiții"},
-  {"path":"/confidentialitate/","file":"confidentialitate/index.html","title":"Confidențialitate și protecția datelor personale | CibeRO","description":"Află cum sunt prelucrate datele personale pe website-ul CibeRO și cum îți poți exercita drepturile privind confidențialitatea și protecția datelor.","label":"Confidențialitate"},
-  {"path":"/cookie-uri/","file":"cookie-uri/index.html","title":"Politica de Cookie-uri | CibeRO","description":"Consultă politica privind cookie-urile și stocarea locală utilizate de website-ul CibeRO, inclusiv preferințele de afișare și conținutul extern.","label":"Politica de Cookie-uri"},
-  {"path":"/program-sarbatori-bolt-food/","file":"program-sarbatori-bolt-food/index.html","title":"Program Bolt Food Crăciun și Revelion 2026–2027 | CibeRO","description":"Program Bolt Food de Crăciun, Revelion și Anul Nou 2026–2027 în 45 de orașe. Consultă datele de 25, 26, 31 decembrie și 1 ianuarie, cu sursele informărilor.","label":"Program Bolt Food de sărbători"}
+  {
+    "path": "/",
+    "file": "index.html",
+    "title": "CibeRO – Flotă curieri Bolt Food, Glovo și Wolt | PFA, SRL",
+    "description": "Rețea națională pentru curieri PFA/SRL: comision integral de flotă 10% la colaborarea directă. Flote partenere cu condiții personalizate. Bolt Food, Glovo, Wolt.",
+    "label": "CibeRO",
+    "state": "PUBLISHED",
+    "kind": "commercial",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/subflote/",
+    "file": "subflote/index.html",
+    "title": "Deschide propria sub-flotă de curieri | CibeRO",
+    "description": "Dezvoltă o flotă de curieri cu CibeRO Manager, automatizări și suport dedicat. Condiții comerciale pentru administratori stabilite individual.",
+    "label": "Deschide propria flotă",
+    "state": "PUBLISHED",
+    "kind": "commercial",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/taxe-si-venituri/",
+    "file": "taxe-si-venituri/index.html",
+    "title": "Cât câștigă un curier? Taxe, venituri și comisioane | CibeRO",
+    "description": "Comision integral de flotă 10% pentru curieri PFA/SRL în colaborare directă cu CibeRO. Simulează veniturile și află condițiile flotelor partenere.",
+    "label": "Colaborare PFA & SRL",
+    "state": "PUBLISHED",
+    "kind": "commercial",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/orase/",
+    "file": "orase/index.html",
+    "title": "Flotă curieri în România – Orașe active | CibeRO",
+    "description": "Descoperă orașele în care poți colabora cu CibeRO pe Bolt Food, Glovo și Wolt. Acoperire națională, în funcție de disponibilitatea platformelor.",
+    "label": "Orașe active",
+    "state": "PUBLISHED",
+    "kind": "geographic",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/platforme/",
+    "file": "platforme/index.html",
+    "title": "Bolt Food vs. Glovo vs. Wolt – Comparație curieri | CibeRO",
+    "description": "Compară Bolt Food, Glovo și Wolt din perspectiva curierilor: flexibilitate, aplicații, plăți și condiții de colaborare.",
+    "label": "Compară platformele",
+    "state": "PUBLISHED",
+    "kind": "commercial",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/beneficii/",
+    "file": "beneficii/index.html",
+    "title": "Beneficii pentru curieri PFA și SRL | CibeRO",
+    "description": "Activări rapide, rapoarte și plăți săptămânale, comunitate, suport dedicat și beneficii pentru curierii eligibili.",
+    "label": "Beneficii pentru curieri",
+    "state": "PUBLISHED",
+    "kind": "commercial",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/campanii/",
+    "file": "campanii/index.html",
+    "title": "Campanii pentru curierii CibeRO | Veteran și tombolă",
+    "description": "Descoperă campaniile CibeRO pentru curieri și condițiile de participare la campania Veteran și tombolă.",
+    "label": "Campanii CibeRO",
+    "state": "PUBLISHED",
+    "kind": "commercial",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/network/",
+    "file": "network/index.html",
+    "title": "CibeRO Network – Curieri independenți și sub-flote",
+    "description": "Livrează independent prin PFA sau SRL ori administrează propria sub-flotă. Descoperă rețeaua CibeRO și infrastructura CibeRO Manager.",
+    "label": "CibeRO Network",
+    "state": "PUBLISHED",
+    "kind": "commercial",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/termeni/",
+    "file": "termeni/index.html",
+    "title": "Termeni și Condiții de utilizare | CibeRO",
+    "description": "Consultă termenii și condițiile de utilizare a website-ului CibeRO, informațiile despre servicii și responsabilitățile utilizatorilor.",
+    "label": "Termeni și Condiții",
+    "state": "PUBLISHED",
+    "kind": "informational",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/confidentialitate/",
+    "file": "confidentialitate/index.html",
+    "title": "Confidențialitate și protecția datelor personale | CibeRO",
+    "description": "Află cum sunt prelucrate datele personale pe website-ul CibeRO și cum îți poți exercita drepturile privind confidențialitatea și protecția datelor.",
+    "label": "Confidențialitate",
+    "state": "PUBLISHED",
+    "kind": "informational",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/cookie-uri/",
+    "file": "cookie-uri/index.html",
+    "title": "Politica de Cookie-uri | CibeRO",
+    "description": "Consultă politica privind cookie-urile și stocarea locală utilizate de website-ul CibeRO, inclusiv preferințele de afișare și conținutul extern.",
+    "label": "Politica de Cookie-uri",
+    "state": "PUBLISHED",
+    "kind": "informational",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/program-sarbatori-bolt-food/",
+    "file": "program-sarbatori-bolt-food/index.html",
+    "title": "Program Bolt Food Crăciun și Revelion 2026–2027 | CibeRO",
+    "description": "Program Bolt Food de Crăciun, Revelion și Anul Nou 2026–2027 în 45 de orașe. Consultă datele de 25, 26, 31 decembrie și 1 ianuarie, cu sursele informărilor.",
+    "label": "Program Bolt Food de sărbători",
+    "state": "PUBLISHED",
+    "kind": "seasonal",
+    "languages": [
+      "ro",
+      "en"
+    ]
+  },
+  {
+    "path": "/resurse/",
+    "file": "resurse/index.html",
+    "state": "PRE-LAUNCH",
+    "kind": "informational",
+    "languages": [
+      "ro",
+      "en"
+    ],
+    "title": "CibeRO – Informații publice și resurse",
+    "description": "Ghiduri și resurse despre curierat în România, activitate independentă și administrarea flotelor."
+  },
+  {
+    "path": "/admin/",
+    "file": "admin/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/antet-sm-preview/",
+    "file": "antet-sm-preview/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/calendar-concept/embedded.html",
+    "file": "calendar-concept/embedded.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/calendar-concept/",
+    "file": "calendar-concept/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/calendar-sample/",
+    "file": "calendar-sample/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/deschide-cont.html",
+    "file": "deschide-cont.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/design-preview/",
+    "file": "design-preview/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/glovo-flow-variante.html",
+    "file": "glovo-flow-variante.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/homepage-test/courier-content.html",
+    "file": "homepage-test/courier-content.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/homepage-test/",
+    "file": "homepage-test/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/hub-calendar-preview/",
+    "file": "hub-calendar-preview/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/hub/",
+    "file": "hub/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/inregistrare/",
+    "file": "inregistrare/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/locuri/",
+    "file": "locuri/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/og-quality-002/a/",
+    "file": "og-quality-002/a/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/og-quality-002/b/",
+    "file": "og-quality-002/b/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/og-quality-002/c/",
+    "file": "og-quality-002/c/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/og-quality-002/d/",
+    "file": "og-quality-002/d/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/og-quality-002/",
+    "file": "og-quality-002/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/onboarding/",
+    "file": "onboarding/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/prima-sectiune-variante.html",
+    "file": "prima-sectiune-variante.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/admin/",
+    "file": "public/admin/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/campanii/",
+    "file": "public/campanii/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/deschide-cont.html",
+    "file": "public/deschide-cont.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/glovo-flow-variante.html",
+    "file": "public/glovo-flow-variante.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/inregistrare/",
+    "file": "public/inregistrare/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/legacy-home.html",
+    "file": "public/legacy-home.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/locuri/",
+    "file": "public/locuri/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/onboarding/",
+    "file": "public/onboarding/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/orase/",
+    "file": "public/orase/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/prima-sectiune-variante.html",
+    "file": "public/prima-sectiune-variante.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/ticket/",
+    "file": "public/ticket/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/tickete/",
+    "file": "public/tickete/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/wolt-card-sampleuri.html",
+    "file": "public/wolt-card-sampleuri.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/wolt-card-variante.html",
+    "file": "public/wolt-card-variante.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/public/wolt-variante.html",
+    "file": "public/wolt-variante.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/retea-ui-preview/",
+    "file": "retea-ui-preview/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/statistici/",
+    "file": "statistici/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/subfleethub/",
+    "file": "subfleethub/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/subflote-retea-preview/",
+    "file": "subflote-retea-preview/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/taxe-si-venituri-preview/",
+    "file": "taxe-si-venituri-preview/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/ticket/",
+    "file": "ticket/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/tickete/",
+    "file": "tickete/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/tiktok-video-preview/",
+    "file": "tiktok-video-preview/index.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/wolt-card-sampleuri.html",
+    "file": "wolt-card-sampleuri.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/wolt-card-variante.html",
+    "file": "wolt-card-variante.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  },
+  {
+    "path": "/wolt-variante.html",
+    "file": "wolt-variante.html",
+    "state": "PRIVATE / UTILITY",
+    "kind": "utility"
+  }
 ]
