@@ -249,7 +249,9 @@
       "/network/": ["CibeRO Network – Independent couriers and partner fleets","Deliver independently as a PFA or SRL, or manage your own fleet. Explore the CibeRO network and the tools in CibeRO Manager."],
       '/termeni/': ['Terms and Conditions | CibeRO', ''], '/confidentialitate/': ['Privacy & GDPR | CibeRO', ''], '/cookie-uri/': ['Cookie Policy | CibeRO', '']
     };
-    const info = pageInfo[location.pathname];
+    const configured = document.querySelector('script[data-seo-locales]');
+    const locales = configured ? JSON.parse(configured.textContent) : null;
+    const info = locales?.en ? [locales.en.title, locales.en.description] : pageInfo[location.pathname];
     const description = document.querySelector('meta[name="description"]');
     const [title, summary] = lang === 'en' && info ? info : [originalTitle, originalDescription];
     document.title = title;

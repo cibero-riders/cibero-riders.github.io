@@ -1,6 +1,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const catalog = require('../resurse/editorial.json');
+const {pages,applyMetadata} = require('./seo.cjs');
+const registry = pages();
 const root = path.resolve(__dirname, '..');
 const indexPath = path.join(root, 'resurse/index.html');
 let listing = fs.readFileSync(indexPath, 'utf8');
@@ -91,6 +93,7 @@ function card(article, isFeatured = false) {
 }
 fillRegion('featured', featured ? card(featured, true) : '');
 fillRegion('library', catalog.articles.map(article => card(article)).join('\n        '));
+listing=applyMetadata(listing,registry.find(p=>p.path==='/resurse/'));
 fs.writeFileSync(indexPath, listing);
 
 for (const article of catalog.articles) {
@@ -172,6 +175,6 @@ for (const article of catalog.articles) {
     '</header>' + image + toc + '<div class="article-body">' + body + references + relatedHTML + contextLinks + '</div></article></main></body></html>\n';
   const directory = path.join(root, urlFor(article));
   fs.mkdirSync(directory, {recursive:true});
-  fs.writeFileSync(path.join(directory, 'index.html'), output);
+  fs.writeFileSync(path.join(directory, 'index.html'), applyMetadata(output,registry.find(p=>p.path===urlFor(article))));
 }
 console.log('Generated resources listing and ' + catalog.articles.length + ' article(s).');

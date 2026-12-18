@@ -2,7 +2,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const pages = require('./seo-pages.json');
+const {pages: allPages,indexable} = require('./seo.cjs');
+const pages = allPages().filter(indexable);
 const origin = 'https://cibero.delivery';
 const urls = pages.map(page => {
   const html = fs.readFileSync(path.join(root, page.file), 'utf8');

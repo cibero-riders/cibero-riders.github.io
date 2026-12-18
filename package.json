@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seo:check": "node scripts/seo-guard.cjs",
+    "seo:test": "node tests/seo.test.cjs && node tests/holiday-seo.test.cjs && node tests/seo-guard.test.cjs",
+    "seo:sitemap": "node scripts/generate-sitemap.cjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

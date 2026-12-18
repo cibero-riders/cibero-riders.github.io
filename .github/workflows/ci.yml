@@ -2,35 +2,72 @@ name: CibeRO CI
 
 on:
   pull_request:
-    branches:
-      - main
+    branches: [main]
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: cibero-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  seo:
+    name: SEO guard and static artifact
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Validate SEO publication policy
+        run: node scripts/seo-guard.cjs --json
+      - name: SEO and guard regression tests
+        run: npm run seo:test
+      - name: Retain SEO findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-report
+          path: seo-report.json
+          if-no-files-found: warn
+      - name: Prepare the existing static site
+        run: node scripts/prepare-pages.cjs
+      - name: Upload validated Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
   quality:
     name: Typecheck and build
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22.x
           cache: npm
           cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Build
-        run: npm run build
+  deploy:
+    name: Deploy validated static site
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [seo, quality]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy only the artifact validated above
+        id: deployment
+        uses: actions/deploy-pages@v4
