@@ -8,7 +8,6 @@
   const url=new URL(location.href);url.searchParams.set('oras',selected.id);history.replaceState(null,'',url);
   const labels={normal:en?'Normal schedule':'Program normal',limited:'10:00–20:00',from12:en?'Opens at 12:00':'Deschis de la 12:00'};
   document.getElementById('selected-city').textContent=selected.name;
-  document.getElementById('city-source').href=selected.source;
   document.querySelectorAll('[data-day]').forEach((node,i)=>{node.textContent=labels[selected.schedule[i]];node.dataset.kind=selected.schedule[i];});
   const title=en?'Bolt Food holiday schedule 2026–2027, by city | CibeRO':'Program Bolt Food de sărbători 2026–2027, pe orașe | CibeRO';
   const description=en?'Working with Bolt Food over the holidays? Select a city and check the schedule for 25, 26, 31 December 2026 and 1 January 2027.':'Se lucrează la Bolt Food de sărbători? Alege orașul și consultă programul pentru 25, 26, 31 decembrie 2026 și 1 ianuarie 2027.';
