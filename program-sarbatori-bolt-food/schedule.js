@@ -9,12 +9,12 @@
   const labels={normal:en?'Normal schedule':'Program normal',limited:'10:00–20:00',from12:en?'Opens at 12:00':'Deschis de la 12:00'};
   document.getElementById('selected-city').textContent=selected.name;
   document.querySelectorAll('[data-day]').forEach((node,i)=>{node.textContent=labels[selected.schedule[i]];node.dataset.kind=selected.schedule[i];});
-  const title=en?'Bolt Food holiday schedule 2026–2027, by city | CibeRO':'Program Bolt Food de sărbători 2026–2027, pe orașe | CibeRO';
-  const description=en?'Working with Bolt Food over the holidays? Select a city and check the schedule for 25, 26, 31 December 2026 and 1 January 2027.':'Se lucrează la Bolt Food de sărbători? Alege orașul și consultă programul pentru 25, 26, 31 decembrie 2026 și 1 ianuarie 2027.';
+  const title=en?'Bolt Food Christmas and New Year schedule 2026–2027 | CibeRO':'Program Bolt Food Crăciun și Revelion 2026–2027 | CibeRO';
+  const description=en?'Bolt Food Christmas and New Year schedule 2026–2027 for 45 cities. Check 25, 26, 31 December and 1 January, with the source notices.':'Program Bolt Food de Crăciun, Revelion și Anul Nou 2026–2027 în 45 de orașe. Consultă datele de 25, 26, 31 decembrie și 1 ianuarie, cu sursele informărilor.';
   document.title=title;
-  document.querySelectorAll('meta[property="og:title"]').forEach(n=>n.content=title);
-  document.querySelectorAll('meta[name="description"],meta[property="og:description"]').forEach(n=>n.content=description);
-  const ld=document.querySelector('script[type="application/ld+json"]');const data=JSON.parse(ld.textContent);Object.assign(data,{name:title,description,inLanguage:en?'en':'ro'});ld.textContent=JSON.stringify(data);
+  document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(n=>n.content=title);
+  document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(n=>n.content=description);
+  const ld=document.querySelector('script[type="application/ld+json"]');const data=JSON.parse(ld.textContent);Object.assign(data['@graph'].find(n=>n['@type']==='WebPage'),{name:title,description,inLanguage:en?'en':'ro'});ld.textContent=JSON.stringify(data);
  }
  function options(){const filtered=cities.filter(c=>norm(c.name).includes(norm(search.value)));city.replaceChildren(...filtered.map(c=>{const o=new Option(c.name,c.id);o.selected=c.id===selected.id;return o;}));city.disabled=!filtered.length;document.getElementById('search-empty').hidden=!!filtered.length;if(filtered.length&&!filtered.some(c=>c.id===selected.id)){selected=filtered[0];render(true);}}
  city.addEventListener('change',()=>{selected=cities.find(c=>c.id===city.value);render(true);});
