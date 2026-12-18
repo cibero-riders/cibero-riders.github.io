@@ -68,3 +68,10 @@ assert.equal(require('../scripts/seo-guard.cjs').crawlAllowed('User-agent: *\nDi
 const crawl=validate({read:f=>f==='robots.txt'?'User-agent: *\nDisallow: /':policy.read(f)});assert.ok(crawl.errors.some(e=>e.code==='robots-crawl'));
 const workflow=policy.read('.github/workflows/ci.yml');assert.match(workflow,/needs: \[seo, quality\]/);assert.ok(workflow.includes("github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"));
 console.log('PASS real RO/EN controller, isolated existing editorial generator, crawler rules and gated deployment dependencies.');
+
+const seasonal=policy.pages().find(p=>p.kind==='seasonal');
+const original=JSON.parse(policy.read(seasonal.file).match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1])['@graph'].find(n=>n['@type']==='WebPage');
+const refreshed=policy.applyMetadata(policy.read(seasonal.file),seasonal);
+const updated=JSON.parse(refreshed.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1])['@graph'].find(n=>n['@type']==='WebPage');
+assert.deepEqual(updated.citation,original.citation);assert.equal(updated.dateModified,original.dateModified);
+console.log('PASS metadata refresh preserves existing factual schema fields and source citations.');

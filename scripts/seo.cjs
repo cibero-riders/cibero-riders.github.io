@@ -44,7 +44,7 @@ function applyMetadata(html,page,base=root) {
       const data=JSON.parse(m[1]);graph.push(...(data['@graph']??[data]));
     }
     const clean=head.replace(/<title>[\s\S]*?<\/title>|<link\b[^>]*rel="canonical"[^>]*>|<meta\b(?=[^>]*(?:name="(?:robots|description|twitter:[^"]+)"|property="og:[^"]+"))[^>]*>|<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi,'');
-    return '<head>'+clean+metadata(page,graph.filter(n=>!['Organization','WebSite','WebPage'].includes(n['@type'])),base)+'</head>';
+    return '<head>'+clean+metadata(page,graph.filter(n=>!['Organization','WebSite'].includes(n['@type'])).map(n=>n['@type']==='WebPage'?{...n,url:origin+page.path,name:page.title,description:page.description,inLanguage:page.languages??['ro']}:n),base)+'</head>';
   });
 }
 module.exports = {root,origin,read,pages,indexable,metadata,identity,applyMetadata};
