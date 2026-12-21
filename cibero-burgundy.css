@@ -157,3 +157,12 @@ html[data-theme="midday"] body .hub-essential-list > .hub-category-accordion:not
     opacity: 1;
   }
 }
+
+/* Softer Midday plum on active public pages; legacy/private surfaces keep their palette. */
+html[data-theme="midday"] body[data-cibero-public] {
+  --cibero-card:#342d38; --cibero-card-raised:#453c46; --cibero-card-deep:#29252e;
+  --cibero-card-gradient:radial-gradient(ellipse 70% 100% at 50% 0%, #9a817d24, transparent 78%),linear-gradient(180deg,#342d38,#29252e);
+  --test-border:#756a78; --test-shadow:#17141b45;
+  --cibero-header-bg:linear-gradient(110deg,#403638fc,#302b32fc);
+  background:radial-gradient(ellipse 84% 90svh at 10% 12svh,#b1977c1c,transparent 92%),linear-gradient(178deg,#40373a 0%,#393139 32%,#302b34 70%,#29262e 100%);
+}

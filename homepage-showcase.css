@@ -389,3 +389,9 @@ html[data-theme="night"] .testmode-page .home-about-cta:focus-visible {
   flex: none;
   color: var(--test-gold);
 }
+
+/* Keep support copy inside its existing card; scroll only for genuine overflow. */
+@media (min-width:961px) {
+  .testmode-page .test-benefit #test-benefit-7 { box-sizing:border-box; grid-template-rows:minmax(0,1fr); align-content:stretch; align-items:center; }
+  .testmode-page .test-benefit #test-benefit-7 p { box-sizing:border-box; min-height:0; max-height:100%; overflow-x:hidden; overflow-y:auto; }
+}
