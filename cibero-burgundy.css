@@ -158,11 +158,19 @@ html[data-theme="midday"] body .hub-essential-list > .hub-category-accordion:not
   }
 }
 
-/* Softer Midday plum on active public pages; legacy/private surfaces keep their palette. */
-html[data-theme="midday"] body[data-cibero-public] {
+/* Shared relaxed Midday plum for public pages and the two active hubs. */
+html[data-theme="midday"] body:is([data-cibero-public], [data-cibero-hub]) {
   --cibero-card:#342d38; --cibero-card-raised:#453c46; --cibero-card-deep:#29252e;
   --cibero-card-gradient:radial-gradient(ellipse 70% 100% at 50% 0%, #9a817d24, transparent 78%),linear-gradient(180deg,#342d38,#29252e);
   --test-border:#756a78; --test-shadow:#17141b45;
   --cibero-header-bg:linear-gradient(110deg,#403638fc,#302b32fc);
   background:radial-gradient(ellipse 84% 90svh at 10% 12svh,#b1977c1c,transparent 92%),linear-gradient(178deg,#40373a 0%,#393139 32%,#302b34 70%,#29262e 100%);
+}
+
+/* Map hub components onto the same surfaces; preserve functional/status accents. */
+html[data-theme="midday"] body[data-cibero-hub] {
+  --hb-bg:var(--cibero-card-deep); --hb-panel:var(--cibero-card); --hb-panel-2:var(--cibero-card-raised);
+  --hb-text:#fff7ea; --hb-muted:#d8ced7;
+  --hub-category-fill:var(--cibero-card-gradient); --hub-category-ink:var(--hb-text);
+  --hub-category-icon:linear-gradient(135deg,#554653,#705e3b); --hub-category-sheen:#d4b16a3d;
 }
