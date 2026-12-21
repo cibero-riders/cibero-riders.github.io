@@ -10,3 +10,7 @@
 @media(max-width:760px){.holiday-header-brand{flex:1 0 100%;width:100%}.holiday-header-link{flex:1;min-width:0;justify-content:center}.holiday-header .resources-controls{flex:0 0 auto}.holiday-header-copy{min-width:0}}
 
 .holiday-header-season{display:none}@media(min-width:761px){.holiday-season-header{position:relative;min-height:112px}.holiday-header-season{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--editorial-accent);pointer-events:none}.holiday-header-season svg{display:block;width:72px;height:60px}.holiday-header-season strong{font-size:11px;letter-spacing:.08em;white-space:nowrap}.holiday-header-season [lang=en],html[lang=en] .holiday-header-season [lang=ro]{display:none}html[lang=en] .holiday-header-season [lang=en]{display:inline}}
+
+@media (min-width:761px) {
+  .holiday-season-header .resources-brand img[src$="cibero-christmas-emblem.png"] { width:180px; height:68px; object-fit:cover; }
+}
