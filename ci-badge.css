@@ -143,5 +143,5 @@ html[data-theme] .global-header .brand-wordmark img {
 
 /* The Christmas source has vertical transparent margins; fill the existing desktop logo box. */
 @media (min-width:761px) {
-  html[data-theme] .site-header.global-header .brand-wordmark img[src$="cibero-christmas-emblem.png"] { object-fit:cover!important; }
+  html[data-theme] .site-header.global-header .brand-wordmark img[src$="cibero-christmas-emblem.png"] { object-fit:cover!important; transform:scale(.95); transform-origin:center; filter:blur(.3px); }
 }
