@@ -12,5 +12,5 @@
 .holiday-header-season{display:none}@media(min-width:761px){.holiday-season-header{position:relative;min-height:112px}.holiday-header-season{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--editorial-accent);pointer-events:none}.holiday-header-season svg{display:block;width:72px;height:60px}.holiday-header-season strong{font-size:11px;letter-spacing:.08em;white-space:nowrap}.holiday-header-season [lang=en],html[lang=en] .holiday-header-season [lang=ro]{display:none}html[lang=en] .holiday-header-season [lang=en]{display:inline}}
 
 @media (min-width:761px) {
-  .holiday-season-header .resources-brand img[src$="cibero-christmas-emblem.png"] { width:180px; height:68px; object-fit:contain; transform:none; filter:none; }
+  .holiday-season-header .resources-brand img[src$="cibero-christmas-emblem.png"] { width:207px; height:78.2px; object-fit:contain; transform:none; filter:none; }
 }

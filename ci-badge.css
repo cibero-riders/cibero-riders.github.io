@@ -143,3 +143,9 @@ html[data-theme] .global-header .brand-wordmark img {
 
 /* Render the supplied Christmas artwork unchanged inside the original responsive logo boxes. */
 html[data-theme] .site-header.global-header .brand-wordmark img[src$="cibero-christmas-emblem.png"] { object-fit:contain!important; transform:none!important; filter:none!important; mix-blend-mode:normal; }
+
+/* 15% larger desktop artwork, sized before rasterization; no transform zoom or filters. */
+@media (min-width:761px) {
+  html[data-theme] .site-header.global-header .brand-wordmark:has(img[src$="cibero-christmas-emblem.png"]) { overflow:visible; }
+  html[data-theme] .site-header.global-header .brand-wordmark picture:has(> img[src$="cibero-christmas-emblem.png"]) { position:relative; width:115%; height:115%; left:-7.5%; top:-7.5%; }
+}
