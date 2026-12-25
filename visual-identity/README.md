@@ -11,3 +11,7 @@ Browser QA: 1440×1000 and 390×844, Day/Midday/Night: preview active, expected 
 Hosting: separate owner-private Sites snapshot, noindex/nofollow and robots Disallow. Original published images load from their existing cibero.delivery asset URLs to avoid copying 146 MB of originals; scripts and new SVG assets are included locally. No CNAME, production credentials, backend or database configuration is copied. The source branch keeps original SEO metadata; noindex is confined to the hosted test snapshot.
 
 This is a feedback prototype, not an official identity replacement. Subpages retain their existing content and behavior; final typography/icon details and fine component-level contrast should be reviewed before any official implementation. No infrastructure or security migration is included.
+
+## Typography / Ci iteration
+
+Manrope replaces the preview body and headings; uppercase section headings use 0.075em tracking and weight 600. Browser verified font loaded, 2.55px desktop / 1.725px mobile tracking, and no horizontal overflow at 1440px and 390px in all three themes. Default logo A is a custom integrated Ci monogram, with wordmark and compact icon; previous experimental assets remain available in Git. Production remains unchanged.

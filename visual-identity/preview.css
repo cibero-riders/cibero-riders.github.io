@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
 html[data-identity-preview]{--vi-bg:#30243f;--vi-panel:#3d324a;--vi-raised:#483d55;--vi-text:#f6f4ef;--vi-muted:#d1c9d7;--vi-gold:#c5b58c;--vi-line:#796b865e;color-scheme:dark}
 html[data-identity-preview][data-theme=light]{--vi-bg:#f6f4ef;--vi-panel:#fff;--vi-raised:#eeebf1;--vi-text:#30243f;--vi-muted:#625b6a;--vi-gold:#756238;--vi-line:#30243f26;color-scheme:light}
 html[data-identity-preview][data-theme=night]{--vi-bg:#25262b;--vi-panel:#2e3036;--vi-raised:#383b42;--vi-text:#f6f4ef;--vi-muted:#cbcbd0;--vi-gold:#c5b58c;--vi-line:#ad99694d}
@@ -26,3 +27,11 @@ html[data-identity-preview] :is(.theme-switch,.public-language-switch,.global-he
 html[data-identity-preview] .choice-toggle [role=tab]{background:var(--vi-panel)!important;border:1px solid var(--vi-line)!important;box-shadow:none!important;border-radius:8px!important;color:var(--vi-text)!important}html[data-identity-preview] .choice-toggle [role=tab][aria-selected=true]{background:var(--vi-raised)!important;border-color:var(--vi-gold)!important}html[data-identity-preview] .choice-tab-icon{display:none!important}
 
 html[data-identity-preview] :is(.resources-main,.resources-section,.map-shell,.platform-comparison,.earnings-intro){color:var(--vi-text);box-shadow:none!important}html[data-identity-preview] :is(.sf-feature-card,.sf-operation-card,.sf-final-cta,.result-card,.workbench){background:var(--vi-panel)!important;border-color:var(--vi-line)!important;box-shadow:none!important}
+
+/* Typography exploration: open uppercase rhythm, restrained weight. */
+html[data-identity-preview] body,html[data-identity-preview] :is(button,input,select,h1,h2,h3,h4){font-family:Manrope,"Segoe UI",sans-serif!important}
+html[data-identity-preview] :is(h1,h2,h3){font-weight:600;letter-spacing:.015em!important;line-height:1.28}
+html[data-identity-preview] :is(.test-heading,.showcase-heading,.home-section-intro h2,.home-about h2,.home-faq h2){font-size:clamp(23px,2.4vw,34px)!important;font-weight:600!important;letter-spacing:.075em!important;line-height:1.35!important;text-wrap:balance}
+html[data-identity-preview] :is(.test-heading,.showcase-heading,.home-section-intro h2,.home-about h2,.home-faq h2) span{letter-spacing:inherit!important;font-weight:inherit!important}
+html[data-identity-preview] .vi-intro h2{font-size:clamp(31px,4.1vw,56px)!important;letter-spacing:.005em!important;line-height:1.16!important;font-weight:600!important}
+html[data-identity-preview] :is(.vi-kicker,.editorial-label,.home-section-intro>p){letter-spacing:.12em!important}
