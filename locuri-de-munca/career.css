@@ -1,0 +1,13 @@
+.lead { font-size:clamp(1.7rem,4vw,3rem); font-weight:700; line-height:1.15; text-wrap:balance; color:var(--editorial-accent) }
+.article-main .resources-intro h1 { font-size:1.12rem; line-height:1.5 }
+.paths { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:14px }
+.paths a { padding:20px; border:1px solid var(--editorial-line); border-radius:16px; background:var(--editorial-panel); text-decoration:none; overflow-wrap:anywhere }
+.paths strong { display:block; font-size:1.35rem }
+.paths a:hover,details[open] { border-color:var(--editorial-accent) }
+.article-body section { padding:28px 0; border-top:1px solid var(--editorial-line); scroll-margin-top:100px }
+.article-body section h2 { margin-top:0; line-height:1.25 }
+summary { padding:14px 0; cursor:pointer; font-weight:700 }
+details { border-bottom:1px solid var(--editorial-line) }
+.article-main { padding-bottom:80px }
+.article-main .resources-action { display:inline-block; padding:14px 24px; background:var(--editorial-accent); color:var(--editorial-on-accent); border-radius:10px; text-decoration:none; font-weight:700 }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
