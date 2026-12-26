@@ -1,0 +1,9 @@
+@import url("/locuri-de-munca/career.css");
+.steps {display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:6px;margin-block:32px}
+.steps a {padding:12px 4px;background:var(--editorial-panel);border-top:2px solid var(--editorial-accent);font-weight:700;text-decoration:none;text-align:center}
+.steps a:nth-child(2){padding-bottom:26px}
+.steps a:nth-child(3){padding-bottom:40px}
+.steps a:nth-child(4){padding-bottom:54px}
+.steps a:hover {background:var(--editorial-raised)}
+@media(max-width:650px){.steps{grid-template-columns:1fr 1fr}.steps a:nth-child(n){padding:14px 2px;font-size:.95rem}}
+.article-body .resources-action {margin:8px 14px 12px 0}
