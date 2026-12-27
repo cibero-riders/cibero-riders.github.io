@@ -71,7 +71,7 @@ assert.deepEqual(errors,[]);
 assert.ok(organizations.every(organization => organization.description === organizations[0].description));
 assert.equal(managerDefinitions.length, 1);
 const [manager] = managerDefinitions;
-assert.equal(manager.url, 'https://ciberomanager.com/');
+assert.equal(manager.url, 'https://cibero.delivery/manager/');
 assert.deepEqual(manager.publisher, { '@id': organizations[0]['@id'] });
 assert.equal(managerReferences.length, 3);
 for (const reference of managerReferences) assert.deepEqual(reference, { '@id': manager['@id'] });

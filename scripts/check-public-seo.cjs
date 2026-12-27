@@ -26,7 +26,7 @@ async function main(){
   const missing=await get(origin+'/seo-001-definitely-missing/');assert.equal(missing.status,404);results.push({url:'missing-page',status:404});
   for(const route of ['hub','subfleethub','onboarding','hub-calendar-preview']){const r=await get(origin+'/'+route+'/');assert.equal(r.status,200);assert.match(await r.text(),/name="robots" content="noindex/);results.push({route,noindex:true});}
   for(const [file,size] of [['cibero-favicon-96.png',96],['cibero-social-preview-d-v1.png',600]]){const r=await get(origin+'/assets/'+file);assert.equal(r.status,200);assert.ok(r.headers.get('content-type').includes('image/png'));const buffer=Buffer.from(await r.arrayBuffer());assert.equal(buffer.readUInt32BE(16),size);assert.equal(buffer.readUInt32BE(20),size);const local=fs.readFileSync(path.join(__dirname,'..','assets',file));assert.equal(crypto.createHash('sha256').update(buffer).digest('hex'),crypto.createHash('sha256').update(local).digest('hex'));results.push({image:file,width:size,height:size,bytes:buffer.length,identicalToRepository:true});}
-  for(const suffix of ['/','/inscriere']){const r=await get('https://ciberomanager.com'+suffix);assert.equal(r.status,200);results.push({manager:suffix,status:200});}
+  for(const suffix of ['/inscriere']){const r=await get('https://ciberomanager.com'+suffix);assert.equal(r.status,200);results.push({manager:suffix,status:200});}
   const out=process.env.SEO_REPORT_PATH||path.join(__dirname,'..','.codex-tmp','seo-public-after.json');
   fs.writeFileSync(out,JSON.stringify({checkedAt:new Date().toISOString(),results},null,2));
   console.log(`PASS ${results.length} production checks; report: ${out}`);
