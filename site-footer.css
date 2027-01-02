@@ -19,12 +19,12 @@ footer.site-footer {
 }
 /* Keep the page canvas and its ornaments visible through the footer in every theme. */
 html[data-theme] footer.site-footer { background: transparent; }
-.site-footer .footer-company-details {
+footer.site-footer .footer-company-details {
   display: flex;
   align-items: center;
   margin: 0;
-  padding: 0 12px 0 0;
-  border-right: 1px solid #d7b95352;
+  padding: 0;
+  border-right: 0;
   color: #d4c3d7;
   font-size: 14px;
   line-height: 1.5;
@@ -78,10 +78,29 @@ html[data-theme="night"] .site-footer > .footer-copyright { color: #b6a77e; }
 @media (max-width: 760px) {
   footer.site-footer { width: calc(100% - 32px); gap: 18px 0; }
   .site-footer .footer-company-details { font-size: 13px; }
-  .site-footer .footer-legal-links { row-gap: 10px; }
-  .site-footer .footer-legal-links a,
-  .site-footer .footer-legal-links a:first-child { padding-inline: 9px; }
+  footer.site-footer .footer-legal-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 460px;
+    gap: 4px 12px;
+    margin: 0 auto;
+  }
+  footer.site-footer .footer-legal-links a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .site-footer .footer-legal-links a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .site-footer .footer-socials { display: flex; flex: 0 0 100%; align-items: center; justify-content: center; gap: 17px; padding: 0 0 8px; }
   .site-footer .footer-socials a { display: grid; width: 42px; height: 42px; place-items: center; }
   .site-footer .footer-socials img { display: block; width: 42px; height: 42px; object-fit: contain; }
+}
+
+@media (max-width: 359px) {
+  footer.site-footer .footer-legal-links { grid-template-columns: 1fr; }
 }

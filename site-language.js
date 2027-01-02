@@ -196,7 +196,7 @@
     'CibeRO — Delivery Network pentru curieri independenți PFA/SRL și flote partenere, pe Bolt Food, Glovo și Wolt în România. Colaborăm cu persoane care vor să facă curierat la oricare din platforme, cu posibilitatea de activare la toate 3 platformele. De asemenea, colaborăm cu flote deja existente sau în dezvoltare (și tu poți avea una).': 'CibeRO — a Delivery Network for independent PFA/SRL couriers and partner fleets working with Bolt Food, Glovo and Wolt in Romania. We work with people who want to deliver on the platforms, with the option to activate accounts on all three. We also work with existing fleets or ones in development (you can build one, too).'
   });
   Object.assign(translations, {
-  "© Powered by CibeRO – 2026 | Toate drepturile rezervate": "© Powered by CibeRO – 2026 | All rights reserved",
+  "© Powered by CibeRO – 2027 | Toate drepturile rezervate": "© Powered by CibeRO – 2027 | All rights reserved",
   "Site-ul cibero.delivery este operat de CibeRO S.R.L., CUI RO53182698, Nr. Registrul Comerțului J2026005444001, cu sediul în Strada Farului 31, Constanța, România.": "The cibero.delivery website is operated by CibeRO S.R.L., VAT ID RO53182698, Trade Register No. J2026005444001, registered at 31 Farului Street, Constanța, Romania.",
   "CibeRO S.R.L., CUI RO53182698, Nr. Registrul Comerțului J2026005444001, Strada Farului 31, Constanța, România, prelucrează datele persoanelor care folosesc site-ul, solicită înscrierea în flotă sau colaborează cu CibeRO.": "CibeRO S.R.L., VAT ID RO53182698, Trade Register No. J2026005444001, 31 Farului Street, Constanța, Romania, processes the personal data of people who use the website, apply to join the fleet or collaborate with CibeRO."
 });

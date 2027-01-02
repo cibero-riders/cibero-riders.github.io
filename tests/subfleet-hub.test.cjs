@@ -152,7 +152,7 @@ assert.match(themeScript, /if \(language\) header\.append\(language\)/);
 assert.match(subfleetStyles, /data-hub-mobile-simple="true"/);
 assert.match(subfleetStyles, /> \.hub-mobile-home/);
 assert.doesNotMatch(subfleet, /site-navigation\.css|site-footer\.css|main-page\.js/);
-assert.match(subfleet, /<footer class="subfleet-footer">© Powered by Cibero - 2026 \| All rights reserved<\/footer>/);
+assert.match(subfleet, /<footer class="subfleet-footer"><small>© Powered by CibeRO – 2027 \| Toate drepturile rezervate<\/small><\/footer>/);
 
 for (const id of ['aplicatii-mobile', 'plati', 'urmatoarea-plata', 'ghiduri-video', 'reguli-cash-si-reset', 'decontare', 'faq-platforme', 'echipament-oficial']) {
   assert.match(subfleet, new RegExp(`id="${id}"`));

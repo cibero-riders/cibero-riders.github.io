@@ -152,7 +152,7 @@
     const contactLink = document.querySelector('.footer-legal-links a:last-child');
     contactLink?.setAttribute('aria-label', language === 'en' ? 'Contact the CibeRO administrator on WhatsApp' : 'Contactează administratorul CibeRO pe WhatsApp');
     const copyright = document.querySelector('.footer-copyright');
-    if (copyright) copyright.textContent = language === 'en' ? '© Powered by CibeRO – 2026 | All rights reserved' : '© Powered by CibeRO – 2026 | Toate drepturile rezervate';
+    if (copyright) copyright.textContent = language === 'en' ? '© Powered by CibeRO – 2027 | All rights reserved' : '© Powered by CibeRO – 2027 | Toate drepturile rezervate';
     document.querySelectorAll('[data-infographic-ro-src][data-infographic-en-src]').forEach(image => {
       const isEnglish = language === 'en';
       image.src = isEnglish ? image.dataset.infographicEnSrc : image.dataset.infographicRoSrc;
@@ -314,7 +314,7 @@
     if (languageReady || document.getElementById('homepage-language-script')) return;
     languageReady = true;
     const script = document.createElement('script');
-    script.src = '/site-language.js?v=30';
+    script.src = '/site-language.js?v=32';
     document.body.append(script);
   }
 
