@@ -4,7 +4,8 @@ html[data-theme="midday"] {
   --midday-action-ink: #2d1d08;
 }
 
-html[lang][data-theme="midday"] body .site-header.global-header nav > :is(.nav-manage, .courier-nav > summary),
+html[lang][data-theme="midday"] body .site-header.global-header nav > .nav-manage,
+html[lang][data-theme="midday"] body .site-header.global-header nav > details.courier-nav > summary,
 html[lang][data-theme="midday"] body :is(.collaboration-cta[href], .resources-action[href*="ciberomanager.com/inscriere"], .audience-prompt-cta, .choice-toggle button[data-choice]) {
   background: var(--midday-action-fill);
   border-color: #f8d670;
