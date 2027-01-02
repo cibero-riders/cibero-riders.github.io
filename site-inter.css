@@ -1,0 +1,8 @@
+html body, html body * {
+  font-family: Inter, "DM Sans", Arial, sans-serif !important;
+}
+
+html body.homepage-choice-page main :is(h1,h2):is(.test-heading,.home-section-heading,.showcase-section-title),
+html body.homepage-choice-page main :is(h1,h2):is(.test-heading,.home-section-heading,.showcase-section-title) * {
+  letter-spacing: -.005em !important;
+}
