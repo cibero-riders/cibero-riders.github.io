@@ -1,0 +1,5 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {defaultPlatformSettings,resolvePlatformPlan,validatePlatformSettings} from "../lib/reach/platform-controls.ts";
+test("Facebook long and TikTok micro are accepted independently",()=>{const settings=structuredClone(defaultPlatformSettings);settings.overrides.Facebook={...settings.global,length:"Long-form: 400–800"};settings.overrides.TikTok={...settings.global,length:"Micro: 10–40"};const r=resolvePlatformPlan(settings,["Facebook","TikTok"]);assert.equal(r.plan[0].length,"Long-form: 400–800");assert.equal(r.plan[1].length,"Micro: 10–40")});
+test("incompatible combinations and invalid settings fail closed",()=>{const settings=structuredClone(defaultPlatformSettings);settings.global.length="Long-form: 400–800";assert.throws(()=>resolvePlatformPlan(settings,["Facebook","Instagram"]));assert.throws(()=>validatePlatformSettings({...settings,admin:true}));assert.throws(()=>validatePlatformSettings({global:{...settings.global,vibe:"Custom",customVibe:""},overrides:{}}));assert.throws(()=>resolvePlatformPlan(settings,["Facebook","Facebook"]))});
