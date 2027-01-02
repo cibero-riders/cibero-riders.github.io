@@ -6,14 +6,14 @@ html[data-theme="midday"] {
 
 html[lang][data-theme="midday"] body .site-header.global-header nav > .nav-manage,
 html[lang][data-theme="midday"] body .site-header.global-header nav > details.courier-nav > summary,
-html[lang][data-theme="midday"] body :is(.collaboration-cta[href], .resources-action[href*="ciberomanager.com/inscriere"], .audience-prompt-cta, .choice-toggle button[data-choice]) {
+html[lang][data-theme="midday"] body :is(.collaboration-cta[href], .resources-action[href*="ciberomanager.com/inscriere"], .audience-prompt-cta) {
   background: var(--midday-action-fill);
   border-color: #f8d670;
   color: var(--midday-action-ink);
   text-shadow: none;
 }
 
-html[lang][data-theme="midday"] body :is(.nav-manage, .courier-nav > summary, .collaboration-cta[href], .resources-action[href*="ciberomanager.com/inscriere"], .audience-prompt-cta, .choice-toggle button[data-choice]) :is(span, strong, small) {
+html[lang][data-theme="midday"] body :is(.nav-manage, .courier-nav > summary, .collaboration-cta[href], .resources-action[href*="ciberomanager.com/inscriere"], .audience-prompt-cta) :is(span, strong, small) {
   color: var(--midday-action-ink) !important;
   -webkit-text-fill-color: currentColor;
   text-shadow: none;
