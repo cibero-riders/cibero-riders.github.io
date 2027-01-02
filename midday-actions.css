@@ -1,0 +1,17 @@
+/* Midday: match the Partner Fleets button on public pages. */
+html[lang][data-theme="midday"] body .site-header.global-header nav > .courier-nav > summary,
+html[lang][data-theme="midday"] body :is(.collaboration-cta[href], .resources-action[href*="ciberomanager.com/inscriere"], .audience-prompt-cta, .choice-toggle button[data-choice]) {
+  background: linear-gradient(130deg, #fff1bd, #e6bf65 56%, #c99337);
+  border-color: #e6bc62;
+  color: #372510;
+}
+
+html[lang][data-theme="midday"] body :is(.courier-nav > summary, .collaboration-cta[href], .resources-action[href*="ciberomanager.com/inscriere"], .audience-prompt-cta, .choice-toggle button[data-choice]) :is(span, strong, small) {
+  color: #372510;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+
+html[data-theme="midday"] .collaboration-cta img.collaboration-icon {
+  filter: brightness(0);
+}
